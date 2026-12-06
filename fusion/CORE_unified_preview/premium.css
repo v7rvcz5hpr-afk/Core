@@ -1,73 +1,117 @@
-/* CORE — couche premium, surcharge douce du style existant */
+/* CORE — confort visuel & micro-interactions */
 :root{
-  --bg:#080b10;--panel:#141b25;--line:rgba(222,198,151,.16);
-  --ink:#f4f1e9;--muted:#a5afbd;--gold:#d8bd8b;--gold2:#f0d9a8;
-  --forge:#c68c58;--sillage:#8fc9c1;
-  --shadow:0 24px 70px rgba(0,0,0,.32);
+  --surface-raised:rgba(27,35,47,.94);
+  --surface-soft:rgba(255,255,255,.035);
+  --focus-ring:rgba(240,217,168,.88);
+  --radius-card:20px;
 }
-html{scroll-behavior:smooth}
 body{
   background:
+    radial-gradient(ellipse at 12% 18%,rgba(198,140,88,.055),transparent 28rem),
+    radial-gradient(ellipse at 92% 38%,rgba(143,201,193,.045),transparent 30rem),
     radial-gradient(ellipse at 50% -18%,rgba(196,157,94,.14),transparent 42%),
-    radial-gradient(ellipse at 100% 30%,rgba(75,125,133,.08),transparent 32%),
     var(--bg);
-  color:var(--ink);letter-spacing:-.01em;
 }
-
-header{padding-left:clamp(16px,3vw,30px);padding-right:clamp(16px,3vw,30px)}
-.mark{box-shadow:0 8px 26px rgba(216,189,139,.18);border:1px solid rgba(255,255,255,.2)}
-h1{letter-spacing:.08em}
+main{padding-top:2px}
 .hero{
-  position:relative;overflow:hidden;
-  background:linear-gradient(145deg,rgba(30,39,52,.96),rgba(15,20,29,.96));
-  border-color:rgba(216,189,139,.24);box-shadow:var(--shadow);
+  isolation:isolate;
+  border-radius:26px;
+  padding:clamp(20px,4vw,30px);
 }
-.hero:after{
-  content:"CORE";position:absolute;right:clamp(12px,4vw,40px);bottom:-22px;
-  font-size:clamp(70px,15vw,150px);font-weight:900;letter-spacing:-.08em;
-  color:rgba(255,255,255,.025);pointer-events:none;
+.hero:before{
+  content:"";
+  position:absolute;
+  width:260px;height:260px;
+  right:-100px;top:-130px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(216,189,139,.12),transparent 68%);
+  pointer-events:none;z-index:-1;
 }
-.kicker{color:var(--gold2);letter-spacing:.16em}
-.hero h2{letter-spacing:-.045em;font-weight:760}
-.pill{background:rgba(255,255,255,.025);border-color:rgba(255,255,255,.1)}
-.tabs{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.tabs button{
-  background:rgba(20,27,37,.88);border-color:rgba(255,255,255,.09);
-  transition:background .18s,border-color .18s,transform .18s,color .18s;
+.hero p{line-height:1.7}
+.status{gap:8px}
+.pill{padding:7px 11px;line-height:1.35}
+.section-title{
+  display:flex;align-items:center;gap:10px;
+  margin:22px 2px 12px;
+  font-size:clamp(18px,2.4vw,21px);
 }
-.tabs button:hover{transform:translateY(-1px);border-color:rgba(216,189,139,.35)}
-.tabs button[aria-selected="true"]{
-  background:linear-gradient(135deg,#f0d9a8,#c5a873);color:#171b22;
-  border-color:#f0d9a8;box-shadow:0 8px 24px rgba(199,166,107,.18);
+.section-title:before{
+  content:"";
+  width:3px;height:1.1em;border-radius:4px;
+  background:linear-gradient(var(--gold2),rgba(216,189,139,.25));
+  flex:0 0 3px;
 }
 .card{
-  background:linear-gradient(145deg,rgba(24,31,42,.96),rgba(16,21,30,.96));
-  border-color:rgba(255,255,255,.08);box-shadow:0 12px 32px rgba(0,0,0,.14);
+  border-radius:var(--radius-card);
+  padding:clamp(16px,2.5vw,20px);
+  transition:border-color .18s ease,background .18s ease,box-shadow .18s ease;
 }
-.card h3{letter-spacing:-.025em}
-.open-app{
-  background:linear-gradient(135deg,#f0d9a8,#c5a873);border-color:rgba(255,255,255,.22);
-  box-shadow:0 8px 22px rgba(199,166,107,.16);transition:transform .18s,filter .18s;
+.card p{line-height:1.68}
+.card h3{line-height:1.25}
+.card-head{align-items:flex-start}
+.symbol{margin-top:1px}
+.actions{gap:9px}
+.action{
+  min-height:44px;
+  padding:11px 15px;
+  border-radius:13px;
+  line-height:1.25;
+  transition:transform .16s ease,filter .16s ease,background .16s ease,border-color .16s ease;
 }
-.open-app:hover{transform:translateY(-2px);filter:brightness(1.04)}
-.frame-wrap{border-color:rgba(216,189,139,.2);box-shadow:var(--shadow)}
-small.note{line-height:1.6}
-footer{letter-spacing:.04em}
-@media(max-width:520px){
-  .hero{border-radius:20px;padding:18px}
-  .tabs{gap:5px}
-  .tabs button{padding:10px 3px;font-size:11px;border-radius:12px}
-  .card{padding:15px}
+.action:active{transform:scale(.98)}
+.action.secondary{background:rgba(255,255,255,.045)}
+.module-launch{
+  border-radius:20px;
+  background:
+    radial-gradient(ellipse at 100% 0,rgba(216,189,139,.07),transparent 55%),
+    linear-gradient(145deg,rgba(24,31,42,.96),rgba(16,21,30,.96));
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.module-launch strong{letter-spacing:-.035em}
+.metric{padding:14px;border-radius:16px;background:rgba(255,255,255,.035)}
+.metric strong{font-variant-numeric:tabular-nums;line-height:1.2}
+.field{gap:8px;margin:13px 0}
+.field label{font-weight:650;letter-spacing:.01em}
+.field input,.field textarea{
+  min-height:46px;
+  border-radius:14px;
+  background:rgba(8,12,18,.72);
+  transition:border-color .16s ease,box-shadow .16s ease;
+}
+.field input::placeholder,.field textarea::placeholder{color:#778497}
+.field input:focus,.field textarea:focus{
+  border-color:rgba(240,217,168,.7);
+  box-shadow:0 0 0 4px rgba(216,189,139,.09);
+}
+.auth-status{line-height:1.6}
+.activity{padding:13px 0}
+.activity strong{line-height:1.45}
+.note{line-height:1.7}
+footer{padding-top:24px;padding-bottom:24px}
+@media(hover:hover) and (pointer:fine){
+  .card:hover{border-color:rgba(216,189,139,.16)}
+  .action:hover{transform:translateY(-1px);filter:brightness(1.05)}
+  .module-launch:hover{
+    transform:translateY(-3px);
+    border-color:rgba(216,189,139,.42);
+    box-shadow:0 18px 38px rgba(0,0,0,.24);
+  }
+  .tabs button:hover{transform:translateY(-1px)}
+}
+@media(max-width:600px){
+  main{padding-left:12px;padding-right:12px}
+  .hero{margin-top:5px;margin-bottom:12px}
+  .module-launch-grid{grid-template-columns:1fr}
+  .module-launch{min-height:145px}
+  .metric-grid{gap:7px}
+  .metric{padding:12px}
+  .actions .action{flex:1 1 auto}
+}
+@media(min-width:900px){
+  .card{padding:21px}
+  .grid{gap:16px}
 }
 @media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
-}
-
-/* Theme overrides must preserve the operating-system motion preference. */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto !important; }
-  .tabs button:hover,
-  .open-app:hover { transform: none !important; filter: none !important; }
-  .tabs button,
-  .open-app { transition: none !important; }
+  .card,.action,.module-launch{transition:none!important}
+  .action:active,.module-launch:hover{transform:none!important}
 }
