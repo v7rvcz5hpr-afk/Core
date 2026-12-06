@@ -73,8 +73,9 @@ main{max-width:1180px;margin:auto;padding:0 14px calc(100px + env(safe-area-inse
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const buttons=[...document.querySelectorAll("[data-view]")],views=[...document.querySelectorAll(".view")];
-function showView(id){buttons.forEach(b=>b.setAttribute("aria-selected",String(b.dataset.view===id)));views.forEach(v=>v.classList.toggle("active",v.id===id));if(id==="training")loadTraining();}
+function showView(id){buttons.forEach(b=>b.setAttribute("aria-selected",String(b.dataset.view===id)));views.forEach(v=>v.classList.toggle("active",v.id===id));if(id==="training")loadTraining();history.replaceState(null,"","/?view="+encodeURIComponent(id));}
 buttons.forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+const requestedView=new URLSearchParams(location.search).get("view");if(requestedView&&views.some(v=>v.id===requestedView))showView(requestedView);
 document.querySelectorAll("[data-view-link]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.viewLink)));
 const forgePath="imports/forge-sillage-public-backup/forge-sillage/index.html";
 const sillagePath="imports/forge-sillage-public-backup/forge-sillage/sillage/index.html";
