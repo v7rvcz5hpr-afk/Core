@@ -58,6 +58,16 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 @media(max-width:420px){.brand{padding-right:86px}.install-app{position:absolute;right:0;top:5px;padding:7px 9px;font-size:11px}.ai-panel{padding:13px}.ai-head h3{font-size:18px}.ai-message{max-width:94%;font-size:13px}.ai-composer{bottom:calc(66px + env(safe-area-inset-bottom))}}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.tabs button:hover,.open-app:hover,.module-launch:hover{transform:none!important;filter:none!important}}
+
+/* Navigation icons and task-focused hero */
+.tab-icon{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs button{gap:7px;letter-spacing:0}
+.tabs button[aria-selected="true"] .tab-icon{stroke-width:2}
+.hero .status{position:relative;z-index:1}
+@media(max-width:520px){
+ .tabs button{flex-direction:column;gap:3px;padding:7px 2px}
+ .tab-icon{width:18px;height:18px;flex-basis:18px}
+}
 </style>
 <style>
 /* Simplification CORE — navigation compacte, onglets stables et accès direct au Coach IA */
@@ -88,12 +98,12 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 <a class="skip-link" href="#main-content">Aller au contenu</a>
 <header><div class="brand"><div class="mark" aria-hidden="true">C</div><div><h1>CORE</h1><p>FORGE × SILLAGE · ton espace sportif</p></div><button type="button" class="install-app" id="install-app" aria-label="Installer CORE">＋ Installer</button></div></header>
 <main id="main-content" tabindex="-1">
-<section class="hero"><div class="kicker">Espace sportif unifié</div><h2>Un cap.<br>Deux disciplines.</h2><p>Un point d’entrée pour la force et l’endurance. Les modules d’origine sont conservés pendant la consolidation, afin de préserver les programmes et les historiques existants.</p><div class="status"><span class="pill">FORGE · musculation</span><span class="pill">SILLAGE · endurance</span><span class="pill">Données sources préservées</span></div></section>
+<section class="hero"><h2>Un cap.<br>Deux disciplines.</h2><p>Un point d’entrée pour la force et l’endurance. Les modules d’origine sont conservés pendant la consolidation, afin de préserver les programmes et les historiques existants.</p><div class="status"><span class="pill">FORGE · musculation</span><span class="pill">SILLAGE · endurance</span><span class="pill">Données sources préservées</span></div></section>
 <nav class="tabs" role="tablist" aria-label="Navigation CORE" aria-orientation="horizontal">
-<button type="button" id="tab-today" role="tab" data-view="today" aria-controls="today" aria-selected="true" tabindex="0"><span aria-hidden="true">⌂</span> Aujourd’hui</button>
-<button type="button" id="tab-training" role="tab" data-view="training" aria-controls="training" aria-selected="false" tabindex="-1"><span aria-hidden="true">▤</span> Séances</button>
-<button type="button" id="tab-coach" role="tab" data-view="coach" aria-controls="coach" aria-selected="false" tabindex="-1"><span aria-hidden="true">✦</span> Coach</button>
-<button type="button" id="tab-profile" role="tab" data-view="profile" aria-controls="profile" aria-selected="false" tabindex="-1"><span aria-hidden="true">◉</span> Profil</button>
+<button type="button" id="tab-today" role="tab" data-view="today" aria-controls="today" aria-selected="true" tabindex="0"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg> Aujourd’hui</button>
+<button type="button" id="tab-training" role="tab" data-view="training" aria-controls="training" aria-selected="false" tabindex="-1"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M7 3v4M7 10v4M7 17v4"/></svg> Séances</button>
+<button type="button" id="tab-coach" role="tab" data-view="coach" aria-controls="coach" aria-selected="false" tabindex="-1"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg> Coach</button>
+<button type="button" id="tab-profile" role="tab" data-view="profile" aria-controls="profile" aria-selected="false" tabindex="-1"><svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></svg> Profil</button>
 </nav>
 <section id="today" class="view active" role="tabpanel" aria-labelledby="tab-today" tabindex="0">
 <h2 class="section-title" id="today-title">Ton espace du jour</h2>
@@ -119,7 +129,7 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 <div class="card"><div class="card-head"><div class="symbol core">✦</div><div><h3>Coach FORGE × SILLAGE</h3><span class="state"><span class="dot"></span>Ton espace de conversation</span></div></div><p>Une conversation continue avec ton coach sportif. Pose tes questions, approfondis ses réponses et repars du contexte réel de tes données FORGE, SILLAGE et Garmin.</p></div>
 <article class="card" id="auth-card"><h3>Connecter ton espace privé</h3><p>Utilise l’adresse e-mail vérifiée autorisée sur ton projet Supabase. Un lien de connexion sécurisé sera envoyé par e-mail.</p><form id="magic-link-form"><div class="field"><label for="auth-email">Adresse e-mail</label><input id="auth-email" type="email" autocomplete="email" required placeholder="nom@exemple.fr"></div><button class="action" type="submit">Recevoir mon lien de connexion</button></form><p class="auth-status" id="auth-status" role="status">Aucune session ouverte.</p></article>
 <div class="card" id="dashboard-data" hidden><section class="ai-panel" id="ai-panel" aria-labelledby="ai-title">
- <div class="ai-head"><div><span class="ai-kicker">TON ASSISTANT SPORTIF</span><h3 id="ai-title">Coach IA</h3><p>Une conversation, un fil continu, ton contexte sportif.</p></div><span class="ai-model">Groq · gratuit*</span></div>
+ <div class="ai-head"><div><span class="ai-kicker">TON ASSISTANT SPORTIF</span><h3 id="ai-title">Coach IA</h3><p>Une conversation, un fil continu, ton contexte sportif.</p></div><span class="ai-model">Groq · IA</span></div>
  <div class="ai-privacy">Pour répondre, tes métriques sportives utiles, séances et check-in sont transmis à Groq. Aucun GPS, e-mail ni identifiant Garmin. <a href="https://console.groq.com/docs/your-data" target="_blank" rel="noopener">Confidentialité Groq</a>.</div>
  <label class="ai-consent"><input id="ai-consent" type="checkbox"> J’autorise l’envoi de mon contexte sportif à Groq pour cette conversation.</label>
  <div class="ai-starts" id="ai-starts"><button type="button" data-prompt="Analyse ma récupération actuelle et explique les indicateurs importants.">Analyser ma récupération</button><button type="button" data-prompt="Aide-moi à adapter ma prochaine séance FORGE ou SILLAGE selon mon état du jour.">Adapter ma prochaine séance</button><button type="button" data-prompt="Fais le point sur ma progression et mes objectifs sportifs.">Faire le point sur mes objectifs</button></div>
@@ -132,12 +142,12 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 
 <div class="card" id="coach-next-step"><h3>Ton coach sportif</h3><p>Le Coach IA est ici, avec ton historique Garmin, tes activités et tes séances FORGE × SILLAGE dès que tu es connecté.</p><div class="actions"><button class="action" type="button" data-focus-coach>Accéder à la conversation</button></div><span class="state">Tes séances ne sont jamais modifiées sans validation.</span></div>
 </section>
-remove old progress panel<section id="profile" class="view" role="tabpanel" aria-labelledby="tab-profile" tabindex="0" hidden>
+<section id="profile" class="view" role="tabpanel" aria-labelledby="tab-profile" tabindex="0" hidden>
 <h2 class="section-title" id="profile-title">Profil & intégration</h2>
 <div class="card"><h3>Services reliés à CORE</h3><div class="integration-list">
 <div class="integration-row"><span class="integration-icon">⌁</span><div><strong>Garmin</strong><small>Mesures importées dans Supabase · pas de synchronisation directe depuis CORE</small></div><span class="integration-state">Import</span></div>
 <div class="integration-row"><span class="integration-icon">◈</span><div><strong>Supabase</strong><small>Authentification, base sportive et données privées</small></div><span class="integration-state">Raccordé</span></div>
-<div class="integration-row"><span class="integration-icon">✦</span><div><strong>Coach IA</strong><small>Fonction Coach déployée · clé fournisseur Groq à configurer pour activer les réponses</small></div><span class="integration-state">À configurer</span></div>
+<div class="integration-row"><span class="integration-icon">✦</span><div><strong>Coach IA</strong><small>Clé Groq déclarée configurée · fonctionnement à confirmer lors du premier échange</small></div><span class="integration-state">À tester</span></div>
 </div><p class="note">Les applications et plugins connectés à ChatGPT (par exemple Notion, Gmail, Canva ou autres) ne donnent pas automatiquement accès à CORE. Chacun nécessite une intégration API/OAuth dédiée avant d’être marqué comme connecté ici.</p></div>
 <div class="card" id="legacy-data-card"><h3>Historiques locaux</h3><p>Avant la fusion des modules, CORE peut vérifier les données déjà présentes sur cet appareil. Cette analyse est en lecture seule. L’export crée un fichier local et n’envoie rien au serveur.</p><div class="actions"><button class="action secondary" id="scan-legacy-data" type="button">Analyser les données</button><button class="action" id="export-legacy-data" type="button">Exporter une sauvegarde</button></div><p class="auth-status" id="legacy-data-status" role="status">Analyse non lancée.</p></div>
 <div class="card"><h3>Préservation des données</h3><p>Les modules sources sont conservés. Ne supprime pas leurs anciennes versions ni leurs stockages tant que la migration et les contrôles de cohérence n’ont pas été validés.</p></div>
