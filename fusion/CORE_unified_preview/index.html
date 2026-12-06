@@ -31,14 +31,14 @@ main{max-width:1180px;margin:auto;padding:0 14px calc(100px + env(safe-area-inse
 <header><div class="brand"><div class="mark" aria-hidden="true">C</div><div><h1>CORE</h1><p>FORGE × SILLAGE · espace sportif</p></div></div></header>
 <main>
 <section class="hero"><div class="kicker">Espace sportif unifié</div><h2>Un cap.<br>Deux disciplines.</h2><p>Un point d’entrée pour la force et l’endurance. Les modules d’origine sont conservés pendant la consolidation, afin de préserver les programmes et les historiques existants.</p><div class="status"><span class="pill">FORGE · musculation</span><span class="pill">SILLAGE · endurance</span><span class="pill">Données sources préservées</span></div></section>
-<nav class="tabs" aria-label="Navigation CORE">
-<button data-view="today" aria-selected="true">Aujourd’hui</button>
-<button data-view="training" aria-selected="false">Entraînement</button>
-<button data-view="coach" aria-selected="false">Coach</button>
-<button data-view="progress" aria-selected="false">Progression</button>
-<button data-view="profile" aria-selected="false">Profil</button>
+<nav class="tabs" aria-label="Navigation CORE" role="tablist">
+<button role="tab" id="tab-today" aria-controls="today" tabindex="0" data-view="today" aria-selected="true">Aujourd’hui</button>
+<button role="tab" id="tab-training" aria-controls="training" tabindex="-1" data-view="training" aria-selected="false">Entraînement</button>
+<button role="tab" id="tab-coach" aria-controls="coach" tabindex="-1" data-view="coach" aria-selected="false">Coach</button>
+<button role="tab" id="tab-progress" aria-controls="progress" tabindex="-1" data-view="progress" aria-selected="false">Progression</button>
+<button role="tab" id="tab-profile" aria-controls="profile" tabindex="-1" data-view="profile" aria-selected="false">Profil</button>
 </nav>
-<section id="today" class="view active" aria-labelledby="today-title">
+<section id="today" class="view active" role="tabpanel" tabindex="0" aria-labelledby="tab-today">
 <h2 class="section-title" id="today-title">Ton espace du jour</h2>
 <article class="card" id="today-coach-card"><div class="card-head"><div class="symbol core">✦</div><div><h3>Coach du jour</h3><span class="state" id="today-coach-state">Espace privé à connecter</span></div></div><p id="today-coach-summary">Connecte ton espace privé pour consulter les données de récupération et ton dernier check-in.</p><div class="actions"><button class="action" data-view-link="coach">Ouvrir mon coach</button></div></article>
 
@@ -48,16 +48,17 @@ main{max-width:1180px;margin:auto;padding:0 14px calc(100px + env(safe-area-inse
 <article class="card"><div class="card-head"><div class="symbol core">↗</div><div><h3>Prochaine étape</h3><span class="state">Connexion des services</span></div></div><p>Réunir l’authentification, les données de suivi et les actions du coach derrière le même espace CORE.</p><div class="actions"><button class="action secondary" data-view-link="profile">Voir l’état de l’intégration</button></div></article>
 </div>
 </section>
-<section id="training" class="view" aria-labelledby="training-title">
+<section id="training" class="view" role="tabpanel" tabindex="0" aria-labelledby="tab-training">
 <h2 class="section-title" id="training-title">Entraînement</h2>
-<div class="card"><h3>Entraînement</h3><p>FORGE et SILLAGE font désormais partie de la navigation CORE : chaque module s’ouvre en plein écran sur le même domaine, sans cadre imbriqué.</p></div>
+<div class="card"><h3>Modules sportifs</h3><p>Les deux modules sont accessibles depuis CORE sur le même domaine. Ils restent pour l’instant des pages autonomes ; leur extraction en vues internes est en cours.</p></div>
 <div class="module-launch-grid">
 <a class="module-launch" href="imports/forge-sillage-public-backup/forge-sillage/index.html"><strong>FORGE</strong><span>Musculation · Force · Préparation physique</span><em>Ouvrir FORGE ↗</em></a>
 <a class="module-launch" href="imports/forge-sillage-public-backup/forge-sillage/sillage/index.html"><strong>SILLAGE</strong><span>Course à pied · Endurance · Objectifs</span><em>Ouvrir SILLAGE ↗</em></a>
 </div>
 <div class="card" id="legacy-training-preview"><div class="card-head"><div class="symbol forge">F</div><div><h3>Historique FORGE sur cet appareil</h3><span class="state" id="forge-legacy-state">Lecture locale non lancée</span></div></div><p id="forge-legacy-summary">Consulte les séances enregistrées dans le stockage local de cet appareil, sans modifier l’historique.</p><div id="forge-legacy-list" class="legacy-session-list"></div><div class="actions"><button class="action secondary" type="button" id="refresh-forge-legacy">Actualiser l’historique</button><a class="action" href="imports/forge-sillage-public-backup/forge-sillage/index.html">Ouvrir FORGE ↗</a></div><small class="note">Lecture seule · aucune donnée n’est envoyée ni migrée.</small></div>
+<div class="card" id="legacy-sillage-preview"><div class="card-head"><div class="symbol sillage">S</div><div><h3>Historique SILLAGE sur cet appareil</h3><span class="state" id="sillage-legacy-state">Lecture locale non lancée</span></div></div><p id="sillage-legacy-summary">Consulte le journal et les séances réalisées du stockage local, sans modifier l’historique.</p><div id="sillage-legacy-list" class="legacy-session-list"></div><div class="actions"><button class="action secondary" type="button" id="refresh-sillage-legacy">Actualiser l’historique</button><a class="action" href="imports/forge-sillage-public-backup/forge-sillage/sillage/index.html">Ouvrir SILLAGE ↗</a></div><small class="note">Lecture seule · aucune donnée n’est envoyée ni migrée.</small></div>
 <small class="note">Les modules utilisent encore certains stockages historiques. Leur migration vers le modèle de données commun reste distincte et sera vérifiée avant suppression des anciennes sources.</small></section>
-<section id="coach" class="view" aria-labelledby="coach-title">
+<section id="coach" class="view" role="tabpanel" tabindex="0" aria-labelledby="tab-coach">
 <h2 class="section-title" id="coach-title">Coach</h2>
 <div class="card"><div class="card-head"><div class="symbol core">✦</div><div><h3>Coach FORGE × SILLAGE</h3><span class="state"><span class="dot"></span>Tableau de bord privé</span></div></div><p>Connecte-toi pour consulter les données Garmin importées, tes activités et enregistrer ton check-in. Les propositions de séances automatiques seront ajoutées après raccordement du moteur de coaching ; aucune séance fictive n’est affichée.</p></div>
 <article class="card" id="auth-card"><h3>Connecter ton espace privé</h3><p>Utilise l’adresse e-mail vérifiée autorisée sur ton projet Supabase. Un lien de connexion sécurisé sera envoyé par e-mail.</p><form id="magic-link-form"><div class="field"><label for="auth-email">Adresse e-mail</label><input id="auth-email" type="email" autocomplete="email" required placeholder="nom@exemple.fr"></div><button class="action" type="submit">Recevoir mon lien de connexion</button></form><p class="auth-status" id="auth-status" role="status">Aucune session ouverte.</p></article>
@@ -65,11 +66,11 @@ main{max-width:1180px;margin:auto;padding:0 14px calc(100px + env(safe-area-inse
 
 <div class="card" id="coach-next-step"><h3>Prochaine intégration</h3><p>Relier le moteur de coaching aux données de récupération et aux séances planifiées, puis afficher une recommandation avec ses raisons et son niveau de confiance.</p><span class="state">Fonctionnalité en cours de raccordement</span></div>
 </section>
-<section id="progress" class="view" aria-labelledby="progress-title">
+<section id="progress" class="view" role="tabpanel" tabindex="0" aria-labelledby="tab-progress">
 <h2 class="section-title" id="progress-title">Progression</h2>
 <div class="card"><h3>Historique & objectifs</h3><p>Les historiques existent dans les modules et la base sportive, mais ne sont pas encore agrégés dans cette vue CORE. Ils seront affichés après raccordement et vérification des sources, sans générer de données de démonstration.</p><div class="actions"><button class="action secondary" data-open-module="forge">Voir progression FORGE</button><button class="action secondary" data-open-module="sillage">Voir progression SILLAGE</button></div></div>
 </section>
-<section id="profile" class="view" aria-labelledby="profile-title">
+<section id="profile" class="view" role="tabpanel" tabindex="0" aria-labelledby="tab-profile">
 <h2 class="section-title" id="profile-title">Profil & intégration</h2>
 <div class="card"><h3>État des services</h3><ul class="list"><li>Navigation CORE : active</li><li>Modules FORGE et SILLAGE : routes plein écran sur le domaine CORE, migration vers une seule application encore à réaliser</li><li>Authentification Supabase : intégrée, session à vérifier sur l’appareil</li><li>Tableau de bord coach-hub : raccordé dans CORE, test de connexion réel à confirmer</li><li>Synchronisation unique des historiques : à finaliser</li><li>Domaine personnalisé : à configurer après validation</li></ul></div>
 <div class="card" id="legacy-data-card"><h3>Historiques locaux</h3><p>Avant la fusion des modules, CORE peut vérifier les données déjà présentes sur cet appareil. Cette analyse est en lecture seule. L’export crée un fichier local et n’envoie rien au serveur.</p><div class="actions"><button class="action secondary" id="scan-legacy-data" type="button">Analyser les données</button><button class="action" id="export-legacy-data" type="button">Exporter une sauvegarde</button></div><p class="auth-status" id="legacy-data-status" role="status">Analyse non lancée.</p></div>
@@ -80,9 +81,9 @@ main{max-width:1180px;margin:auto;padding:0 14px calc(100px + env(safe-area-inse
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const buttons=[...document.querySelectorAll("[data-view]")],views=[...document.querySelectorAll(".view")];
-function showView(id){buttons.forEach(b=>b.setAttribute("aria-selected",String(b.dataset.view===id)));views.forEach(v=>v.classList.toggle("active",v.id===id));history.replaceState(null,"","/?view="+encodeURIComponent(id));}
-buttons.forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
-const requestedView=new URLSearchParams(location.search).get("view");if(requestedView&&views.some(v=>v.id===requestedView))showView(requestedView);
+function showView(id,updateUrl=true){buttons.forEach(b=>{const selected=b.dataset.view===id;b.setAttribute("aria-selected",String(selected));b.tabIndex=selected?0:-1;});views.forEach(v=>v.classList.toggle("active",v.id===id));if(updateUrl){const url=new URL(location.href);url.searchParams.set("view",id);history.replaceState(null,"",url);}}
+buttons.forEach((b,index)=>{b.addEventListener("click",()=>showView(b.dataset.view));b.addEventListener("keydown",event=>{let next=index;if(event.key==="ArrowRight")next=(index+1)%buttons.length;else if(event.key==="ArrowLeft")next=(index-1+buttons.length)%buttons.length;else if(event.key==="Home")next=0;else if(event.key==="End")next=buttons.length-1;else return;event.preventDefault();buttons[next].focus();showView(buttons[next].dataset.view);});});
+const requestedView=new URLSearchParams(location.search).get("view");if(requestedView&&views.some(v=>v.id===requestedView))showView(requestedView,false);
 document.querySelectorAll("[data-view-link]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.viewLink)));
 const forgePath="imports/forge-sillage-public-backup/forge-sillage/index.html";
 const sillagePath="imports/forge-sillage-public-backup/forge-sillage/sillage/index.html";
@@ -164,4 +165,5 @@ document.getElementById("export-legacy-data").addEventListener("click",()=>{
 
 </script>
 <script src="legacy-training-adapter.js"></script>
+<script src="legacy-sillage-adapter.js"></script>
 </body></html>
