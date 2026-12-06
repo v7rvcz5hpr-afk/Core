@@ -78,3 +78,13 @@ footer{letter-spacing:.04em}
   .tabs button,
   .open-app { transition: none !important; }
 }
+
+
+/* Respect reduced-motion preferences, including overrides in this theme layer. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .tabs button:hover,
+  .open-app:hover { transform: none !important; filter: none !important; }
+  .tabs button,
+  .open-app { transition: none !important; }
+}
