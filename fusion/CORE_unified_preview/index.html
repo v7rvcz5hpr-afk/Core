@@ -1,113 +1,192 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#101522">
-  <title>CORE — FORGE × SILLAGE</title>
-  <style>
-    :root{color-scheme:dark;--bg:#0c111b;--panel:#151d2b;--line:#283548;--ink:#f2f5f9;--muted:#a6b2c3;--gold:#d8b77c;--blue:#8eb9e8;--green:#9ad5c2}
-    *{box-sizing:border-box}
-    body{margin:0;background:radial-gradient(ellipse at top,#182438 0%,var(--bg) 58%);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-    header{padding:calc(18px + env(safe-area-inset-top)) 18px 14px;max-width:1180px;margin:auto}
-    .brand{display:flex;align-items:center;gap:12px}
-    .mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#e4c995,#967b4d);display:grid;place-items:center;color:#111827;font-weight:900;font-size:21px}
-    h1{font-size:22px;letter-spacing:-.03em;margin:0}
-    header p{margin:5px 0 0;color:var(--muted);font-size:13px}
-    main{max-width:1180px;margin:auto;padding:0 14px 100px}
-    .skip-link{position:absolute;left:12px;top:8px;z-index:20;padding:10px 14px;background:#f0d9a8;color:#171b22;border-radius:10px;transform:translateY(-150%)}
-    .skip-link:focus{transform:translateY(0)}
-    .hero{background:linear-gradient(130deg,#1a2638,#151d2b);border:1px solid var(--line);border-radius:24px;padding:20px;margin:6px 0 16px}
-    .kicker{color:var(--gold);font-size:11px;letter-spacing:.13em;font-weight:700;text-transform:uppercase}
-    .hero h2{font-size:clamp(24px,6vw,34px);line-height:1.1;margin:8px 0}
-    .hero p{color:var(--muted);margin:0;max-width:700px}
-    .status{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-    .pill{border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;color:var(--muted)}
-    .tabs{display:flex;gap:7px;position:sticky;top:0;z-index:5;padding:8px 0 12px;background:linear-gradient(var(--bg) 80%,transparent);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin}
-    .tabs button{flex:1 0 88px;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:14px;background:#141c29;color:var(--muted);padding:11px 8px;font:inherit;font-size:12px;font-weight:650;cursor:pointer;scroll-snap-align:start}
-    .tabs button[aria-selected="true"]{background:#e2c48f;color:#17202b;border-color:#e2c48f}
-    .tabs button:focus-visible,.open-app:focus-visible{outline:3px solid #f0d9a8;outline-offset:3px}
-    .view{display:none}
-    .view.active{display:block}
-    .view[hidden]{display:none!important}
-    .view[role="tabpanel"]:focus{outline:none}
-    .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:0 0 12px}
-    .card h3{margin:0 0 7px;font-size:17px}
-    .card p{margin:0;color:var(--muted);font-size:14px}
-    .open-app{display:inline-flex;align-items:center;min-height:44px;margin-top:13px;padding:10px 14px;border-radius:12px;border:1px solid #c5a873;background:#d9bd87;color:#161d27;font-weight:700;text-decoration:none}
-    .frame-wrap{height:clamp(420px,calc(100dvh - 230px),900px);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
-    iframe{width:100%;height:100%;border:0;background:#fff}
-    small.note{display:block;color:var(--muted);font-size:12px;margin:10px 2px;line-height:1.6}
-    footer{color:#778497;font-size:11px;text-align:center;padding:16px 0}
-    @media(min-width:800px){header{padding-left:24px;padding-right:24px}main{padding-left:24px;padding-right:24px}.tabs{position:static;overflow:visible}.tabs button{flex:1 1 0;font-size:14px}.frame-wrap{height:clamp(520px,calc(100vh - 285px),1000px)}}
-    @media(max-width:520px){.hero{border-radius:20px;padding:18px}.tabs{gap:5px}.tabs button{padding:10px 8px;font-size:12px;border-radius:12px}.card{padding:15px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.tabs button:hover,.open-app:hover{transform:none!important}}
-  </style>
-  <link rel="stylesheet" href="./premium.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b10">
+<meta name="description" content="CORE — espace sportif réunissant FORGE et SILLAGE.">
+<title>CORE — FORGE × SILLAGE</title>
+<style>
+:root{color-scheme:dark;--bg:#080b10;--panel:#141b25;--line:rgba(222,198,151,.16);--ink:#f4f1e9;--muted:#a5afbd;--gold:#d8bd8b;--forge:#c68c58;--sillage:#8fc9c1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -18%,rgba(196,157,94,.14),transparent 42%),var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+header{padding:calc(16px + env(safe-area-inset-top)) 18px 12px;max-width:1180px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#e4c995,#967b4d);display:grid;place-items:center;color:#111827;font-weight:900;font-size:21px;box-shadow:0 8px 26px rgba(216,189,139,.18)}h1{font-size:21px;letter-spacing:.08em;margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}
+main{max-width:1180px;margin:auto;padding:0 14px calc(100px + env(safe-area-inset-bottom))}
+.hero{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(30,39,52,.96),rgba(15,20,29,.96));border:1px solid rgba(216,189,139,.24);border-radius:24px;padding:21px;margin:6px 0 15px;box-shadow:0 24px 70px rgba(0,0,0,.32)}
+.kicker{color:#f0d9a8;font-size:11px;letter-spacing:.16em;font-weight:750;text-transform:uppercase}.hero h2{font-size:clamp(26px,6vw,38px);line-height:1.08;letter-spacing:-.045em;margin:9px 0 10px}.hero p{color:var(--muted);margin:0;max-width:720px;font-size:14px}.status{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}.pill{border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:6px 10px;font-size:11px;color:var(--muted);background:rgba(255,255,255,.025)}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;position:sticky;top:0;z-index:5;padding:8px 0 12px;background:linear-gradient(var(--bg) 80%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.tabs button{min-width:0;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:rgba(20,27,37,.9);color:var(--muted);padding:11px 3px;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.tabs button[aria-selected="true"]{background:linear-gradient(135deg,#f0d9a8,#c5a873);color:#171b22;border-color:#f0d9a8;box-shadow:0 8px 24px rgba(199,166,107,.18)}
+.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:1fr;gap:12px}.card{background:linear-gradient(145deg,rgba(24,31,42,.96),rgba(16,21,30,.96));border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:17px;margin:0 0 12px;box-shadow:0 12px 32px rgba(0,0,0,.14)}.card h3{margin:0 0 7px;font-size:17px;letter-spacing:-.025em}.card p{margin:0;color:var(--muted);font-size:14px}.card-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}.symbol{width:36px;height:36px;flex:0 0 36px;border-radius:12px;display:grid;place-items:center;font-weight:850}.symbol.forge{background:rgba(198,140,88,.16);color:#e0ac78}.symbol.sillage{background:rgba(143,201,193,.15);color:#9edbd2}.symbol.core{background:rgba(216,189,139,.14);color:var(--gold)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.action{display:inline-flex;align-items:center;justify-content:center;padding:10px 13px;border-radius:12px;border:1px solid rgba(216,189,139,.35);background:linear-gradient(135deg,#f0d9a8,#c5a873);color:#171b22;font-weight:750;font-size:13px;text-decoration:none;cursor:pointer}.action.secondary{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);color:var(--ink)}.action:focus-visible,.tabs button:focus-visible{outline:2px solid #f0d9a8;outline-offset:3px}
+.section-title{font-size:19px;letter-spacing:-.03em;margin:17px 2px 10px}.module-switch{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}.module-switch button{border:1px solid var(--line);border-radius:11px;background:#121923;color:var(--muted);padding:9px 12px;font:inherit;font-size:12px;font-weight:700}.module-switch button[aria-pressed="true"]{color:#171b22;background:var(--gold);border-color:var(--gold)}
+.module-launch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.module-launch{display:flex;flex-direction:column;gap:12px;min-height:170px;padding:18px;border:1px solid rgba(216,189,139,.22);border-radius:18px;background:linear-gradient(145deg,rgba(24,31,42,.96),rgba(16,21,30,.96));color:var(--ink);text-decoration:none}.module-launch strong{font-size:20px}.module-launch span{color:var(--muted);font-size:13px}.module-launch em{font-style:normal;font-size:12px;font-weight:750;color:var(--gold);margin-top:auto}.module-launch:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.note{display:block;color:var(--muted);font-size:12px;line-height:1.6;margin:10px 2px}.state{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:#d8bd8b}.list{padding-left:18px;margin:10px 0 0;color:var(--muted);font-size:13px}.list li{margin:5px 0}.metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.metric{border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px;background:rgba(255,255,255,.025)}.metric strong{display:block;font-size:20px;letter-spacing:-.03em}.metric span{display:block;color:var(--muted);font-size:11px;margin-top:3px}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}.field input,.field textarea{width:100%;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:#0b1018;color:var(--ink);font:inherit;padding:11px 12px}.field input:focus,.field textarea:focus{outline:2px solid rgba(216,189,139,.65);outline-offset:1px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.activity{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08)}.activity:last-child{border-bottom:0}.activity strong{display:block;font-size:13px}.activity span{display:block;color:var(--muted);font-size:12px;margin-top:3px}.auth-status{font-size:12px;color:var(--muted);margin:10px 0 0;overflow-wrap:anywhere}footer{color:#778497;font-size:11px;text-align:center;padding:18px 0;letter-spacing:.04em}
+@media(min-width:760px){header{padding-left:24px;padding-right:24px}main{padding-left:24px;padding-right:24px}.tabs{position:static}.tabs button{font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* CORE accessibility and responsive navigation overrides */
+.skip-link{position:absolute;left:12px;top:8px;z-index:1000;padding:10px 14px;border-radius:10px;background:var(--gold2,#f0d9a8);color:#171b22;transform:translateY(-160%)}
+.skip-link:focus{transform:translateY(0)}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:7px;position:sticky;top:0;z-index:10;padding:8px 0 12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin;background:linear-gradient(var(--bg,#080b10) 80%,transparent)}
+.tabs button{flex:1 0 92px;min-width:0;min-height:44px;scroll-snap-align:start}
+.tabs button:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold2,#f0d9a8);outline-offset:3px}
+@media(min-width:800px){.tabs{position:static;overflow:visible}.tabs button{flex:1 1 0}}
+@media(max-width:520px){.tabs{gap:5px}.tabs button{flex-basis:86px;padding-inline:8px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.tabs button:hover,.open-app:hover,.module-launch:hover{transform:none!important;filter:none!important}}
+</style>
+<link rel="stylesheet" href="./premium.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Aller au contenu</a>
-  <header>
-    <div class="brand"><div class="mark" aria-hidden="true">C</div><div><h1>CORE</h1><p>FORGE × SILLAGE · espace sportif unifié</p></div></div>
-  </header>
-  <main id="main-content" tabindex="-1">
-    <section class="hero" aria-labelledby="core-title">
-      <div class="kicker">Prévisualisation d’intégration</div>
-      <h2 id="core-title">Un seul espace.<br>Deux disciplines.</h2>
-      <p>Navigation centrale de test regroupant les applications existantes. Les modules sont conservés dans leurs dossiers d’origine pour préserver leur fonctionnement pendant l’intégration.</p>
-      <div class="status"><span class="pill">FORGE · module importé</span><span class="pill">SILLAGE · copie publique importée</span><span class="pill">Données réelles non connectées ici</span></div>
-    </section>
-    <nav class="tabs" role="tablist" aria-label="Navigation CORE" aria-orientation="horizontal">
-      <button id="tab-today" type="button" role="tab" data-view="today" aria-controls="today" aria-selected="true" tabindex="0">Aujourd’hui</button>
-      <button id="tab-forge" type="button" role="tab" data-view="forge" aria-controls="forge" aria-selected="false" tabindex="-1">FORGE</button>
-      <button id="tab-sillage" type="button" role="tab" data-view="sillage" aria-controls="sillage" aria-selected="false" tabindex="-1">SILLAGE</button>
-      <button id="tab-progress" type="button" role="tab" data-view="progress" aria-controls="progress" aria-selected="false" tabindex="-1">Progression</button>
-      <button id="tab-profile" type="button" role="tab" data-view="profile" aria-controls="profile" aria-selected="false" tabindex="-1">Profil</button>
-    </nav>
-    <section id="today" class="view active" role="tabpanel" aria-labelledby="tab-today" tabindex="0">
-      <div class="card"><h3>Tableau de bord CORE</h3><p>Cette première intégration fournit une navigation commune. Les recommandations quotidiennes, les historiques et les données Garmin ne sont pas encore reliés à une base partagée dans cette prévisualisation.</p></div>
-      <div class="card"><h3>FORGE · Musculation</h3><p>Ouvre le programme importé, ses séances, son journal et ses PDF. Les saisies de cette version restent dans le stockage local du navigateur.</p><a class="open-app" href="imports/forge-sillage-public-backup/forge-sillage/index.html" target="_blank" rel="noopener" aria-label="Ouvrir FORGE dans un nouvel onglet">Ouvrir FORGE ↗</a></div>
-      <div class="card"><h3>SILLAGE · Endurance</h3><p>Ouvre la copie publique du module SILLAGE. Certaines fonctions du Hub ou du serveur peuvent manquer dans cette sauvegarde.</p><a class="open-app" href="imports/forge-sillage-public-backup/forge-sillage/sillage/index.html" target="_blank" rel="noopener" aria-label="Ouvrir SILLAGE dans un nouvel onglet">Ouvrir SILLAGE ↗</a></div>
-    </section>
-    <section id="forge" class="view" role="tabpanel" aria-labelledby="tab-forge" tabindex="0" hidden><div class="frame-wrap"><iframe title="Application FORGE" loading="lazy" src="imports/forge-sillage-public-backup/forge-sillage/index.html"></iframe></div><small class="note">Module FORGE importé. Les données restent propres à ce module et ne sont pas encore synchronisées dans une base commune.</small></section>
-    <section id="sillage" class="view" role="tabpanel" aria-labelledby="tab-sillage" tabindex="0" hidden><div class="frame-wrap"><iframe title="Application SILLAGE" loading="lazy" src="imports/forge-sillage-public-backup/forge-sillage/sillage/index.html"></iframe></div><small class="note">Copie publique de SILLAGE. Vérifier les liens et services externes avant tout déploiement de production.</small></section>
-    <section id="progress" class="view" role="tabpanel" aria-labelledby="tab-progress" tabindex="0" hidden><div class="card"><h3>Progression — intégration à réaliser</h3><p>Le suivi FORGE et les données d’endurance SILLAGE doivent être réunis après audit des formats et des clés de stockage. Aucun historique n’est affiché ici tant qu’il n’est pas récupéré depuis les sources réelles.</p></div></section>
-    <section id="profile" class="view" role="tabpanel" aria-labelledby="tab-profile" tabindex="0" hidden><div class="card"><h3>Profil — connexion à réaliser</h3><p>Le profil, les objectifs, la synchronisation Garmin et la base Supabase commune ne sont pas activés dans cette prévisualisation.</p></div></section>
-    <footer>CORE · preview locale de fusion · ne pas utiliser comme production avant tests complets</footer>
-  </main>
-  <script>
-    const tabList=document.querySelector('[role="tablist"]');
-    const tabs=[...tabList.querySelectorAll('[role="tab"]')];
-    const panels=[...document.querySelectorAll('[role="tabpanel"]')];
+<a class="skip-link" href="#main-content">Aller au contenu</a>
+<header><div class="brand"><div class="mark" aria-hidden="true">C</div><div><h1>CORE</h1><p>FORGE × SILLAGE · espace sportif</p></div></div></header>
+<main id="main-content" tabindex="-1">
+<section class="hero"><div class="kicker">Espace sportif unifié</div><h2>Un cap.<br>Deux disciplines.</h2><p>Un point d’entrée pour la force et l’endurance. Les modules d’origine sont conservés pendant la consolidation, afin de préserver les programmes et les historiques existants.</p><div class="status"><span class="pill">FORGE · musculation</span><span class="pill">SILLAGE · endurance</span><span class="pill">Données sources préservées</span></div></section>
+<nav class="tabs" role="tablist" aria-label="Navigation CORE" aria-orientation="horizontal">
+<button type="button" id="tab-today" role="tab" data-view="today" aria-controls="today" aria-selected="true" tabindex="0">Aujourd’hui</button>
+<button type="button" id="tab-training" role="tab" data-view="training" aria-controls="training" aria-selected="false" tabindex="-1">Entraînement</button>
+<button type="button" id="tab-coach" role="tab" data-view="coach" aria-controls="coach" aria-selected="false" tabindex="-1">Coach</button>
+<button type="button" id="tab-progress" role="tab" data-view="progress" aria-controls="progress" aria-selected="false" tabindex="-1">Progression</button>
+<button type="button" id="tab-profile" role="tab" data-view="profile" aria-controls="profile" aria-selected="false" tabindex="-1">Profil</button>
+</nav>
+<section id="today" class="view active" role="tabpanel" aria-labelledby="tab-today" tabindex="0">
+<h2 class="section-title" id="today-title">Ton espace du jour</h2>
+<article class="card" id="today-coach-card"><div class="card-head"><div class="symbol core">✦</div><div><h3>Coach du jour</h3><span class="state" id="today-coach-state">Espace privé à connecter</span></div></div><p id="today-coach-summary">Connecte ton espace privé pour consulter les données de récupération et ton dernier check-in.</p><div class="actions"><button class="action" data-view-link="coach">Ouvrir mon coach</button></div></article>
 
-    function activateTab(tab,moveFocus=false){
-      const panelId=tab.getAttribute('aria-controls');
-      tabs.forEach(item=>{
-        const selected=item===tab;
-        item.setAttribute('aria-selected',String(selected));
-        item.tabIndex=selected?0:-1;
-      });
-      panels.forEach(panel=>{
-        const active=panel.id===panelId;
-        panel.hidden=!active;
-        panel.classList.toggle('active',active);
-      });
-      if(moveFocus)tab.focus();
-    }
+<div class="grid">
+<article class="card"><div class="card-head"><div class="symbol forge">F</div><div><h3>FORGE · Force</h3><span class="state">Musculation & préparation physique</span></div></div><p>Retrouve tes séances et ton journal dans le module existant.</p><div class="actions"><button class="action" data-open-module="forge">Accéder à FORGE ↗</button></div></article>
+<article class="card"><div class="card-head"><div class="symbol sillage">S</div><div><h3>SILLAGE · Endurance</h3><span class="state">Course & objectifs</span></div></div><p>Retrouve tes plans et tes outils d’endurance dans le module existant.</p><div class="actions"><button class="action" data-open-module="sillage">Accéder à SILLAGE ↗</button></div></article>
+<article class="card"><div class="card-head"><div class="symbol core">↗</div><div><h3>Prochaine étape</h3><span class="state">Connexion des services</span></div></div><p>Réunir l’authentification, les données de suivi et les actions du coach derrière le même espace CORE.</p><div class="actions"><button class="action secondary" data-view-link="profile">Voir l’état de l’intégration</button></div></article>
+</div>
+</section>
+<section id="training" class="view" role="tabpanel" aria-labelledby="tab-training" tabindex="0" hidden>
+<h2 class="section-title" id="training-title">Entraînement</h2>
+<div class="card"><h3>Entraînement</h3><p>FORGE et SILLAGE font désormais partie de la navigation CORE : chaque module s’ouvre en plein écran sur le même domaine, sans cadre imbriqué.</p></div>
+<div class="module-launch-grid">
+<a class="module-launch" href="imports/forge-sillage-public-backup/forge-sillage/index.html"><strong>FORGE</strong><span>Musculation · Force · Préparation physique</span><em>Ouvrir FORGE ↗</em></a>
+<a class="module-launch" href="imports/forge-sillage-public-backup/forge-sillage/sillage/index.html"><strong>SILLAGE</strong><span>Course à pied · Endurance · Objectifs</span><em>Ouvrir SILLAGE ↗</em></a>
+</div>
+<small class="note">Les modules utilisent encore certains stockages historiques. Leur migration vers le modèle de données commun reste distincte et sera vérifiée avant suppression des anciennes sources.</small></section>
+<section id="coach" class="view" role="tabpanel" aria-labelledby="tab-coach" tabindex="0" hidden>
+<h2 class="section-title" id="coach-title">Coach</h2>
+<div class="card"><div class="card-head"><div class="symbol core">✦</div><div><h3>Coach FORGE × SILLAGE</h3><span class="state"><span class="dot"></span>Tableau de bord privé</span></div></div><p>Connecte-toi pour consulter les données Garmin importées, tes activités et enregistrer ton check-in. Les propositions de séances automatiques seront ajoutées après raccordement du moteur de coaching ; aucune séance fictive n’est affichée.</p></div>
+<article class="card" id="auth-card"><h3>Connecter ton espace privé</h3><p>Utilise l’adresse e-mail vérifiée autorisée sur ton projet Supabase. Un lien de connexion sécurisé sera envoyé par e-mail.</p><form id="magic-link-form"><div class="field"><label for="auth-email">Adresse e-mail</label><input id="auth-email" type="email" autocomplete="email" required placeholder="nom@exemple.fr"></div><button class="action" type="submit">Recevoir mon lien de connexion</button></form><p class="auth-status" id="auth-status" role="status">Aucune session ouverte.</p></article>
+<div class="card" id="dashboard-data" hidden><div class="card-head"><div class="symbol core">✓</div><div><h3>Données privées connectées</h3><span class="state" id="data-source">Import Garmin enregistré · pas de rafraîchissement live</span></div></div><div class="metric-grid" id="metric-grid"></div><p class="note" id="data-fetched"></p><h3>Activités récentes</h3><div id="activity-list"></div><h3 class="section-title">Check-in du jour</h3><form id="checkin-form"><div class="form-grid"><div class="field"><label for="energy">Énergie (0–10)</label><input id="energy" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="fatigue">Fatigue (0–10)</label><input id="fatigue" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="soreness">Courbatures (0–10)</label><input id="soreness" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="pain">Douleur (0–10)</label><input id="pain" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="available-minutes">Temps disponible (min)</label><input id="available-minutes" type="number" min="0" max="180" step="1" required></div></div><div class="field"><label for="checkin-notes">Notes (facultatif)</label><textarea id="checkin-notes" rows="2" maxlength="600" placeholder="Comment te sens-tu ?"></textarea></div><button class="action" type="submit">Enregistrer mon check-in</button><p class="auth-status" id="checkin-status" role="status"></p></form><div class="actions"><button class="action secondary" id="logout" type="button">Déconnexion</button></div></div>
 
-    tabs.forEach(tab=>tab.addEventListener('click',()=>activateTab(tab)));
-    tabList.addEventListener('keydown',event=>{
-      const current=tabs.indexOf(document.activeElement);
-      if(current<0)return;
-      let next=current;
-      if(event.key==='ArrowRight')next=(current+1)%tabs.length;
-      else if(event.key==='ArrowLeft')next=(current-1+tabs.length)%tabs.length;
-      else if(event.key==='Home')next=0;
-      else if(event.key==='End')next=tabs.length-1;
-      else return;
-      event.preventDefault();
-      activateTab(tabs[next],true);
-    });
-  </script>
-</body>
-</html>
+<div class="card" id="coach-next-step"><h3>Prochaine intégration</h3><p>Relier le moteur de coaching aux données de récupération et aux séances planifiées, puis afficher une recommandation avec ses raisons et son niveau de confiance.</p><span class="state">Fonctionnalité en cours de raccordement</span></div>
+</section>
+<section id="progress" class="view" role="tabpanel" aria-labelledby="tab-progress" tabindex="0" hidden>
+<h2 class="section-title" id="progress-title">Progression</h2>
+<div class="card"><h3>Historique & objectifs</h3><p>Les historiques existent dans les modules et la base sportive, mais ne sont pas encore agrégés dans cette vue CORE. Ils seront affichés après raccordement et vérification des sources, sans générer de données de démonstration.</p><div class="actions"><button class="action secondary" data-open-module="forge">Voir progression FORGE</button><button class="action secondary" data-open-module="sillage">Voir progression SILLAGE</button></div></div>
+</section>
+<section id="profile" class="view" role="tabpanel" aria-labelledby="tab-profile" tabindex="0" hidden>
+<h2 class="section-title" id="profile-title">Profil & intégration</h2>
+<div class="card"><h3>État des services</h3><ul class="list"><li>Navigation CORE : active</li><li>Modules FORGE et SILLAGE : routes plein écran sur le domaine CORE, migration vers une seule application encore à réaliser</li><li>Authentification Supabase : intégrée, session à vérifier sur l’appareil</li><li>Tableau de bord coach-hub : raccordé dans CORE, test de connexion réel à confirmer</li><li>Synchronisation unique des historiques : à finaliser</li><li>Domaine personnalisé : à configurer après validation</li></ul></div>
+<div class="card" id="legacy-data-card"><h3>Historiques locaux</h3><p>Avant la fusion des modules, CORE peut vérifier les données déjà présentes sur cet appareil. Cette analyse est en lecture seule. L’export crée un fichier local et n’envoie rien au serveur.</p><div class="actions"><button class="action secondary" id="scan-legacy-data" type="button">Analyser les données</button><button class="action" id="export-legacy-data" type="button">Exporter une sauvegarde</button></div><p class="auth-status" id="legacy-data-status" role="status">Analyse non lancée.</p></div>
+<div class="card"><h3>Préservation des données</h3><p>Les modules sources sont conservés. Ne supprime pas leurs anciennes versions ni leurs stockages tant que la migration et les contrôles de cohérence n’ont pas été validés.</p></div>
+</section>
+<footer>CORE · espace sportif en consolidation · les fonctions non raccordées sont indiquées explicitement</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const buttons=[...document.querySelectorAll('[role="tab"][data-view]')],views=[...document.querySelectorAll('[role="tabpanel"].view')];
+function showView(id,moveFocus=false){
+ const selected=buttons.find(b=>b.dataset.view===id);if(!selected)return;
+ buttons.forEach(b=>{const active=b===selected;b.setAttribute("aria-selected",String(active));b.tabIndex=active?0:-1;});
+ views.forEach(v=>{const active=v.id===id;v.classList.toggle("active",active);v.hidden=!active;});
+ history.replaceState(null,"","/?view="+encodeURIComponent(id));
+ if(moveFocus)selected.focus();
+}
+buttons.forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+const tabList=document.querySelector('[role="tablist"]');
+tabList.addEventListener("keydown",event=>{
+ const current=buttons.indexOf(document.activeElement);if(current<0)return;
+ let next=current;
+ if(event.key==="ArrowRight")next=(current+1)%buttons.length;
+ else if(event.key==="ArrowLeft")next=(current-1+buttons.length)%buttons.length;
+ else if(event.key==="Home")next=0;
+ else if(event.key==="End")next=buttons.length-1;
+ else return;
+ event.preventDefault();showView(buttons[next].dataset.view,true);
+});
+const requestedView=new URLSearchParams(location.search).get("view");if(requestedView&&views.some(v=>v.id===requestedView))showView(requestedView);
+document.querySelectorAll("[data-view-link]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.viewLink)));
+const forgePath="imports/forge-sillage-public-backup/forge-sillage/index.html";
+const sillagePath="imports/forge-sillage-public-backup/forge-sillage/sillage/index.html";
+
+function setModule(name){const path=name==="forge"?forgePath:sillagePath;window.location.assign(path);}
+document.querySelectorAll("[data-module]").forEach(b=>b.addEventListener("click",()=>setModule(b.dataset.module)));
+document.querySelectorAll("[data-open-module]").forEach(b=>b.addEventListener("click",()=>setModule(b.dataset.openModule)));
+
+const SUPABASE_URL="https://fbdtqpmlnoqddnuxvppf.supabase.co";
+const SUPABASE_KEY="sb_publishable_V8MoV-ouGO4ecFo5xOMc9Q_R2-VM9Cc";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const authCard=document.getElementById("auth-card"),dashboard=document.getElementById("dashboard-data"),authStatus=document.getElementById("auth-status");
+let currentSession=null;
+document.getElementById("magic-link-form").addEventListener("submit",async e=>{
+ e.preventDefault();const email=document.getElementById("auth-email").value.trim();
+ authStatus.textContent="Envoi du lien de connexion…";
+ const {error}=await supabaseClient.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.origin+"/?view=coach"}});
+ authStatus.textContent=error?"Erreur : "+error.message:"Lien envoyé si l’adresse est autorisée. Ouvre l’e-mail sur cet appareil pour te connecter.";
+});
+function metric(label,value,unit){if(value===null||value===undefined||value==="")return;const el=document.createElement("div");el.className="metric";const strong=document.createElement("strong");strong.textContent=String(value)+(unit?" "+unit:"");const span=document.createElement("span");span.textContent=label;el.append(strong,span);document.getElementById("metric-grid").append(el);}
+function renderDashboard(body){
+ const data=body.data||{};const latest=(data.garmin||[])[0]||{};const p=latest.payload||{};
+ const grid=document.getElementById("metric-grid");grid.replaceChildren();
+ metric("Sommeil",p.sleep_hours,"h");metric("Score sommeil",p.sleep_score,"/100");metric("HRV",p.hrv_ms,"ms");metric("FC au repos",p.resting_hr_bpm,"bpm");metric("Pas",p.steps,"");metric("Stress quotidien",p.stress_daily,"");metric("Body Battery max",p.body_battery_max,"");metric("Distance quotidienne",p.daily_distance_km,"km");
+ document.getElementById("data-source").textContent="Dernier import Garmin : "+(latest.date||latest.metric_date||"date non disponible")+" · données enregistrées";
+ const todayState=document.getElementById("today-coach-state"),todaySummary=document.getElementById("today-coach-summary");
+ if(data.checkin){todayState.textContent="Dernier check-in chargé";todaySummary.textContent="Énergie "+data.checkin.energy+"/10 · fatigue "+data.checkin.fatigue+"/10 · douleur "+data.checkin.pain+"/10. Les métriques et activités sont disponibles dans l’onglet Coach.";}else{todayState.textContent="Données privées connectées";todaySummary.textContent="Aucun check-in disponible dans les données reçues. Tu peux en enregistrer un dans l’onglet Coach.";}
+ document.getElementById("data-fetched").textContent="Récupéré le "+new Date(body.fetched_at||Date.now()).toLocaleString("fr-FR")+" · actualisation Garmin en direct non activée.";
+ const list=document.getElementById("activity-list");list.replaceChildren();const activities=(data.activities||[]).slice(0,6);
+ if(!activities.length){list.textContent="Aucune activité importée disponible.";}else activities.forEach(a=>{const x=a.payload||{};const row=document.createElement("div");row.className="activity";const title=document.createElement("strong");title.textContent=x.activity_name||x.name||x.discipline||x.activity_type||"Activité";const detail=document.createElement("span");const distance=x.distance_km!=null?Number(x.distance_km).toLocaleString("fr-FR",{maximumFractionDigits:2})+" km":"distance non renseignée";const mins=x.duration_min!=null?x.duration_min+" min":x.duration_s!=null?Math.round(x.duration_s/60)+" min":x.duration_seconds!=null?Math.round(x.duration_seconds/60)+" min":"";detail.textContent=(a.activity_date||x.date||"date inconnue")+" · "+distance+(mins?" · "+mins:"");row.append(title,detail);list.append(row);});
+ if(data.checkin){["energy","fatigue","soreness","pain","available_minutes"].forEach(k=>{const el=document.getElementById(k==="available_minutes"?"available-minutes":k);if(el&&data.checkin[k]!=null)el.value=data.checkin[k];});document.getElementById("checkin-notes").value=data.checkin.notes||"";}
+}
+async function loadPrivateData(session){
+ authStatus.textContent="Session reconnue. Chargement des données privées…";
+ try{
+ const response=await fetch(SUPABASE_URL+"/functions/v1/coach-hub",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+session.access_token}});
+ const body=await response.json().catch(()=>({error:"invalid_response"}));
+ if(!response.ok){authStatus.textContent=body.error==="account_not_authorized"?"Cette adresse n’est pas autorisée pour le tableau de bord sportif.":body.error==="verified_account_required"?"Compte e-mail vérifié requis.":"Connexion impossible : "+(body.error||response.status);return;}
+ currentSession=session;authCard.hidden=true;dashboard.hidden=false;renderDashboard(body);
+ }catch(error){authStatus.textContent="Impossible de charger les données : "+(error&&error.message?error.message:"erreur réseau");}
+}
+supabaseClient.auth.onAuthStateChange((event,session)=>{if(session){currentSession=session;setTimeout(()=>loadPrivateData(session),0);}else{currentSession=null;authCard.hidden=false;dashboard.hidden=true;authStatus.textContent=event==="SIGNED_OUT"?"Déconnecté.":"Aucune session ouverte.";}}); 
+document.getElementById("checkin-form").addEventListener("submit",async e=>{
+ e.preventDefault();if(!currentSession)return;const status=document.getElementById("checkin-status");status.textContent="Enregistrement…";
+ const payload={action:"checkin",energy:Number(document.getElementById("energy").value),fatigue:Number(document.getElementById("fatigue").value),soreness:Number(document.getElementById("soreness").value),pain:Number(document.getElementById("pain").value),available_minutes:Number(document.getElementById("available-minutes").value),notes:document.getElementById("checkin-notes").value};
+ const {data,error}=await supabaseClient.functions.invoke("coach-hub",{body:payload});
+ if(error){status.textContent="Échec de l’enregistrement : "+error.message;return;}
+ status.textContent="Check-in enregistré.";await loadPrivateData(currentSession);
+});
+document.getElementById("logout").addEventListener("click",async()=>{await supabaseClient.auth.signOut();});
+// Legacy training-data audit/export: explicit user action, read-only, no Supabase auth tokens.
+const LEGACY_EXACT=["forge-v2-2026","forge-ui-v2-2026","sillage-v1","sillage-pins-v1","duo-coach-hub-v1","forge23-model","hybrid-chat-v1","hybrid-coach-context-v2","hybrid-coach-context-v3","duo-coach-lab-v1","duo-daily-extra-v1"];
+const LEGACY_PREFIXES=["duo-win-force-","duo-win-course-","duo-coach-line-v3-"];
+function collectLegacyData(){
+ const keys=new Set(LEGACY_EXACT.filter(k=>localStorage.getItem(k)!==null));
+ for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&LEGACY_PREFIXES.some(p=>k.startsWith(p)))keys.add(k);}
+ const items={};for(const key of [...keys].sort()){if(/supabase|auth-token/i.test(key))continue;const raw=localStorage.getItem(key);if(raw===null)continue;try{items[key]=JSON.parse(raw)}catch{items[key]=raw}}
+ return {schema:"CORE-legacy-backup-v1",exportedAt:new Date().toISOString(),note:"Legacy local training data and preferences only. Supabase authentication tokens are excluded.",items};
+}
+function scanLegacyData(){
+ const status=document.getElementById("legacy-data-status");
+ try{
+  const data=collectLegacyData(),items=data.items,forge=items["forge-v2-2026"]||{},sillage=items["sillage-v1"]||{},hub=items["duo-coach-hub-v1"]||{},pins=items["sillage-pins-v1"]||{};
+  const sessions=Object.values(forge.sessions||{}),completed=sessions.filter(x=>x&&x.completed),logs=Array.isArray(sillage.logs)?sillage.logs:[],edits=Object.keys(sillage.edits||{}),days=Object.keys(hub.days||{});
+  status.textContent=Object.keys(items).length?Object.keys(items).length+" clés sauvegardables · "+completed.length+" séances FORGE terminées · "+logs.length+" activités SILLAGE · "+edits.length+" modifications de planning · "+Object.keys(pins).length+" fiches épinglées · "+days.length+" jours de check-in. Rien n’a été modifié.":"Aucune clé legacy connue détectée sur ce domaine/appareil.";
+ }catch(error){status.textContent="Lecture locale indisponible : "+(error&&error.message?error.message:"accès refusé");}
+}
+document.getElementById("scan-legacy-data").addEventListener("click",scanLegacyData);
+document.getElementById("export-legacy-data").addEventListener("click",()=>{
+ const status=document.getElementById("legacy-data-status");
+ try{
+  const data=collectLegacyData();if(!Object.keys(data.items).length){status.textContent="Aucune donnée legacy connue à exporter.";return;}
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="CORE-sauvegarde-legacy-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  status.textContent="Sauvegarde locale préparée · "+Object.keys(data.items).length+" clés exportées. Conserve ce fichier en lieu sûr.";
+ }catch(error){status.textContent="Export impossible : "+(error&&error.message?error.message:"erreur locale");}
+});
+
+
+</script>
+</body></html>
