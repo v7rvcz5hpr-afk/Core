@@ -1340,6 +1340,7 @@ augmentPage=function(){
 
 const bodyGoals = [
   {id:'pullups',name:'Tractions strictes',target:25,unit:'rép.',rule:'Maximum sur une seule série au poids du corps.'},
+  {id:'dips',name:'Dips stricts',target:30,unit:'rép.',rule:'Maximum strict au poids du corps, amplitude identique et épaules sans douleur.'},
   {id:'pushups',name:'Pompes',target:80,unit:'rép.',rule:'Maximum sur une seule série, avec la même amplitude à chaque test.'},
   {id:'burpees',name:'Burpees en 1 minute',target:20,unit:'rép.',rule:'Compte les burpees terminés pendant exactement 60 secondes.'},
   {id:'plank',name:'Gainage ventral',target:240,unit:'s',rule:'Durée tenue. Précise ton ressenti pour suivre ton objectif de gainage.'}
@@ -1359,8 +1360,17 @@ function bodyChart(goal,records){
 }
 function editBodyGoals(){return '<form class="cycle-config" id="body-goals-form"><h3>🎯 Objectifs au poids du corps</h3><div class="cycle-fields">'+bodyGoals.map(g=>'<label>'+h(g.name)+' · '+h(g.unit)+'<input type="number" name="'+g.id+'" min="1" max="'+(g.id==='plank'?3600:g.id==='pullups'?100:500)+'" step="1" required value="'+g.target+'"></label>').join('')+'</div><button type="submit">Enregistrer mes objectifs</button></form>'}
 document.addEventListener("submit",function saveBodyGoals(e){if(e.target.id!=='body-goals-form')return;e.preventDefault();const f=new FormData(e.target),goals={};for(const g of bodyGoals){const n=Number(f.get(g.id));if(!Number.isInteger(n)||n<1||n>(g.id==='plank'?3600:g.id==='pullups'?100:500))return;goals[g.id]=n}DB.program={...DB.program,goals:{...DB.program.goals,pullups:goals.pullups},bodyGoals:goals,updatedAt:new Date().toISOString()};applyGoals();saveDB();render();notify('Objectifs poids du corps actualisés.')});
+function maxsCyclePage(){
+ const logs=Object.values(DB.maxsSessions||{}).filter(x=>x&&!x.deleted).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,8);
+ const rest=Number.isInteger(DB.maxsGainageRest)?DB.maxsGainageRest:15;
+ const lastPull=bodyRecords(bodyGoals.find(g=>g.id==='pullups')).at(-1)?.value;
+ const lastPush=bodyRecords(bodyGoals.find(g=>g.id==='pushups')).at(-1)?.value;
+ const lastDips=bodyRecords(bodyGoals.find(g=>g.id==='dips')).at(-1)?.value;
+ const working=(v,lo,hi)=>Number.isInteger(v)?Math.max(lo,Math.floor(v*.45))+'–'+Math.max(lo,Math.floor(v*.6))+' reps':'5–8 reps, à ajuster pour garder 2–3 reps en réserve';
+ return '<section class="panel" id="forge-maxs-cycle"><div class="flex-kicker">FORGE · CYCLE MAXS</div><h2>Agrès + gainage · progression des maxs</h2><p>2 créneaux par semaine, 15–20 min chacun, intégrés aux séances haut du corps A et full body C. Ils remplacent une partie des accessoires : ne les ajoute pas par-dessus une séance déjà proche de 90 min. Priorité aux exercices lourds au début de la séance, après échauffement.</p><div class="grid-2"><article class="panel"><h3>A · Force</h3><ul><li>Tractions strictes lestées si technique solide : 3 × 3–5</li><li>Dips stricts (lest si maîtrisés) : 3 × 4–6</li><li>Pompes strictes : 2 × 12–20</li></ul><p>Repos 2–3 min sur tractions/dips, 60–90 s sur pompes. Garde 2–3 répétitions en réserve.</p></article><article class="panel"><h3>B · Répétitions propres</h3><ul><li>Tractions au poids du corps : 4 séries de '+working(lastPull,5,8)+'</li><li>Pompes : 3 séries de '+working(lastPush,8,15)+'</li><li>Dips : 3 × 5–10</li><li>Corde : 5 × 5 brassées, facultatif si disponible</li></ul><p>Repos 60–90 s. Arrête chaque série avant la dégradation de l’amplitude.</p></article></div><div class="panel"><h3>Gainage Swissball · 1 créneau par semaine</h3><p>5 tours : ventral 1 min · costal 30 s de chaque côté · dorsal sur les mains 30 s. Récupération actuelle : '+rest+' s entre positions.</p><form data-maxs-rest><label>Récupération entre positions<select name="rest"><option value="15" '+(rest===15?'selected':'')+'>15 s</option><option value="10" '+(rest===10?'selected':'')+'>10 s</option><option value="5" '+(rest===5?'selected':'')+'>5 s</option><option value="0" '+(rest===0?'selected':'')+'>0 s</option></select></label><button class="btn" type="submit">Enregistrer la récupération</button></form><p>Après une séance validée, réduis de 5 s la récupération. À 0 s, ajoute 5 s de maintien aux quatre positions, d’abord au premier tour, puis aux tours suivants si tu valides.</p></div><div class="panel"><h3>Progression & validation</h3><p>Quand toutes les séries atteignent le haut de la fourchette avec au moins 2 reps en réserve et une technique identique, ajoute 1 rep par série ou 500 g de lest (tractions/dips) la séance suivante. Sinon, conserve la charge ou réduis-la. Toutes les 4 semaines : moitié moins de séries, aucun test maximal. Re-teste les maxs toutes les 4–6 semaines, frais et avec la même technique.</p><p>Dernières références enregistrées : tractions '+(lastPull||'—')+' · pompes '+(lastPush||'—')+' · dips '+(lastDips||'—')+'. Elles servent à ajuster les séries, pas à forcer un pourcentage si la forme du jour est mauvaise.</p><form data-maxs-session><label>Date<input name="date" type="date" required max="'+v4Today()+'" value="'+v4Today()+'"></label><label>Créneau<select name="session"><option value="A">A · Force</option><option value="B">B · Répétitions propres</option><option value="G">G · Swissball</option></select></label><label>Résultat<select name="result"><option value="validated">Validé · toutes les séries propres</option><option value="partial">Partiel · maintenir la progression</option><option value="reduced">Allégé · récupération prioritaire</option></select></label><label>Notes<input name="notes" maxlength="240" placeholder="Charge, reps, RIR, sensations…"></label><button class="btn" type="submit">Enregistrer la séance MAXS</button></form><details><summary>Historique MAXS · '+logs.length+' entrée(s)</summary>'+logs.map(x=>'<div class="history-item"><div><strong>'+h(x.date)+' · '+({A:'Force',B:'Répétitions propres',G:'Swissball'}[x.session]||x.session)+'</strong><p>'+({validated:'Validé',partial:'Partiel',reduced:'Allégé'}[x.result]||'')+' · '+h(x.notes||'')+'</p></div></div>').join('')+'</details></div></section>';
+}
 function bodyweightPage(){for(const g of bodyGoals){const v=g.id==="pullups"?DATA.targets.find(t=>t.key==="pullups")?.target:DB.program?.bodyGoals?.[g.id];if(Number.isInteger(v)&&v>0&&v<=(g.id==="plank"?3600:g.id==="pullups"?100:500))g.target=v;}
- return pageHeader('Mes tests','Maximums au poids du corps','Enregistre tes résultats réels et compare tes tests dans le temps.')+DuoInsights.strength(allLogs(),DB.bodyweightTests)+editBodyGoals()+
+ return pageHeader('Mes tests','Maximums au poids du corps','Enregistre tes résultats réels et compare tes tests dans le temps.')+DuoInsights.strength(allLogs(),DB.bodyweightTests)+editBodyGoals()+maxsCyclePage()+
  '<div class="grid-2">'+bodyGoals.map(goal=>{
  const records=bodyRecords(goal),best=records.length?Math.max(...records.map(r=>r.value)):0,last=records.at(-1);
  const reached=records.some(r=>r.value>=goal.target&&(goal.id!=='plank'||r.feeling==='easy'));
@@ -1372,6 +1382,20 @@ function bodyweightPage(){for(const g of bodyGoals){const v=g.id==="pullups"?DAT
  records.slice().reverse().map(r=>'<div class="history-item"><div><strong>'+h(r.date)+' · '+bodyValue(goal,r.value)+'</strong><p>'+({easy:'Facile',moderate:'Modéré',hard:'Difficile'}[r.feeling]||'')+' '+h(r.notes||'')+'</p></div><button type="button" class="btn-quiet" data-body-delete="'+h(r.id)+'">Supprimer</button></div>').join('')+'</details></section>';
  }).join('')+'</div>';
 }
+document.addEventListener('submit',function maxsSessionSave(event){
+ const form=event.target.closest('[data-maxs-session]');if(!form)return;event.preventDefault();
+ const values=new FormData(form),date=String(values.get('date')),session=String(values.get('session')),result=String(values.get('result'));
+ if(!date||date>v4Today()||!['A','B','G'].includes(session)||!['validated','partial','reduced'].includes(result))return;
+ DB.maxsSessions??={};const id=crypto.randomUUID();
+ DB.maxsSessions[id]={id,date,session,result,notes:String(values.get('notes')||''),updatedAt:new Date().toISOString()};
+ if(session==='G'&&result==='validated'){const current=Number.isInteger(DB.maxsGainageRest)?DB.maxsGainageRest:15;DB.maxsGainageRest=Math.max(0,current-5);}
+ saveDB();render();notify('Séance MAXS enregistrée.');
+});
+document.addEventListener('submit',function maxsRestSave(event){
+ const form=event.target.closest('[data-maxs-rest]');if(!form)return;event.preventDefault();
+ const rest=Number(new FormData(form).get('rest'));if(![0,5,10,15].includes(rest))return;
+ DB.maxsGainageRest=rest;saveDB();render();notify('Récupération Swissball enregistrée.');
+});
 document.addEventListener('submit',event=>{
  const form=event.target.closest('[data-body-form]');if(!form)return;
  event.preventDefault();const values=new FormData(form),value=Number(values.get('value')),date=String(values.get('date')),exercise=form.dataset.bodyForm;
