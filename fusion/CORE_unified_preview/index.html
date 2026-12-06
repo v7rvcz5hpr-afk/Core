@@ -241,7 +241,7 @@ async function loadPrivateData(session){
  currentSession=session;authCard.hidden=true;dashboard.hidden=false;renderDashboard(body);
  }catch(error){authStatus.textContent="Impossible de charger les données : "+(error&&error.message?error.message:"erreur réseau");}
 }
-supabaseClient.auth.onAuthStateChange((event,session)=>{if(session){currentSession=session;setTimeout(()=>loadPrivateData(session),0);}else{currentSession=null;authCard.hidden=false;dashboard.hidden=true;authStatus.textContent=event==="SIGNED_OUT"?"Déconnecté.":"Aucune session ouverte.";}}); 
+supabaseClient.auth.onAuthStateChange((event,session)=>{if(session){currentSession=session;setTimeout(()=>loadPrivateData(session),0);}else{currentSession=null;aiConversation=[];aiMessages.replaceChildren();const empty=document.createElement("div");empty.className="ai-empty";empty.textContent="Ton coach est prêt. Connecte-toi pour commencer.";aiMessages.append(empty);aiConsent.checked=false;updateAiConsent();authCard.hidden=false;dashboard.hidden=true;authStatus.textContent=event==="SIGNED_OUT"?"Déconnecté.":"Aucune session ouverte.";}}); 
 document.getElementById("checkin-form").addEventListener("submit",async e=>{
  e.preventDefault();if(!currentSession)return;const status=document.getElementById("checkin-status");status.textContent="Enregistrement…";
  const payload={action:"checkin",energy:Number(document.getElementById("energy").value),fatigue:Number(document.getElementById("fatigue").value),soreness:Number(document.getElementById("soreness").value),pain:Number(document.getElementById("pain").value),available_minutes:Number(document.getElementById("available-minutes").value),notes:document.getElementById("checkin-notes").value};
