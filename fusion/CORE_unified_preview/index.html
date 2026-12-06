@@ -98,12 +98,12 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 </nav>
 <section id="today" class="view active" role="tabpanel" aria-labelledby="tab-today" tabindex="0">
 <h2 class="section-title" id="today-title">Ton espace du jour</h2>
-<article class="card" id="today-coach-card"><div class="card-head"><div class="symbol core">✦</div><div><h3>Coach du jour</h3><span class="state" id="today-coach-state">Espace privé à connecter</span></div></div><p id="today-coach-summary">Connecte ton espace privé pour consulter les données de récupération et ton dernier check-in.</p><div class="actions"><button class="action" data-view-link="coach">Ouvrir mon coach</button></div></article>
+<article class="card" id="today-coach-card"><div class="card-head"><div class="symbol core">✦</div><div><h3>Coach du jour</h3><span class="state" id="today-coach-state">Espace privé à connecter</span></div></div><p id="today-coach-summary">Connecte ton espace privé pour consulter les données de récupération et ton dernier check-in.</p><div class="actions"><button type="button" class="action" data-view-link="coach">Ouvrir mon coach</button></div></article>
 
 <div class="grid">
-<article class="card"><div class="card-head"><div class="symbol forge">F</div><div><h3>FORGE · Force</h3><span class="state">Musculation &amp; préparation physique</span></div></div><p>Retrouve tes séances et ton journal dans le module existant.</p><div class="actions"><button class="action" data-open-module="forge">Accéder à FORGE ↗</button></div></article>
-<article class="card"><div class="card-head"><div class="symbol sillage">S</div><div><h3>SILLAGE · Endurance</h3><span class="state">Course &amp; objectifs</span></div></div><p>Retrouve tes plans et tes outils d’endurance dans le module existant.</p><div class="actions"><button class="action" data-open-module="sillage">Accéder à SILLAGE ↗</button></div></article>
-<article class="card"><div class="card-head"><div class="symbol core">↗</div><div><h3>Prochaine étape</h3><span class="state">Connexion des services</span></div></div><p>Réunir l’authentification, les données de suivi et les actions du coach derrière le même espace CORE.</p><div class="actions"><button class="action secondary" data-view-link="profile">Voir l’état de l’intégration</button></div></article>
+<article class="card"><div class="card-head"><div class="symbol forge">F</div><div><h3>FORGE · Force</h3><span class="state">Musculation &amp; préparation physique</span></div></div><p>Retrouve tes séances et ton journal dans le module existant.</p><div class="actions"><button type="button" class="action" data-open-module="forge">Accéder à FORGE ↗</button></div></article>
+<article class="card"><div class="card-head"><div class="symbol sillage">S</div><div><h3>SILLAGE · Endurance</h3><span class="state">Course &amp; objectifs</span></div></div><p>Retrouve tes plans et tes outils d’endurance dans le module existant.</p><div class="actions"><button type="button" class="action" data-open-module="sillage">Accéder à SILLAGE ↗</button></div></article>
+<article class="card"><div class="card-head"><div class="symbol core">↗</div><div><h3>Prochaine étape</h3><span class="state">Connexion des services</span></div></div><p>Réunir l’authentification, les données de suivi et les actions du coach derrière le même espace CORE.</p><div class="actions"><button type="button" class="action secondary" data-view-link="profile">Voir l’état de l’intégration</button></div></article>
 </div>
 </section>
 <section id="training" class="view" role="tabpanel" aria-labelledby="tab-training" tabindex="0" hidden>
@@ -113,7 +113,7 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 <a class="module-launch" href="imports/forge-sillage-public-backup/forge-sillage/index.html"><strong>FORGE</strong><span>Musculation · Force · Préparation physique</span><em>Ouvrir FORGE ↗</em></a>
 <a class="module-launch" href="imports/forge-sillage-public-backup/forge-sillage/sillage/index.html"><strong>SILLAGE</strong><span>Course à pied · Endurance · Objectifs</span><em>Ouvrir SILLAGE ↗</em></a>
 </div>
-<article class="card"><h3>Progression</h3><p>Retrouve tes repères et tes historiques FORGE et SILLAGE. Les données non encore agrégées dans CORE restent accessibles dans chaque module source.</p><div class="actions"><button class="action secondary" data-open-module="forge">Progression FORGE</button><button class="action secondary" data-open-module="sillage">Progression SILLAGE</button></div></article>
+<article class="card"><h3>Progression</h3><p>Retrouve tes repères et tes historiques FORGE et SILLAGE. Les données non encore agrégées dans CORE restent accessibles dans chaque module source.</p><div class="actions"><button type="button" class="action secondary" data-open-module="forge">Progression FORGE</button><button type="button" class="action secondary" data-open-module="sillage">Progression SILLAGE</button></div></article>
 <small class="note">Les modules utilisent encore certains stockages historiques. Leur migration vers le modèle de données commun reste distincte et sera vérifiée avant suppression des anciennes sources.</small></section>
 <section id="progress" class="view" role="tabpanel" aria-labelledby="tab-progress" tabindex="0" hidden>
 <h2 class="section-title" id="progress-title">Progression</h2>
@@ -126,8 +126,8 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 </div>
 <p class="note" id="progress-scope">Les indicateurs apparaîtront après connexion à ton espace privé.</p>
 </div>
-<div class="card"><h3>Activités récentes</h3><ul id="progress-activity-list" class="progress-list" aria-live="polite"><p class="note">Connecte-toi pour afficher tes activités importées.</p></ul></div>
-<div class="card"><h3>Historique détaillé</h3><p>Les historiques FORGE et SILLAGE restent consultables dans leurs modules sources. CORE affiche ici uniquement les activités réellement retournées par son service, sans inventer de données ni extrapoler la progression.</p><div class="actions"><button class="action secondary" data-open-module="forge">Ouvrir FORGE</button><button class="action secondary" data-open-module="sillage">Ouvrir SILLAGE</button></div></div>
+<div class="card"><h3>Activités récentes</h3><ul id="progress-activity-list" class="progress-list" aria-live="polite"><li class="note">Connecte-toi pour afficher tes activités importées.</li></ul></div>
+<div class="card"><h3>Historique détaillé</h3><p>Les historiques FORGE et SILLAGE restent consultables dans leurs modules sources. CORE affiche ici uniquement les activités réellement retournées par son service, sans inventer de données ni extrapoler la progression.</p><div class="actions"><button type="button" class="action secondary" data-open-module="forge">Ouvrir FORGE</button><button type="button" class="action secondary" data-open-module="sillage">Ouvrir SILLAGE</button></div></div>
 </section>
 <section id="coach" class="view" role="tabpanel" aria-labelledby="tab-coach" tabindex="0" hidden>
 <h2 class="section-title" id="coach-title">Coach</h2>
