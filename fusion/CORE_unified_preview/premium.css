@@ -408,3 +408,30 @@ header .brand{isolation:isolate}
 @media(prefers-reduced-motion:reduce){
   .card,.module-launch,.action.secondary,.tabs button{transition:none!important}
 }
+
+
+/* CORE — sports app data and activity experience */
+@media(max-width:799px){
+ .tabs{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ .tabs button{font-size:clamp(8px,2.2vw,10px)!important;gap:3px!important;padding-inline:1px!important}
+ .tabs .tab-icon{width:18px!important;height:18px!important}
+}
+.activity-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.activity-filters .field{min-width:0}
+.activity-filters select,.activity-filters input{
+ width:100%;min-height:44px;border:1px solid rgba(255,255,255,.15);border-radius:13px;
+ background:rgba(7,11,18,.48);color:var(--ink);font:inherit;font-size:14px;padding:10px 12px;
+}
+.activity-card{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.075)}
+.activity-card:last-child{border-bottom:0}
+.activity-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.activity-card-top strong{font-size:14px;line-height:1.35}
+.activity-card-top span{flex:0 0 auto;color:var(--muted);font-size:11px}
+.activity-card p{margin:5px 0 0;font-size:12px;line-height:1.5}
+.progress-chart svg{display:block;width:100%;height:auto;max-height:180px;overflow:visible}
+.data-health-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.data-health-grid>div{min-width:0;padding:12px 9px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.035)}
+.data-health-grid strong{display:block;font-size:16px;line-height:1.3;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.data-health-grid span{display:block;margin-top:5px;color:var(--muted);font-size:10px;line-height:1.35}
+@media(max-width:380px){.activity-filters{grid-template-columns:1fr}.data-health-grid{gap:5px}.data-health-grid>div{padding:10px 7px}.data-health-grid strong{font-size:14px}}
+@media(prefers-reduced-transparency:reduce){.activity-filters select,.activity-filters input,.data-health-grid>div{background:rgba(20,26,37,.96)}}
