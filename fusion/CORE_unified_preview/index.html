@@ -44,11 +44,11 @@ footer{color:#778497;font-size:11px;text-align:center;padding:16px 0}
 </nav>
 <section id="today" class="view active">
 <div class="card"><h3>Tableau de bord CORE</h3><p>Cette première intégration fournit une navigation commune. Les recommandations quotidiennes, les historiques et les données Garmin ne sont pas encore reliés à une base partagée dans cette prévisualisation.</p></div>
-<div class="card"><h3>FORGE · Musculation</h3><p>Ouvre le programme importé, ses séances, son journal et ses PDF. Les saisies de cette version restent dans le stockage local du navigateur.</p><a class="open-app" href="apps/forge-musculation/index.html" target="_blank" rel="noopener">Ouvrir FORGE ↗</a></div>
-<div class="card"><h3>SILLAGE · Endurance</h3><p>Ouvre la copie publique du module SILLAGE. Certaines fonctions du Hub ou du serveur peuvent manquer dans cette sauvegarde.</p><a class="open-app" href="apps/sillage/index.html" target="_blank" rel="noopener">Ouvrir SILLAGE ↗</a></div>
+<div class="card"><h3>FORGE · Musculation</h3><p>Ouvre le programme importé, ses séances, son journal et ses PDF. Les saisies de cette version restent dans le stockage local du navigateur.</p><a class="open-app" href="imports/forge-sillage-public-backup/forge-sillage/index.html" target="_blank" rel="noopener">Ouvrir FORGE ↗</a></div>
+<div class="card"><h3>SILLAGE · Endurance</h3><p>Ouvre la copie publique du module SILLAGE. Certaines fonctions du Hub ou du serveur peuvent manquer dans cette sauvegarde.</p><a class="open-app" href="imports/forge-sillage-public-backup/forge-sillage/sillage/index.html" target="_blank" rel="noopener">Ouvrir SILLAGE ↗</a></div>
 </section>
-<section id="forge" class="view"><div class="frame-wrap"><iframe title="Application FORGE" loading="lazy" src="apps/forge-musculation/index.html"></iframe></div><small class="note">Module FORGE importé. Les données restent propres à ce module et ne sont pas encore synchronisées dans une base commune.</small></section>
-<section id="sillage" class="view"><div class="frame-wrap"><iframe title="Application SILLAGE" loading="lazy" src="apps/sillage/index.html"></iframe></div><small class="note">Copie publique de SILLAGE. Vérifier les liens et services externes avant tout déploiement de production.</small></section>
+<section id="forge" class="view"><div class="frame-wrap"><iframe title="Application FORGE" loading="lazy" src="imports/forge-sillage-public-backup/forge-sillage/index.html"></iframe></div><small class="note">Module FORGE importé. Les données restent propres à ce module et ne sont pas encore synchronisées dans une base commune.</small></section>
+<section id="sillage" class="view"><div class="frame-wrap"><iframe title="Application SILLAGE" loading="lazy" src="imports/forge-sillage-public-backup/forge-sillage/sillage/index.html"></iframe></div><small class="note">Copie publique de SILLAGE. Vérifier les liens et services externes avant tout déploiement de production.</small></section>
 <section id="progress" class="view"><div class="card"><h3>Progression — intégration à réaliser</h3><p>Le suivi FORGE et les données d’endurance SILLAGE doivent être réunis après audit des formats et des clés de stockage. Aucun historique n’est affiché ici tant qu’il n’est pas récupéré depuis les sources réelles.</p></div></section>
 <section id="profile" class="view"><div class="card"><h3>Profil — connexion à réaliser</h3><p>Le profil, les objectifs, la synchronisation Garmin et la base Supabase commune ne sont pas activés dans cette prévisualisation.</p></div></section>
 <footer>CORE · preview locale de fusion · ne pas utiliser comme production avant tests complets</footer>
@@ -59,7 +59,7 @@ buttons.forEach(b=>b.addEventListener("click",()=>{
  const id=b.dataset.view;
  buttons.forEach(x=>x.setAttribute("aria-selected",String(x===b)));
  views.forEach(v=>v.classList.toggle("active",v.id===id));
- if(id==="forge"||id==="sillage"){const f=document.querySelector("#"+id+" iframe");if(f&&!f.src)f.src=id==="forge"?"apps/forge-musculation/index.html":"apps/sillage/index.html";}
+ if(id==="forge"||id==="sillage"){const f=document.querySelector("#"+id+" iframe");if(f&&!f.src)f.src=id==="forge"?"imports/forge-sillage-public-backup/forge-sillage/index.html":"imports/forge-sillage-public-backup/forge-sillage/sillage/index.html";}
 }));
 </script>
 </body></html>
