@@ -2,3 +2,8 @@
 	path = .agents/skills/design-taste-frontend/upstream
 	url = https://github.com/Leonxlnx/taste-skill.git
 	branch = main
+
+[submodule "impeccable"]
+	path = .agents/skills/impeccable/upstream
+	url = https://github.com/pbakaus/impeccable.git
+	branch = main
