@@ -1,7 +1,12 @@
 (()=>{
  const read=(key,d)=>{try{return JSON.parse(localStorage.getItem(key))??d}catch{return d}};
  const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
- const auth=()=>read('forge-cloud-auth-v1',{});
+ const auth=()=>{
+  // CORE shares this origin with the training iframe. Prefer its verified Supabase session.
+  const session=read('sb-fbdtqpmlnoqddnuxvppf-auth-token',null);
+  if(session?.access_token&&session?.user?.email)return {token:session.access_token,username:session.user.email};
+  return read('forge-cloud-auth-v1',{});
+ };
  const event=()=>window.dispatchEvent(new Event('diary-status'));
  const status=t=>{window.diaryStatus=t;event()};
  function snapshot(){
@@ -30,7 +35,7 @@
  let busy=false,timer;
  async function sync(){
   if(busy)return;if(!navigator.onLine){status('Hors ligne · données conservées sur cet appareil.');return}
-  const a=auth();if(!a.token){status('Sur cet appareil · connexion FORGE requise pour synchroniser.');return}
+  const a=auth();if(!a.token){status('Sur cet appareil · connexion CORE requise pour synchroniser.');return}
   const owner=read('duo-sync-owner','');
   if(owner&&owner!==a.username){status('Ce navigateur contient le carnet d’un autre compte. Utilise un profil de navigateur distinct.');return}
   put('duo-sync-owner',a.username);
@@ -43,7 +48,7 @@
   }
   put(store,rows);busy=true;
   try{
-   const response=await fetch('/api/diary',{method:'POST',headers:{Authorization:'Bearer '+a.token,'Content-Type':'application/json'},body:JSON.stringify({records:patch}),signal:AbortSignal.timeout(18000)});
+   const response=await fetch('/api/diary',{method:'POST',headers:{Authorization:'Bearer '+a.token,apikey:'sb_publishable_V8MoV-ouGO4ecFo5xOMc9Q_R2-VM9Cc','Content-Type':'application/json'},body:JSON.stringify({records:patch}),signal:AbortSignal.timeout(18000)});
    if(!response.ok)throw Error(response.status===401?'Reconnecte ton compte FORGE.':'Synchronisation en attente.');
    const {records,at}=await response.json();if(auth().token!==a.token)return;
    const current=snapshot(),updates={};
