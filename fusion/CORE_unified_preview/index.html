@@ -39,7 +39,8 @@ main{max-width:1180px;margin:auto;padding:0 14px calc(100px + env(safe-area-inse
 <section id="today" class="view active" aria-labelledby="today-title">
 <h2 class="section-title" id="today-title">Ton espace du jour</h2>
 <div class="grid">
-<article class="card"><div class="card-head"><div class="symbol core">C</div><div><h3>Tableau de bord CORE</h3><span class="state"><span class="dot"></span>Interface unifiée · connexion en cours</span></div></div><p>Le tableau de bord commun est en préparation. Les métriques Garmin, la disponibilité du jour et les recommandations ne sont pas encore chargées dans cette page : aucun chiffre fictif n’est affiché.</p></article>
+<article class="card" id="auth-card"><h3>Connecter ton espace privé</h3><p>Utilise l’adresse e-mail vérifiée autorisée sur ton projet Supabase. Un lien de connexion sécurisé sera envoyé par e-mail.</p><form id="magic-link-form"><div class="field"><label for="auth-email">Adresse e-mail</label><input id="auth-email" type="email" autocomplete="email" required placeholder="nom@exemple.fr"></div><button class="action" type="submit">Recevoir mon lien de connexion</button></form><p class="auth-status" id="auth-status" role="status">Aucune session ouverte.</p></article>
+<div class="card" id="dashboard-data" hidden><div class="card-head"><div class="symbol core">✓</div><div><h3>Données privées connectées</h3><span class="state" id="data-source">Import Garmin enregistré · pas de rafraîchissement live</span></div></div><div class="metric-grid" id="metric-grid"></div><p class="note" id="data-fetched"></p><h3>Activités récentes</h3><div id="activity-list"></div><h3 class="section-title">Check-in du jour</h3><form id="checkin-form"><div class="form-grid"><div class="field"><label for="energy">Énergie (0–10)</label><input id="energy" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="fatigue">Fatigue (0–10)</label><input id="fatigue" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="soreness">Courbatures (0–10)</label><input id="soreness" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="pain">Douleur (0–10)</label><input id="pain" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="available-minutes">Temps disponible (min)</label><input id="available-minutes" type="number" min="0" max="180" step="1" required></div></div><div class="field"><label for="checkin-notes">Notes (facultatif)</label><textarea id="checkin-notes" rows="2" maxlength="600" placeholder="Comment te sens-tu ?"></textarea></div><button class="action" type="submit">Enregistrer mon check-in</button><p class="auth-status" id="checkin-status" role="status"></p></form><div class="actions"><button class="action secondary" id="logout" type="button">Déconnexion</button></div></div>
 <article class="card"><div class="card-head"><div class="symbol forge">F</div><div><h3>FORGE · Force</h3><span class="state">Musculation & préparation physique</span></div></div><p>Retrouve tes séances et ton journal dans le module existant.</p><div class="actions"><button class="action" data-open-module="forge">Accéder à FORGE ↗</button></div></article>
 <article class="card"><div class="card-head"><div class="symbol sillage">S</div><div><h3>SILLAGE · Endurance</h3><span class="state">Course & objectifs</span></div></div><p>Retrouve tes plans et tes outils d’endurance dans le module existant.</p><div class="actions"><button class="action" data-open-module="sillage">Accéder à SILLAGE ↗</button></div></article>
 <article class="card"><div class="card-head"><div class="symbol core">↗</div><div><h3>Prochaine étape</h3><span class="state">Connexion des services</span></div></div><p>Réunir l’authentification, les données de suivi et les actions du coach derrière le même espace CORE.</p><div class="actions"><button class="action secondary" data-view-link="profile">Voir l’état de l’intégration</button></div></article>
@@ -68,6 +69,7 @@ main{max-width:1180px;margin:auto;padding:0 14px calc(100px + env(safe-area-inse
 </section>
 <footer>CORE · interface d’intégration · les fonctions non raccordées sont indiquées explicitement</footer>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const buttons=[...document.querySelectorAll("[data-view]")],views=[...document.querySelectorAll(".view")];
 function showView(id){buttons.forEach(b=>b.setAttribute("aria-selected",String(b.dataset.view===id)));views.forEach(v=>v.classList.toggle("active",v.id===id));if(id==="training")loadTraining();}
@@ -81,5 +83,45 @@ function loadTraining(){const frame=document.getElementById("training-frame");if
 function loadCoach(){if(!coachLoaded){const frame=document.getElementById("coach-frame");if(frame){frame.src=sillagePath;coachLoaded=true;}}}
 document.querySelectorAll("[data-module]").forEach(b=>b.addEventListener("click",()=>setModule(b.dataset.module)));
 document.querySelectorAll("[data-open-module]").forEach(b=>b.addEventListener("click",()=>{showView("training");setModule(b.dataset.openModule);}));
+
+const SUPABASE_URL="https://fbdtqpmlnoqddnuxvppf.supabase.co";
+const SUPABASE_KEY="sb_publishable_V8MoV-ouGO4ecFo5xOMc9Q_R2-VM9Cc";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const authCard=document.getElementById("auth-card"),dashboard=document.getElementById("dashboard-data"),authStatus=document.getElementById("auth-status");
+let currentSession=null;
+document.getElementById("magic-link-form").addEventListener("submit",async e=>{
+ e.preventDefault();const email=document.getElementById("auth-email").value.trim();
+ authStatus.textContent="Envoi du lien de connexion…";
+ const {error}=await supabaseClient.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.origin}});
+ authStatus.textContent=error?"Erreur : "+error.message:"Lien envoyé si l’adresse est autorisée. Ouvre l’e-mail sur cet appareil pour te connecter.";
+});
+function metric(label,value,unit){if(value===null||value===undefined||value==="")return;const el=document.createElement("div");el.className="metric";const strong=document.createElement("strong");strong.textContent=String(value)+(unit?" "+unit:"");const span=document.createElement("span");span.textContent=label;el.append(strong,span);document.getElementById("metric-grid").append(el);}
+function renderDashboard(body){
+ const data=body.data||{};const latest=(data.garmin||[])[0]||{};const p=latest.payload||{};
+ const grid=document.getElementById("metric-grid");grid.replaceChildren();
+ metric("Sommeil",p.sleep_hours,"h");metric("Score sommeil",p.sleep_score,"/100");metric("HRV",p.hrv_ms,"ms");metric("FC au repos",p.resting_hr_bpm,"bpm");metric("Pas",p.steps,"");metric("Stress quotidien",p.stress_daily,"");metric("Body Battery max",p.body_battery_max,"");metric("Distance quotidienne",p.daily_distance_km,"km");
+ document.getElementById("data-source").textContent="Dernier import Garmin : "+(latest.date||latest.metric_date||"date non disponible")+" · données enregistrées";
+ document.getElementById("data-fetched").textContent="Récupéré le "+new Date(body.fetched_at||Date.now()).toLocaleString("fr-FR")+" · actualisation Garmin en direct non activée.";
+ const list=document.getElementById("activity-list");list.replaceChildren();const activities=(data.activities||[]).slice(0,6);
+ if(!activities.length){list.textContent="Aucune activité importée disponible.";}else activities.forEach(a=>{const x=a.payload||{};const row=document.createElement("div");row.className="activity";const title=document.createElement("strong");title.textContent=x.activity_name||x.name||x.discipline||x.activity_type||"Activité";const detail=document.createElement("span");const distance=x.distance_km!=null?Number(x.distance_km).toLocaleString("fr-FR",{maximumFractionDigits:2})+" km":"distance non renseignée";const mins=x.duration_min!=null?x.duration_min+" min":x.duration_s!=null?Math.round(x.duration_s/60)+" min":x.duration_seconds!=null?Math.round(x.duration_seconds/60)+" min":"";detail.textContent=(a.activity_date||x.date||"date inconnue")+" · "+distance+(mins?" · "+mins:"");row.append(title,detail);list.append(row);});
+ if(data.checkin){["energy","fatigue","soreness","pain","available_minutes"].forEach(k=>{const el=document.getElementById(k==="available_minutes"?"available-minutes":k);if(el&&data.checkin[k]!=null)el.value=data.checkin[k];});document.getElementById("checkin-notes").value=data.checkin.notes||"";}
+}
+async function loadPrivateData(session){
+ authStatus.textContent="Session reconnue. Chargement des données privées…";
+ const response=await fetch(SUPABASE_URL+"/functions/v1/coach-hub",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+session.access_token}});
+ const body=await response.json().catch(()=>({error:"invalid_response"}));
+ if(!response.ok){authStatus.textContent=body.error==="account_not_authorized"?"Cette adresse n’est pas autorisée pour le tableau de bord sportif.":body.error==="verified_account_required"?"Compte e-mail vérifié requis.":"Connexion impossible : "+(body.error||response.status);return;}
+ currentSession=session;authCard.hidden=true;dashboard.hidden=false;renderDashboard(body);
+}
+supabaseClient.auth.onAuthStateChange((event,session)=>{if(session){currentSession=session;setTimeout(()=>loadPrivateData(session),0);}else{currentSession=null;authCard.hidden=false;dashboard.hidden=true;authStatus.textContent=event==="SIGNED_OUT"?"Déconnecté.":"Aucune session ouverte.";}}); 
+document.getElementById("checkin-form").addEventListener("submit",async e=>{
+ e.preventDefault();if(!currentSession)return;const status=document.getElementById("checkin-status");status.textContent="Enregistrement…";
+ const payload={action:"checkin",energy:Number(document.getElementById("energy").value),fatigue:Number(document.getElementById("fatigue").value),soreness:Number(document.getElementById("soreness").value),pain:Number(document.getElementById("pain").value),available_minutes:Number(document.getElementById("available-minutes").value),notes:document.getElementById("checkin-notes").value};
+ const {data,error}=await supabaseClient.functions.invoke("coach-hub",{body:payload});
+ if(error){status.textContent="Échec de l’enregistrement : "+error.message;return;}
+ status.textContent="Check-in enregistré.";await loadPrivateData(currentSession);
+});
+document.getElementById("logout").addEventListener("click",async()=>{await supabaseClient.auth.signOut();});
+
 </script>
 </body></html>
