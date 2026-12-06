@@ -1,0 +1,6 @@
+@layer daily21{@media screen{body [data-home-coach] .chat19 .daily21-summary{margin:0 0 10px!important;padding:12px 14px!important;border-radius:15px!important}body [data-home-coach] .chat19 .daily21-summary small{font-size:10px!important;letter-spacing:.08em!important;color:var(--chat19-muted)!important;background:transparent!important}body [data-home-coach] .chat19 .daily21-summary h3{font-size:16px!important;margin:5px 0!important;line-height:1.35!important}body [data-home-coach] .chat19 .daily21-summary p{font-size:13px!important;margin:3px 0!important}body [data-home-coach] .chat19 .daily21-summary[hidden]{display:none!important}}}
+.forge221-copy{display:block;font:inherit;font-size:12px;margin-top:8px;min-height:36px;padding:4px 10px;opacity:.85}
+
+.forge23-memory{font-size:12px;opacity:.85;margin:5px 0 8px}
+
+.forge24-detail{margin-top:8px;font-size:13px}.forge24-detail summary{cursor:pointer;opacity:.85}.forge24-detail div{margin-top:6px}

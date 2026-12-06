@@ -1,0 +1,18 @@
+FORGE × SILLAGE — copie de secours des ressources publiques servies le 2 décembre 2026
+
+FORGE et SILLAGE :
+  https://forge-musculation-dylan.vercel.app/ et /sillage/
+  Production Vercel : dpl_Ey7tVNTJYJABJn5eQwP73knCAV3x
+  L’ancien lien Vercel SILLAGE redirige vers /sillage/.
+  Déploiement distinct qui porte cette redirection : dpl_Drmqs71QSjM5YnArPQz7JH4cPyze
+
+Hub :
+  https://forge-sillage-hub.vercel.app/
+  Production Vercel : dpl_AtCLKYMYiHMhNpPDS7B3o6Ery8W8
+
+Le manifeste indique les fichiers réellement récupérés et leurs empreintes SHA-256.
+Ce dossier n’est pas le dépôt de développement complet. Il ne contient pas les
+fonctions serveur privées, les variables d’environnement, les données du Hub,
+le journal Blob de l’ancien site, ni l’historique stocké sur ton appareil.
+Des ressources peuvent être chargées dynamiquement ou ne plus être disponibles.
+Ne pas remplacer un site de production par cette copie.

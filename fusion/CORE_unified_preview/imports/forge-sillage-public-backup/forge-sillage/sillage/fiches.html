@@ -1,0 +1,19 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#12352d"><title>Sorties épinglées · Sillage</title><style>body{background:#102922;color:#f5fff9;font:1rem/1.55 system-ui;max-width:42rem;margin:auto;padding:1.25rem}article{border:1px solid #69897c;padding:1rem;margin:1rem 0;border-radius:12px}button,a{color:inherit;padding:.65rem;min-height:44px}button{background:#214639;border:1px solid #91a99e;border-radius:8px}p{white-space:pre-wrap}</style><body class="duo-readable">
+<main><a href="/sillage/">Retour au carnet</a><h1>Sorties épinglées</h1><p id="net"></p><div id="pins"></div></main>
+<script>
+function draw(){
+ const host=document.querySelector('#pins');host.replaceChildren();
+ document.querySelector('#net').textContent=navigator.onLine?'Copies enregistrées sur cet appareil':'Hors connexion · copies enregistrées';
+ const pins=JSON.parse(localStorage.getItem('sillage-pins-v1')||'{}');
+ for(const [id,run] of Object.entries(pins)){
+  const card=document.createElement('article');
+  for(const [tag,value] of [['h2',run.title],['p',run.meta],...run.blocks.map(row=>['p',row.filter(Boolean).join(' · ')]),['small','Enregistrée le '+new Date(run.at).toLocaleString('fr-FR')]]){
+   const el=document.createElement(tag);el.textContent=value;card.append(el);
+  }
+  const remove=document.createElement('button');remove.textContent='Retirer cette épingle';remove.onclick=()=>{const current=JSON.parse(localStorage.getItem('sillage-pins-v1')||'{}');delete current[id];localStorage.setItem('sillage-pins-v1',JSON.stringify(current));draw()};card.append(document.createElement('br'),remove);host.append(card);
+ }
+ if(!host.children.length)host.textContent='Aucune sortie épinglée sur cet appareil.';
+}
+draw();for(const event of ['online','offline','storage'])addEventListener(event,draw);
+</script></html>
+<link rel="stylesheet" href="/readability.css?v=2">

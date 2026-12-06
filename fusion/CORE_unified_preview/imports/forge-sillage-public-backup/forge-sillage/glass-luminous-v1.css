@@ -1,0 +1,72 @@
+/* FORGE + SILLAGE | restrained luminous glass, 2026-11-23 */
+@media screen{
+html{scroll-behavior:smooth}
+body{background-attachment:fixed!important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 48% at 8% 4%,rgba(105,216,190,.11),transparent 73%),radial-gradient(ellipse 58% 52% at 94% 30%,rgba(106,152,239,.09),transparent 72%),radial-gradient(ellipse 55% 45% at 42% 98%,rgba(89,192,161,.08),transparent 75%)}
+:root{--glass-stroke:rgba(178,241,224,.24);--glass-highlight:rgba(236,255,250,.18);--glass-glow:rgba(91,226,194,.14);--glass-shadow:0 14px 38px rgba(2,15,22,.17)}
+body:not(.sillage) .panel,body:not(.sillage) .card,body:not(.sillage) .session-card,body:not(.sillage) .exercise-item,body:not(.sillage) .stat-card,body:not(.sillage) .flex-panel,body:not(.sillage) .glass,body:not(.sillage) .training-card,body:not(.sillage) .coach-card,body:not(.sillage) #adaptive-coach-v3{
+ background:linear-gradient(145deg,rgba(37,62,78,.67),rgba(21,39,54,.58))!important;
+ border:1px solid var(--glass-stroke)!important;
+ box-shadow:inset 0 1px 0 var(--glass-highlight),var(--glass-shadow),0 0 18px rgba(85,224,185,.035)!important;
+ backdrop-filter:blur(20px) saturate(125%);-webkit-backdrop-filter:blur(20px) saturate(125%);
+ border-radius:20px!important;transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease;
+}
+body:not(.sillage) .session-card:hover,body:not(.sillage) .exercise-item:hover,body:not(.sillage) .card:hover{
+ border-color:rgba(162,255,223,.45)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 12px 32px rgba(0,0,0,.18),0 0 22px var(--glass-glow)!important;
+}
+body:not(.sillage) .sidebar,body:not(.sillage) .topbar,body:not(.sillage) .bottom-nav{
+ background:rgba(13,28,40,.79)!important;backdrop-filter:blur(24px) saturate(135%);-webkit-backdrop-filter:blur(24px) saturate(135%);
+ border-color:rgba(169,231,218,.16)!important
+}
+body:not(.sillage) input,body:not(.sillage) select,body:not(.sillage) textarea{background:rgba(12,29,41,.74)!important;border:1px solid rgba(166,215,209,.31)!important;color:#f2faf8!important}
+body:not(.sillage) input:focus-visible,body:not(.sillage) select:focus-visible,body:not(.sillage) textarea:focus-visible{border-color:#9cead3!important;box-shadow:0 0 0 3px rgba(120,228,193,.14)!important}
+body:not(.sillage) .btn-secondary,body:not(.sillage) .flex-chip{border:1px solid rgba(170,230,211,.26)!important;background:rgba(125,191,178,.12)!important;backdrop-filter:blur(12px)}
+body:not(.sillage) .btn-primary,body:not(.sillage) .primary{box-shadow:0 6px 24px rgba(91,211,178,.16)}
+body:not(.sillage) #adaptive-coach-v3 input,body:not(.sillage) #adaptive-coach-v3 select,body:not(.sillage) #adaptive-coach-v3 textarea{background:rgba(232,248,242,.95)!important;color:#153c32!important}
+body:not(.sillage) #adaptive-coach-v3 .ac-card{background:rgba(129,197,183,.11)!important;border:1px solid rgba(187,241,224,.25)!important}
+body:not(.sillage) .muted,body:not(.sillage) small{color:inherit}
+}
+@media screen{
+body:has(.hero):has(.sport-switch){background:linear-gradient(145deg,#eaf3ef,#dcebe7 55%,#e8f1f1)!important;color:#1a3b35}
+body:has(.hero):has(.sport-switch) .card,
+body:has(.hero):has(.sport-switch) article,
+body:has(.hero):has(.sport-switch) fieldset,
+body:has(.hero):has(.sport-switch) .session,
+body:has(.hero):has(.sport-switch) .next,
+body:has(.hero):has(.sport-switch) .stats,
+body:has(.hero):has(.sport-switch) .transfer-card,
+body:has(.hero):has(.sport-switch) #adaptive-coach-v3{
+ background:linear-gradient(138deg,rgba(255,255,255,.77),rgba(236,251,246,.53))!important;
+ border:1px solid rgba(255,255,255,.86)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 12px 30px rgba(24,71,62,.09),0 0 0 1px rgba(72,154,134,.10)!important;
+ backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);
+ border-radius:19px!important;transition:box-shadow .2s,border-color .2s,transform .2s;
+}
+body:has(.hero):has(.sport-switch) .card:hover,
+body:has(.hero):has(.sport-switch) .session:hover,
+body:has(.hero):has(.sport-switch) article:hover{border-color:rgba(92,184,153,.42)!important;box-shadow:0 14px 34px rgba(33,105,88,.12),0 0 19px rgba(74,193,162,.14)!important}
+body:has(.hero):has(.sport-switch) .hero{background:linear-gradient(120deg,rgba(13,52,50,.96),rgba(34,92,84,.87))!important;border:1px solid rgba(178,241,220,.35)!important;box-shadow:inset 0 1px 0 rgba(244,255,251,.18),0 18px 36px rgba(11,63,54,.17),0 0 25px rgba(78,190,164,.11)!important;border-radius:24px!important}
+body:has(.hero):has(.sport-switch) button,
+body:has(.hero):has(.sport-switch) select,
+body:has(.hero):has(.sport-switch) input,
+body:has(.hero):has(.sport-switch) textarea{border-radius:12px}
+body:has(.hero):has(.sport-switch) button:not(.primary):not([data-run-sheet]){background:rgba(255,255,255,.62);border:1px solid rgba(91,145,129,.24);backdrop-filter:blur(12px)}
+body:has(.hero):has(.sport-switch) button:hover{box-shadow:0 0 0 1px rgba(103,193,168,.23),0 5px 16px rgba(27,97,81,.09)}
+body:has(.hero):has(.sport-switch) input,
+body:has(.hero):has(.sport-switch) select,
+body:has(.hero):has(.sport-switch) textarea{background:rgba(255,255,255,.81);border:1px solid rgba(79,142,125,.29);color:#163d34}
+body:has(.hero):has(.sport-switch) input:focus-visible,
+body:has(.hero):has(.sport-switch) select:focus-visible{outline:2px solid rgba(57,149,123,.53);outline-offset:2px}
+body:has(.hero):has(.sport-switch) .sport-switch{background:rgba(17,56,51,.91)!important;backdrop-filter:blur(22px);border-bottom:1px solid rgba(166,242,219,.24)}
+body:has(.hero):has(.sport-switch) .sport-switch>div{background:rgba(11,45,41,.38);border-color:rgba(176,237,214,.32)}
+body:has(.hero):has(.sport-switch) .sport-switch [aria-current]{background:rgba(222,252,238,.94);box-shadow:inset 0 1px 0 #fff,0 0 15px rgba(136,241,201,.17)}
+body:has(.hero):has(.sport-switch) #adaptive-coach-v3 .ac-card{background:rgba(232,249,241,.55);border:1px solid rgba(104,178,154,.27)}
+}
+@media screen and (max-width:800px){
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"]{background:rgba(16,52,47,.85)!important;backdrop-filter:blur(24px) saturate(130%);-webkit-backdrop-filter:blur(24px) saturate(130%);border:1px solid rgba(177,241,220,.28);box-shadow:0 -8px 30px rgba(11,48,42,.17);border-radius:18px 18px 0 0}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button{background:transparent!important;border:0!important;color:#e6f6ee}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button.active{background:rgba(223,249,239,.92)!important;color:#16453b!important;box-shadow:0 0 16px rgba(140,238,204,.16)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){body:not(.sillage) .panel,body:not(.sillage) .card{background:#1a3041!important}body:has(.hero):has(.sport-switch) .card,body:has(.hero):has(.sport-switch) article{background:#f1f8f5!important}}

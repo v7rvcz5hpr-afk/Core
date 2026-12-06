@@ -1,0 +1,185 @@
+@layer evening-palette {
+  @media screen {
+    #app .coach-card:has([data-ready]) {
+      background: var(--dl-card, #f8fcfc) !important;
+      color: var(--dl-ink, #243c44) !important;
+    }
+    #app .coach-card :is(.coach-grid label, h3, .eyebrow, .forge-syncnotice) {
+      color: var(--dl-ink, #243c44) !important;
+    }
+    #app .coach-card [data-ready] {
+      background: var(--dl-card, #f8fcfc) !important;
+      color: var(--dl-ink, #243c44) !important;
+    }
+    #app :is(.coach-card [data-applyready], .v4-progress-banner .btn-secondary) {
+      background: #cde5db !important;
+      color: #204637 !important;
+      opacity: 1 !important;
+    }
+    #app :is(.coach-outcome, .v4-progress-banner) {
+      background: #253c40 !important;
+      color: #e1ece9 !important;
+    }
+    #app :is(.coach-outcome, .v4-progress-banner) :is(b, p, strong, .forge-mini) {
+      color: #e1ece9 !important;
+    }
+    body:is([data-daylight="night"], [data-daylight="dusk"]) #app :is(.coach-card [data-applyready], .v4-progress-banner .btn-secondary) {
+      background: #36554d !important;
+      color: #dfede6 !important;
+    }
+  }
+}
+@layer evening-palette {
+  @media screen {
+    body[data-premium="forge"] {
+      --reading-paper: #f2f6f5;
+      --reading-ink: #20373c;
+      --reading-secondary: #39545a;
+      --reading-chip: #dce8e6;
+      --reading-rest-bg: #deedf5;
+      --reading-rest-text: #23506c;
+      --reading-load-bg: #f5e6d4;
+      --reading-load-text: #68431e;
+    }
+    body[data-premium="forge"]:is([data-daylight="night"], [data-daylight="dusk"]) {
+      --reading-paper: #263438;
+      --reading-ink: #e1e9e6;
+      --reading-secondary: #c1d0cd;
+      --reading-chip: #35484a;
+      --reading-rest-bg: #2f4451;
+      --reading-rest-text: #c6e3f6;
+      --reading-load-bg: #4a4035;
+      --reading-load-text: #f1dbbb;
+    }
+    #app .exercise-item, #app .kpi, body[data-premium="forge"] [data-home-coach] .hc-metric {
+      background: var(--reading-paper) !important;
+      color: var(--reading-ink) !important;
+    }
+    #app .exercise-item :is(.exercise-title, .exercise-cue), #app .kpi .big-number,
+    body[data-premium="forge"] [data-home-coach] .hc-metric > strong {
+      color: var(--reading-ink) !important;
+    }
+    #app .exercise-item :is(.exercise-sub, .exercise-home), #app .kpi :is(.kpi-head, .kpi-desc, em),
+    body[data-premium="forge"] [data-home-coach] .hc-metric > :is(small, span) {
+      color: var(--reading-secondary) !important;
+    }
+    #app .exercise-item :is(.exercise-sub, .exercise-cue, .ps-last), #app .coach-card .coach-grid label {
+      font-size: 1rem !important;
+      line-height: 1.5 !important;
+    }
+    #app .exercise-item .exercise-metrics { flex-wrap: wrap; }
+    #app .exercise-item .exercise-metrics > span {
+      color: var(--reading-ink) !important;
+      background: var(--reading-chip) !important;
+    }
+    #app .exercise-item .exercise-metrics b { color: inherit !important; }
+    #app .exercise-item .exercise-metrics .ps-rest {
+      background: var(--reading-rest-bg) !important;
+      color: var(--reading-rest-text) !important;
+    }
+    #app .exercise-item :is(.ps-last, .ps-load) {
+      background: var(--reading-load-bg) !important;
+      color: var(--reading-load-text) !important;
+    }
+    #app .coach-card .coach-grid label { font-weight: 600 !important; }
+    #app .coach-card :is(select, input):focus-visible {
+      outline: 3px solid var(--reading-secondary) !important;
+      outline-offset: 2px;
+    }
+    @media (max-width: 25rem) {
+      #app .coach-card .coach-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    }
+  }
+}
+
+@layer evening-palette {
+  @media screen {
+    body[data-premium="forge"] {
+      --control-surface: #e6efee;
+      --control-ink: #183d40;
+      --control-border: #738987;
+      --chosen-surface: #244d47;
+      --chosen-ink: #f3faf5;
+      --notice-ink: #744116;
+      --notice-surface: #f6ead6;
+    }
+    body[data-premium="forge"]:is([data-daylight="night"], [data-daylight="dusk"]) {
+      --control-surface: #334749;
+      --control-ink: #e1ece9;
+      --control-border: #809793;
+      --chosen-surface: #b5d5c7;
+      --chosen-ink: #193a32;
+      --notice-ink: #f3dcba;
+      --notice-surface: #493f32;
+    }
+    body[data-premium="forge"] :is(#app, #training-diary, [data-home-coach], dialog, #adaptive-coach-v3) {
+      & :is(.panel, .tip-card, .notice, .v5-metric, .v5-note, .history-item, .target-card, .forge-kpi, .flex-panel, .flex-status, .flex-record-card, .logger-exercise, .v4-record, .v4-meal, .empty, .field, .session-card, .cycle-config) {
+        background: var(--reading-paper) !important;
+        color: var(--reading-ink) !important;
+      }
+      & :is(.panel, .tip-card, .target-card, .v5-metric, .history-item, .session-card, .flex-panel, .flex-record-card, .field, .logger-exercise) > :is(p, h2, h3, h4, label, strong, small),
+      & :is(.flex-layout, .flex-status) :is(span, b, strong),
+      & :is(.panel-header, .h2line) > :is(h2, h3, h4) {
+        color: var(--reading-ink) !important;
+      }
+      & :is(.v5-fine, .flex-muted, .muted-small, .progress-caption, .forge-syncnotice, .subdued, .v5-label, .v5-kicker, .flex-kicker, .muted, .micro, .caption) {
+        color: var(--reading-secondary) !important;
+        background-color: var(--reading-paper) !important;
+        opacity: 1 !important;
+      }
+      & :is(button, .btn, .btn-secondary, .btn-quiet, select, textarea, input:not([type="checkbox"],[type="radio"],[type="range"],[type="color"])) {
+        background: var(--control-surface) !important;
+        color: var(--control-ink) !important;
+        border-color: var(--control-border) !important;
+      }
+      & :is(button,.btn,.btn-secondary,.btn-quiet) :is(span,small,b,strong) { color: inherit !important; }
+      & :is(button, .btn, .btn-secondary, .btn-quiet):is(.active, .selected, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"]) {
+        background: var(--chosen-surface) !important;
+        color: var(--chosen-ink) !important;
+        box-shadow: inset 0 -3px currentColor !important;
+      }
+      & :is(input, textarea)::placeholder {color: var(--reading-secondary) !important; opacity: 1;}
+      & :is(button, a, input, select, textarea, summary):focus-visible {outline: 3px solid var(--reading-secondary) !important; outline-offset: 2px;}
+    }
+    #app #forge-flex-panel .flex-status .flex-warning {
+      background: var(--notice-surface) !important;
+      color: var(--notice-ink) !important;
+      padding: .4rem .6rem;
+      border-inline-start: 3px solid currentColor;
+      border-radius: .25rem;
+    }
+    #app #forge-flex-panel :is(.flex-status, .flex-muted, .flex-status span) {font-size: 1rem !important; line-height: 1.5 !important;}
+  }
+}
+
+@layer evening-palette {
+ @media screen {
+  #app :is(.agenda-cell,.v5-quiz,.fw-count,.v4-steps,.source-list,.v5-choice,.program-stage-list,.set-grid .sh,.set-grid .sn,td,th),
+  #app :is(.eyebrow,.program-extend-count,.program-track-extra,.pill,.duration-label,.v4-trend,.forge-bar small),
+  #app :is(details > summary, .fw-toolbar label, .panel label, .panel li, .panel li code, .panel .forge-mini, .panel small) {
+    background-color: var(--reading-paper) !important;
+    color: var(--reading-ink) !important;
+  }
+  #app :is(.agenda-cell,.program-stage-list,.v5-quiz,.fw-count,.forge-kpi,.v4-steps,.pill,td,th,.program-extend-count,.panel li) :is(h3,p,span,small,b,strong,label,code),
+  #app .session-card :is(h3,p,.letter,.status,.micro) {
+    background: var(--reading-paper) !important;
+    color: var(--reading-ink) !important;
+  }
+  #app :is(.session-card.selected,.session-card.active,.session-card[aria-pressed=true]) :is(h3,p,.letter,.status,.micro) {
+    background: var(--chosen-surface) !important;
+    color: var(--chosen-ink) !important;
+  }
+  #app :is(.source-list,.v5-fine) a {
+    color: var(--control-ink) !important; background: var(--control-surface) !important;
+    text-decoration: underline; text-underline-offset: .15em;
+  }
+ }
+}
+
+@layer evening-palette {
+ @media screen {
+  #app .v5-lessons .v5-lesson :is(span,small,b,strong) {color: inherit !important; background: transparent !important;}
+  #app .fw-entries .fw-check :is(span, b, small), #app .tip-card li {background: var(--reading-paper) !important; color: var(--reading-ink) !important;}
+  #app .exercise-item .ps-exlinks a {background: var(--control-surface) !important; color: var(--control-ink) !important; text-decoration: underline;}
+ }
+}

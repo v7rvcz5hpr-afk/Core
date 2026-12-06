@@ -1,0 +1,28 @@
+/* Glass navigation v2 — intentionally transparent but high contrast */
+@media screen{
+body:not(:has(.hero):has(.sport-switch)) .sidebar{background:rgba(13,29,41,.51)!important;border-right:1px solid rgba(180,244,222,.24)!important;box-shadow:inset -1px 0 0 rgba(255,255,255,.045),12px 0 40px rgba(0,0,0,.12)}
+body:not(:has(.hero):has(.sport-switch)) .desktop-nav .nav-item{background:rgba(122,192,174,.045)!important;border:1px solid transparent!important;border-radius:14px!important;margin:3px 8px;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);transition:background .2s,border-color .2s,box-shadow .2s}
+body:not(:has(.hero):has(.sport-switch)) .desktop-nav .nav-item:hover{background:rgba(122,210,188,.14)!important;border-color:rgba(171,244,217,.24)!important;box-shadow:0 0 17px rgba(107,226,190,.075)}
+body:not(:has(.hero):has(.sport-switch)) .desktop-nav .nav-item.active{background:linear-gradient(125deg,rgba(118,233,198,.20),rgba(119,172,227,.085))!important;border-color:rgba(178,255,222,.38)!important;box-shadow:inset 0 1px 0 rgba(244,255,250,.12),0 0 18px rgba(119,234,194,.10)}
+body:not(:has(.hero):has(.sport-switch)) .nav-icon{display:inline-grid;place-items:center;min-width:26px;font-size:18px!important;filter:drop-shadow(0 1px 3px rgba(5,30,26,.25))}
+body:not(:has(.hero):has(.sport-switch)) .mobile-nav,body:not(:has(.hero):has(.sport-switch)) .hybrid-mobile-nav,body:not(:has(.hero):has(.sport-switch)) .mobile-bottom-nav{background:rgba(12,34,46,.57)!important;backdrop-filter:blur(30px) saturate(145%)!important;-webkit-backdrop-filter:blur(30px) saturate(145%)!important;border:1px solid rgba(171,236,217,.27)!important;box-shadow:0 -8px 28px rgba(0,0,0,.14),inset 0 1px 0 rgba(245,255,252,.14)}
+body:not(:has(.hero):has(.sport-switch)) .mobile-link{background:transparent!important;border:1px solid transparent!important;border-radius:13px!important}
+body:not(:has(.hero):has(.sport-switch)) .mobile-link.active{background:rgba(145,235,208,.20)!important;border-color:rgba(186,255,230,.36)!important;box-shadow:0 0 15px rgba(115,235,199,.09)}
+body:not(:has(.hero):has(.sport-switch)) .mobile-link>span[aria-hidden]{font-size:21px;line-height:1.2}
+body:not(:has(.hero):has(.sport-switch)) .sport-switch{background:rgba(12,34,45,.45)!important;backdrop-filter:blur(24px) saturate(145%)!important;-webkit-backdrop-filter:blur(24px) saturate(145%)!important;border-color:rgba(186,242,222,.22)!important}
+body:not(:has(.hero):has(.sport-switch)) .sport-switch>div{background:rgba(26,65,65,.28)!important;border-color:rgba(181,241,219,.25)!important}
+body:not(:has(.hero):has(.sport-switch)) .sport-switch [aria-current]{background:rgba(160,243,214,.22)!important;color:#effff9!important;border:1px solid rgba(203,255,231,.34)!important;box-shadow:0 0 18px rgba(116,240,201,.09)!important}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"]{background:rgba(255,255,255,.27)!important;border:1px solid rgba(255,255,255,.72)!important;border-radius:17px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 9px 25px rgba(31,91,77,.08)!important;backdrop-filter:blur(23px) saturate(140%)!important;-webkit-backdrop-filter:blur(23px) saturate(140%)!important;padding:5px!important;gap:4px!important}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button{background:transparent!important;border:1px solid transparent!important;border-radius:12px!important;color:#31574c!important;transition:background .2s,box-shadow .2s}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button:hover{background:rgba(255,255,255,.34)!important}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button.active{background:rgba(255,255,255,.61)!important;border:1px solid rgba(255,255,255,.89)!important;color:#174c3c!important;box-shadow:inset 0 1px 0 #fff,0 0 16px rgba(81,182,153,.14)!important}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button span{font-size:19px!important;filter:drop-shadow(0 1px 2px rgba(29,78,61,.12))}
+body:has(.hero):has(.sport-switch) .sport-switch{background:rgba(23,69,62,.56)!important;backdrop-filter:blur(26px) saturate(135%)!important;-webkit-backdrop-filter:blur(26px) saturate(135%)!important}
+body:has(.hero):has(.sport-switch) .sport-switch>div{background:rgba(15,55,49,.22)!important}
+body:has(.hero):has(.sport-switch) .sport-switch [aria-current]{background:rgba(235,255,247,.71)!important;backdrop-filter:blur(12px)!important}
+}
+@media screen and (max-width:800px){
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"]{background:rgba(18,62,55,.57)!important;border:1px solid rgba(203,255,232,.37)!important;border-radius:20px 20px 0 0!important;box-shadow:0 -8px 25px rgba(17,57,49,.12),inset 0 1px 0 rgba(255,255,255,.13)!important;backdrop-filter:blur(30px) saturate(145%)!important;-webkit-backdrop-filter:blur(30px) saturate(145%)!important}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button{color:#e9fff4!important}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button.active{background:rgba(225,255,239,.77)!important;color:#144d3d!important;border-color:rgba(255,255,255,.48)!important}
+}

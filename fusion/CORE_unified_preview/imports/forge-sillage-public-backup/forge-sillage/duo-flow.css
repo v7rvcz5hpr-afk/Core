@@ -1,0 +1,52 @@
+/* DUO FLOW — visual layer, no data changes */
+@layer forgeReadable{
+@media screen{
+html body.duo-unified.duo-flow{--flow-accent:#1764a4;--flow-tint:#e8f2fb;--flow-surface:#fbfdff;--flow-edge:#d8e3eb;--flow-ink:#172b3b;--flow-muted:#526677;--flow-shadow:0 3px 12px #192c3909;--flow-gap:14px;--duo-accent:var(--flow-accent);--duo-bg:var(--flow-surface);--duo-ink:var(--flow-ink);--duo-edge:var(--flow-edge);--duo-muted:var(--flow-muted);--duo-on-accent:#fff}
+html body.duo-unified.duo-flow[data-premium="forge"]{--flow-accent:#a14a1c;--flow-tint:#fff0e6}
+html body.duo-unified.duo-flow:is([data-daylight="night"],[data-daylight="dusk"],[data-theme="dark"],.dark){--flow-surface:#192936;--flow-edge:#3c5364;--flow-ink:#edf5ff;--flow-muted:#b9cad8;--flow-accent:#93c9ff;--flow-tint:#233d55;--duo-on-accent:#102436;--flow-shadow:none}
+html body.duo-unified.duo-flow[data-premium="forge"]:is([data-daylight="night"],[data-daylight="dusk"],[data-theme="dark"],.dark){--flow-accent:#ffb387;--flow-tint:#4b3025}
+body.duo-unified.duo-flow :is(#app,#screen,[data-home-coach],.clear-pane,.clear-area){min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+body.duo-unified.duo-flow [data-home-coach] .clear-pane:not([hidden]){gap:var(--flow-gap)!important}
+body.duo-unified.duo-flow :is(#app,#screen,[data-home-coach]) :is(h2,h3){letter-spacing:-.018em!important;line-height:1.3!important;text-wrap:pretty}
+body.duo-unified.duo-flow :is(#app,#screen,[data-home-coach]) :is(p,li){line-height:1.55!important;overflow-wrap:break-word}
+body.duo-unified.duo-flow :is(.duo-priority,.duo-planned,.hc-recommend,.duo-routine,.duo-progress,.duo-performance-card,.duo-hybrid,.duo-express,.transfer-card,article.session,#screen .next,#screen .stats,[data-garmin-activities],[data-superhalfs-2027]){background:var(--flow-surface)!important;border:1px solid var(--flow-edge)!important;color:var(--flow-ink)!important;border-radius:18px!important;box-shadow:var(--flow-shadow)!important;min-width:0!important;max-width:100%!important}
+body.duo-unified.duo-flow :is(.duo-priority,.duo-planned,.hc-recommend,.duo-routine,.duo-progress,.duo-performance-card,[data-garmin-activities],[data-superhalfs-2027]){padding:clamp(14px,3.6vw,22px)!important}
+body.duo-unified.duo-flow :is(.duo-priority,.hc-recommend) h3{font-size:clamp(19px,4.8vw,24px)!important}
+body.duo-unified.duo-flow .duo-routine-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+body.duo-unified.duo-flow .duo-routine-grid button{min-width:0!important;padding:10px 8px!important;min-height:78px!important;overflow-wrap:anywhere!important;font-size:13px!important}
+body.duo-unified.duo-flow .duo-routine-grid button small{font-size:12px!important}
+body.duo-unified.duo-flow :is(.clear-tabs,.focus-tabs,.compact13-tabs){background:var(--flow-surface)!important;border:1px solid var(--flow-edge)!important;border-radius:16px!important;gap:4px!important;padding:4px!important}
+body.duo-unified.duo-flow :is(.clear-tab,.compact13-tab)[aria-pressed="true"]{background:var(--flow-tint)!important;border-color:var(--flow-edge)!important;color:var(--flow-accent)!important}
+body.duo-unified.duo-flow .p15-dock > button[data-p15]{border-radius:13px!important;min-width:0!important;box-shadow:none!important;gap:3px!important;transition:background-color 150ms ease,color 150ms ease!important}
+body.duo-unified.duo-flow .p15-dock > button[data-p15]:is(.active,.m14-selected,[aria-current="page"]):not(.m14-unselected){background:var(--flow-tint)!important;color:var(--flow-accent)!important;border-color:transparent!important}
+body.duo-unified.duo-flow .p15-dock > button[data-p15]:is(.active,.m14-selected,[aria-current="page"]):not(.m14-unselected) .m14-label{text-decoration:none!important;font-weight:750!important}
+body.duo-unified.duo-flow .p15-dock > button[data-p15] .m14-label{white-space:normal!important;text-align:center!important;line-height:1.15!important;font-size:clamp(11px,2.7vw,13px)!important}
+body.duo-unified.duo-flow :is(.p15-dock,.m14-desktop) > button[data-p15]:active{scale:.97}
+body.duo-unified.duo-flow :is(#app,#screen,[data-home-coach]) :is(input,select,textarea){max-width:100%!important;min-width:0!important;font-size:16px!important;border-radius:12px!important;scroll-margin-block:18px 90px}
+body.duo-unified.duo-flow :is(#app,#screen,[data-home-coach]) :is(button,summary,a[role="button"]){touch-action:manipulation;scroll-margin-block:12px 90px}
+body.duo-unified.duo-flow :is(.duo-activity-row,.duo-garmin-strip){gap:10px!important;min-width:0!important}
+body.duo-unified.duo-flow :is(.duo-activity-row,.duo-garmin-strip)>:first-child{min-width:0!important;overflow-wrap:anywhere}
+body.duo-unified.duo-flow [data-garmin-activities] button{min-height:44px!important;border-radius:12px!important}
+body.duo-unified.duo-flow [data-garmin-activities] > div button{background:var(--flow-tint)!important;color:var(--flow-accent)!important;border:1px solid var(--flow-edge)!important}
+body.duo-unified.duo-flow #screen .day{gap:10px!important;border-color:var(--flow-edge)!important}
+body.duo-unified.duo-flow #screen .day>div{min-width:0!important}
+body.duo-unified.duo-flow #screen .session{border-left:3px solid var(--flow-accent)!important}
+body.duo-unified.duo-flow .chat19 .chat19-message{border-radius:16px!important;line-height:1.6!important}
+body.duo-unified.duo-flow .chat19 textarea{min-height:76px!important}
+body.duo-unified.duo-flow .duo-bar-fill{background:var(--flow-accent)!important}
+body.duo-unified.duo-flow :is(.forge-disclosure,.lab-review)>summary{min-height:48px!important;line-height:1.35!important}
+body.duo-unified.duo-flow :is(.forge-disclosure,.lab-review)[open]>summary{color:var(--flow-accent)!important}
+body.duo-unified.duo-flow :is(.duo-priority,.hc-recommend,.duo-routine) :is(p,small):last-child{margin-bottom:0!important}
+body.duo-unified.duo-flow :is(button,a,input,textarea,select,summary):focus-visible{outline:2px solid var(--flow-accent)!important;outline-offset:2px}
+}
+@media screen and (max-width:800px){
+body.duo-unified.duo-flow.portrait15.p15-mobile .p15-scroll{scrollbar-width:none;overscroll-behavior-y:contain;scroll-padding-block:12px 88px}
+body.duo-unified.duo-flow.portrait15.p15-mobile .p15-dock{border:1px solid var(--flow-edge)!important;border-radius:20px!important;background:var(--flow-surface)!important;box-shadow:0 4px 18px #14243318!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.duo-unified.duo-flow #screen .day{grid-template-columns:minmax(0,1fr)!important;padding-block:12px!important}
+body.duo-unified.duo-flow #screen .day>strong{font-size:14px!important;color:var(--flow-muted)!important}
+body.duo-unified.duo-flow #screen .week select{width:100%!important}
+body.duo-unified.duo-flow .duo-routine-grid button{min-height:84px!important}
+}
+@media screen and (max-width:360px){body.duo-unified.duo-flow .duo-routine-grid{grid-template-columns:minmax(0,1fr)!important}body.duo-unified.duo-flow .duo-routine-grid button{min-height:52px!important}}
+@media screen and (prefers-reduced-motion:reduce){body.duo-unified.duo-flow :is(.p15-dock,.clear-pane,#screen,#app) *{transition:none!important;animation:none!important;scale:1!important}}
+}

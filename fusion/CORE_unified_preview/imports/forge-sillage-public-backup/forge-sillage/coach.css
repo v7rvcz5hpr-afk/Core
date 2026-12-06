@@ -1,0 +1,116 @@
+#training-diary{font:1rem/1.45 system-ui,sans-serif;margin:1rem 0;color:#193a32;background:#f7faf5;border:1px solid #a9bfb0;border-radius:18px;box-shadow:0 4px 16px #183d2c12;overflow:hidden}
+.main-wrap>#training-diary{margin:1rem clamp(16px,3.5%,52px) 0;max-width:1280px}
+#training-diary>header{position:static;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.25rem 1rem;padding:.85rem 1rem;background:#21443b;color:white;box-shadow:none}
+#training-diary h2{font:650 1.25rem/1.25 system-ui;margin:0;color:inherit}
+#training-diary p{font:inherit;color:inherit;margin:.4rem 0}
+#training-diary .ink{padding:.75rem 1rem;background:repeating-linear-gradient(transparent,transparent 25px,#cbd9cd66 26px)}
+#training-diary details{margin:0;padding:.6rem 1rem;border:0;border-top:1px solid #c9d8cd;background:#edf3ee;color:#18382e}
+#training-diary summary{font-weight:650;cursor:pointer;min-height:32px;padding:.15rem 0}
+#training-diary label{display:grid;gap:.25rem;font-size:.94rem;color:inherit}
+#training-diary textarea,#training-diary select,#training-diary input{font:inherit;background:white;color:#18382e;border:1px solid #81998b;border-radius:8px;padding:.45rem;min-height:42px;max-width:100%}
+#training-diary textarea{width:100%;min-height:60px}
+#training-diary button{font:600 .94rem system-ui;padding:.5rem .8rem;min-height:42px;background:#24483e;color:white;border:0;border-radius:8px;cursor:pointer}
+#training-diary .tools{display:flex;flex-wrap:wrap;align-items:end;gap:.5rem;margin:.6rem 0}
+#training-diary .times{display:flex;flex-wrap:wrap;gap:.45rem;padding:0;list-style:none}
+#training-diary .times li{border:1px solid #adc3b3;background:white;border-radius:10px;padding:.4rem .7rem}
+#training-diary small,#training-diary a{font-size:.88rem;color:inherit}
+@media print{#training-diary{display:none}}
+#training-diary{border-radius:22px;border-color:#809b91;box-shadow:0 8px 28px #193d3421}
+#training-diary>header{padding:1rem 1.3rem;background:#123c37;color:#f4faf4}
+#training-diary .duo-cover{background:radial-gradient(ellipse at 105% 0%,#44847777,transparent 53%),linear-gradient(130deg,#123c37,#1e5047);padding:.15rem clamp(1rem,3vw,2rem) 1rem;color:#fff}
+#training-diary blockquote{font:500 clamp(1.6rem,4.2vw,2.65rem)/1.12 Georgia,serif;letter-spacing:-.025em;margin:.45rem 0 1.1rem;max-width:36ch;border:0;color:#ffeed2;padding:0}
+#training-diary .duo-settings,#training-diary .duo-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+#training-diary .duo-settings{max-width:540px;margin:.5rem 0 .85rem}
+#training-diary .duo-settings label{color:#def1e8}
+#training-diary .duo-settings select{width:100%;font-size:1rem}
+#training-diary .duo-tile{border:1px solid #c8eee444;padding:.85rem 1rem;background:linear-gradient(120deg,#ffffff19,#ffffff0c);backdrop-filter:blur(8px);border-radius:14px;min-width:0}
+#training-diary .duo-tile h3{font:650 clamp(1.05rem,2.5vw,1.35rem)/1.2 system-ui;color:white;margin:.4rem 0;overflow-wrap:anywhere}
+#training-diary .duo-tile p,#training-diary .duo-tile small{color:#e0efe8}
+#training-diary .duo-tile button{margin-top:.45rem;background:#e8f2e9;color:#133e34}
+#training-diary .duo-lastwin:empty{display:none}
+#training-diary .duo-week h3{color:#24483e}
+#training-diary .ink{padding:.65rem 1.2rem}
+#training-diary .ink [data-upcoming],#training-diary .ink [data-tip]{display:none}
+#training-diary .times li{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+#training-diary .times li:first-child{border-color:#427a66}
+#training-diary input,#training-diary select{font-size:1rem}
+#training-diary button:focus-visible,#training-diary a:focus-visible{outline:3px solid #cc843e;outline-offset:2px}
+@media(max-width:540px){#training-diary .duo-cards{grid-template-columns:1fr}#training-diary .duo-tile{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.5rem}#training-diary .duo-tile small,#training-diary .duo-tile h3,#training-diary .duo-tile p{grid-column:1}#training-diary .duo-tile button{grid-column:2;grid-row:1/4;align-self:center;font-size:.86rem;padding:.45rem .55rem}#training-diary .duo-tile p{margin:0}#training-diary .duo-tile{padding:.75rem}}
+@media screen{
+body{--carnet-ink:#183b35;--carnet-muted:#49635b;--carnet-paper:#f7faf7;--carnet-line:#c5d6cc}
+body[data-forge-page]:not([data-forge-page=dashboard]) #training-diary,body[data-run-page]:not([data-run-page=home]) #training-diary{display:none}
+.overview-toggle{display:none}
+body[data-forge-page=dashboard] .overview-toggle{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:#203838;color:#f2f7f3;border:1px solid #587873;border-radius:12px;margin:0 clamp(16px,3.5%,52px) 1rem;padding:.7rem 1rem;min-height:48px;font:600 1rem system-ui;cursor:pointer}
+.overview-toggle::after{content:'＋'}.overview-toggle[aria-expanded=true]::after{content:'−'}
+body.carnet-ready[data-forge-page=dashboard]:not(.overview-open) .overview-toggle[aria-expanded=false]+#app{display:none}
+body[data-run-page=home] #screen,body[data-run-page=home] #message:empty{display:none}
+body[data-run-page] main>.hero{display:none}
+body[data-run-page=profile] main>.hero{display:block}
+body[data-run-page] .brand{height:auto;min-height:48px}
+body[data-run-page] .brand strong{font-size:1.25rem;letter-spacing:-.03em}
+body[data-run-page] .brand span{color:#52655d}
+body[data-run-page] main.wrap{padding-top:.65rem}
+body[data-run-page] .day strong,body[data-run-page] .nextdate{font-variant-numeric:tabular-nums}
+body[data-run-page] .session,body[data-run-page] .next,body[data-run-page] .transfer-card{border:1px solid var(--carnet-line);box-shadow:0 2px 8px #17362a0b;background:#fff;color:var(--carnet-ink)}
+body[data-run-page] .session h3{font:650 1.15rem/1.35 system-ui;margin:.35rem 0;letter-spacing:-.01em}
+body[data-run-page] .session .label{font:600 .875rem/1.4 system-ui;color:var(--carnet-muted)}
+body[data-run-page] .session p,body[data-run-page] #screen>p{max-width:72ch;line-height:1.6}
+body[data-run-page] .session-tools{border-top:1px solid #dce6df}
+body[data-run-page] .session summary{font:600 1rem/1.45 system-ui;min-height:44px;color:#254c40}
+body[data-run-page] .session-primary button{background:#214b40;color:white;border:0;min-height:44px}
+body[data-run-page] nav[aria-label=Rubriques] button{font-weight:600}
+#training-diary{background:var(--carnet-paper);color:var(--carnet-ink);border-color:var(--carnet-line);border-radius:18px;box-shadow:0 5px 22px #0d302713}
+#training-diary>header{padding:.95rem 1.25rem .25rem;align-items:baseline;border:0;background:#173e36;color:#fff}
+#training-diary>header h2{font:700 clamp(1.45rem,2.6vw,1.9rem)/1.18 system-ui;letter-spacing:-.035em}
+#training-diary>header [data-day]{color:#d9e9df;font-size:.94rem}
+#training-diary .duo-cover{background:#173e36;padding:.25rem 1.25rem .85rem}
+#training-diary blockquote{font:italic 500 clamp(1.1rem,2vw,1.45rem)/1.4 Georgia,serif;letter-spacing:0;max-width:54ch;margin:.35rem 0 .9rem}
+#training-diary .duo-tile{background:#f8fbf8;color:var(--carnet-ink);border:1px solid #c1d5ca;backdrop-filter:none;box-shadow:none}
+#training-diary .duo-tile h3{color:var(--carnet-ink);font:670 1.18rem/1.3 system-ui}
+#training-diary .duo-tile small,#training-diary .duo-tile p{color:var(--carnet-muted);font-size:.94rem}
+#training-diary .duo-tile button{background:#205644;color:#fff;min-height:44px}
+#training-diary .duo-tile:nth-child(2) button{background:#e6efe9;color:#184233}
+#training-diary details.duo-adjustments{border:0;color:#e8f4ed;background:transparent;padding:.25rem 0 0}
+#training-diary .duo-adjustments summary{font-size:.95rem;color:#e8f4ed}
+#training-diary .ink{background:#e9f0eb;padding:.55rem 1.25rem}
+#training-diary>details{padding:.2rem 1.25rem;background:#fff;border-top:1px solid #d4dfd7}
+#training-diary summary{min-height:44px;padding:.58rem 0;line-height:1.45}
+#training-diary>details[open]{padding-bottom:1rem}
+#training-diary details p,#training-diary .duo-week p{max-width:68ch;line-height:1.55}
+#training-diary input,#training-diary select,#training-diary button,#training-diary textarea{font-size:1rem;min-height:44px}
+.main-wrap .page-heading p,.main-wrap .section-tip,.main-wrap .panel>p{line-height:1.55;max-width:76ch}
+.main-wrap .session-detail .exercise-sub,.main-wrap .session-detail .micro,.main-wrap .session-detail .muted{color:#c9d9d5;font-size:.9375rem}
+.sport-switch a:focus-visible,button:focus-visible,summary:focus-visible,.overview-toggle:focus-visible{outline:3px solid #db9746;outline-offset:2px}
+@media(max-width:800px){
+ body[data-run-page] nav[aria-label=Rubriques]{grid-template-columns:repeat(5,minmax(0,1fr));padding-inline:4px;gap:1px}
+ body[data-run-page] nav[aria-label=Rubriques] button{font-size:.8125rem;line-height:1.25}
+ .main-wrap>#training-diary{margin: .65rem .75rem 1rem}
+ #training-diary>header{padding:.85rem .9rem .2rem}
+ #training-diary .duo-cover{padding:.2rem .9rem .45rem}
+ #training-diary .duo-tile{padding:.7rem .75rem}
+ #training-diary>details{padding-inline:1rem}
+ #training-diary .duo-tile button{font-size:.94rem}
+ body[data-forge-page=dashboard] .main-wrap{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+}
+@media(max-width:370px){#training-diary .duo-tile{display:block}#training-diary .duo-tile button{width:100%}}
+@media(prefers-reduced-motion:reduce){#training-diary *,body[data-run-page] .session *{scroll-behavior:auto!important;transition:none!important}}
+}
+@media print{.overview-toggle{display:none}}
+@media screen{
+#training-diary{background:rgba(249,253,249,.91);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#training-diary>header,#training-diary .duo-cover{background:linear-gradient(112deg,rgba(16,56,47,.95),rgba(26,72,65,.88))}
+#training-diary .duo-tile{background:rgba(252,255,251,.88);border-color:rgba(244,255,247,.7);box-shadow:inset 0 1px 0 #ffffff7a}
+#training-diary>details{background:rgba(255,255,255,.78)}
+#training-diary .ink{display:flex;align-items:center;justify-content:space-between;gap:.4rem 1rem;flex-wrap:wrap;background:rgba(229,241,233,.85)}
+#training-diary .garmin-shortcut{color:#174c37;font:650 .95rem/1.4 system-ui;text-underline-offset:.18em;padding:.6rem 0;min-height:44px;display:inline-flex;align-items:center}
+body[data-run-page] .session,body[data-run-page] .next,body[data-run-page] .transfer-card{background:rgba(255,255,253,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.garmin-phone{box-sizing:border-box;width:min(92vw,31rem);max-height:84dvh;overflow:auto;border:1px solid #a8c4b8;border-radius:18px;padding:1.25rem;background:#f4faf5;color:#173d30;font:1rem/1.5 system-ui}
+.garmin-phone h2{font:700 1.4rem/1.25 system-ui;color:inherit}.garmin-phone p{color:inherit;overflow-wrap:anywhere}.garmin-phone a{color:#145139;text-decoration:underline}
+.garmin-phone button,.garmin-phone summary{min-height:44px;font:650 1rem/1.45 system-ui;cursor:pointer}.garmin-phone button{border:1px solid #59796d;border-radius:9px;padding:.5rem .8rem;background:#20533e;color:white}.garmin-phone button[hidden]{display:none}
+.garmin-phone details{margin-top:1rem}.phone-actions{display:flex;flex-wrap:wrap;gap:.55rem}
+.garmin-phone::backdrop{background:#09251dc4}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){#training-diary,#training-diary .duo-tile,#training-diary>details,body[data-run-page] .session,body[data-run-page] .next,body[data-run-page] .transfer-card{background:#f9fcf8;backdrop-filter:none}#training-diary>header,#training-diary .duo-cover{background:#163d33}}
+}
+@media screen and (prefers-contrast:no-preference){body[data-forge-page] .main-wrap #app .panel,body[data-forge-page] .main-wrap #app .kpi{background:linear-gradient(130deg,rgba(31,55,59,.89),rgba(25,43,51,.82));border-color:rgba(164,203,188,.36);backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px)}}
+@media(prefers-reduced-transparency:reduce){body[data-forge-page] .main-wrap #app .panel,body[data-forge-page] .main-wrap #app .kpi{background:#1a3238;backdrop-filter:none;-webkit-backdrop-filter:none}}
+.garmin-phone form,.garmin-phone form label{display:grid;gap:.5rem}.garmin-phone form{gap:.75rem}.garmin-phone input{width:100%;padding:.6rem;min-height:44px;font:1rem system-ui;color:#183d30;background:#fff;border:1px solid #89a699;border-radius:9px}

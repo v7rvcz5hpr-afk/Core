@@ -1,0 +1,47 @@
+/* DUO session UI: preserve native controls and selection state. */
+@media screen {
+html body .session-grid > button.session-card[data-session] { text-align:left!important; min-width:0!important; height:auto!important; min-height:0!important; box-sizing:border-box!important; }
+html body .session-grid > button.session-card[data-session][aria-pressed="true"] { background:#22564c!important;color:#fff!important;border:2px solid #22564c!important;box-shadow:0 0 0 2px rgba(34,86,76,.24)!important; }
+html body .session-grid > button.session-card[data-session][aria-pressed="true"] :is(h3,p,span,b,strong) {color:#fff!important;}
+html body .session-grid > button.session-card[data-session][aria-pressed="true"] .letter { background:rgba(255,255,255,.16)!important; }
+html body .session-grid > button.session-card[data-session] .session-foot span:last-child { font-size:0!important; }
+html body .session-grid > button.session-card[data-session] .session-foot span:last-child::after {content:"Choisir";font-size:12px!important;font-weight:700;}
+html body .session-grid > button.session-card[data-session][aria-pressed="true"] .session-foot span:last-child::after {content:"✓ Choisie";}
+html body .h2line:has(>[class~="modebar"] [data-duration]) {display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;min-width:0!important;width:100%!important;box-sizing:border-box!important;}
+html body .h2line:has([data-duration]) > h2 { width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;white-space:normal!important;overflow-wrap:break-word!important;line-height:1.3!important;font-size:21px!important;}
+html body .h2line:has([data-duration]) .modebar {display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;min-width:0!important;width:100%!important;max-width:100%!important;}
+html body .h2line:has([data-duration]) .duration-label {font-size:13px!important;letter-spacing:.03em!important;color:inherit!important;}
+html body .h2line .segment:has(>button[data-duration]),html body .flex-set:has(>button[data-duration]),html body .duo-run-durations {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;min-width:0!important;max-width:100%!important;width:100%!important;box-sizing:border-box!important;overflow:visible!important;white-space:normal!important;padding:4px!important;background:transparent!important;border:0!important;box-shadow:none!important;}
+html body :is(.h2line .segment,.flex-set,.duo-run-durations) > :is(button[data-duration],button[data-duo-minutes]) {width:100%!important;min-width:0!important;max-width:100%!important;min-height:48px!important;height:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;border-radius:13px!important;border:1px solid currentColor!important;font-size:17px!important;font-weight:700!important;white-space:nowrap!important;box-sizing:border-box!important;padding:9px 3px!important;transform:none!important;}
+html body :is(.h2line .segment,.flex-set,.duo-run-durations) > :is(button[data-duration],button[data-duo-minutes])[aria-pressed="true"] {background:#22564c!important;color:#fff!important;border:2px solid #22564c!important;box-shadow:inset 0 -3px rgba(255,255,255,.36)!important;}
+html body .duo-duration-redundant {display:none!important;}
+html body #forge-flex-panel .flex-layout:has(>.duo-duration-redundant) {grid-template-columns:minmax(0,1fr)!important;}
+html body #forge-flex-panel .flex-kicker {font-size:12px!important;letter-spacing:.03em!important;}
+html body #forge-flex-panel h3 {font-size:18px!important;line-height:1.35!important;}
+html body #forge-flex-panel p.flex-muted {font-size:13px!important;line-height:1.45!important;}
+html body .session-actions:has([data-iphone-fit],[data-mobile-sheet]) {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;min-width:0!important;width:100%!important;}
+html body .session-actions:has([data-iphone-fit],[data-mobile-sheet]) > button {min-width:0!important;width:100%!important;min-height:48px!important;white-space:normal!important;font-size:14px!important;line-height:1.35!important;padding:10px 7px!important;}
+html body .session-actions:has([data-iphone-fit],[data-mobile-sheet]) > span {grid-column:1/-1!important;font-size:12px!important;line-height:1.4!important;}
+html body #editor label:has(>#duration) {display:grid!important;gap:8px!important;min-width:0!important;}
+html body .duo-run-durations {margin:0 0 5px!important;}
+}
+@media screen and (max-width:800px) {
+html body .session-grid:has(>button[data-session]) {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important;min-width:0!important;max-width:100%!important;}
+html body .session-grid > button.session-card[data-session] {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:5px!important;padding:12px 14px!important;border-radius:15px!important;align-content:start!important;align-items:start!important;}
+html body .session-grid > button.session-card[data-session] > div {min-width:0!important;width:100%!important;text-align:left!important;}
+html body .session-grid > button.session-card[data-session] .selection-row {display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin:0!important;min-height:0!important;}
+html body .session-grid > button.session-card[data-session] .letter {font-size:14px!important;width:30px!important;height:30px!important;min-width:30px!important;margin:0!important;}
+html body .session-grid > button.session-card[data-session] h3 {font-size:16px!important;line-height:1.3!important;letter-spacing:0!important;margin:0!important;text-align:left!important;overflow-wrap:break-word!important;}
+html body .session-grid > button.session-card[data-session] p {font-size:13px!important;line-height:1.35!important;margin:3px 0 0!important;text-align:left!important;}
+html body .session-grid > button.session-card[data-session] .session-foot {display:flex!important;justify-content:space-between!important;align-items:center!important;gap:6px!important;margin:0!important;}
+html body .session-grid > button.session-card[data-session] .session-foot .micro {font-size:12px!important;}
+html body .session-grid + .h2line {margin:20px 0 12px!important;}
+html body .h2line:has([data-duration]) {padding:14px!important;border:1px solid rgba(120,140,140,.35)!important;border-radius:16px!important;}
+html body .h2line:has([data-duration]) + .selection-row {flex-wrap:wrap!important;gap:8px!important;align-items:flex-start!important;}
+html body .h2line:has([data-duration]) + .selection-row .button-group {flex-wrap:wrap!important;min-width:0!important;}
+html body #forge-flex-panel .flex-layout {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;}
+html body #forge-flex-panel .flex-set:has(>[data-flex-mode]) {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;}
+html body #forge-flex-panel .flex-set > [data-flex-mode] {min-width:0!important;min-height:44px!important;white-space:normal!important;font-size:13px!important;padding:7px 3px!important;}
+html body article.session :is(.row,.actions):has([data-accept],[data-original]) {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;}
+html body article.session :is([data-accept],[data-original],[data-run-sheet]) {min-height:48px!important;white-space:normal!important;width:100%!important;box-sizing:border-box!important;}
+}

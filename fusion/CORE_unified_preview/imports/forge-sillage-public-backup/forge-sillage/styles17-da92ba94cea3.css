@@ -1,0 +1,94 @@
+/* /sillage-tabs-v3.css?v=20261123 */
+/* Sillage navigation refinement: 5 equal tabs, tactile spacing, clear states */
+@media screen{
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"]{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:stretch;gap:6px!important;overflow:visible!important;max-width:100%;margin:16px 0 24px!important;padding:6px!important;border-radius:18px!important;background:rgba(255,255,255,.30)!important;border:1px solid rgba(255,255,255,.76)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.90),0 12px 28px rgba(21,73,61,.075)!important;backdrop-filter:blur(26px) saturate(135%)!important;-webkit-backdrop-filter:blur(26px) saturate(135%)!important}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button{min-width:0!important;min-height:56px!important;padding:8px 5px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;border-radius:13px!important;white-space:nowrap!important;line-height:1.2!important;font-size:13px!important;font-weight:650!important;letter-spacing:-.015em!important;transition:background .18s,border-color .18s,box-shadow .18s!important}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button span{font-size:20px!important;line-height:1!important;flex-shrink:0}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button.active{background:rgba(248,255,251,.78)!important;color:#174b3b!important;border:1px solid rgba(255,255,255,.94)!important;box-shadow:inset 0 1px 0 #fff,0 5px 16px rgba(36,102,84,.11)!important;position:relative}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button.active:after{content:"";position:absolute;left:24%;right:24%;bottom:4px;height:2px;background:#4a9d7d;border-radius:3px}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button:focus-visible{outline:2px solid #18795a!important;outline-offset:2px!important}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button:not(.active):hover{background:rgba(255,255,255,.45)!important}
+}
+@media screen and (max-width:800px){
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"]{position:fixed!important;left:10px!important;right:10px!important;bottom:max(8px,env(safe-area-inset-bottom))!important;width:auto!important;z-index:40!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important;margin:0!important;padding:5px!important;border-radius:22px!important;background:rgba(17,59,51,.63)!important;border:1px solid rgba(205,252,229,.35)!important;box-shadow:0 10px 35px rgba(7,42,36,.22),inset 0 1px 0 rgba(255,255,255,.18)!important;backdrop-filter:blur(32px) saturate(150%)!important;-webkit-backdrop-filter:blur(32px) saturate(150%)!important}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button{display:flex!important;flex-direction:column!important;gap:4px!important;min-height:59px!important;padding:7px 0 5px!important;white-space:normal!important;font-size:11px!important;font-weight:650!important;line-height:1.15!important;color:#f0fff8!important;text-align:center!important}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button span{font-size:21px!important;line-height:1.1!important}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button.active{background:rgba(236,255,246,.88)!important;color:#164b3c!important;border:1px solid rgba(255,255,255,.52)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.86),0 0 15px rgba(150,245,206,.15)!important}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button.active:after{left:32%;right:32%;bottom:3px}
+body:has(.hero):has(.sport-switch) main.wrap{padding-bottom:calc(115px + env(safe-area-inset-bottom))!important}
+}
+@media screen and (max-width:380px){
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"]{left:6px!important;right:6px!important;gap:0!important;padding:4px!important}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button{font-size:10px!important}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button span{font-size:19px!important}
+}
+@media screen and (prefers-reduced-transparency:reduce),screen and (prefers-contrast:more){
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"]{background:#e5f1eb!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+@media screen and (max-width:800px) and (prefers-reduced-transparency:reduce),screen and (max-width:800px) and (prefers-contrast:more){
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"]{background:#184d41!important}
+}
+
+
+/* /ui-polish-v4.css?v=20261123 */
+/* FORGE / SILLAGE — restrained interface polish, v4 */
+@media screen {
+:root{--ui-focus:#90e5c7}
+body:not(:has(.hero):has(.sport-switch)) .panel,
+body:not(:has(.hero):has(.sport-switch)) .card,
+body:not(:has(.hero):has(.sport-switch)) .session-card,
+body:not(:has(.hero):has(.sport-switch)) .exercise-item,
+body:not(:has(.hero):has(.sport-switch)) .stat-card{
+background:linear-gradient(135deg,rgba(32,56,70,.52),rgba(17,36,49,.46))!important;
+border:1px solid rgba(167,221,207,.19)!important;
+box-shadow:inset 0 1px 0 rgba(242,255,250,.08),0 12px 28px rgba(3,16,23,.13)!important;
+backdrop-filter:blur(18px) saturate(115%);-webkit-backdrop-filter:blur(18px) saturate(115%);
+}
+body:not(:has(.hero):has(.sport-switch)) .panel:hover,
+body:not(:has(.hero):has(.sport-switch)) .card:hover{border-color:rgba(162,237,215,.30)!important}
+body:not(:has(.hero):has(.sport-switch)) .desktop-nav .nav-item{min-height:43px!important;line-height:1.35!important;letter-spacing:0!important}
+body:not(:has(.hero):has(.sport-switch)) .desktop-nav .nav-item.active{box-shadow:inset 3px 0 0 rgba(159,249,218,.85),inset 0 1px 0 rgba(245,255,251,.09)!important}
+body:not(:has(.hero):has(.sport-switch)) .hybrid-nav-label{letter-spacing:.09em!important;font-size:10px!important;opacity:.78}
+body:not(:has(.hero):has(.sport-switch)) .nav-icon{font-size:17px!important}
+body:not(:has(.hero):has(.sport-switch)) button:focus-visible,
+body:not(:has(.hero):has(.sport-switch)) a:focus-visible,
+body:has(.hero):has(.sport-switch) button:focus-visible,
+body:has(.hero):has(.sport-switch) a:focus-visible{outline:2px solid var(--ui-focus)!important;outline-offset:3px!important}
+body:has(.hero):has(.sport-switch) .hero{border:1px solid rgba(217,247,228,.17)!important;box-shadow:0 16px 32px rgba(22,67,54,.12)!important}
+body:has(.hero):has(.sport-switch) .next,
+body:has(.hero):has(.sport-switch) .stats,
+body:has(.hero):has(.sport-switch) .transfer-card,
+body:has(.hero):has(.sport-switch) .card,
+body:has(.hero):has(.sport-switch) article.session,
+body:has(.hero):has(.sport-switch) fieldset{
+background:linear-gradient(145deg,rgba(255,255,255,.54),rgba(250,255,249,.40))!important;
+border:1px solid rgba(255,255,255,.77)!important;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.68),0 8px 24px rgba(26,72,57,.07)!important;
+backdrop-filter:blur(16px) saturate(115%);-webkit-backdrop-filter:blur(16px) saturate(115%);
+color:#203b31!important;
+}
+body:has(.hero):has(.sport-switch) .session{border-left:3px solid #588d70!important}
+body:has(.hero):has(.sport-switch) .session.force{border-left-color:#b27a5b!important}
+body:has(.hero):has(.sport-switch) .session .label{font-size:12px!important;font-weight:750!important;letter-spacing:.025em!important}
+body:has(.hero):has(.sport-switch) .next h2,
+body:has(.hero):has(.sport-switch) h2{letter-spacing:-.025em!important;line-height:1.2!important}
+body:has(.hero):has(.sport-switch) .muted{color:#52665b!important}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button.active:after{height:2px!important;background:#3c9674!important}
+body:has(.hero):has(.sport-switch) .sport-switch{border-bottom:1px solid rgba(222,255,239,.15)}
+}
+@media screen and (max-width:800px){
+body:has(.hero):has(.sport-switch) .hero{margin-top:16px!important;margin-bottom:18px!important}
+body:has(.hero):has(.sport-switch) .card,
+body:has(.hero):has(.sport-switch) .next,
+body:has(.hero):has(.sport-switch) .transfer-card{padding:16px!important}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button.active:after{bottom:3px!important}
+}
+@media (prefers-reduced-motion:reduce){
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button,
+body:not(:has(.hero):has(.sport-switch)) .desktop-nav .nav-item{transition:none!important}
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+body:has(.hero):has(.sport-switch) .next,body:has(.hero):has(.sport-switch) .stats,body:has(.hero):has(.sport-switch) .transfer-card,body:has(.hero):has(.sport-switch) .card,body:has(.hero):has(.sport-switch) article.session{background:#f5faf4!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body:not(:has(.hero):has(.sport-switch)) .panel,body:not(:has(.hero):has(.sport-switch)) .card{background:#182e3c!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+
