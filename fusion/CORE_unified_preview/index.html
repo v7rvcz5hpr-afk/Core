@@ -93,6 +93,24 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 @media(prefers-reduced-motion:reduce){.view.active{animation:none}}
 </style>
 <link rel="stylesheet" href="./premium.css">
+
+<style>
+/* CORE — bibliothèque scientifique */
+.science-library{margin-top:16px;border-color:rgba(143,201,193,.2)}
+.science-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.science-heading h3{margin:5px 0 0;font-size:19px}
+.science-source{font-size:10px;color:var(--sillage);border:1px solid rgba(143,201,193,.25);border-radius:999px;padding:5px 8px;white-space:nowrap}
+.science-intro{font-size:12px!important;line-height:1.6;margin:10px 0 14px!important}
+.science-item{padding:13px 0;border-top:1px solid rgba(255,255,255,.075)}
+.science-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--sillage);font-size:10px;font-weight:750}
+.science-meta span:last-child{color:var(--muted);font-weight:500}
+.science-item h4{font-size:14px;margin:7px 0 5px}
+.science-item p{font-size:12px;line-height:1.6}
+.science-item a{display:inline-block;margin-top:8px;color:var(--gold);font-size:12px;font-weight:700;text-decoration:none}
+.science-item a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px}
+.science-disclaimer{margin:12px 0 0!important;padding-top:10px;border-top:1px solid rgba(255,255,255,.07);font-size:10px!important;line-height:1.55}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#main-content">Aller au contenu</a>
@@ -137,7 +155,31 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
  <form id="ai-chat-form" class="ai-form ai-composer"><label class="sr-only" for="ai-question">Message au coach IA</label><textarea id="ai-question" rows="2" maxlength="1400" placeholder="Écris à ton coach…" required></textarea><div class="ai-actions"><button type="button" class="ai-clear" id="ai-clear">＋ Nouvelle conversation</button><button type="submit" class="action" id="ai-send" disabled>Envoyer ↗</button></div></form>
  <p id="ai-status" class="auth-status ai-status" role="status">Coche ton consentement pour commencer la conversation.</p>
  <p class="ai-footnote">La conversation n’est pas enregistrée sur un serveur pour le moment et disparaît à la déconnexion ou à l’effacement. Le coach conseille, mais ne modifie jamais tes séances ni tes données.</p>
- </section><div class="card-head"><div class="symbol core">✓</div><div><h3>Données privées connectées</h3><span class="state" id="data-source">Import Garmin enregistré · pas de rafraîchissement live</span></div></div><div class="metric-grid" id="metric-grid"></div><p class="note" id="data-fetched"></p><section class="card" id="garmin-history-card"><h3>Données Garmin · historique récent</h3><p class="note">Mesures quotidiennes réellement importées depuis Garmin. Les jours absents ne sont pas estimés.</p><div id="garmin-history" class="garmin-history-wrap" aria-live="polite"></div><p class="garmin-history-note">Insights derived in part from Garmin device-sourced data.</p></section><h3>Activités récentes</h3><div id="activity-list"></div><h3 class="section-title">Séances planifiées</h3><div id="workout-list" aria-live="polite"><p class="note">Chargement des séances enregistrées…</p></div>
+ </section><div class="card-head"><div class="symbol core">✓</div><div><h3>Données privées connectées</h3><span class="state" id="data-source">Import Garmin enregistré · pas de rafraîchissement live</span></div></div><div class="metric-grid" id="metric-grid"></div><p class="note" id="data-fetched"></p><section class="card" id="garmin-history-card"><h3>Données Garmin · historique récent</h3><p class="note">Mesures quotidiennes réellement importées depuis Garmin. Les jours absents ne sont pas estimés.</p><div id="garmin-history" class="garmin-history-wrap" aria-live="polite"></div><p class="garmin-history-note">Insights derived in part from Garmin device-sourced data.</p></section>
+<section class="card science-library" id="science-library" aria-labelledby="science-title">
+ <div class="science-heading"><div><span class="ai-kicker">BASE SCIENTIFIQUE</span><h3 id="science-title">Ce que dit la recherche</h3></div><span class="science-source">PubMed · revues scientifiques</span></div>
+ <p class="science-intro">Une sélection de synthèses évaluées par les pairs pour éclairer les décisions FORGE × SILLAGE. Les résultats décrivent des tendances de groupe : ils ne remplacent ni tes sensations, ni l’analyse de ton historique, ni un avis médical.</p>
+ <article class="science-item">
+  <div class="science-meta"><span>HRV & récupération</span><span>2025 · revue narrative</span></div>
+  <h4>Ne pas décider sur une seule mesure</h4>
+  <p>La revue souligne l’intérêt de mesures régulières, de moyennes hebdomadaires et de la variabilité individuelle. La HRV reste un indicateur contextuel, sensible à plusieurs facteurs : elle ne doit pas décider seule de la séance.</p>
+  <a href="https://pubmed.ncbi.nlm.nih.gov/41516438/" target="_blank" rel="noopener noreferrer">Lire la publication · PMID 41516438 ↗</a>
+ </article>
+ <article class="science-item">
+  <div class="science-meta"><span>Force + endurance</span><span>2026 · umbrella review</span></div>
+  <h4>Développer les deux qualités sans opposer les disciplines</h4>
+  <p>Cette synthèse de 17 méta-analyses rapporte des progrès possibles en force et en capacité aérobie avec l’entraînement combiné. Les données sur les athlètes très entraînés restent limitées ; la planification doit donc tenir compte du volume, de l’intensité et de la récupération réelle.</p>
+  <a href="https://pubmed.ncbi.nlm.nih.gov/41762427/" target="_blank" rel="noopener noreferrer">Lire la publication · PMID 41762427 ↗</a>
+ </article>
+ <article class="science-item">
+  <div class="science-meta"><span>Récupération endurance</span><span>2024 · umbrella review</span></div>
+  <h4>Se méfier des solutions miracles</h4>
+  <p>Sur 63 études et 1 100 athlètes d’endurance, aucune stratégie de récupération passive n’a montré de bénéfice constant dans l’ensemble des résultats étudiés. Les fondamentaux et la réponse individuelle restent prioritaires.</p>
+  <a href="https://pubmed.ncbi.nlm.nih.gov/38753045/" target="_blank" rel="noopener noreferrer">Lire la publication · PMID 38753045 ↗</a>
+ </article>
+ <p class="science-disclaimer">Références initiales consultées le 6 décembre 2026. CORE doit afficher la date, le type d’étude et la source ; une revue narrative, une méta-analyse et un essai contrôlé n’ont pas le même niveau de preuve.</p>
+</section>
+<h3>Activités récentes</h3><div id="activity-list"></div><h3 class="section-title">Séances planifiées</h3><div id="workout-list" aria-live="polite"><p class="note">Chargement des séances enregistrées…</p></div>
  <h3 class="section-title">Check-in du jour</h3><form id="checkin-form"><div class="form-grid"><div class="field"><label for="energy">Énergie (0–10)</label><input id="energy" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="fatigue">Fatigue (0–10)</label><input id="fatigue" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="soreness">Courbatures (0–10)</label><input id="soreness" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="pain">Douleur (0–10)</label><input id="pain" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="available-minutes">Temps disponible (min)</label><input id="available-minutes" type="number" min="0" max="180" step="1" required></div></div><div class="field"><label for="checkin-notes">Notes (facultatif)</label><textarea id="checkin-notes" rows="2" maxlength="600" placeholder="Comment te sens-tu ?"></textarea></div><button class="action" type="submit">Enregistrer mon check-in</button><p class="auth-status" id="checkin-status" role="status"></p></form><div class="actions"><button class="action secondary" id="logout" type="button">Déconnexion</button></div></div>
 
 <div class="card" id="coach-next-step"><h3>Ton coach sportif</h3><p>Le Coach IA est ici, avec ton historique Garmin, tes activités et tes séances FORGE × SILLAGE dès que tu es connecté.</p><div class="actions"><button class="action" type="button" data-focus-coach>Accéder à la conversation</button></div><span class="state">Tes séances ne sont jamais modifiées sans validation.</span></div>
