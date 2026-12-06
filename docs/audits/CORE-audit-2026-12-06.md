@@ -23,7 +23,7 @@ Audit statique du code CORE et des modules legacy FORGE/SILLAGE, inspection des 
    - Aucune écriture localStorage, migration ni transmission réseau.
 
 3. **Compatibilité des chemins legacy**
-   - Ajout de 110 règles Vercel exactes pour les ressources statiques héritées rangées sous `imports/forge-sillage-public-backup/forge-sillage`.
+   - Ajout de 110 règles Vercel (règles exactes pour les ressources statiques et routes dédiées) pour les ressources héritées rangées sous `imports/forge-sillage-public-backup/forge-sillage`.
    - Ajout de routes dédiées pour `/sillage/`, `/coach-hub/` et `/recovery/`.
    - Aucun rewrite catch-all ; les routes CORE et ses adaptateurs restent exclus.
 
@@ -44,7 +44,7 @@ Audit statique du code CORE et des modules legacy FORGE/SILLAGE, inspection des 
 - Supabase : projet `ACTIVE_HEALTHY`; Edge Functions `coach-hub` et `coach-dashboard` actives avec JWT requis.
 - Les RPC de coach sont en `SECURITY INVOKER` et accordées à `service_role` uniquement.
 - Le schéma `coach_private` n'a pas de privilège USAGE pour `anon` ou `authenticated`; les tables ont RLS activée.
-- Aucun runtime error Vercel signalé sur les 7 derniers jours.
+- Aucun runtime error signalé sur le projet Vercel `core-fusion` pendant les 7 derniers jours.
 
 ## Points restant à traiter
 
