@@ -28,3 +28,7 @@ Dans Supabase Auth → URL Configuration, ajouter les URL de redirection Vercel 
 
 - Les données Garmin sont lues depuis les imports enregistrés ; aucun rafraîchissement Garmin en direct n’est déclenché.
 - Les modules FORGE/SILLAGE importés conservent encore leurs stockages historiques. La migration vers un modèle de données unique doit être faite séparément, avec sauvegarde et vérification des doublons.
+
+## Navigation CORE
+
+FORGE et SILLAGE sont servis en pages plein écran sous le même domaine CORE, avec une navigation commune. L'intégration utilise des liens de pages, sans iframe imbriquée. La migration des données locales historiques des modules reste à effectuer séparément.
