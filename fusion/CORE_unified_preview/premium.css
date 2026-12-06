@@ -189,3 +189,32 @@ footer{padding-top:24px;padding-bottom:24px}
   .card,.action,.module-launch{transition:none!important}
   .action:active,.module-launch:hover{transform:none!important}
 }
+
+/* CORE — five-tab navigation: readable, touch-friendly and safe-area aware */
+@media(max-width:600px){
+  .tabs{gap:4px!important;padding-left:8px!important;padding-right:8px!important}
+  .tabs button{
+    flex:1 1 0!important;
+    min-width:0!important;
+    min-height:56px!important;
+    padding:6px 1px!important;
+    font-size:10px!important;
+    line-height:1.15!important;
+    white-space:normal!important;
+    overflow-wrap:normal;
+    text-align:center;
+  }
+  .tabs button span{
+    display:block;
+    font-size:15px;
+    line-height:1.1;
+    margin:0 0 3px;
+  }
+}
+@media(min-width:601px){
+  .tabs button{white-space:normal;line-height:1.2}
+}
+
+/* Native list semantics for the recent-activity feed */
+.progress-list{list-style:none;padding:0;margin:0}
+.progress-list .activity{padding-left:0;padding-right:0}
