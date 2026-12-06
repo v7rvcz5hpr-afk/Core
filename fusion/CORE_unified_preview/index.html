@@ -121,7 +121,7 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 <h3>Repères récents</h3>
 <div class="metric-grid" aria-label="Résumé des activités reçues">
 <div class="metric"><strong id="progress-count">—</strong><span>Activités reçues</span></div>
-<div class="metric"><strong id="progress-distance">—</strong><span>Distance cumulée</span></div>
+<div class="metric"><strong id="progress-distance">—</strong><span>Distance (toutes activités)</span></div>
 <div class="metric"><strong id="progress-duration">—</strong><span>Durée cumulée</span></div>
 </div>
 <p class="note" id="progress-scope">Les indicateurs apparaîtront après connexion à ton espace privé.</p>
@@ -244,7 +244,7 @@ function renderProgression(activities){
  const totalMinutes=durationValues.reduce((sum,n)=>sum+n,0);
  document.getElementById("progress-count").textContent=String(records.length);
  document.getElementById("progress-distance").textContent=distanceValues.length?totalDistance.toLocaleString("fr-FR",{maximumFractionDigits:1})+" km":"—";
- const hours=Math.floor(totalMinutes/60),minutes=Math.round(totalMinutes%60);
+ const roundedTotal=Math.round(totalMinutes),hours=Math.floor(roundedTotal/60),minutes=roundedTotal%60;
  document.getElementById("progress-duration").textContent=durationValues.length?(hours?hours+" h "+String(minutes).padStart(2,"0"):minutes+" min"):"—";
  document.getElementById("progress-scope").textContent=records.length?"Calculé sur les "+records.length+" activités récentes reçues par CORE (distance renseignée pour "+distanceValues.length+" activités, durée pour "+durationValues.length+"). Ce n’est pas l’historique sportif complet.":"Aucune activité récente n’a été retournée. Les chiffres restent vides plutôt que d’être estimés.";
  const host=document.getElementById("progress-activity-list");host.replaceChildren();
