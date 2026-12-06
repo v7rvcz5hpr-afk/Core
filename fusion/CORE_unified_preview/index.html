@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080b10"><meta name="theme-color" content="#080b10">
+<meta name="theme-color" content="#080b10">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -362,7 +362,7 @@ function downloadFile(filename,content,type){const blob=new Blob([content],{type
 function renderDashboard(body){
  currentPrivateSnapshot=body;const data=body.data||{};const latest=(data.garmin||[])[0]||{};const p=latest.payload||{};
  const todayMetricHost=document.getElementById("today-metrics");
- if(todayMetricHost){const items=[["HRV",p.hrv_ms!=null?Number(p.hrv_ms)+" ms":"—"],["Body Battery",p.body_battery_max!=null?String(p.body_battery_max):p.body_battery_min!=null?String(p.body_battery_min):"—"],["Sommeil",p.sleep_hours!=null?Number(p.sleep_hours).toLocaleString("fr-FR",{maximumFractionDigits:1})+" h":"—"],["Stress",p.stress_daily!=null?String(p.stress_daily):"—"]];todayMetricHost.replaceChildren();items.forEach(([label,value])=>{const cell=document.createElement("div"),strong=document.createElement("strong"),span=document.createElement("span");strong.textContent=value;span.textContent=label;cell.append(strong,span);todayMetricHost.append(cell);});}
+ if(todayMetricHost){const items=[["HRV",p.hrv_ms!=null?Number(p.hrv_ms)+" ms":"—"],["BB max",p.body_battery_max!=null?String(p.body_battery_max):"—"],["Sommeil",p.sleep_hours!=null?Number(p.sleep_hours).toLocaleString("fr-FR",{maximumFractionDigits:1})+" h":"—"],["Stress",p.stress_daily!=null?String(p.stress_daily):"—"]];todayMetricHost.replaceChildren();items.forEach(([label,value])=>{const cell=document.createElement("div"),strong=document.createElement("strong"),span=document.createElement("span");strong.textContent=value;span.textContent=label;cell.append(strong,span);todayMetricHost.append(cell);});}
  const overview=document.getElementById("today-overview-text"),overviewNote=document.getElementById("today-data-note");
  if(overview)overview.textContent=latest.date||latest.metric_date?"Dernières mesures importées le "+(latest.date||latest.metric_date)+".":"Aucune mesure Garmin datée disponible pour le moment.";
  if(overviewNote)overviewNote.textContent="Données issues du dernier import Garmin enregistré · pas de synchronisation en direct.";
