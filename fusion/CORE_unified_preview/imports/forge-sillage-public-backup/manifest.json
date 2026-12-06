@@ -1,0 +1,676 @@
+{
+  "snapshot": "Fichiers publics servis, pas les API ni les données utilisateur.",
+  "files": {
+    "https://forge-musculation-dylan.vercel.app/": {
+      "path": "forge-sillage/index.html",
+      "bytes": 436159,
+      "sha256": "afe2f3f06bec7c501ebe90ffcb474a2b07ad1e3c669e3848a017a8b088de25fd"
+    },
+    "https://forge-musculation-dylan.vercel.app/sillage/": {
+      "path": "forge-sillage/sillage/index.html",
+      "bytes": 84372,
+      "sha256": "f42f758623ef901fb057c10c8d633d877857db0104579a857c0730330035381e"
+    },
+    "https://forge-musculation-dylan.vercel.app/recovery/": {
+      "path": "forge-sillage/recovery/index.html",
+      "bytes": 4647,
+      "sha256": "c95550c983fdb8070d0234fb4de44a950cc8fc44fa247801d21f66a436006ea2"
+    },
+    "https://forge-musculation-dylan.vercel.app/sw.js": {
+      "path": "forge-sillage/sw.js",
+      "bytes": 2193,
+      "sha256": "db436fae6fd9f208a6f39a80af49d747cb641db0582c3cb9f16cb89bb45b16bc"
+    },
+    "https://forge-sillage-hub.vercel.app/": {
+      "path": "hub/index.html",
+      "bytes": 2818,
+      "sha256": "0af68eca856ac08c5c291c39955b0fe2d1daded349f25bee9434ac9bf54a7d60"
+    },
+    "https://forge-musculation-dylan.vercel.app/daily21.css": {
+      "path": "forge-sillage/daily21.css",
+      "bytes": 959,
+      "sha256": "86a1d2182bfaae7df0ee8b0d5a5968de90ed9a75fc32c5458ed985906e5e57e1"
+    },
+    "https://forge-musculation-dylan.vercel.app/dialogue19.css": {
+      "path": "forge-sillage/dialogue19.css",
+      "bytes": 8119,
+      "sha256": "cc65cfdf4310e70ba6dd6ba6081a5e0cc5b4e1ff02500d1f29849c40780aca89"
+    },
+    "https://forge-musculation-dylan.vercel.app/clarity17.css": {
+      "path": "forge-sillage/clarity17.css",
+      "bytes": 6701,
+      "sha256": "e5a7d453640e3807f32d2fed26b96253387e4fd7c41bfaf477f69ce6834df9bd"
+    },
+    "https://forge-musculation-dylan.vercel.app/centered16.css": {
+      "path": "forge-sillage/centered16.css",
+      "bytes": 3961,
+      "sha256": "9f091859d669eea526d72f1fe8a14e6f8bf11c7ed77da129ed3ce5002758803c"
+    },
+    "https://forge-musculation-dylan.vercel.app/portrait15.css": {
+      "path": "forge-sillage/portrait15.css",
+      "bytes": 6925,
+      "sha256": "5b5a374f9efcd0b3b5afbd38c6f371bca7f5d00406fecbb56a85e1e82555ccd9"
+    },
+    "https://forge-musculation-dylan.vercel.app/styles17-230cd0ebc72a.css": {
+      "path": "forge-sillage/styles17-230cd0ebc72a.css",
+      "bytes": 31837,
+      "sha256": "230cd0ebc72ab0bf192123be05fed97c6c535f688b1d1d70dc5314f1e2a752dc"
+    },
+    "https://forge-musculation-dylan.vercel.app/icon.svg": {
+      "path": "forge-sillage/icon.svg",
+      "bytes": 338,
+      "sha256": "acbc264aa35b759c16563b63eb9eb3b9675cd169e3e15735439dfdc82600ff32"
+    },
+    "https://forge-musculation-dylan.vercel.app/manifest.webmanifest": {
+      "path": "forge-sillage/manifest.webmanifest",
+      "bytes": 381,
+      "sha256": "097075b1e817a04bc50334d00294f4b656b548408ef9a66d2227889a665980e9"
+    },
+    "https://forge-musculation-dylan.vercel.app/styles17-e7ec511a444a.css": {
+      "path": "forge-sillage/styles17-e7ec511a444a.css",
+      "bytes": 30388,
+      "sha256": "e7ec511a444a45c4832fb0386458ee0067a2f7128ff6541520c7d1a6014353bd"
+    },
+    "https://forge-musculation-dylan.vercel.app/glass-nav-v2.js": {
+      "path": "forge-sillage/glass-nav-v2.js",
+      "bytes": 1503,
+      "sha256": "a86435c4ce5ef8d195a7b538ef8b6ca62685141a8d2d41f82b4fe3b0a2cbdeec"
+    },
+    "https://forge-musculation-dylan.vercel.app/ui-polish-v4.css": {
+      "path": "forge-sillage/ui-polish-v4.css",
+      "bytes": 4362,
+      "sha256": "dcf1f4fc6adfd5395c89173973ec83d0cf2ce41f1eb2e98ad9c6754e063d796b"
+    },
+    "https://forge-musculation-dylan.vercel.app/styles17-2e3b3c74607e.css": {
+      "path": "forge-sillage/styles17-2e3b3c74607e.css",
+      "bytes": 25594,
+      "sha256": "2e3b3c74607e70171f2cf26a77eba303d41adeb87461f075627caaa95d4cee96"
+    },
+    "https://forge-musculation-dylan.vercel.app/duo-clean.css": {
+      "path": "forge-sillage/duo-clean.css",
+      "bytes": 3892,
+      "sha256": "ff74cd4c0837f1cb7a66bb13fbaadeea75d27cfa2f42ce6cbdec9b38b8c74d4b"
+    },
+    "https://forge-musculation-dylan.vercel.app/coach-hub/": {
+      "path": "forge-sillage/coach-hub/index.html",
+      "bytes": 4580,
+      "sha256": "3d8dc5edb48fcd451e331972a887372555e0843e6fc0fe0c8a6d55b4cfc68d82"
+    },
+    "https://forge-musculation-dylan.vercel.app/mobile-sheet.js": {
+      "path": "forge-sillage/mobile-sheet.js",
+      "bytes": 11920,
+      "sha256": "2c2896cde5e825baff2c525e38471384e5b28f31be1657e7219426085f39eff6"
+    },
+    "https://forge-musculation-dylan.vercel.app/bilan.js": {
+      "path": "forge-sillage/bilan.js",
+      "bytes": 1483,
+      "sha256": "4760a86c02403c0b22a1c4dfe8fc0ba602f70f911c8eeaf616d6bd211f6bb734"
+    },
+    "https://forge-musculation-dylan.vercel.app/training-tools.js": {
+      "path": "forge-sillage/training-tools.js",
+      "bytes": 6541,
+      "sha256": "1fc6f841e3fbc890abf8051c4c4c824733c6cb8556936de12e0d5d0f08c921a1"
+    },
+    "https://forge-musculation-dylan.vercel.app/carnet-review.js": {
+      "path": "forge-sillage/carnet-review.js",
+      "bytes": 4338,
+      "sha256": "eb26eb1df22f951a9bf0564b50fdf82c2f2419ac3adedca504b9f1aeced463c0"
+    },
+    "https://forge-musculation-dylan.vercel.app/field.js": {
+      "path": "forge-sillage/field.js",
+      "bytes": 11145,
+      "sha256": "5631ff9a99a87b1a2846e4d2c376c250a837d27055f52017ece338ddeddf750d"
+    },
+    "https://forge-musculation-dylan.vercel.app/insights.js": {
+      "path": "forge-sillage/insights.js",
+      "bytes": 5583,
+      "sha256": "89e8d58e80a008e4dbbb20e7f5b6f5bddb6fa0600cba2effe48f870573bdcd66"
+    },
+    "https://forge-musculation-dylan.vercel.app/strength.js": {
+      "path": "forge-sillage/strength.js",
+      "bytes": 260041,
+      "sha256": "94f876149d69508f3e8ddb3c5c557b4ef028ce44dfcb99e60c43508ba21ab17e"
+    },
+    "https://forge-musculation-dylan.vercel.app/session-chooser.js": {
+      "path": "forge-sillage/session-chooser.js",
+      "bytes": 32337,
+      "sha256": "60d852a164d58428e53cc18b385cfbc16249c816dec78a43437bac4801d564ea"
+    },
+    "https://forge-musculation-dylan.vercel.app/companion.js": {
+      "path": "forge-sillage/companion.js",
+      "bytes": 11377,
+      "sha256": "a8fc704eccb4e6a080657ad18f20c0d4c2ab5e4dc0e80812d266e66d22f8c634"
+    },
+    "https://forge-musculation-dylan.vercel.app/sillage/plan.js": {
+      "path": "forge-sillage/sillage/plan.js",
+      "bytes": 62642,
+      "sha256": "e3513ee44e92bd7141d6cfcc00b644d31f0d5ad86c5a7b793ed844f6132dce92"
+    },
+    "https://forge-musculation-dylan.vercel.app/sync.js": {
+      "path": "forge-sillage/sync.js",
+      "bytes": 4532,
+      "sha256": "c4da791e319a0eefd06f108dee4a58b156417827c5479f8a2f541012233b5fd9"
+    },
+    "https://forge-musculation-dylan.vercel.app/coach.js": {
+      "path": "forge-sillage/coach.js",
+      "bytes": 23417,
+      "sha256": "604354d05ffc42b28daf4e1e1b06b575f3f8fe9ea8b1c82fadd6a3686680935c"
+    },
+    "https://forge-musculation-dylan.vercel.app/dashboard.js": {
+      "path": "forge-sillage/dashboard.js",
+      "bytes": 14183,
+      "sha256": "69bcd90920b7a255017f547baa4cf1454c6306a975c904fe6708c2fb1b1b1cef"
+    },
+    "https://forge-musculation-dylan.vercel.app/garmin-mobile.js": {
+      "path": "forge-sillage/garmin-mobile.js",
+      "bytes": 4885,
+      "sha256": "de36a2fc127ae1bd7887476efa541acf165dd2b2ef26ac291f44c1c937aa36e6"
+    },
+    "https://forge-musculation-dylan.vercel.app/adaptive-coach-v3.css": {
+      "path": "forge-sillage/adaptive-coach-v3.css",
+      "bytes": 2673,
+      "sha256": "d2f124924d69173a2d6e9f37cdbae22d0dd908bffe535eff5e8da9a3de1893a4"
+    },
+    "https://forge-musculation-dylan.vercel.app/adaptive-coach-v3.js": {
+      "path": "forge-sillage/adaptive-coach-v3.js",
+      "bytes": 15517,
+      "sha256": "8c3c6dc39aa98bc022f1ad48e8e42b311c3d3cd70d5abe66b995559eeb5a4719"
+    },
+    "https://forge-musculation-dylan.vercel.app/recovery/home-coach.js": {
+      "path": "forge-sillage/recovery/home-coach.js",
+      "bytes": 5213,
+      "sha256": "7ee11a2b3e94e62b95c4d232638ddc3cfc91472a1c3d865c4e19c31c99127dba"
+    },
+    "https://forge-musculation-dylan.vercel.app/premium-glass.css": {
+      "path": "forge-sillage/premium-glass.css",
+      "bytes": 10974,
+      "sha256": "9fdcf6a5b02ae7d812efb54c9f477761c43c3785ce0a2dd67e1ffebbb5967994"
+    },
+    "https://forge-musculation-dylan.vercel.app/premium-glass.js": {
+      "path": "forge-sillage/premium-glass.js",
+      "bytes": 1074,
+      "sha256": "1eec5740ed0a4cc7ea3c5d268a26b8d1ea71438a6da09be57cb04eee87dc69d7"
+    },
+    "https://forge-musculation-dylan.vercel.app/compact-home.css": {
+      "path": "forge-sillage/compact-home.css",
+      "bytes": 10913,
+      "sha256": "2c1660a53f52e16473912a4730276b40bae4426cbaa0fa618fbd1531aae632e9"
+    },
+    "https://forge-musculation-dylan.vercel.app/compact-home.js": {
+      "path": "forge-sillage/compact-home.js",
+      "bytes": 4535,
+      "sha256": "b808e52c9d7f702de928bb05fd3b1d0df2a7b3a921b8d3718c3ea828cdf6e649"
+    },
+    "https://forge-musculation-dylan.vercel.app/atmosphere.css": {
+      "path": "forge-sillage/atmosphere.css",
+      "bytes": 65869,
+      "sha256": "c134c25a41656973b2ff9ee779f2f3feabb3b418c21fffef07f6aba62f12eb69"
+    },
+    "https://forge-musculation-dylan.vercel.app/atmosphere.js": {
+      "path": "forge-sillage/atmosphere.js",
+      "bytes": 32307,
+      "sha256": "e5bf7ab748c2a1e3d595900823513d5cfdb8d7e88e27744b29890eb014ed6b1c"
+    },
+    "https://forge-musculation-dylan.vercel.app/styles17-3d49807c78c7.css": {
+      "path": "forge-sillage/styles17-3d49807c78c7.css",
+      "bytes": 2170,
+      "sha256": "3d49807c78c7afa7b708097ed74516de1cf3d87bc4375d12eb45ac66a0f913ef"
+    },
+    "https://forge-musculation-dylan.vercel.app/daily-home.js": {
+      "path": "forge-sillage/daily-home.js",
+      "bytes": 5025,
+      "sha256": "6fded77b7e2e78fb3625f08f0fff1213199c670442c4d5305675784a001a9e53"
+    },
+    "https://forge-musculation-dylan.vercel.app/hybrid-ui.css": {
+      "path": "forge-sillage/hybrid-ui.css",
+      "bytes": 666,
+      "sha256": "252f0c4402414f6ca39b44e1020457351db8b56e003ac8ce28a8742a62ecfa28"
+    },
+    "https://forge-musculation-dylan.vercel.app/hybrid-engine.js": {
+      "path": "forge-sillage/hybrid-engine.js",
+      "bytes": 1403,
+      "sha256": "643e3f80c07a4b0cab18ebfb1961f8c7f555d72eccaba9be61d808b9ddf6d35a"
+    },
+    "https://forge-musculation-dylan.vercel.app/hybrid-ui.js": {
+      "path": "forge-sillage/hybrid-ui.js",
+      "bytes": 1865,
+      "sha256": "87779fe7e014503311e4cc3f33f36f5cc0383796168b9a71a310614e95386519"
+    },
+    "https://forge-musculation-dylan.vercel.app/ultimate.css": {
+      "path": "forge-sillage/ultimate.css",
+      "bytes": 756,
+      "sha256": "70c77e4a7847d318dbdebe1a00ca80ee94f4530ef803261c74b2e6332d3a7a2b"
+    },
+    "https://forge-musculation-dylan.vercel.app/ultimate.js": {
+      "path": "forge-sillage/ultimate.js",
+      "bytes": 4555,
+      "sha256": "eddce899cf6c7c54f89a7de41f4bec36c6667a644fafab0314e028e01c9c8ffd"
+    },
+    "https://forge-musculation-dylan.vercel.app/local-coach.js": {
+      "path": "forge-sillage/local-coach.js",
+      "bytes": 170509,
+      "sha256": "afea75eb93bd3d85475a5465a5a18c11dfdc1ec8e0c61caabc51fe8d893fb4e6"
+    },
+    "https://forge-musculation-dylan.vercel.app/clear-home.css": {
+      "path": "forge-sillage/clear-home.css",
+      "bytes": 1714,
+      "sha256": "49a8c6497a1e25cfa0141a05e9de98bf527b43ed092c8c5639a5b56901fcdf3c"
+    },
+    "https://forge-musculation-dylan.vercel.app/clear-home.js": {
+      "path": "forge-sillage/clear-home.js",
+      "bytes": 3869,
+      "sha256": "7bbfd83a45328feb1a6fe7115e72a5dfb36e4601a90eea91b22fbdce6e91ade5"
+    },
+    "https://forge-musculation-dylan.vercel.app/carnet-duo.css": {
+      "path": "forge-sillage/carnet-duo.css",
+      "bytes": 2177,
+      "sha256": "0bb90db5d20227873eda44ff1aaf0ef78df1f4bdc36c5be890107625d1680104"
+    },
+    "https://forge-musculation-dylan.vercel.app/carnet-duo.js": {
+      "path": "forge-sillage/carnet-duo.js",
+      "bytes": 13348,
+      "sha256": "eab91803e1cb7be24938957f5d5fde96634014a0fe627c590ddf5d8ff6627579"
+    },
+    "https://forge-musculation-dylan.vercel.app/daily-extra-core.js": {
+      "path": "forge-sillage/daily-extra-core.js",
+      "bytes": 6190,
+      "sha256": "19e55db84ff975a102e9d375730f21bde998c138484fca3aade74a8c3e7dc6ce"
+    },
+    "https://forge-musculation-dylan.vercel.app/daily-extra-ui.js": {
+      "path": "forge-sillage/daily-extra-ui.js",
+      "bytes": 3547,
+      "sha256": "e118d7a9d1e9bf86ecc8d1906f1ddf1d0e07f2d550c89dd83be7c68dcd16980f"
+    },
+    "https://forge-musculation-dylan.vercel.app/duo-five-core.js": {
+      "path": "forge-sillage/duo-five-core.js",
+      "bytes": 5750,
+      "sha256": "c65646607240ff94f8d669cad446404efbd0dae04c1aaa8d8cef27dbac93f60f"
+    },
+    "https://forge-musculation-dylan.vercel.app/duo-five-ui.js": {
+      "path": "forge-sillage/duo-five-ui.js",
+      "bytes": 4533,
+      "sha256": "7cc2582705f59bd2ed4aa57e48de55fe452a825b3f00c71ca8e2826c2cc6d86d"
+    },
+    "https://forge-musculation-dylan.vercel.app/coach-lab-core.js": {
+      "path": "forge-sillage/coach-lab-core.js",
+      "bytes": 9552,
+      "sha256": "0f2f257debeb72ed61a9a7f2a0555545d7da553303e6dac9248a93878c5b0c5d"
+    },
+    "https://forge-musculation-dylan.vercel.app/coach-lab-ui.js": {
+      "path": "forge-sillage/coach-lab-ui.js",
+      "bytes": 5836,
+      "sha256": "d31cb5a2ec199f16cbf9eee71cd35cc3b0c0876a83d74392173a6e32e37d17da"
+    },
+    "https://forge-musculation-dylan.vercel.app/nova-glass-core.js": {
+      "path": "forge-sillage/nova-glass-core.js",
+      "bytes": 907,
+      "sha256": "279d4c7a0885e68a834373e60f76d164535dd108d40911e32953dd717e8b4ee2"
+    },
+    "https://forge-musculation-dylan.vercel.app/nova-glass-ui.js": {
+      "path": "forge-sillage/nova-glass-ui.js",
+      "bytes": 6990,
+      "sha256": "c4b1cec44a6283e32cc56cced099df3a08e536621d3d14f46393969cf75460e9"
+    },
+    "https://forge-musculation-dylan.vercel.app/recovery/garmin-coach-ui.mjs": {
+      "path": "forge-sillage/recovery/garmin-coach-ui.mjs",
+      "bytes": 5805,
+      "sha256": "745f8487ec2515ba2e2822cf5a24a3faa84429b2ca07a66e747bbfebbf79d0b7"
+    },
+    "https://forge-musculation-dylan.vercel.app/minimal14.css": {
+      "path": "forge-sillage/minimal14.css",
+      "bytes": 8244,
+      "sha256": "031ff098b3de91e20dac5df9cbdc38698aeb2be769ff39b6c175dd5c2e3c561b"
+    },
+    "https://forge-musculation-dylan.vercel.app/minimal14.js": {
+      "path": "forge-sillage/minimal14.js",
+      "bytes": 8488,
+      "sha256": "f32becaef91dbd880c0014625700f9511e9fd455f09220ffbb3e7f800a2524c5"
+    },
+    "https://forge-musculation-dylan.vercel.app/portrait15.js": {
+      "path": "forge-sillage/portrait15.js",
+      "bytes": 3825,
+      "sha256": "63f093ec189e9061a982a98f12b7b667d0f2766d15ef8f18c5d0e2080b3f28d6"
+    },
+    "https://forge-musculation-dylan.vercel.app/hybrid-foundation/hybrid-assessment.mjs": {
+      "path": "forge-sillage/hybrid-foundation/hybrid-assessment.mjs",
+      "bytes": 7756,
+      "sha256": "4942fbf82fd9998b7eacc6abbaaae87887e1d4f6a9c0339f210bdeb9157a2104"
+    },
+    "https://forge-musculation-dylan.vercel.app/centered16.js": {
+      "path": "forge-sillage/centered16.js",
+      "bytes": 1279,
+      "sha256": "42253a4eaa4c6515bf6de65777db44efbd65291fdc1d0d3b6bd75e3c5e99c441"
+    },
+    "https://forge-musculation-dylan.vercel.app/hybrid-foundation/hybrid-goals.mjs": {
+      "path": "forge-sillage/hybrid-foundation/hybrid-goals.mjs",
+      "bytes": 4935,
+      "sha256": "cb3c19ed350da0284999b9eb2023fd30d0bff6b98d38b975d0bb77b98c9d692c"
+    },
+    "https://forge-musculation-dylan.vercel.app/hybrid-foundation/performance18-ui.mjs": {
+      "path": "forge-sillage/hybrid-foundation/performance18-ui.mjs",
+      "bytes": 6990,
+      "sha256": "390ceb0f04f256320b6d88f0b73ed345c7576439eda4d88faf218c24d42a0228"
+    },
+    "https://forge-musculation-dylan.vercel.app/hybrid-foundation/weekly20-ui.mjs": {
+      "path": "forge-sillage/hybrid-foundation/weekly20-ui.mjs",
+      "bytes": 5691,
+      "sha256": "5740da1c05a5e555960e87b3a9c2487b0b4874d247aeaed397fc47edb426a61d"
+    },
+    "https://forge-musculation-dylan.vercel.app/hybrid-foundation/daily21-ui.mjs": {
+      "path": "forge-sillage/hybrid-foundation/daily21-ui.mjs",
+      "bytes": 2391,
+      "sha256": "bb3a3498d84ffa445d473b4809c6880ec3be75055c291c92e80cb6ca38603fa3"
+    },
+    "https://forge-musculation-dylan.vercel.app/duo-flow.css": {
+      "path": "forge-sillage/duo-flow.css",
+      "bytes": 7252,
+      "sha256": "14eae83f8d0ec09ee865299d7193729693971c7e59989c388731de75560e72ad"
+    },
+    "https://forge-musculation-dylan.vercel.app/duo-flow.js": {
+      "path": "forge-sillage/duo-flow.js",
+      "bytes": 2330,
+      "sha256": "d7f27f58bc829d8b69657b8414152b9c0c585909938af76356aa6f30b2f37b82"
+    },
+    "https://forge-musculation-dylan.vercel.app/duo-weekly.css": {
+      "path": "forge-sillage/duo-weekly.css",
+      "bytes": 3023,
+      "sha256": "64e61d1db527246773fc8b22a2f4515806c152430688e37bfad4e43acc780b5e"
+    },
+    "https://forge-musculation-dylan.vercel.app/duo-weekly.mjs": {
+      "path": "forge-sillage/duo-weekly.mjs",
+      "bytes": 12448,
+      "sha256": "f9aaa6f7ab7c446c063b0ac6cb63f520bda3a4a0d1f730bd968bf1856e488b66"
+    },
+    "https://forge-musculation-dylan.vercel.app/duo-read.css": {
+      "path": "forge-sillage/duo-read.css",
+      "bytes": 5453,
+      "sha256": "2d7d58d33e2abacf632a9c2fc3a236b41e3bff53f9be2b089d762af6ecf6620c"
+    },
+    "https://forge-musculation-dylan.vercel.app/hybrid-foundation/duo-daily-tracker.mjs": {
+      "path": "forge-sillage/hybrid-foundation/duo-daily-tracker.mjs",
+      "bytes": 15669,
+      "sha256": "e0a2042a282ebadb11aa3365298780c5d21394f4c89c1851501fb50a4e637e50"
+    },
+    "https://forge-musculation-dylan.vercel.app/duo-clean.js": {
+      "path": "forge-sillage/duo-clean.js",
+      "bytes": 3355,
+      "sha256": "0b0f829d6c6ca5672f9c8438a41a66724bc9a6dc38e220db4dfb405cbfe223a5"
+    },
+    "https://forge-musculation-dylan.vercel.app/duo-session-ui.css": {
+      "path": "forge-sillage/duo-session-ui.css",
+      "bytes": 7665,
+      "sha256": "4c529410e8f93febdd539616f07241182327a6c249afa109d6ac73c1484e5dba"
+    },
+    "https://forge-musculation-dylan.vercel.app/duo-session-ui.js": {
+      "path": "forge-sillage/duo-session-ui.js",
+      "bytes": 2435,
+      "sha256": "a05e1285f12593ae258fe9e93128de651a24127eb78e234eb5e64f37c686f520"
+    },
+    "https://forge-musculation-dylan.vercel.app/sillage/bilan.js": {
+      "path": "forge-sillage/sillage/bilan.js",
+      "bytes": 1483,
+      "sha256": "4760a86c02403c0b22a1c4dfe8fc0ba602f70f911c8eeaf616d6bd211f6bb734"
+    },
+    "https://forge-musculation-dylan.vercel.app/sillage/style.css": {
+      "path": "forge-sillage/sillage/style.css",
+      "bytes": 6212,
+      "sha256": "8d597d101654c539ec540bcf81ba0e01e6d400b3afd43d4f2e22ac94eb50e539"
+    },
+    "https://forge-musculation-dylan.vercel.app/styles17-867d71bedb9e.css": {
+      "path": "forge-sillage/styles17-867d71bedb9e.css",
+      "bytes": 24709,
+      "sha256": "867d71bedb9e14ade661a9bcfcdb39940b150ce6966debe175c847a5e6eef0a6"
+    },
+    "https://forge-musculation-dylan.vercel.app/styles17-da92ba94cea3.css": {
+      "path": "forge-sillage/styles17-da92ba94cea3.css",
+      "bytes": 9070,
+      "sha256": "da92ba94cea3ad5fc874b33dba9987d47d66126bca90870d46acb5817171b450"
+    },
+    "https://forge-musculation-dylan.vercel.app/styles17-19231cb69b97.css": {
+      "path": "forge-sillage/styles17-19231cb69b97.css",
+      "bytes": 17065,
+      "sha256": "19231cb69b97a239863638e8ec535c56ba0962350658ce36358b1bdd99f32d0e"
+    },
+    "https://forge-musculation-dylan.vercel.app/sillage/duo-clean.css": {
+      "path": "forge-sillage/sillage/duo-clean.css",
+      "bytes": 3892,
+      "sha256": "ff74cd4c0837f1cb7a66bb13fbaadeea75d27cfa2f42ce6cbdec9b38b8c74d4b"
+    },
+    "https://forge-musculation-dylan.vercel.app/sillage/mobile-sheet.js": {
+      "path": "forge-sillage/sillage/mobile-sheet.js",
+      "bytes": 11816,
+      "sha256": "0fe8f7e70ddf7ecf84696b1a75139a569ed2017aecaeb6a00f21bd7a878451a7"
+    },
+    "https://forge-musculation-dylan.vercel.app/sillage/imports.js": {
+      "path": "forge-sillage/sillage/imports.js",
+      "bytes": 9275,
+      "sha256": "cf254976f5a2d88b781034bdc3da36aeddf37229a48a9150778a7b8e2026ebfc"
+    },
+    "https://forge-musculation-dylan.vercel.app/sillage/app.js": {
+      "path": "forge-sillage/sillage/app.js",
+      "bytes": 27552,
+      "sha256": "3dd7aa0ea3771720eb4afa02dfa474aa2400f94018bcfbdea80215cecb44df08"
+    },
+    "https://forge-musculation-dylan.vercel.app/duo-weeks.js": {
+      "path": "forge-sillage/duo-weeks.js",
+      "bytes": 4107,
+      "sha256": "a986fbfb833c2b6b727dabdb8fc854d20ee6d433a2f5f151b0f548e6611bdfa9"
+    },
+    "https://forge-musculation-dylan.vercel.app/daily-home.css": {
+      "path": "forge-sillage/daily-home.css",
+      "bytes": 1342,
+      "sha256": "3aad1e27f199655f5fbdd284d3aad84fc0caf40699badf3f45f1e856ff088ca8"
+    },
+    "https://forge-musculation-dylan.vercel.app/sillage/duo-clean.js": {
+      "path": "forge-sillage/sillage/duo-clean.js",
+      "bytes": 3355,
+      "sha256": "0b0f829d6c6ca5672f9c8438a41a66724bc9a6dc38e220db4dfb405cbfe223a5"
+    },
+    "https://forge-musculation-dylan.vercel.app/nova-glass.css": {
+      "path": "forge-sillage/nova-glass.css",
+      "bytes": 9335,
+      "sha256": "421a4574da497bd64d944e93b91e29cc33611df22f024014fc48d7f55afa49ca"
+    },
+    "https://forge-musculation-dylan.vercel.app/lecture-3e479b5c6c.css": {
+      "path": "forge-sillage/lecture-3e479b5c6c.css",
+      "bytes": 3818,
+      "sha256": "3e479b5c6cf902735c8308aab27f8aebe956f0d2d18b61f93054d1347a3da870"
+    },
+    "https://forge-musculation-dylan.vercel.app/coach-hub/hub.css": {
+      "path": "forge-sillage/coach-hub/hub.css",
+      "bytes": 1787,
+      "sha256": "9c1a3f545588cb9a0d68a44d1e4d4ff644d8ae2c3ec25e97d2453242a2731d3b"
+    },
+    "https://forge-musculation-dylan.vercel.app/recovery/recovery.css": {
+      "path": "forge-sillage/recovery/recovery.css",
+      "bytes": 1045,
+      "sha256": "811df2bee9d62683f354f73bd9ca3f65fdb8428fc2afd1d532d12038e0c30616"
+    },
+    "https://forge-musculation-dylan.vercel.app/recovery/recovery.js": {
+      "path": "forge-sillage/recovery/recovery.js",
+      "bytes": 8640,
+      "sha256": "ba8e2e6fcd1406b8bee0855a8b5498ffb85a96f148ed1cb9a14232f8ae53bf42"
+    },
+    "https://forge-musculation-dylan.vercel.app/daily-quote.css": {
+      "path": "forge-sillage/daily-quote.css",
+      "bytes": 2254,
+      "sha256": "8ef21da04fcb9a7d7116dd15d56da9f8e2f2a1a41ddf6cde6cf141bee7d18fc0"
+    },
+    "https://forge-musculation-dylan.vercel.app/duo-air.css": {
+      "path": "forge-sillage/duo-air.css",
+      "bytes": 4546,
+      "sha256": "24e0585b32b502bcda3b31afd558cafe46be720347c08539d837c8941ed742a2"
+    },
+    "https://forge-musculation-dylan.vercel.app/daily-quote.js": {
+      "path": "forge-sillage/daily-quote.js",
+      "bytes": 9395,
+      "sha256": "2285eea1f07cbf2a0e429788b05ec7c45be0da86acb2b1a61cbb36d9f7275250"
+    },
+    "https://forge-musculation-dylan.vercel.app/readability.css": {
+      "path": "forge-sillage/readability.css",
+      "bytes": 4667,
+      "sha256": "b9c3f4624c186e7800ebc445693011dcb8382d433c07c723d4460bb74459804b"
+    },
+    "https://forge-musculation-dylan.vercel.app/session-readability.css": {
+      "path": "forge-sillage/session-readability.css",
+      "bytes": 8492,
+      "sha256": "9e510307ee770506aa72408f80a3a8bfc4013ba2e0daf363d2e414d995c35761"
+    },
+    "https://forge-musculation-dylan.vercel.app/garmin-fit.mjs": {
+      "path": "forge-sillage/garmin-fit.mjs",
+      "bytes": 450124,
+      "sha256": "63b9d6dc4f4bbb777a1d458877328c6fe8352eeb9a313a025e457f4ad3942d36"
+    },
+    "https://forge-musculation-dylan.vercel.app/companion.css": {
+      "path": "forge-sillage/companion.css",
+      "bytes": 5643,
+      "sha256": "c7d249ec45b8094d80aff14bb8a6104f03e9f137e4b3c80b69b554a782d54db5"
+    },
+    "https://forge-musculation-dylan.vercel.app/coach.css": {
+      "path": "forge-sillage/coach.css",
+      "bytes": 12305,
+      "sha256": "e52e392e671d10ee03a408e6101fe82d7f827f1c0fd62a38cb94585b3bdbb683"
+    },
+    "https://forge-musculation-dylan.vercel.app/glass-luminous-v1.css": {
+      "path": "forge-sillage/glass-luminous-v1.css",
+      "bytes": 7127,
+      "sha256": "de85fcd71a4835c2b606ca0c9a28c3d51fd6494771c39ef69e338f899a2706ee"
+    },
+    "https://forge-musculation-dylan.vercel.app/glass-nav-v2.css": {
+      "path": "forge-sillage/glass-nav-v2.css",
+      "bytes": 5180,
+      "sha256": "6643a2e64377b8d60db99dd787ba3888df67cbb4ebad36555b4e80b89520b422"
+    },
+    "https://forge-musculation-dylan.vercel.app/recovery/home-coach.css": {
+      "path": "forge-sillage/recovery/home-coach.css",
+      "bytes": 3628,
+      "sha256": "729baa564a2daa4894929928a86f6f8235a897f20a1666389293ed6a0451832c"
+    },
+    "https://forge-musculation-dylan.vercel.app/sillage-tabs-v3.css": {
+      "path": "forge-sillage/sillage-tabs-v3.css",
+      "bytes": 4632,
+      "sha256": "2acf0f3d615b6007c950d9d6091fec60949ede5124f7445e99c2ce16c32d4453"
+    },
+    "https://forge-musculation-dylan.vercel.app/recovery/recovery-core.js": {
+      "path": "forge-sillage/recovery/recovery-core.js",
+      "bytes": 4120,
+      "sha256": "e0a3cc53642c60867ad10419d0a06bf2f38b8013331071b616f49f553f9f7291"
+    },
+    "https://forge-musculation-dylan.vercel.app/recovery/home-model.js": {
+      "path": "forge-sillage/recovery/home-model.js",
+      "bytes": 3538,
+      "sha256": "3fb79def57f9ed2260c805a702ede19609fbc24f6e1f5eeffd656b91c41a00fe"
+    },
+    "https://forge-musculation-dylan.vercel.app/sheet-vendor/pdf-lib.min.js": {
+      "path": "forge-sillage/sheet-vendor/pdf-lib.min.js",
+      "bytes": 525099,
+      "sha256": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f"
+    },
+    "https://forge-musculation-dylan.vercel.app/sillage/fiches.html": {
+      "path": "forge-sillage/sillage/fiches.html",
+      "bytes": 1974,
+      "sha256": "fb6b77c98518856c7a1a3bb47c1b95011d89c1023e9a1c20f38eaf8ad71c59fb"
+    },
+    "https://forge-sillage-hub.vercel.app/style.css": {
+      "path": "hub/style.css",
+      "bytes": 7741,
+      "sha256": "f6ab06b52fc3baf408c1b3d96970eced27ac9eb3e10e9ceff92a28e49e69fda7"
+    },
+    "https://forge-sillage-hub.vercel.app/appearance.js": {
+      "path": "hub/appearance.js",
+      "bytes": 2443,
+      "sha256": "6ab9be33c19a3601667820fe3a2c51a5629ae357437566c721d74c0b04e16917"
+    },
+    "https://forge-sillage-hub.vercel.app/app.js": {
+      "path": "hub/app.js",
+      "bytes": 11312,
+      "sha256": "6329b39c4aa131fc1a91bd1879ada39aab10635942132b7464faf8afa6c88186"
+    },
+    "https://forge-musculation-dylan.vercel.app/duo-visual-assets/forge-home.webp": {
+      "path": "forge-sillage/duo-visual-assets/forge-home.webp",
+      "bytes": 2476,
+      "sha256": "38bbe61d1d72d85db696e439c3e9bdc9b0e942669abde788afc223f200ef79ab"
+    },
+    "https://forge-musculation-dylan.vercel.app/duo-visual-assets/sillage-trail.webp": {
+      "path": "forge-sillage/duo-visual-assets/sillage-trail.webp",
+      "bytes": 2246,
+      "sha256": "a147f8fcb3304bcb83fe4f2673054f635dbd95ae880e97b127f734043bb970c2"
+    },
+    "https://forge-musculation-dylan.vercel.app/duo-visual-assets/forge-training.webp": {
+      "path": "forge-sillage/duo-visual-assets/forge-training.webp",
+      "bytes": 1870,
+      "sha256": "475c8fa36f6b29328db152b0e30122af80241f0f892de0425f466ecd4097d20e"
+    },
+    "https://forge-musculation-dylan.vercel.app/coach-hub/hub.js": {
+      "path": "forge-sillage/coach-hub/hub.js",
+      "bytes": 6116,
+      "sha256": "b158906245e2ab6c5128bba26c67c13d5d843882933d0e17f1732701b26be6cb"
+    },
+    "https://forge-musculation-dylan.vercel.app/sillage/superhalfs.html": {
+      "path": "forge-sillage/sillage/superhalfs.html",
+      "bytes": 53502,
+      "sha256": "27780a12a036a8737d1876dd865f81975d433c6bb39fed7d2f26e1c3cbeec88d"
+    },
+    "https://forge-musculation-dylan.vercel.app/sillage/garmin-activities.mjs": {
+      "path": "forge-sillage/sillage/garmin-activities.mjs",
+      "bytes": 6752,
+      "sha256": "6b334641f9237501c6b3191461c72c9f211b30f79d72af8329161fefbefa041f"
+    },
+    "https://forge-musculation-dylan.vercel.app/hybrid-llm-worker.mjs": {
+      "path": "forge-sillage/hybrid-llm-worker.mjs",
+      "bytes": 3384,
+      "sha256": "32a88ef12a50b7b40f68436e5503308017c54244dd8299c16bf70b49444b2f7a"
+    },
+    "https://forge-musculation-dylan.vercel.app/hybrid-foundation/performance18.mjs": {
+      "path": "forge-sillage/hybrid-foundation/performance18.mjs",
+      "bytes": 10641,
+      "sha256": "dd3280f41019102f330eacb0733d167d006199f085fda2f76d35fc5196e90901"
+    },
+    "https://forge-musculation-dylan.vercel.app/hybrid-foundation/hybrid-bridge.mjs": {
+      "path": "forge-sillage/hybrid-foundation/hybrid-bridge.mjs",
+      "bytes": 4019,
+      "sha256": "eeb80f4bb7a5f21c0ba63d5e969d0dade99675af002a36f3057cb0b9153225ed"
+    },
+    "https://forge-musculation-dylan.vercel.app/recovery/garmin-analysis.mjs": {
+      "path": "forge-sillage/recovery/garmin-analysis.mjs",
+      "bytes": 9685,
+      "sha256": "ef46964c6d437edc9292d57c68434645958f35766c850b80147c1d9b5cbe5eec"
+    },
+    "https://forge-musculation-dylan.vercel.app/hybrid-foundation/hybrid-foundation.mjs": {
+      "path": "forge-sillage/hybrid-foundation/hybrid-foundation.mjs",
+      "bytes": 6681,
+      "sha256": "2ea3b9018e86702fcd149750b43246ea91d025ee66ef8ecc44318f7f8d3faab3"
+    },
+    "https://forge-musculation-dylan.vercel.app/hybrid-foundation/weekly20.mjs": {
+      "path": "forge-sillage/hybrid-foundation/weekly20.mjs",
+      "bytes": 6021,
+      "sha256": "b9ec785a27747867270db66d99d56e119ea9684321740d13c6dd66916ed67c67"
+    },
+    "https://forge-musculation-dylan.vercel.app/hybrid-foundation/daily21.mjs": {
+      "path": "forge-sillage/hybrid-foundation/daily21.mjs",
+      "bytes": 15038,
+      "sha256": "669e7da0cbf1a848414d1a8d29737799fcfe3156f6a8c5eb5c23f4f58321c52b"
+    },
+    "https://forge-musculation-dylan.vercel.app/duo-weekly-core.mjs": {
+      "path": "forge-sillage/duo-weekly-core.mjs",
+      "bytes": 5178,
+      "sha256": "336c087b617e1dd7c52cf7310f62b47b25a807d7411c8939207eaf567bdbd428"
+    },
+    "https://forge-musculation-dylan.vercel.app/recovery/passkey.js": {
+      "path": "forge-sillage/recovery/passkey.js",
+      "bytes": 16203,
+      "sha256": "ffd204493497f65bf7cf83536edebc7ab7b1614cd0635d12ac13e78542ae2436"
+    },
+    "https://forge-musculation-dylan.vercel.app/sillage/garmin-activity-core.mjs": {
+      "path": "forge-sillage/sillage/garmin-activity-core.mjs",
+      "bytes": 4321,
+      "sha256": "e723bb3e8d28e84eeb3dcd7410b838a98157fddf85326f1e562f66285b6f807f"
+    }
+  },
+  "unresolved": {
+    "https://forge-musculation-dylan.vercel.app/pdf/FORGE-programme-complet-16-semaines.pdf": "404",
+    "https://forge-musculation-dylan.vercel.app/FORGE-sauvegarde.json": "404",
+    "https://forge-musculation-dylan.vercel.app/FORGE-programme-complet-16-semaines.pdf": "404",
+    "https://forge-musculation-dylan.vercel.app/hybrid-foundation/forge-sillage-hybrid.json": "404"
+  }
+}

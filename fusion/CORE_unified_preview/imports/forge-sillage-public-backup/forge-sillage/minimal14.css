@@ -1,0 +1,52 @@
+/* Minimal 14 — scoped, responsive, no layout changes in print/PDF */
+@media screen{
+body.minimal14{--m14-ink:var(--nova-ink,#172839);--m14-muted:var(--nova-muted,#4d6276);--m14-edge:var(--nova-edge,#7894ad55);--m14-card:var(--nova-card,#f5f8fc);--m14-accent:var(--nova-accent,#1262ad);--m14-dock:var(--nova-dock,#eef4f9)}
+body.minimal14 .m14-dock{box-sizing:border-box!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:3px!important;padding:5px!important;border-radius:20px!important;background:var(--m14-dock)!important;border:1px solid var(--m14-edge)!important}
+body.minimal14 .m14-dock .m14-nav-item{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:3px!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:52px!important;height:auto!important;padding:5px 1px!important;margin:0!important;font-size:clamp(10px,2.6vw,13px)!important;line-height:1.2!important;font-weight:500!important;white-space:nowrap!important;border:1px solid transparent!important;border-radius:13px!important;background:transparent!important;color:var(--m14-ink)!important;box-shadow:none!important;text-decoration:none!important}
+body.minimal14 .m14-dock .m14-icon{font-size:21px!important;line-height:1.15!important}
+body.minimal14 .m14-dock .m14-label{font-size:inherit!important;line-height:1.2!important}
+body.minimal14 .m14-dock :is(.active,.m14-selected,[aria-current="page"]):not(.m14-unselected),body.minimal14 .m14-desktop .m14-selected{color:var(--m14-accent)!important;background:color-mix(in srgb,var(--m14-accent) 15%,var(--m14-dock))!important;border-color:var(--m14-edge)!important}
+body.minimal14 .m14-dock .m14-unselected,body.minimal14 .m14-desktop .m14-unselected{background:transparent!important;color:var(--m14-ink)!important;border-color:transparent!important}
+body.minimal14 .m14-dock [hidden],body.minimal14 .m14-nav-secondary{display:none!important}
+body.minimal14 .m14-desktop{gap:8px!important}
+body.minimal14 .m14-desktop>.m14-nav-item{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;padding:10px!important;min-height:44px!important;width:100%!important;color:var(--m14-ink)!important;font-size:14px!important;white-space:normal!important;font-weight:500!important}
+body.minimal14 .m14-desktop-more{border-top:1px solid var(--m14-edge);padding-top:8px;}
+body.minimal14 .m14-desktop-more summary{padding:12px 8px;cursor:pointer;font-size:14px;font-weight:500}
+body.minimal14 .m14-desktop-more button{min-height:44px!important;width:100%!important;text-align:left!important;font-size:13px!important;font-weight:500!important}
+body.minimal14 .m14-more-dialog{width:min(440px,calc(100% - 28px));max-height:80dvh;box-sizing:border-box;border:1px solid var(--m14-edge);border-radius:22px;padding:18px;background:var(--m14-card);color:var(--m14-ink);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:auto;}
+body.minimal14 .m14-more-dialog::backdrop{background:#09162580}
+body.minimal14 .m14-more-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+body.minimal14 .m14-more-head h2{margin:0;font-size:20px!important}
+body.minimal14 .m14-close{width:44px;min-height:44px;border-radius:12px;background:transparent;color:var(--m14-ink);border:1px solid var(--m14-edge)}
+body.minimal14 .m14-more-grid{display:grid;gap:8px}
+body.minimal14 .m14-more-grid .m14-nav-item{display:flex;align-items:center;gap:12px;padding:12px;min-height:48px;color:var(--m14-ink);background:var(--m14-card);border:1px solid var(--m14-edge);border-radius:12px;text-decoration:none;font-size:15px;text-align:left;font-weight:500}
+body.minimal14 .m14-sheet .hybrid-menu-grid{gap:8px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body.minimal14 .m14-sheet .hybrid-menu-grid button{min-height:58px!important;font-size:13px!important;font-weight:500!important;line-height:1.3!important;padding:9px!important}
+body.minimal14 .m14-sheet .hybrid-menu-label{font-size:11px!important;letter-spacing:.06em!important;margin-top:13px!important}
+body.minimal14 :is(#app,main.wrap,#training-diary,[data-home-coach]){min-width:0;max-width:100%;box-sizing:border-box}
+body.minimal14 :is(#app,main.wrap,#training-diary,[data-home-coach]) :is(h2,h3){font-weight:550!important;letter-spacing:-.018em!important;line-height:1.3!important}
+body.minimal14 :is(#app,main.wrap,#training-diary,[data-home-coach]) h2{font-size:clamp(19px,4.7vw,27px)!important}
+body.minimal14 :is(#app,main.wrap,#training-diary,[data-home-coach]) h3{font-size:clamp(15px,3.9vw,20px)!important}
+body.minimal14 :is(#app,main.wrap,#training-diary,[data-home-coach]) :is(.card,.panel,article.session,.next,.transfer-card,.hc-recommend,.daily-plan,.duo-extra,.m14-organize,.m14-focus-details,.m14-quick){border-radius:17px!important;border:1px solid var(--m14-edge)!important;background:var(--m14-card)!important;color:var(--m14-ink)!important;box-shadow:0 3px 12px #0b22350a!important;min-width:0;box-sizing:border-box}
+body.minimal14 :is(#app,main.wrap,#training-diary,[data-home-coach]) :is(.muted,.nova-sub,.daily-date,.focus-note){color:var(--m14-muted)!important}
+body.minimal14 :is(#app,main.wrap,#training-diary,[data-home-coach]) :is(.row,.actions,.session-tools,.session-primary,.hybrid-links){gap:7px!important;flex-wrap:wrap}
+body.minimal14 :is(#app,main.wrap,#training-diary,[data-home-coach]) :is(.row,.actions,.session-tools,.session-primary) button{font-weight:500!important;font-size:13px!important;min-height:44px!important;padding:8px 11px!important;line-height:1.35!important;border-radius:11px!important;max-width:100%}
+body.minimal14 :is(#app,main.wrap,#training-diary,[data-home-coach]) :is(details>summary){font-weight:500!important;line-height:1.4!important;overflow-wrap:anywhere}
+body.minimal14 [data-home-coach] :is(.m14-organize,.m14-focus-details,.m14-quick){padding:12px!important;margin:0!important}
+body.minimal14 [data-home-coach] .m14-organize>details{margin-top:9px!important}
+body.minimal14 [data-home-coach] .nova-heading{gap:2px!important}
+body.minimal14 [data-home-coach] .nova-kicker{display:none!important}
+body.minimal14 [data-home-coach] .nova-rubrics{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;padding-top:9px}
+body.minimal14 [data-home-coach] .nova-tile{min-height:57px!important;padding:6px 2px!important;text-align:center!important;justify-items:center!important;gap:5px!important;border-radius:12px!important;box-shadow:none!important}
+body.minimal14 [data-home-coach] .nova-tile strong{font-size:11px!important;font-weight:500!important}
+body.minimal14 [data-home-coach] .nova-tile-arrow{display:none!important}
+body.minimal14 [data-home-coach] .focus-tabs{gap:3px!important;padding:4px!important;border-radius:16px!important}
+body.minimal14 [data-home-coach] .focus-tabs .clear-tab{min-height:49px!important;gap:3px!important;padding:6px!important;font-weight:500!important;font-size:12px!important}
+body.minimal14 [data-home-coach] .focus-tabs .clear-tab span:first-child{font-size:20px!important}
+body.minimal14 [data-home-coach] .clear-pane{gap:12px!important}
+body.minimal14 :is(button,a,summary,input,select,textarea):focus-visible{outline:2px solid var(--m14-accent)!important;outline-offset:3px!important}
+body.minimal14 :is(input,select,textarea):not([type=checkbox]):not([type=radio]){font-size:16px!important;max-width:100%;box-sizing:border-box}
+body.minimal14 :is(.coach-compact13,.m14-organize,.hybrid-garmin-analysis,.clear-pane){scroll-margin-top:16px;scroll-margin-bottom:100px}
+@media(max-width:800px){body.minimal14 :is(#app,main.wrap){padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}body.minimal14 .m14-dock{left:max(8px,env(safe-area-inset-left,0px))!important;right:max(8px,env(safe-area-inset-right,0px))!important;bottom:max(8px,env(safe-area-inset-bottom,0px))!important;width:auto!important}}
+@media(prefers-reduced-motion:reduce){body.minimal14 :is(.m14-dock,.m14-nav-item,.m14-more-dialog,.m14-organize){animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+}

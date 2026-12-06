@@ -1,0 +1,35 @@
+/* UI only */
+@media screen {
+html.duo-clean { --duo-gap: 16px; --duo-radius: 18px; scroll-padding-block: 16px 100px; }
+html.duo-clean body { font-family: -apple-system,BlinkMacSystemFont,system-ui,sans-serif; line-height:1.55; }
+html.duo-clean :is(main,.clear-pane,[data-home-coach],.hc-recommend,.card,.panel,article.session) { min-width:0; max-width:100%; box-sizing:border-box; }
+html.duo-clean :is(main,.clear-pane,[data-home-coach]) { overflow-wrap:break-word; }
+html.duo-clean :is(.hc-top,.nova-heading,.topbar) :is(h1,h2,h3) { font-size:clamp(21px,4.8vw,29px)!important; line-height:1.25!important; letter-spacing:-.025em!important; }
+html.duo-clean :is(.hc-recommend,.clear-pane,article.session) :is(p,li) { font-size:15px!important; line-height:1.55!important; }
+html.duo-clean :is(.hc-recommend,.card,.panel,article.session,.transfer-card,.next) { border-radius:var(--duo-radius)!important; }
+html.duo-clean :is(.hc-recommend,article.session,.transfer-card,.next) { padding:18px!important; margin-block:var(--duo-gap)!important; }
+html.duo-clean :is([data-home-coach],.hc-actions,.focus-actions) { gap:12px!important; }
+html.duo-clean :is(.hc-actions,.focus-actions,.sport-switch) :is(button,a),html.duo-clean summary { min-height:44px!important; white-space:normal!important; line-height:1.35!important; }
+html.duo-clean :is(button,a,summary,input,textarea):focus-visible { outline:2px solid currentColor!important; outline-offset:3px; }
+html.duo-clean :is(input,textarea,select) { max-width:100%; box-sizing:border-box; }
+html.duo-clean .duo-clean-collapsed { display:none!important; }
+html.duo-clean .duo-clean-more { min-height:48px; min-width:0; border:1px solid currentColor; border-radius:12px; background:transparent; color:inherit; font:inherit; cursor:pointer; }
+html.duo-clean .duo-clean-current { font-weight:750; text-decoration:underline; }
+}
+@media screen and (max-width:800px) {
+html.duo-clean body { padding-bottom:max(88px,calc(72px + env(safe-area-inset-bottom)))!important; }
+html.duo-clean :is(.sport-switch,.topbar,.glass-nav) { max-width:100%!important; min-width:0!important; box-sizing:border-box!important; }
+html.duo-clean .sport-switch { position:relative!important; inset:auto!important; z-index:auto!important; padding-top:max(8px,env(safe-area-inset-top))!important; }
+html.duo-clean .sport-switch > div { display:flex!important; width:100%!important; max-width:410px!important; box-sizing:border-box!important; gap:6px!important; margin-inline:auto!important; }
+html.duo-clean .sport-switch :is(a,[aria-current]) { flex:1 1 0; min-width:0!important; white-space:normal!important; overflow-wrap:break-word; }
+html.duo-clean :is(.mobile-nav,nav[aria-label="Rubriques"]) { box-sizing:border-box!important; max-width:100%!important; }
+html.duo-clean .duo-clean-nav { display:grid!important; grid-template-columns:repeat(5,minmax(0,1fr))!important; gap:5px!important; padding:8px 8px max(8px,env(safe-area-inset-bottom))!important; }
+html.duo-clean .duo-clean-open { max-height:45dvh!important; overflow-y:auto!important; align-content:start!important; }
+html.duo-clean .duo-clean-nav > :is(button,a) { min-width:0!important; min-height:48px!important; white-space:normal!important; overflow-wrap:anywhere!important; text-overflow:clip!important; font-size:11px!important; line-height:1.2!important; padding-inline:3px!important; }
+html.duo-clean .duo-clean-nav > :is(button,a) :is(span,small) { white-space:normal!important; text-overflow:clip!important; }
+html.duo-clean .duo-clean-extra { grid-row:auto; order:2; }
+html.duo-clean .duo-clean-more { order:1; }
+html.duo-clean [data-home-coach] { padding:16px!important; }
+html.duo-clean :is(input,textarea,select) { font-size:16px; }
+}
+@media screen and (prefers-reduced-motion:reduce){html.duo-clean :is(.duo-clean-nav,.hc-actions,.focus-actions) * {animation:none!important;transition:none!important}}

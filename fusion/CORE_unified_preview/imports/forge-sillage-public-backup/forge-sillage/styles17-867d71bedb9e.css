@@ -1,0 +1,224 @@
+/* /coach.css */
+#training-diary{font:1rem/1.45 system-ui,sans-serif;margin:1rem 0;color:#193a32;background:#f7faf5;border:1px solid #a9bfb0;border-radius:18px;box-shadow:0 4px 16px #183d2c12;overflow:hidden}
+.main-wrap>#training-diary{margin:1rem clamp(16px,3.5%,52px) 0;max-width:1280px}
+#training-diary>header{position:static;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.25rem 1rem;padding:.85rem 1rem;background:#21443b;color:white;box-shadow:none}
+#training-diary h2{font:650 1.25rem/1.25 system-ui;margin:0;color:inherit}
+#training-diary p{font:inherit;color:inherit;margin:.4rem 0}
+#training-diary .ink{padding:.75rem 1rem;background:repeating-linear-gradient(transparent,transparent 25px,#cbd9cd66 26px)}
+#training-diary details{margin:0;padding:.6rem 1rem;border:0;border-top:1px solid #c9d8cd;background:#edf3ee;color:#18382e}
+#training-diary summary{font-weight:650;cursor:pointer;min-height:32px;padding:.15rem 0}
+#training-diary label{display:grid;gap:.25rem;font-size:.94rem;color:inherit}
+#training-diary textarea,#training-diary select,#training-diary input{font:inherit;background:white;color:#18382e;border:1px solid #81998b;border-radius:8px;padding:.45rem;min-height:42px;max-width:100%}
+#training-diary textarea{width:100%;min-height:60px}
+#training-diary button{font:600 .94rem system-ui;padding:.5rem .8rem;min-height:42px;background:#24483e;color:white;border:0;border-radius:8px;cursor:pointer}
+#training-diary .tools{display:flex;flex-wrap:wrap;align-items:end;gap:.5rem;margin:.6rem 0}
+#training-diary .times{display:flex;flex-wrap:wrap;gap:.45rem;padding:0;list-style:none}
+#training-diary .times li{border:1px solid #adc3b3;background:white;border-radius:10px;padding:.4rem .7rem}
+#training-diary small,#training-diary a{font-size:.88rem;color:inherit}
+@media print{#training-diary{display:none}}
+#training-diary{border-radius:22px;border-color:#809b91;box-shadow:0 8px 28px #193d3421}
+#training-diary>header{padding:1rem 1.3rem;background:#123c37;color:#f4faf4}
+#training-diary .duo-cover{background:radial-gradient(ellipse at 105% 0%,#44847777,transparent 53%),linear-gradient(130deg,#123c37,#1e5047);padding:.15rem clamp(1rem,3vw,2rem) 1rem;color:#fff}
+#training-diary blockquote{font:500 clamp(1.6rem,4.2vw,2.65rem)/1.12 Georgia,serif;letter-spacing:-.025em;margin:.45rem 0 1.1rem;max-width:36ch;border:0;color:#ffeed2;padding:0}
+#training-diary .duo-settings,#training-diary .duo-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+#training-diary .duo-settings{max-width:540px;margin:.5rem 0 .85rem}
+#training-diary .duo-settings label{color:#def1e8}
+#training-diary .duo-settings select{width:100%;font-size:1rem}
+#training-diary .duo-tile{border:1px solid #c8eee444;padding:.85rem 1rem;background:linear-gradient(120deg,#ffffff19,#ffffff0c);backdrop-filter:blur(8px);border-radius:14px;min-width:0}
+#training-diary .duo-tile h3{font:650 clamp(1.05rem,2.5vw,1.35rem)/1.2 system-ui;color:white;margin:.4rem 0;overflow-wrap:anywhere}
+#training-diary .duo-tile p,#training-diary .duo-tile small{color:#e0efe8}
+#training-diary .duo-tile button{margin-top:.45rem;background:#e8f2e9;color:#133e34}
+#training-diary .duo-lastwin:empty{display:none}
+#training-diary .duo-week h3{color:#24483e}
+#training-diary .ink{padding:.65rem 1.2rem}
+#training-diary .ink [data-upcoming],#training-diary .ink [data-tip]{display:none}
+#training-diary .times li{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+#training-diary .times li:first-child{border-color:#427a66}
+#training-diary input,#training-diary select{font-size:1rem}
+#training-diary button:focus-visible,#training-diary a:focus-visible{outline:3px solid #cc843e;outline-offset:2px}
+@media(max-width:540px){#training-diary .duo-cards{grid-template-columns:1fr}#training-diary .duo-tile{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.5rem}#training-diary .duo-tile small,#training-diary .duo-tile h3,#training-diary .duo-tile p{grid-column:1}#training-diary .duo-tile button{grid-column:2;grid-row:1/4;align-self:center;font-size:.86rem;padding:.45rem .55rem}#training-diary .duo-tile p{margin:0}#training-diary .duo-tile{padding:.75rem}}
+@media screen{
+body{--carnet-ink:#183b35;--carnet-muted:#49635b;--carnet-paper:#f7faf7;--carnet-line:#c5d6cc}
+body[data-forge-page]:not([data-forge-page=dashboard]) #training-diary,body[data-run-page]:not([data-run-page=home]) #training-diary{display:none}
+.overview-toggle{display:none}
+body[data-forge-page=dashboard] .overview-toggle{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:#203838;color:#f2f7f3;border:1px solid #587873;border-radius:12px;margin:0 clamp(16px,3.5%,52px) 1rem;padding:.7rem 1rem;min-height:48px;font:600 1rem system-ui;cursor:pointer}
+.overview-toggle::after{content:'＋'}.overview-toggle[aria-expanded=true]::after{content:'−'}
+body.carnet-ready[data-forge-page=dashboard]:not(.overview-open) .overview-toggle[aria-expanded=false]+#app{display:none}
+body[data-run-page=home] #screen,body[data-run-page=home] #message:empty{display:none}
+body[data-run-page] main>.hero{display:none}
+body[data-run-page=profile] main>.hero{display:block}
+body[data-run-page] .brand{height:auto;min-height:48px}
+body[data-run-page] .brand strong{font-size:1.25rem;letter-spacing:-.03em}
+body[data-run-page] .brand span{color:#52655d}
+body[data-run-page] main.wrap{padding-top:.65rem}
+body[data-run-page] .day strong,body[data-run-page] .nextdate{font-variant-numeric:tabular-nums}
+body[data-run-page] .session,body[data-run-page] .next,body[data-run-page] .transfer-card{border:1px solid var(--carnet-line);box-shadow:0 2px 8px #17362a0b;background:#fff;color:var(--carnet-ink)}
+body[data-run-page] .session h3{font:650 1.15rem/1.35 system-ui;margin:.35rem 0;letter-spacing:-.01em}
+body[data-run-page] .session .label{font:600 .875rem/1.4 system-ui;color:var(--carnet-muted)}
+body[data-run-page] .session p,body[data-run-page] #screen>p{max-width:72ch;line-height:1.6}
+body[data-run-page] .session-tools{border-top:1px solid #dce6df}
+body[data-run-page] .session summary{font:600 1rem/1.45 system-ui;min-height:44px;color:#254c40}
+body[data-run-page] .session-primary button{background:#214b40;color:white;border:0;min-height:44px}
+body[data-run-page] nav[aria-label=Rubriques] button{font-weight:600}
+#training-diary{background:var(--carnet-paper);color:var(--carnet-ink);border-color:var(--carnet-line);border-radius:18px;box-shadow:0 5px 22px #0d302713}
+#training-diary>header{padding:.95rem 1.25rem .25rem;align-items:baseline;border:0;background:#173e36;color:#fff}
+#training-diary>header h2{font:700 clamp(1.45rem,2.6vw,1.9rem)/1.18 system-ui;letter-spacing:-.035em}
+#training-diary>header [data-day]{color:#d9e9df;font-size:.94rem}
+#training-diary .duo-cover{background:#173e36;padding:.25rem 1.25rem .85rem}
+#training-diary blockquote{font:italic 500 clamp(1.1rem,2vw,1.45rem)/1.4 Georgia,serif;letter-spacing:0;max-width:54ch;margin:.35rem 0 .9rem}
+#training-diary .duo-tile{background:#f8fbf8;color:var(--carnet-ink);border:1px solid #c1d5ca;backdrop-filter:none;box-shadow:none}
+#training-diary .duo-tile h3{color:var(--carnet-ink);font:670 1.18rem/1.3 system-ui}
+#training-diary .duo-tile small,#training-diary .duo-tile p{color:var(--carnet-muted);font-size:.94rem}
+#training-diary .duo-tile button{background:#205644;color:#fff;min-height:44px}
+#training-diary .duo-tile:nth-child(2) button{background:#e6efe9;color:#184233}
+#training-diary details.duo-adjustments{border:0;color:#e8f4ed;background:transparent;padding:.25rem 0 0}
+#training-diary .duo-adjustments summary{font-size:.95rem;color:#e8f4ed}
+#training-diary .ink{background:#e9f0eb;padding:.55rem 1.25rem}
+#training-diary>details{padding:.2rem 1.25rem;background:#fff;border-top:1px solid #d4dfd7}
+#training-diary summary{min-height:44px;padding:.58rem 0;line-height:1.45}
+#training-diary>details[open]{padding-bottom:1rem}
+#training-diary details p,#training-diary .duo-week p{max-width:68ch;line-height:1.55}
+#training-diary input,#training-diary select,#training-diary button,#training-diary textarea{font-size:1rem;min-height:44px}
+.main-wrap .page-heading p,.main-wrap .section-tip,.main-wrap .panel>p{line-height:1.55;max-width:76ch}
+.main-wrap .session-detail .exercise-sub,.main-wrap .session-detail .micro,.main-wrap .session-detail .muted{color:#c9d9d5;font-size:.9375rem}
+.sport-switch a:focus-visible,button:focus-visible,summary:focus-visible,.overview-toggle:focus-visible{outline:3px solid #db9746;outline-offset:2px}
+@media(max-width:800px){
+ body[data-run-page] nav[aria-label=Rubriques]{grid-template-columns:repeat(5,minmax(0,1fr));padding-inline:4px;gap:1px}
+ body[data-run-page] nav[aria-label=Rubriques] button{font-size:.8125rem;line-height:1.25}
+ .main-wrap>#training-diary{margin: .65rem .75rem 1rem}
+ #training-diary>header{padding:.85rem .9rem .2rem}
+ #training-diary .duo-cover{padding:.2rem .9rem .45rem}
+ #training-diary .duo-tile{padding:.7rem .75rem}
+ #training-diary>details{padding-inline:1rem}
+ #training-diary .duo-tile button{font-size:.94rem}
+ body[data-forge-page=dashboard] .main-wrap{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+}
+@media(max-width:370px){#training-diary .duo-tile{display:block}#training-diary .duo-tile button{width:100%}}
+@media(prefers-reduced-motion:reduce){#training-diary *,body[data-run-page] .session *{scroll-behavior:auto!important;transition:none!important}}
+}
+@media print{.overview-toggle{display:none}}
+@media screen{
+#training-diary{background:rgba(249,253,249,.91);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#training-diary>header,#training-diary .duo-cover{background:linear-gradient(112deg,rgba(16,56,47,.95),rgba(26,72,65,.88))}
+#training-diary .duo-tile{background:rgba(252,255,251,.88);border-color:rgba(244,255,247,.7);box-shadow:inset 0 1px 0 #ffffff7a}
+#training-diary>details{background:rgba(255,255,255,.78)}
+#training-diary .ink{display:flex;align-items:center;justify-content:space-between;gap:.4rem 1rem;flex-wrap:wrap;background:rgba(229,241,233,.85)}
+#training-diary .garmin-shortcut{color:#174c37;font:650 .95rem/1.4 system-ui;text-underline-offset:.18em;padding:.6rem 0;min-height:44px;display:inline-flex;align-items:center}
+body[data-run-page] .session,body[data-run-page] .next,body[data-run-page] .transfer-card{background:rgba(255,255,253,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.garmin-phone{box-sizing:border-box;width:min(92vw,31rem);max-height:84dvh;overflow:auto;border:1px solid #a8c4b8;border-radius:18px;padding:1.25rem;background:#f4faf5;color:#173d30;font:1rem/1.5 system-ui}
+.garmin-phone h2{font:700 1.4rem/1.25 system-ui;color:inherit}.garmin-phone p{color:inherit;overflow-wrap:anywhere}.garmin-phone a{color:#145139;text-decoration:underline}
+.garmin-phone button,.garmin-phone summary{min-height:44px;font:650 1rem/1.45 system-ui;cursor:pointer}.garmin-phone button{border:1px solid #59796d;border-radius:9px;padding:.5rem .8rem;background:#20533e;color:white}.garmin-phone button[hidden]{display:none}
+.garmin-phone details{margin-top:1rem}.phone-actions{display:flex;flex-wrap:wrap;gap:.55rem}
+.garmin-phone::backdrop{background:#09251dc4}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){#training-diary,#training-diary .duo-tile,#training-diary>details,body[data-run-page] .session,body[data-run-page] .next,body[data-run-page] .transfer-card{background:#f9fcf8;backdrop-filter:none}#training-diary>header,#training-diary .duo-cover{background:#163d33}}
+}
+@media screen and (prefers-contrast:no-preference){body[data-forge-page] .main-wrap #app .panel,body[data-forge-page] .main-wrap #app .kpi{background:linear-gradient(130deg,rgba(31,55,59,.89),rgba(25,43,51,.82));border-color:rgba(164,203,188,.36);backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px)}}
+@media(prefers-reduced-transparency:reduce){body[data-forge-page] .main-wrap #app .panel,body[data-forge-page] .main-wrap #app .kpi{background:#1a3238;backdrop-filter:none;-webkit-backdrop-filter:none}}
+.garmin-phone form,.garmin-phone form label{display:grid;gap:.5rem}.garmin-phone form{gap:.75rem}.garmin-phone input{width:100%;padding:.6rem;min-height:44px;font:1rem system-ui;color:#183d30;background:#fff;border:1px solid #89a699;border-radius:9px}
+
+
+/* /glass-luminous-v1.css?v=20261123 */
+/* FORGE + SILLAGE | restrained luminous glass, 2026-11-23 */
+@media screen{
+html{scroll-behavior:smooth}
+body{background-attachment:fixed!important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 48% at 8% 4%,rgba(105,216,190,.11),transparent 73%),radial-gradient(ellipse 58% 52% at 94% 30%,rgba(106,152,239,.09),transparent 72%),radial-gradient(ellipse 55% 45% at 42% 98%,rgba(89,192,161,.08),transparent 75%)}
+:root{--glass-stroke:rgba(178,241,224,.24);--glass-highlight:rgba(236,255,250,.18);--glass-glow:rgba(91,226,194,.14);--glass-shadow:0 14px 38px rgba(2,15,22,.17)}
+body:not(.sillage) .panel,body:not(.sillage) .card,body:not(.sillage) .session-card,body:not(.sillage) .exercise-item,body:not(.sillage) .stat-card,body:not(.sillage) .flex-panel,body:not(.sillage) .glass,body:not(.sillage) .training-card,body:not(.sillage) .coach-card,body:not(.sillage) #adaptive-coach-v3{
+ background:linear-gradient(145deg,rgba(37,62,78,.67),rgba(21,39,54,.58))!important;
+ border:1px solid var(--glass-stroke)!important;
+ box-shadow:inset 0 1px 0 var(--glass-highlight),var(--glass-shadow),0 0 18px rgba(85,224,185,.035)!important;
+ backdrop-filter:blur(20px) saturate(125%);-webkit-backdrop-filter:blur(20px) saturate(125%);
+ border-radius:20px!important;transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease;
+}
+body:not(.sillage) .session-card:hover,body:not(.sillage) .exercise-item:hover,body:not(.sillage) .card:hover{
+ border-color:rgba(162,255,223,.45)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 12px 32px rgba(0,0,0,.18),0 0 22px var(--glass-glow)!important;
+}
+body:not(.sillage) .sidebar,body:not(.sillage) .topbar,body:not(.sillage) .bottom-nav{
+ background:rgba(13,28,40,.79)!important;backdrop-filter:blur(24px) saturate(135%);-webkit-backdrop-filter:blur(24px) saturate(135%);
+ border-color:rgba(169,231,218,.16)!important
+}
+body:not(.sillage) input,body:not(.sillage) select,body:not(.sillage) textarea{background:rgba(12,29,41,.74)!important;border:1px solid rgba(166,215,209,.31)!important;color:#f2faf8!important}
+body:not(.sillage) input:focus-visible,body:not(.sillage) select:focus-visible,body:not(.sillage) textarea:focus-visible{border-color:#9cead3!important;box-shadow:0 0 0 3px rgba(120,228,193,.14)!important}
+body:not(.sillage) .btn-secondary,body:not(.sillage) .flex-chip{border:1px solid rgba(170,230,211,.26)!important;background:rgba(125,191,178,.12)!important;backdrop-filter:blur(12px)}
+body:not(.sillage) .btn-primary,body:not(.sillage) .primary{box-shadow:0 6px 24px rgba(91,211,178,.16)}
+body:not(.sillage) #adaptive-coach-v3 input,body:not(.sillage) #adaptive-coach-v3 select,body:not(.sillage) #adaptive-coach-v3 textarea{background:rgba(232,248,242,.95)!important;color:#153c32!important}
+body:not(.sillage) #adaptive-coach-v3 .ac-card{background:rgba(129,197,183,.11)!important;border:1px solid rgba(187,241,224,.25)!important}
+body:not(.sillage) .muted,body:not(.sillage) small{color:inherit}
+}
+@media screen{
+body:has(.hero):has(.sport-switch){background:linear-gradient(145deg,#eaf3ef,#dcebe7 55%,#e8f1f1)!important;color:#1a3b35}
+body:has(.hero):has(.sport-switch) .card,
+body:has(.hero):has(.sport-switch) article,
+body:has(.hero):has(.sport-switch) fieldset,
+body:has(.hero):has(.sport-switch) .session,
+body:has(.hero):has(.sport-switch) .next,
+body:has(.hero):has(.sport-switch) .stats,
+body:has(.hero):has(.sport-switch) .transfer-card,
+body:has(.hero):has(.sport-switch) #adaptive-coach-v3{
+ background:linear-gradient(138deg,rgba(255,255,255,.77),rgba(236,251,246,.53))!important;
+ border:1px solid rgba(255,255,255,.86)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 12px 30px rgba(24,71,62,.09),0 0 0 1px rgba(72,154,134,.10)!important;
+ backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);
+ border-radius:19px!important;transition:box-shadow .2s,border-color .2s,transform .2s;
+}
+body:has(.hero):has(.sport-switch) .card:hover,
+body:has(.hero):has(.sport-switch) .session:hover,
+body:has(.hero):has(.sport-switch) article:hover{border-color:rgba(92,184,153,.42)!important;box-shadow:0 14px 34px rgba(33,105,88,.12),0 0 19px rgba(74,193,162,.14)!important}
+body:has(.hero):has(.sport-switch) .hero{background:linear-gradient(120deg,rgba(13,52,50,.96),rgba(34,92,84,.87))!important;border:1px solid rgba(178,241,220,.35)!important;box-shadow:inset 0 1px 0 rgba(244,255,251,.18),0 18px 36px rgba(11,63,54,.17),0 0 25px rgba(78,190,164,.11)!important;border-radius:24px!important}
+body:has(.hero):has(.sport-switch) button,
+body:has(.hero):has(.sport-switch) select,
+body:has(.hero):has(.sport-switch) input,
+body:has(.hero):has(.sport-switch) textarea{border-radius:12px}
+body:has(.hero):has(.sport-switch) button:not(.primary):not([data-run-sheet]){background:rgba(255,255,255,.62);border:1px solid rgba(91,145,129,.24);backdrop-filter:blur(12px)}
+body:has(.hero):has(.sport-switch) button:hover{box-shadow:0 0 0 1px rgba(103,193,168,.23),0 5px 16px rgba(27,97,81,.09)}
+body:has(.hero):has(.sport-switch) input,
+body:has(.hero):has(.sport-switch) select,
+body:has(.hero):has(.sport-switch) textarea{background:rgba(255,255,255,.81);border:1px solid rgba(79,142,125,.29);color:#163d34}
+body:has(.hero):has(.sport-switch) input:focus-visible,
+body:has(.hero):has(.sport-switch) select:focus-visible{outline:2px solid rgba(57,149,123,.53);outline-offset:2px}
+body:has(.hero):has(.sport-switch) .sport-switch{background:rgba(17,56,51,.91)!important;backdrop-filter:blur(22px);border-bottom:1px solid rgba(166,242,219,.24)}
+body:has(.hero):has(.sport-switch) .sport-switch>div{background:rgba(11,45,41,.38);border-color:rgba(176,237,214,.32)}
+body:has(.hero):has(.sport-switch) .sport-switch [aria-current]{background:rgba(222,252,238,.94);box-shadow:inset 0 1px 0 #fff,0 0 15px rgba(136,241,201,.17)}
+body:has(.hero):has(.sport-switch) #adaptive-coach-v3 .ac-card{background:rgba(232,249,241,.55);border:1px solid rgba(104,178,154,.27)}
+}
+@media screen and (max-width:800px){
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"]{background:rgba(16,52,47,.85)!important;backdrop-filter:blur(24px) saturate(130%);-webkit-backdrop-filter:blur(24px) saturate(130%);border:1px solid rgba(177,241,220,.28);box-shadow:0 -8px 30px rgba(11,48,42,.17);border-radius:18px 18px 0 0}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button{background:transparent!important;border:0!important;color:#e6f6ee}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button.active{background:rgba(223,249,239,.92)!important;color:#16453b!important;box-shadow:0 0 16px rgba(140,238,204,.16)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){body:not(.sillage) .panel,body:not(.sillage) .card{background:#1a3041!important}body:has(.hero):has(.sport-switch) .card,body:has(.hero):has(.sport-switch) article{background:#f1f8f5!important}}
+
+
+/* /glass-nav-v2.css?v=20261123 */
+/* Glass navigation v2 — intentionally transparent but high contrast */
+@media screen{
+body:not(:has(.hero):has(.sport-switch)) .sidebar{background:rgba(13,29,41,.51)!important;border-right:1px solid rgba(180,244,222,.24)!important;box-shadow:inset -1px 0 0 rgba(255,255,255,.045),12px 0 40px rgba(0,0,0,.12)}
+body:not(:has(.hero):has(.sport-switch)) .desktop-nav .nav-item{background:rgba(122,192,174,.045)!important;border:1px solid transparent!important;border-radius:14px!important;margin:3px 8px;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);transition:background .2s,border-color .2s,box-shadow .2s}
+body:not(:has(.hero):has(.sport-switch)) .desktop-nav .nav-item:hover{background:rgba(122,210,188,.14)!important;border-color:rgba(171,244,217,.24)!important;box-shadow:0 0 17px rgba(107,226,190,.075)}
+body:not(:has(.hero):has(.sport-switch)) .desktop-nav .nav-item.active{background:linear-gradient(125deg,rgba(118,233,198,.20),rgba(119,172,227,.085))!important;border-color:rgba(178,255,222,.38)!important;box-shadow:inset 0 1px 0 rgba(244,255,250,.12),0 0 18px rgba(119,234,194,.10)}
+body:not(:has(.hero):has(.sport-switch)) .nav-icon{display:inline-grid;place-items:center;min-width:26px;font-size:18px!important;filter:drop-shadow(0 1px 3px rgba(5,30,26,.25))}
+body:not(:has(.hero):has(.sport-switch)) .mobile-nav,body:not(:has(.hero):has(.sport-switch)) .hybrid-mobile-nav,body:not(:has(.hero):has(.sport-switch)) .mobile-bottom-nav{background:rgba(12,34,46,.57)!important;backdrop-filter:blur(30px) saturate(145%)!important;-webkit-backdrop-filter:blur(30px) saturate(145%)!important;border:1px solid rgba(171,236,217,.27)!important;box-shadow:0 -8px 28px rgba(0,0,0,.14),inset 0 1px 0 rgba(245,255,252,.14)}
+body:not(:has(.hero):has(.sport-switch)) .mobile-link{background:transparent!important;border:1px solid transparent!important;border-radius:13px!important}
+body:not(:has(.hero):has(.sport-switch)) .mobile-link.active{background:rgba(145,235,208,.20)!important;border-color:rgba(186,255,230,.36)!important;box-shadow:0 0 15px rgba(115,235,199,.09)}
+body:not(:has(.hero):has(.sport-switch)) .mobile-link>span[aria-hidden]{font-size:21px;line-height:1.2}
+body:not(:has(.hero):has(.sport-switch)) .sport-switch{background:rgba(12,34,45,.45)!important;backdrop-filter:blur(24px) saturate(145%)!important;-webkit-backdrop-filter:blur(24px) saturate(145%)!important;border-color:rgba(186,242,222,.22)!important}
+body:not(:has(.hero):has(.sport-switch)) .sport-switch>div{background:rgba(26,65,65,.28)!important;border-color:rgba(181,241,219,.25)!important}
+body:not(:has(.hero):has(.sport-switch)) .sport-switch [aria-current]{background:rgba(160,243,214,.22)!important;color:#effff9!important;border:1px solid rgba(203,255,231,.34)!important;box-shadow:0 0 18px rgba(116,240,201,.09)!important}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"]{background:rgba(255,255,255,.27)!important;border:1px solid rgba(255,255,255,.72)!important;border-radius:17px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 9px 25px rgba(31,91,77,.08)!important;backdrop-filter:blur(23px) saturate(140%)!important;-webkit-backdrop-filter:blur(23px) saturate(140%)!important;padding:5px!important;gap:4px!important}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button{background:transparent!important;border:1px solid transparent!important;border-radius:12px!important;color:#31574c!important;transition:background .2s,box-shadow .2s}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button:hover{background:rgba(255,255,255,.34)!important}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button.active{background:rgba(255,255,255,.61)!important;border:1px solid rgba(255,255,255,.89)!important;color:#174c3c!important;box-shadow:inset 0 1px 0 #fff,0 0 16px rgba(81,182,153,.14)!important}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button span{font-size:19px!important;filter:drop-shadow(0 1px 2px rgba(29,78,61,.12))}
+body:has(.hero):has(.sport-switch) .sport-switch{background:rgba(23,69,62,.56)!important;backdrop-filter:blur(26px) saturate(135%)!important;-webkit-backdrop-filter:blur(26px) saturate(135%)!important}
+body:has(.hero):has(.sport-switch) .sport-switch>div{background:rgba(15,55,49,.22)!important}
+body:has(.hero):has(.sport-switch) .sport-switch [aria-current]{background:rgba(235,255,247,.71)!important;backdrop-filter:blur(12px)!important}
+}
+@media screen and (max-width:800px){
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"]{background:rgba(18,62,55,.57)!important;border:1px solid rgba(203,255,232,.37)!important;border-radius:20px 20px 0 0!important;box-shadow:0 -8px 25px rgba(17,57,49,.12),inset 0 1px 0 rgba(255,255,255,.13)!important;backdrop-filter:blur(30px) saturate(145%)!important;-webkit-backdrop-filter:blur(30px) saturate(145%)!important}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button{color:#e9fff4!important}
+body:has(.hero):has(.sport-switch) nav[aria-label="Rubriques"] button.active{background:rgba(225,255,239,.77)!important;color:#144d3d!important;border-color:rgba(255,255,255,.48)!important}
+}
+

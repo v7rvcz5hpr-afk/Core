@@ -1,0 +1,36 @@
+/* Duo Air UI — presentation only */
+@media screen{
+:root{--duo-air-gap:clamp(12px,2vw,22px)}
+body .desktop-nav .nav-item{margin:6px 10px!important;padding:12px 14px!important;min-height:46px!important;border-radius:15px!important;gap:12px!important;line-height:1.3!important}
+body .desktop-nav .nav-item:focus-visible,body nav[aria-label="Rubriques"] button:focus-visible,body .mobile-nav button:focus-visible,body .mobile-nav a:focus-visible{outline:2px solid currentColor!important;outline-offset:3px!important}
+body .desktop-nav .nav-item,body .mobile-nav button,body .mobile-nav a,body nav[aria-label="Rubriques"] button{transition:background-color 180ms ease,border-color 180ms ease,box-shadow 180ms ease,transform 180ms ease!important}
+body .desktop-nav .nav-item:active,body .mobile-nav button:active,body .mobile-nav a:active,body nav[aria-label="Rubriques"] button:active{transform:scale(.98)}
+body .card,body .panel{border-radius:20px!important}
+body .hero{margin-block:20px!important}
+body .sport-switch>div{gap:8px!important}
+body .sport-switch a{min-height:44px!important;display:flex;align-items:center;justify-content:center}
+}
+@media screen and (max-width:800px){
+body[data-premium][data-atmosphere] .mobile-nav.hybrid-mobile-nav,body[data-premium][data-atmosphere] nav[aria-label="Rubriques"]{gap:5px!important;padding:7px 8px!important;max-width:560px!important}
+body .mobile-nav button,body .mobile-nav a,body nav[aria-label="Rubriques"] button{min-height:48px!important;min-width:0!important;white-space:normal!important;line-height:1.2!important;overflow-wrap:anywhere;border-radius:12px!important}
+body .wrap{padding-inline:clamp(14px,4vw,24px)!important}
+body .card,body .panel{margin-block:12px}
+}
+@media(prefers-reduced-motion:reduce){body .desktop-nav .nav-item,body .mobile-nav button,body .mobile-nav a,body nav[aria-label="Rubriques"] button{transition:none!important;transform:none!important}}
+
+/* High-specificity shared navigation; native safe areas, no new runtime JS. */
+@media screen{
+body[data-premium="forge"][data-atmosphere][data-daylight] .desktop-nav .nav-item:is([data-nav],[data-hybrid]){margin:5px 9px!important;padding:12px 14px!important;min-height:46px!important;gap:12px!important;border-radius:15px!important;line-height:1.3!important}
+body[data-premium="forge"][data-atmosphere][data-daylight] .desktop-nav .hybrid-nav-label{margin-block:18px 6px!important;letter-spacing:.075em!important;line-height:1.4!important}
+body[data-premium][data-atmosphere][data-daylight] :is(.desktop-nav .nav-item,.mobile-nav .mobile-link,nav[aria-label="Rubriques"] button[data-tab]):focus-visible{outline:2px solid currentColor!important;outline-offset:2px!important}
+body[data-premium][data-atmosphere][data-daylight] :is(.desktop-nav .nav-item,.mobile-nav .mobile-link,nav[aria-label="Rubriques"] button[data-tab]){transition:background-color 160ms ease,border-color 160ms ease,box-shadow 160ms ease,transform 160ms ease!important}
+body[data-premium][data-atmosphere][data-daylight] :is(.desktop-nav .nav-item,.mobile-nav .mobile-link,nav[aria-label="Rubriques"] button[data-tab]):active{transform:scale(.98)}
+}
+@media screen and (max-width:800px){
+body[data-premium="forge"][data-atmosphere][data-daylight] .mobile-nav.hybrid-mobile-nav,body[data-premium="sillage"][data-atmosphere][data-daylight] nav[aria-label="Rubriques"]{gap:clamp(3px,1.2vw,6px)!important;padding:7px!important;border-radius:23px!important}
+body[data-premium="forge"][data-atmosphere][data-daylight] .mobile-nav.hybrid-mobile-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+body[data-premium="sillage"][data-atmosphere][data-daylight] nav[aria-label="Rubriques"]{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+body[data-premium="forge"][data-atmosphere][data-daylight] .mobile-nav .mobile-link:is([data-nav],[data-hybrid]),body[data-premium="sillage"][data-atmosphere][data-daylight] nav[aria-label="Rubriques"] button[data-tab]{min-height:58px!important;min-width:0!important;padding:6px 1px!important;line-height:1.25!important;font-size:clamp(10px,2.8vw,12px)!important;letter-spacing:0!important;border-radius:12px!important}
+body[data-premium="forge"][data-atmosphere][data-daylight] .mobile-nav .mobile-link[hidden]{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){body[data-premium][data-atmosphere][data-daylight] :is(.desktop-nav .nav-item,.mobile-nav .mobile-link,nav[aria-label="Rubriques"] button[data-tab]){transition:none!important;transform:none!important;animation:none!important}}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101522">
+<title>CORE — FORGE × SILLAGE</title>
+<style>
+:root{color-scheme:dark;--bg:#0c111b;--panel:#151d2b;--line:#283548;--ink:#f2f5f9;--muted:#a6b2c3;--gold:#d8b77c;--blue:#8eb9e8;--green:#9ad5c2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#182438 0%,var(--bg) 58%);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+header{padding:calc(18px + env(safe-area-inset-top)) 18px 14px;max-width:1180px;margin:auto}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#e4c995,#967b4d);display:grid;place-items:center;color:#111827;font-weight:900;font-size:21px}
+h1{font-size:22px;letter-spacing:-.03em;margin:0}header p{margin:5px 0 0;color:var(--muted);font-size:13px}
+main{max-width:1180px;margin:auto;padding:0 14px 100px}
+.hero{background:linear-gradient(130deg,#1a2638,#151d2b);border:1px solid var(--line);border-radius:24px;padding:20px;margin:6px 0 16px}
+.kicker{color:var(--gold);font-size:11px;letter-spacing:.13em;font-weight:700;text-transform:uppercase}
+.hero h2{font-size:clamp(24px,6vw,34px);line-height:1.1;margin:8px 0}.hero p{color:var(--muted);margin:0;max-width:700px}
+.status{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;position:sticky;top:0;z-index:5;padding:8px 0 12px;background:linear-gradient(var(--bg) 80%,transparent)}
+.tabs button{min-width:0;border:1px solid var(--line);border-radius:14px;background:#141c29;color:var(--muted);padding:11px 5px;font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.tabs button[aria-selected="true"]{background:#e2c48f;color:#17202b;border-color:#e2c48f}
+.view{display:none}.view.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:0 0 12px}
+.card h3{margin:0 0 7px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px}
+.open-app{display:inline-flex;margin-top:13px;padding:10px 14px;border-radius:12px;border:1px solid #c5a873;background:#d9bd87;color:#161d27;font-weight:700;text-decoration:none}
+.frame-wrap{height:calc(100dvh - 230px);min-height:560px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+iframe{width:100%;height:100%;border:0;background:#fff}
+small.note{display:block;color:var(--muted);font-size:12px;margin:10px 2px}
+footer{color:#778497;font-size:11px;text-align:center;padding:16px 0}
+@media(min-width:800px){header{padding-left:24px;padding-right:24px}main{padding-left:24px;padding-right:24px}.tabs{position:static}.tabs button{font-size:14px}.frame-wrap{height:calc(100vh - 285px)}}
+</style>
+<link rel="stylesheet" href="./premium.css">
+</head>
+<body>
+<header><div class="brand"><div class="mark">C</div><div><h1>CORE</h1><p>FORGE × SILLAGE · espace sportif unifié</p></div></div></header>
+<main>
+<section class="hero"><div class="kicker">Prévisualisation d’intégration</div><h2>Un seul espace.<br>Deux disciplines.</h2><p>Navigation centrale de test regroupant les applications existantes. Les modules sont conservés dans leurs dossiers d’origine pour préserver leur fonctionnement pendant l’intégration.</p><div class="status"><span class="pill">FORGE · module importé</span><span class="pill">SILLAGE · copie publique importée</span><span class="pill">Données réelles non connectées ici</span></div></section>
+<nav class="tabs" aria-label="Navigation CORE">
+<button data-view="today" aria-selected="true">Aujourd’hui</button>
+<button data-view="forge" aria-selected="false">FORGE</button>
+<button data-view="sillage" aria-selected="false">SILLAGE</button>
+<button data-view="progress" aria-selected="false">Progression</button>
+<button data-view="profile" aria-selected="false">Profil</button>
+</nav>
+<section id="today" class="view active">
+<div class="card"><h3>Tableau de bord CORE</h3><p>Cette première intégration fournit une navigation commune. Les recommandations quotidiennes, les historiques et les données Garmin ne sont pas encore reliés à une base partagée dans cette prévisualisation.</p></div>
+<div class="card"><h3>FORGE · Musculation</h3><p>Ouvre le programme importé, ses séances, son journal et ses PDF. Les saisies de cette version restent dans le stockage local du navigateur.</p><a class="open-app" href="apps/forge-musculation/index.html" target="_blank" rel="noopener">Ouvrir FORGE ↗</a></div>
+<div class="card"><h3>SILLAGE · Endurance</h3><p>Ouvre la copie publique du module SILLAGE. Certaines fonctions du Hub ou du serveur peuvent manquer dans cette sauvegarde.</p><a class="open-app" href="apps/sillage/index.html" target="_blank" rel="noopener">Ouvrir SILLAGE ↗</a></div>
+</section>
+<section id="forge" class="view"><div class="frame-wrap"><iframe title="Application FORGE" loading="lazy" src="apps/forge-musculation/index.html"></iframe></div><small class="note">Module FORGE importé. Les données restent propres à ce module et ne sont pas encore synchronisées dans une base commune.</small></section>
+<section id="sillage" class="view"><div class="frame-wrap"><iframe title="Application SILLAGE" loading="lazy" src="apps/sillage/index.html"></iframe></div><small class="note">Copie publique de SILLAGE. Vérifier les liens et services externes avant tout déploiement de production.</small></section>
+<section id="progress" class="view"><div class="card"><h3>Progression — intégration à réaliser</h3><p>Le suivi FORGE et les données d’endurance SILLAGE doivent être réunis après audit des formats et des clés de stockage. Aucun historique n’est affiché ici tant qu’il n’est pas récupéré depuis les sources réelles.</p></div></section>
+<section id="profile" class="view"><div class="card"><h3>Profil — connexion à réaliser</h3><p>Le profil, les objectifs, la synchronisation Garmin et la base Supabase commune ne sont pas activés dans cette prévisualisation.</p></div></section>
+<footer>CORE · preview locale de fusion · ne pas utiliser comme production avant tests complets</footer>
+</main>
+<script>
+const buttons=[...document.querySelectorAll("[data-view]")],views=[...document.querySelectorAll(".view")];
+buttons.forEach(b=>b.addEventListener("click",()=>{
+ const id=b.dataset.view;
+ buttons.forEach(x=>x.setAttribute("aria-selected",String(x===b)));
+ views.forEach(v=>v.classList.toggle("active",v.id===id));
+ if(id==="forge"||id==="sillage"){const f=document.querySelector("#"+id+" iframe");if(f&&!f.src)f.src=id==="forge"?"apps/forge-musculation/index.html":"apps/sillage/index.html";}
+}));
+</script>
+</body></html>
