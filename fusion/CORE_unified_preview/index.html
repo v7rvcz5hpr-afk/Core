@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080b10">
+<meta name="theme-color" content="#080b10"><meta name="theme-color" content="#080b10">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CORE">
+<link rel="apple-touch-icon" href="/icon.svg">
 <meta name="description" content="CORE — espace sportif réunissant FORGE et SILLAGE.">
 <title>CORE — FORGE × SILLAGE</title>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -21,7 +26,7 @@ main{max-width:1180px;margin:auto;padding:0 14px calc(100px + env(safe-area-inse
 .view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:1fr;gap:12px}.card{background:linear-gradient(145deg,rgba(24,31,42,.96),rgba(16,21,30,.96));border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:17px;margin:0 0 12px;box-shadow:0 12px 32px rgba(0,0,0,.14)}.card h3{margin:0 0 7px;font-size:17px;letter-spacing:-.025em}.card p{margin:0;color:var(--muted);font-size:14px}.card-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}.symbol{width:36px;height:36px;flex:0 0 36px;border-radius:12px;display:grid;place-items:center;font-weight:850}.symbol.forge{background:rgba(198,140,88,.16);color:#e0ac78}.symbol.sillage{background:rgba(143,201,193,.15);color:#9edbd2}.symbol.core{background:rgba(216,189,139,.14);color:var(--gold)}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.action{display:inline-flex;align-items:center;justify-content:center;padding:10px 13px;border-radius:12px;border:1px solid rgba(216,189,139,.35);background:linear-gradient(135deg,#f0d9a8,#c5a873);color:#171b22;font-weight:750;font-size:13px;text-decoration:none;cursor:pointer}.action.secondary{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);color:var(--ink)}.action:focus-visible,.tabs button:focus-visible{outline:2px solid #f0d9a8;outline-offset:3px}
 .section-title{font-size:19px;letter-spacing:-.03em;margin:17px 2px 10px}.module-switch{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}.module-switch button{border:1px solid var(--line);border-radius:11px;background:#121923;color:var(--muted);padding:9px 12px;font:inherit;font-size:12px;font-weight:700}.module-switch button[aria-pressed="true"]{color:#171b22;background:var(--gold);border-color:var(--gold)}
-.module-launch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.module-launch{display:flex;flex-direction:column;gap:12px;min-height:170px;padding:18px;border:1px solid rgba(216,189,139,.22);border-radius:18px;background:linear-gradient(145deg,rgba(24,31,42,.96),rgba(16,21,30,.96));color:var(--ink);text-decoration:none}.module-launch strong{font-size:20px}.module-launch span{color:var(--muted);font-size:13px}.module-launch em{font-style:normal;font-size:12px;font-weight:750;color:var(--gold);margin-top:auto}.module-launch:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.note{display:block;color:var(--muted);font-size:12px;line-height:1.6;margin:10px 2px}.state{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:#d8bd8b}.list{padding-left:18px;margin:10px 0 0;color:var(--muted);font-size:13px}.list li{margin:5px 0}.metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.metric{border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px;background:rgba(255,255,255,.025)}.metric strong{display:block;font-size:20px;letter-spacing:-.03em}.metric span{display:block;color:var(--muted);font-size:11px;margin-top:3px}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}.field input,.field textarea{width:100%;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:#0b1018;color:var(--ink);font:inherit;padding:11px 12px}.field input:focus,.field textarea:focus{outline:2px solid rgba(216,189,139,.65);outline-offset:1px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.activity{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08)}.activity:last-child{border-bottom:0}.activity strong{display:block;font-size:13px}.activity span{display:block;color:var(--muted);font-size:12px;margin-top:3px}.auth-status{font-size:12px;color:var(--muted);margin:10px 0 0;overflow-wrap:anywhere}footer{color:#778497;font-size:11px;text-align:center;padding:18px 0;letter-spacing:.04em}
+.module-launch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.module-launch{display:flex;flex-direction:column;gap:12px;min-height:170px;padding:18px;border:1px solid rgba(216,189,139,.22);border-radius:18px;background:linear-gradient(145deg,rgba(24,31,42,.96),rgba(16,21,30,.96));color:var(--ink);text-decoration:none}.module-launch strong{font-size:20px}.module-launch span{color:var(--muted);font-size:13px}.module-launch em{font-style:normal;font-size:12px;font-weight:750;color:var(--gold);margin-top:auto}.module-launch:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.note{display:block;color:var(--muted);font-size:12px;line-height:1.6;margin:10px 2px}.state{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:#d8bd8b}.list{padding-left:18px;margin:10px 0 0;color:var(--muted);font-size:13px}.list li{margin:5px 0}.metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.metric{border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px;background:rgba(255,255,255,.025)}.metric strong{display:block;font-size:20px;letter-spacing:-.03em}.metric span{display:block;color:var(--muted);font-size:11px;margin-top:3px}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}.field input,.field textarea{width:100%;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:#0b1018;color:var(--ink);font:inherit;padding:11px 12px}.field input:focus,.field textarea:focus{outline:2px solid rgba(216,189,139,.65);outline-offset:1px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.activity{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08)}.activity:last-child{border-bottom:0}.workout-item{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}.workout-item:last-child{border-bottom:0}.workout-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.workout-item strong{display:block;font-size:13px}.workout-item span{display:block;color:var(--muted);font-size:12px;margin-top:4px}.workout-status{display:inline-flex!important;white-space:nowrap;border:1px solid rgba(216,189,139,.25);border-radius:999px;padding:4px 8px;color:var(--gold)!important;font-size:10px!important;margin:0!important}.workout-block{margin-top:9px;padding:9px 10px;border-radius:11px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06)}.workout-block strong{font-size:12px}.workout-block ul{margin:5px 0 0;padding-left:17px;color:var(--muted);font-size:12px}.workout-block li{margin:3px 0}.workout-context{display:block!important;margin-top:8px!important;line-height:1.5}.workout-context b{color:var(--ink)}.activity strong{display:block;font-size:13px}.activity span{display:block;color:var(--muted);font-size:12px;margin-top:3px}.auth-status{font-size:12px;color:var(--muted);margin:10px 0 0;overflow-wrap:anywhere}footer{color:#778497;font-size:11px;text-align:center;padding:18px 0;letter-spacing:.04em}
 @media(min-width:760px){header{padding-left:24px;padding-right:24px}main{padding-left:24px;padding-right:24px}.tabs{position:static}.tabs button{font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
@@ -34,21 +39,61 @@ main{max-width:1180px;margin:auto;padding:0 14px calc(100px + env(safe-area-inse
 .tabs button:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold2,#f0d9a8);outline-offset:3px}
 @media(min-width:800px){.tabs{position:static;overflow:visible}.tabs button{flex:1 1 0}}
 @media(max-width:520px){.tabs{gap:5px}.tabs button{flex-basis:86px;padding-inline:8px;font-size:12px}}
+/* Application mobile CORE */
+header{padding-bottom:8px}.brand{position:relative;padding-right:94px}.install-app{margin-left:auto;border:1px solid rgba(216,189,139,.32);background:rgba(216,189,139,.09);color:var(--gold);border-radius:999px;padding:8px 11px;font:inherit;font-size:12px;font-weight:750;white-space:nowrap;cursor:pointer}
+.tabs{position:fixed!important;top:auto!important;bottom:0;left:0;right:0;width:min(100%,680px);margin:0 auto;padding:9px 10px calc(9px + env(safe-area-inset-bottom));display:flex;gap:5px;overflow:visible;border-top:1px solid rgba(216,189,139,.18);background:rgba(8,11,16,.94);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 -12px 35px rgba(0,0,0,.25)}
+.tabs button{flex:1 1 0;min-width:0;min-height:48px;padding:8px 2px;border-radius:13px;font-size:11px;white-space:nowrap}
+main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
+@media(min-width:800px){header{padding-top:22px}.tabs{position:sticky!important;top:0!important;bottom:auto;width:100%;max-width:920px;padding:8px 0 12px;border:0;background:linear-gradient(var(--bg) 80%,transparent);box-shadow:none}.tabs button{min-height:44px}}
+.ai-panel{background:linear-gradient(160deg,rgba(22,29,40,.98),rgba(10,15,23,.99));border:1px solid rgba(216,189,139,.22);border-radius:22px;padding:clamp(14px,3vw,22px);margin:10px 0 20px;box-shadow:0 18px 48px rgba(0,0,0,.24)}
+.ai-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.07)}.ai-head h3{margin:4px 0;font-size:21px}.ai-head p{margin:0;color:var(--muted);font-size:13px}.ai-kicker{font-size:10px;letter-spacing:.14em;color:var(--gold);font-weight:800}.ai-model{font-size:10px;color:var(--gold);border:1px solid rgba(216,189,139,.25);border-radius:999px;padding:6px 8px;white-space:nowrap}
+.ai-privacy{font-size:11px;line-height:1.5;color:var(--muted);padding:9px 11px;background:rgba(255,255,255,.035);border-radius:11px;margin:12px 0}.ai-privacy a{color:var(--gold)}
+.ai-consent{display:flex;gap:9px;align-items:flex-start;color:var(--muted);font-size:11px;line-height:1.45;margin:10px 0 12px}.ai-consent input{margin-top:2px;accent-color:var(--gold)}
+.ai-messages{display:flex;flex-direction:column;gap:15px;min-height:clamp(300px,48vh,580px);max-height:62vh;overflow:auto;padding:18px 2px 22px;scroll-behavior:smooth;overscroll-behavior:contain}.ai-message{max-width:min(88%,760px);padding:13px 16px;border-radius:18px;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.ai-message.user{align-self:flex-end;background:rgba(216,189,139,.16);border:1px solid rgba(216,189,139,.2);border-bottom-right-radius:6px}.ai-message.assistant{align-self:flex-start;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);border-bottom-left-radius:6px}.ai-empty{color:var(--muted);font-size:13px;padding:30px 16px;text-align:center;border:1px dashed rgba(255,255,255,.12);border-radius:16px;margin:auto 0;width:100%}
+.ai-composer{position:sticky;bottom:calc(68px + env(safe-area-inset-bottom));z-index:3;padding:10px;background:rgba(11,16,24,.94);border:1px solid rgba(216,189,139,.2);border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.28);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.ai-form textarea{display:block;width:100%;resize:vertical;min-height:58px;max-height:180px;border:0;outline:0!important;border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:9px 8px}.ai-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}.ai-clear{background:transparent;border:0;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;padding:8px}.ai-form button:disabled{opacity:.45;cursor:not-allowed}.ai-footnote{font-size:10px;color:var(--muted);margin:9px 0 0}.ai-status{margin:8px 2px 0!important;font-size:11px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ai-starts{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}.ai-starts button{border:1px solid rgba(216,189,139,.2);background:rgba(255,255,255,.035);color:var(--muted);border-radius:999px;padding:8px 11px;font:inherit;font-size:11px;cursor:pointer}.ai-starts button:hover{border-color:var(--gold);color:var(--ink)}
+.garmin-history-wrap{overflow-x:auto;margin-top:12px;border:1px solid rgba(255,255,255,.08);border-radius:13px}.garmin-history-table{width:100%;min-width:560px;border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums}.garmin-history-table th,.garmin-history-table td{padding:10px 11px;text-align:right;border-bottom:1px solid rgba(255,255,255,.07);white-space:nowrap}.garmin-history-table th:first-child,.garmin-history-table td:first-child{text-align:left}.garmin-history-table th{color:var(--gold);font-weight:750;background:rgba(255,255,255,.035)}.garmin-history-table tr:last-child td{border-bottom:0}.garmin-history-note{font-size:10px;color:var(--muted);line-height:1.5;margin:10px 1px 0}
+@media(min-width:800px){.ai-panel{min-height:620px}.ai-messages{min-height:420px;max-height:58vh}.ai-composer{bottom:12px}}
+@media(max-width:420px){.brand{padding-right:86px}.install-app{position:absolute;right:0;top:5px;padding:7px 9px;font-size:11px}.ai-panel{padding:13px}.ai-head h3{font-size:18px}.ai-message{max-width:94%;font-size:13px}.ai-composer{bottom:calc(66px + env(safe-area-inset-bottom))}}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.tabs button:hover,.open-app:hover,.module-launch:hover{transform:none!important;filter:none!important}}
+</style>
+<style>
+/* Simplification CORE — navigation compacte, onglets stables et accès direct au Coach IA */
+.hero{padding:clamp(16px,3vw,22px);margin:4px 0 10px}
+.hero h2{font-size:clamp(23px,5vw,32px);margin:6px 0 7px}
+.hero p{font-size:13px;max-width:620px}
+.hero .status{margin-top:10px}
+.tabs{gap:6px!important}
+.tabs button{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px!important;letter-spacing:-.01em;transition:background .16s ease,color .16s ease,border-color .16s ease}
+.tabs button span{font-size:15px;line-height:1}
+.view.active{animation:core-view-in .18s ease both}
+@keyframes core-view-in{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.integration-list{display:grid;gap:0;margin-top:8px}
+.integration-row{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.integration-row:last-child{border-bottom:0}
+.integration-icon{width:34px;height:34px;flex:0 0 34px;border-radius:11px;display:grid;place-items:center;background:rgba(216,189,139,.1);color:var(--gold);font-size:17px}
+.integration-row div{display:grid;gap:3px;min-width:0;flex:1}
+.integration-row strong{font-size:13px}
+.integration-row small{color:var(--muted);font-size:11px;line-height:1.45}
+.integration-state{font-size:10px;color:var(--gold);border:1px solid rgba(216,189,139,.22);border-radius:999px;padding:5px 7px;white-space:nowrap}
+#ai-panel{scroll-margin-top:16px}
+@media(max-width:520px){.tabs{padding-left:12px!important;padding-right:12px!important}.tabs button{font-size:10px!important;gap:4px}.tabs button span{font-size:14px}.hero:after{font-size:72px}}
+@media(prefers-reduced-motion:reduce){.view.active{animation:none}}
 </style>
 <link rel="stylesheet" href="./premium.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Aller au contenu</a>
-<header><div class="brand"><div class="mark" aria-hidden="true">C</div><div><h1>CORE</h1><p>FORGE × SILLAGE · espace sportif</p></div></div></header>
+<header><div class="brand"><div class="mark" aria-hidden="true">C</div><div><h1>CORE</h1><p>FORGE × SILLAGE · ton espace sportif</p></div><button type="button" class="install-app" id="install-app" aria-label="Installer CORE">＋ Installer</button></div></header>
 <main id="main-content" tabindex="-1">
 <section class="hero"><div class="kicker">Espace sportif unifié</div><h2>Un cap.<br>Deux disciplines.</h2><p>Un point d’entrée pour la force et l’endurance. Les modules d’origine sont conservés pendant la consolidation, afin de préserver les programmes et les historiques existants.</p><div class="status"><span class="pill">FORGE · musculation</span><span class="pill">SILLAGE · endurance</span><span class="pill">Données sources préservées</span></div></section>
 <nav class="tabs" role="tablist" aria-label="Navigation CORE" aria-orientation="horizontal">
-<button type="button" id="tab-today" role="tab" data-view="today" aria-controls="today" aria-selected="true" tabindex="0">Aujourd’hui</button>
-<button type="button" id="tab-training" role="tab" data-view="training" aria-controls="training" aria-selected="false" tabindex="-1">Entraînement</button>
-<button type="button" id="tab-coach" role="tab" data-view="coach" aria-controls="coach" aria-selected="false" tabindex="-1">Coach</button>
-<button type="button" id="tab-progress" role="tab" data-view="progress" aria-controls="progress" aria-selected="false" tabindex="-1">Progression</button>
-<button type="button" id="tab-profile" role="tab" data-view="profile" aria-controls="profile" aria-selected="false" tabindex="-1">Profil</button>
+<button type="button" id="tab-today" role="tab" data-view="today" aria-controls="today" aria-selected="true" tabindex="0"><span aria-hidden="true">⌂</span> Aujourd’hui</button>
+<button type="button" id="tab-training" role="tab" data-view="training" aria-controls="training" aria-selected="false" tabindex="-1"><span aria-hidden="true">▤</span> Séances</button>
+<button type="button" id="tab-coach" role="tab" data-view="coach" aria-controls="coach" aria-selected="false" tabindex="-1"><span aria-hidden="true">✦</span> Coach</button>
+<button type="button" id="tab-profile" role="tab" data-view="profile" aria-controls="profile" aria-selected="false" tabindex="-1"><span aria-hidden="true">◉</span> Profil</button>
 </nav>
 <section id="today" class="view active" role="tabpanel" aria-labelledby="tab-today" tabindex="0">
 <h2 class="section-title" id="today-title">Ton espace du jour</h2>
@@ -67,22 +112,33 @@ main{max-width:1180px;margin:auto;padding:0 14px calc(100px + env(safe-area-inse
 <a class="module-launch" href="imports/forge-sillage-public-backup/forge-sillage/index.html"><strong>FORGE</strong><span>Musculation · Force · Préparation physique</span><em>Ouvrir FORGE ↗</em></a>
 <a class="module-launch" href="imports/forge-sillage-public-backup/forge-sillage/sillage/index.html"><strong>SILLAGE</strong><span>Course à pied · Endurance · Objectifs</span><em>Ouvrir SILLAGE ↗</em></a>
 </div>
+<article class="card"><h3>Progression</h3><p>Retrouve tes repères et tes historiques FORGE et SILLAGE. Les données non encore agrégées dans CORE restent accessibles dans chaque module source.</p><div class="actions"><button class="action secondary" data-open-module="forge">Progression FORGE</button><button class="action secondary" data-open-module="sillage">Progression SILLAGE</button></div></article>
 <small class="note">Les modules utilisent encore certains stockages historiques. Leur migration vers le modèle de données commun reste distincte et sera vérifiée avant suppression des anciennes sources.</small></section>
 <section id="coach" class="view" role="tabpanel" aria-labelledby="tab-coach" tabindex="0" hidden>
 <h2 class="section-title" id="coach-title">Coach</h2>
-<div class="card"><div class="card-head"><div class="symbol core">✦</div><div><h3>Coach FORGE × SILLAGE</h3><span class="state"><span class="dot"></span>Tableau de bord privé</span></div></div><p>Connecte-toi pour consulter les données Garmin importées, tes activités et enregistrer ton check-in. Les propositions de séances automatiques seront ajoutées après raccordement du moteur de coaching ; aucune séance fictive n’est affichée.</p></div>
+<div class="card"><div class="card-head"><div class="symbol core">✦</div><div><h3>Coach FORGE × SILLAGE</h3><span class="state"><span class="dot"></span>Ton espace de conversation</span></div></div><p>Une conversation continue avec ton coach sportif. Pose tes questions, approfondis ses réponses et repars du contexte réel de tes données FORGE, SILLAGE et Garmin.</p></div>
 <article class="card" id="auth-card"><h3>Connecter ton espace privé</h3><p>Utilise l’adresse e-mail vérifiée autorisée sur ton projet Supabase. Un lien de connexion sécurisé sera envoyé par e-mail.</p><form id="magic-link-form"><div class="field"><label for="auth-email">Adresse e-mail</label><input id="auth-email" type="email" autocomplete="email" required placeholder="nom@exemple.fr"></div><button class="action" type="submit">Recevoir mon lien de connexion</button></form><p class="auth-status" id="auth-status" role="status">Aucune session ouverte.</p></article>
-<div class="card" id="dashboard-data" hidden><div class="card-head"><div class="symbol core">✓</div><div><h3>Données privées connectées</h3><span class="state" id="data-source">Import Garmin enregistré · pas de rafraîchissement live</span></div></div><div class="metric-grid" id="metric-grid"></div><p class="note" id="data-fetched"></p><h3>Activités récentes</h3><div id="activity-list"></div><h3 class="section-title">Check-in du jour</h3><form id="checkin-form"><div class="form-grid"><div class="field"><label for="energy">Énergie (0–10)</label><input id="energy" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="fatigue">Fatigue (0–10)</label><input id="fatigue" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="soreness">Courbatures (0–10)</label><input id="soreness" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="pain">Douleur (0–10)</label><input id="pain" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="available-minutes">Temps disponible (min)</label><input id="available-minutes" type="number" min="0" max="180" step="1" required></div></div><div class="field"><label for="checkin-notes">Notes (facultatif)</label><textarea id="checkin-notes" rows="2" maxlength="600" placeholder="Comment te sens-tu ?"></textarea></div><button class="action" type="submit">Enregistrer mon check-in</button><p class="auth-status" id="checkin-status" role="status"></p></form><div class="actions"><button class="action secondary" id="logout" type="button">Déconnexion</button></div></div>
+<div class="card" id="dashboard-data" hidden><section class="ai-panel" id="ai-panel" aria-labelledby="ai-title">
+ <div class="ai-head"><div><span class="ai-kicker">TON ASSISTANT SPORTIF</span><h3 id="ai-title">Coach IA</h3><p>Une conversation, un fil continu, ton contexte sportif.</p></div><span class="ai-model">Groq · gratuit*</span></div>
+ <div class="ai-privacy">Pour répondre, tes métriques sportives utiles, séances et check-in sont transmis à Groq. Aucun GPS, e-mail ni identifiant Garmin. <a href="https://console.groq.com/docs/your-data" target="_blank" rel="noopener">Confidentialité Groq</a>.</div>
+ <label class="ai-consent"><input id="ai-consent" type="checkbox"> J’autorise l’envoi de mon contexte sportif à Groq pour cette conversation.</label>
+ <div class="ai-starts" id="ai-starts"><button type="button" data-prompt="Analyse ma récupération actuelle et explique les indicateurs importants.">Analyser ma récupération</button><button type="button" data-prompt="Aide-moi à adapter ma prochaine séance FORGE ou SILLAGE selon mon état du jour.">Adapter ma prochaine séance</button><button type="button" data-prompt="Fais le point sur ma progression et mes objectifs sportifs.">Faire le point sur mes objectifs</button></div>
+ <div id="ai-messages" class="ai-messages" aria-live="polite" aria-label="Conversation avec le coach"><div class="ai-empty">Salut ! Je suis ton coach FORGE × SILLAGE. Pose-moi une question sur ton entraînement, ta récupération ou tes objectifs. La conversation reste ouverte tant que tu ne l’effaces pas ou ne te déconnectes pas.</div></div>
+ <form id="ai-chat-form" class="ai-form ai-composer"><label class="sr-only" for="ai-question">Message au coach IA</label><textarea id="ai-question" rows="2" maxlength="1400" placeholder="Écris à ton coach…" required></textarea><div class="ai-actions"><button type="button" class="ai-clear" id="ai-clear">＋ Nouvelle conversation</button><button type="submit" class="action" id="ai-send" disabled>Envoyer ↗</button></div></form>
+ <p id="ai-status" class="auth-status ai-status" role="status">Coche ton consentement pour commencer la conversation.</p>
+ <p class="ai-footnote">La conversation n’est pas enregistrée sur un serveur pour le moment et disparaît à la déconnexion ou à l’effacement. Le coach conseille, mais ne modifie jamais tes séances ni tes données.</p>
+ </section><div class="card-head"><div class="symbol core">✓</div><div><h3>Données privées connectées</h3><span class="state" id="data-source">Import Garmin enregistré · pas de rafraîchissement live</span></div></div><div class="metric-grid" id="metric-grid"></div><p class="note" id="data-fetched"></p><section class="card" id="garmin-history-card"><h3>Données Garmin · historique récent</h3><p class="note">Mesures quotidiennes réellement importées depuis Garmin. Les jours absents ne sont pas estimés.</p><div id="garmin-history" class="garmin-history-wrap" aria-live="polite"></div><p class="garmin-history-note">Insights derived in part from Garmin device-sourced data.</p></section><h3>Activités récentes</h3><div id="activity-list"></div><h3 class="section-title">Séances planifiées</h3><div id="workout-list" aria-live="polite"><p class="note">Chargement des séances enregistrées…</p></div>
+ <h3 class="section-title">Check-in du jour</h3><form id="checkin-form"><div class="form-grid"><div class="field"><label for="energy">Énergie (0–10)</label><input id="energy" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="fatigue">Fatigue (0–10)</label><input id="fatigue" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="soreness">Courbatures (0–10)</label><input id="soreness" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="pain">Douleur (0–10)</label><input id="pain" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="available-minutes">Temps disponible (min)</label><input id="available-minutes" type="number" min="0" max="180" step="1" required></div></div><div class="field"><label for="checkin-notes">Notes (facultatif)</label><textarea id="checkin-notes" rows="2" maxlength="600" placeholder="Comment te sens-tu ?"></textarea></div><button class="action" type="submit">Enregistrer mon check-in</button><p class="auth-status" id="checkin-status" role="status"></p></form><div class="actions"><button class="action secondary" id="logout" type="button">Déconnexion</button></div></div>
 
-<div class="card" id="coach-next-step"><h3>Prochaine intégration</h3><p>Relier le moteur de coaching aux données de récupération et aux séances planifiées, puis afficher une recommandation avec ses raisons et son niveau de confiance.</p><span class="state">Fonctionnalité en cours de raccordement</span></div>
+<div class="card" id="coach-next-step"><h3>Ton coach sportif</h3><p>Le Coach IA est ici, avec ton historique Garmin, tes activités et tes séances FORGE × SILLAGE dès que tu es connecté.</p><div class="actions"><button class="action" type="button" data-focus-coach>Accéder à la conversation</button></div><span class="state">Tes séances ne sont jamais modifiées sans validation.</span></div>
 </section>
-<section id="progress" class="view" role="tabpanel" aria-labelledby="tab-progress" tabindex="0" hidden>
-<h2 class="section-title" id="progress-title">Progression</h2>
-<div class="card"><h3>Historique & objectifs</h3><p>Les historiques existent dans les modules et la base sportive, mais ne sont pas encore agrégés dans cette vue CORE. Ils seront affichés après raccordement et vérification des sources, sans générer de données de démonstration.</p><div class="actions"><button class="action secondary" data-open-module="forge">Voir progression FORGE</button><button class="action secondary" data-open-module="sillage">Voir progression SILLAGE</button></div></div>
-</section>
-<section id="profile" class="view" role="tabpanel" aria-labelledby="tab-profile" tabindex="0" hidden>
+remove old progress panel<section id="profile" class="view" role="tabpanel" aria-labelledby="tab-profile" tabindex="0" hidden>
 <h2 class="section-title" id="profile-title">Profil & intégration</h2>
-<div class="card"><h3>État des services</h3><ul class="list"><li>Navigation CORE : active</li><li>Modules FORGE et SILLAGE : routes plein écran sur le domaine CORE, migration vers une seule application encore à réaliser</li><li>Authentification Supabase : intégrée, session à vérifier sur l’appareil</li><li>Tableau de bord coach-hub : raccordé dans CORE, test de connexion réel à confirmer</li><li>Synchronisation unique des historiques : à finaliser</li><li>Domaine personnalisé : à configurer après validation</li></ul></div>
+<div class="card"><h3>Services reliés à CORE</h3><div class="integration-list">
+<div class="integration-row"><span class="integration-icon">⌁</span><div><strong>Garmin</strong><small>Mesures importées dans Supabase · pas de synchronisation directe depuis CORE</small></div><span class="integration-state">Import</span></div>
+<div class="integration-row"><span class="integration-icon">◈</span><div><strong>Supabase</strong><small>Authentification, base sportive et données privées</small></div><span class="integration-state">Raccordé</span></div>
+<div class="integration-row"><span class="integration-icon">✦</span><div><strong>Coach IA</strong><small>Fonction Coach déployée · clé fournisseur Groq à configurer pour activer les réponses</small></div><span class="integration-state">À configurer</span></div>
+</div><p class="note">Les applications et plugins connectés à ChatGPT (par exemple Notion, Gmail, Canva ou autres) ne donnent pas automatiquement accès à CORE. Chacun nécessite une intégration API/OAuth dédiée avant d’être marqué comme connecté ici.</p></div>
 <div class="card" id="legacy-data-card"><h3>Historiques locaux</h3><p>Avant la fusion des modules, CORE peut vérifier les données déjà présentes sur cet appareil. Cette analyse est en lecture seule. L’export crée un fichier local et n’envoie rien au serveur.</p><div class="actions"><button class="action secondary" id="scan-legacy-data" type="button">Analyser les données</button><button class="action" id="export-legacy-data" type="button">Exporter une sauvegarde</button></div><p class="auth-status" id="legacy-data-status" role="status">Analyse non lancée.</p></div>
 <div class="card"><h3>Préservation des données</h3><p>Les modules sources sont conservés. Ne supprime pas leurs anciennes versions ni leurs stockages tant que la migration et les contrôles de cohérence n’ont pas été validés.</p></div>
 </section>
@@ -92,6 +148,7 @@ main{max-width:1180px;margin:auto;padding:0 14px calc(100px + env(safe-area-inse
 <script>
 const buttons=[...document.querySelectorAll('[role="tab"][data-view]')],views=[...document.querySelectorAll('[role="tabpanel"].view')];
 function showView(id,moveFocus=false){
+ if(id==="progress")id="training";
  const selected=buttons.find(b=>b.dataset.view===id);if(!selected)return;
  buttons.forEach(b=>{const active=b===selected;b.setAttribute("aria-selected",String(active));b.tabIndex=active?0:-1;});
  views.forEach(v=>{const active=v.id===id;v.classList.toggle("active",active);v.hidden=!active;});
@@ -110,8 +167,9 @@ tabList.addEventListener("keydown",event=>{
  else return;
  event.preventDefault();showView(buttons[next].dataset.view,true);
 });
-const requestedView=new URLSearchParams(location.search).get("view");if(requestedView&&views.some(v=>v.id===requestedView))showView(requestedView);
+const requestedView=new URLSearchParams(location.search).get("view");if(requestedView==="progress")showView("training");else if(requestedView&&views.some(v=>v.id===requestedView))showView(requestedView);
 document.querySelectorAll("[data-view-link]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.viewLink)));
+document.querySelectorAll("[data-focus-coach]").forEach(b=>b.addEventListener("click",()=>{const dashboard=document.getElementById("dashboard-data"),target=dashboard.hidden?document.getElementById("auth-card"):document.getElementById("ai-panel");target?.scrollIntoView({behavior:"smooth",block:"start"});(dashboard.hidden?document.getElementById("auth-email"):document.getElementById("ai-question"))?.focus({preventScroll:true});}));
 const forgePath="imports/forge-sillage-public-backup/forge-sillage/index.html";
 const sillagePath="imports/forge-sillage-public-backup/forge-sillage/sillage/index.html";
 
@@ -124,6 +182,39 @@ const SUPABASE_KEY="sb_publishable_V8MoV-ouGO4ecFo5xOMc9Q_R2-VM9Cc";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const authCard=document.getElementById("auth-card"),dashboard=document.getElementById("dashboard-data"),authStatus=document.getElementById("auth-status");
 let currentSession=null;
+let aiConversation=[];
+const aiMessages=document.getElementById("ai-messages"),aiConsent=document.getElementById("ai-consent"),aiSend=document.getElementById("ai-send"),aiStatus=document.getElementById("ai-status");
+function updateAiConsent(){aiSend.disabled=!aiConsent.checked||!currentSession;}
+aiConsent.addEventListener("change",updateAiConsent);
+document.getElementById("ai-question").addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();if(!aiSend.disabled)document.getElementById("ai-chat-form").requestSubmit();}});
+document.getElementById("ai-starts").addEventListener("click",event=>{const button=event.target.closest("[data-prompt]");if(!button)return;const input=document.getElementById("ai-question");input.value=button.dataset.prompt;input.focus();});
+function appendAiMessage(role,content){
+ const empty=aiMessages.querySelector(".ai-empty");if(empty)empty.remove();
+ const node=document.createElement("div");node.className="ai-message "+(role==="user"?"user":"assistant");node.textContent=content;aiMessages.append(node);aiMessages.scrollTop=aiMessages.scrollHeight;
+}
+document.getElementById("ai-chat-form").addEventListener("submit",async e=>{
+ e.preventDefault();if(!currentSession||!aiConsent.checked)return;
+ const input=document.getElementById("ai-question"),question=input.value.trim();if(!question)return;
+ aiConversation.push({role:"user",content:question});appendAiMessage("user",question);input.value="";aiSend.disabled=true;aiStatus.textContent="Le coach analyse tes données sportives…";
+ try{
+  const {data,error}=await supabaseClient.functions.invoke("coach-ai",{body:{messages:aiConversation.slice(-8)}});
+  if(error){
+   let code=data?.error||"";
+   if(!code&&error.context&&typeof error.context.json==="function"){try{const detail=await error.context.json();code=detail?.error||"";}catch{}}
+   const labels={ai_not_configured:"Clé Groq absente : ajoute GROQ_API_KEY dans les secrets des fonctions Supabase.",rate_limit:"Quota gratuit Groq atteint. Réessaie après le délai indiqué.",provider_authentication_failed:"La clé Groq est invalide ou désactivée.",private_context_unavailable:"Les données privées du coach sont momentanément indisponibles.",account_not_authorized:"Ce compte n'est pas autorisé à accéder au coach."};
+   throw new Error(labels[code]||"Le service IA n'a pas répondu. Réessaie dans un instant.");
+  }
+  if(!data||typeof data.answer!=="string")throw new Error("Réponse IA invalide.");
+  aiConversation.push({role:"assistant",content:data.answer});appendAiMessage("assistant",data.answer);aiStatus.textContent="Réponse générée par "+(data.model||"Groq")+" · contexte sportif actualisé.";
+ }catch(error){
+  const message=String(error?.message||"Erreur inconnue");
+  aiStatus.textContent=message.includes("FunctionsHttpError")?"Service IA indisponible ou clé Groq non configurée.":message;
+  if(message.includes("Failed to send a request")||message.includes("404"))aiStatus.textContent="Le service IA n’est pas encore déployé.";
+  aiConversation.pop();
+ }finally{updateAiConsent();}
+});
+document.getElementById("ai-clear").addEventListener("click",()=>{aiConversation=[];aiMessages.replaceChildren();const empty=document.createElement("div");empty.className="ai-empty";empty.textContent="Nouvelle conversation. Que veux-tu travailler aujourd’hui ?";aiMessages.append(empty);aiStatus.textContent="Nouveau fil prêt. Le contexte sportif sera chargé à ton prochain message.";document.getElementById("ai-question").focus();});
+
 document.getElementById("magic-link-form").addEventListener("submit",async e=>{
  e.preventDefault();const email=document.getElementById("auth-email").value.trim();
  authStatus.textContent="Envoi du lien de connexion…";
@@ -134,13 +225,47 @@ function metric(label,value,unit){if(value===null||value===undefined||value===""
 function renderDashboard(body){
  const data=body.data||{};const latest=(data.garmin||[])[0]||{};const p=latest.payload||{};
  const grid=document.getElementById("metric-grid");grid.replaceChildren();
- metric("Sommeil",p.sleep_hours,"h");metric("Score sommeil",p.sleep_score,"/100");metric("HRV",p.hrv_ms,"ms");metric("FC au repos",p.resting_hr_bpm,"bpm");metric("Pas",p.steps,"");metric("Stress quotidien",p.stress_daily,"");metric("Body Battery max",p.body_battery_max,"");metric("Distance quotidienne",p.daily_distance_km,"km");
- document.getElementById("data-source").textContent="Dernier import Garmin : "+(latest.date||latest.metric_date||"date non disponible")+" · données enregistrées";
+ metric("Sommeil",p.sleep_hours,"h");metric("Score sommeil",p.sleep_score,"/100");metric("Sommeil profond",p.sleep_deep_hours,"h");metric("Sommeil paradoxal",p.sleep_rem_hours,"h");metric("HRV nocturne",p.hrv_ms,"ms");metric("FC au repos",p.resting_hr_bpm,"bpm");metric("FC moyenne",p.avg_hr_bpm,"bpm");metric("Pas",p.steps,"");metric("Distance quotidienne",p.daily_distance_km,"km");metric("Minutes actives",p.active_minutes,"min");metric("Stress moyen",p.stress_daily,"");metric("Stress max",p.stress_max,"");metric("Body Battery max",p.body_battery_max,"");metric("Body Battery min",p.body_battery_min,"");metric("Body Battery chargé",p.body_battery_charged,"");metric("Body Battery dépensé",p.body_battery_drained,"");metric("VO₂ max",p.vo2max_ml_kg_min,"ml/kg/min");metric("Âge fitness",p.fitness_age_years,"ans");
+ document.getElementById("data-source").textContent="📊 Data from Garmin · dernier import : "+(latest.date||latest.metric_date||"date non disponible")+" · "+(p.garmin_device||"appareil Garmin");
+ document.getElementById("data-fetched").textContent="Données Garmin enregistrées le "+new Date(latest.imported_at||body.fetched_at||Date.now()).toLocaleString("fr-FR")+" · VO₂ max mesurée le "+(p.vo2max_as_of||"date inconnue")+". Les données ne sont pas actualisées en direct.";
+ 
  const todayState=document.getElementById("today-coach-state"),todaySummary=document.getElementById("today-coach-summary");
  if(data.checkin){todayState.textContent="Dernier check-in chargé";todaySummary.textContent="Énergie "+data.checkin.energy+"/10 · fatigue "+data.checkin.fatigue+"/10 · douleur "+data.checkin.pain+"/10. Les métriques et activités sont disponibles dans l’onglet Coach.";}else{todayState.textContent="Données privées connectées";todaySummary.textContent="Aucun check-in disponible dans les données reçues. Tu peux en enregistrer un dans l’onglet Coach.";}
  document.getElementById("data-fetched").textContent="Récupéré le "+new Date(body.fetched_at||Date.now()).toLocaleString("fr-FR")+" · actualisation Garmin en direct non activée.";
+ const historyHost=document.getElementById("garmin-history");historyHost.replaceChildren();const historyRows=(data.garmin||[]).slice(0,7);if(!historyRows.length){historyHost.textContent="Aucune mesure Garmin importée.";}else{const table=document.createElement("table");table.className="garmin-history-table";const thead=document.createElement("thead"),head=document.createElement("tr");["Date","Sommeil","HRV","FC repos","Stress","Body Battery","Pas"].forEach(label=>{const th=document.createElement("th");th.textContent=label;head.append(th);});thead.append(head);table.append(thead);const tbody=document.createElement("tbody");historyRows.forEach(entry=>{const p=entry.payload||{},tr=document.createElement("tr");const vals=[entry.date||entry.metric_date||"—",p.sleep_hours!=null?Number(p.sleep_hours).toFixed(1)+" h":"—",p.hrv_ms!=null?p.hrv_ms+" ms":"—",p.resting_hr_bpm!=null?p.resting_hr_bpm+" bpm":"—",p.stress_daily!=null?p.stress_daily:"—",p.body_battery_max!=null?p.body_battery_max:"—",p.steps!=null?Number(p.steps).toLocaleString("fr-FR"):"—"];vals.forEach((value,i)=>{const td=document.createElement("td");td.textContent=String(value);tr.append(td);});tbody.append(tr);});table.append(tbody);historyHost.append(table);}
  const list=document.getElementById("activity-list");list.replaceChildren();const activities=(data.activities||[]).slice(0,6);
- if(!activities.length){list.textContent="Aucune activité importée disponible.";}else activities.forEach(a=>{const x=a.payload||{};const row=document.createElement("div");row.className="activity";const title=document.createElement("strong");title.textContent=x.activity_name||x.name||x.discipline||x.activity_type||"Activité";const detail=document.createElement("span");const distance=x.distance_km!=null?Number(x.distance_km).toLocaleString("fr-FR",{maximumFractionDigits:2})+" km":"distance non renseignée";const mins=x.duration_min!=null?x.duration_min+" min":x.duration_s!=null?Math.round(x.duration_s/60)+" min":x.duration_seconds!=null?Math.round(x.duration_seconds/60)+" min":"";detail.textContent=(a.activity_date||x.date||"date inconnue")+" · "+distance+(mins?" · "+mins:"");row.append(title,detail);list.append(row);});
+ if(!activities.length){list.textContent="Aucune activité importée disponible.";}else activities.forEach(a=>{const x=a.payload||{};const row=document.createElement("div");row.className="activity";const title=document.createElement("strong");title.textContent=x.activity_name||x.name||x.discipline||x.activity_type||"Activité";const detail=document.createElement("span");const distance=x.distance_km!=null?Number(x.distance_km).toLocaleString("fr-FR",{maximumFractionDigits:2})+" km":"distance non renseignée";const mins=x.duration_min!=null?x.duration_min+" min":x.duration_s!=null?Math.round(x.duration_s/60)+" min":x.duration_seconds!=null?Math.round(x.duration_seconds/60)+" min":"";const pace=x.avg_pace||x.avg_pace_min_km&&Number(x.avg_pace_min_km).toFixed(2)+" min/km"||"";const hr=x.avg_hr_bpm||x.average_hr_bpm? "FC moy. "+(x.avg_hr_bpm||x.average_hr_bpm)+" bpm":"";const elevation=x.elevation_gain_m!=null?"D+ "+Math.round(x.elevation_gain_m)+" m":"";detail.textContent=(a.activity_date||x.date||"date inconnue")+" · "+distance+(mins?" · "+mins:"")+(pace?" · "+pace:"")+(hr?" · "+hr:"")+(elevation?" · "+elevation:"");row.append(title,detail);list.append(row);});
+ const workoutList=document.getElementById("workout-list");workoutList.replaceChildren();
+ const todayKey=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+ const workouts=(data.all_workouts||data.workouts||[]).filter(w=>{
+  const p=w.payload||{},date=w.training_date||w.date||"";
+  return date>=todayKey&&!["superseded","cancelled","deleted"].includes(String(p.status||"").toLowerCase());
+ }).sort((a,b)=>String(a.training_date||a.date||"").localeCompare(String(b.training_date||b.date||""))).slice(0,12);
+ if(!workouts.length){const empty=document.createElement("p");empty.className="note";empty.textContent="Aucune séance future enregistrée dans CORE.";workoutList.append(empty);}
+ else workouts.forEach(w=>{
+  const p=w.payload||{},row=document.createElement("div");row.className="workout-item";
+  const top=document.createElement("div");top.className="workout-top";
+  const title=document.createElement("strong");title.textContent=p.title||p.name||(String(w.sport||"").toUpperCase()+" · Séance");
+  const status=document.createElement("span");status.className="workout-status";
+  const rawStatus=String(p.status||"").toLowerCase();
+  status.textContent=rawStatus==="validated"?"Validée":rawStatus==="proposed"?"À valider":rawStatus==="completed"||rawStatus==="performed"?"Réalisée":rawStatus||"Enregistrée";
+  top.append(title,status);row.append(top);
+  const meta=document.createElement("span");const date=w.training_date||w.date||"Date inconnue";
+  const duration=p.duration_minutes??p.duration_min??null;
+  meta.textContent=date+" · "+String(w.sport||"").toUpperCase()+(duration!==null?" · "+duration+" min":"");
+  row.append(meta);
+  const detail=p.details||p.summary||p.objective||p.focus||p.description;
+  if(typeof detail==="string"&&detail.trim()){const note=document.createElement("span");note.className="workout-context";note.textContent=detail;row.append(note);}
+  if(Array.isArray(p.blocks))p.blocks.forEach(block=>{
+   const section=document.createElement("div");section.className="workout-block";
+   const heading=document.createElement("strong");heading.textContent=block.name||"Bloc de séance";section.append(heading);
+   if(Array.isArray(block.exercises)&&block.exercises.length){const ul=document.createElement("ul");block.exercises.forEach(exercise=>{const li=document.createElement("li");li.textContent=String(exercise);ul.append(li);});section.append(ul);}
+   row.append(section);
+  });
+  if(typeof p.justification==="string"&&p.justification.trim()){const why=document.createElement("span");why.className="workout-context";const label=document.createElement("b");label.textContent="Pourquoi : ";why.append(label,document.createTextNode(p.justification));row.append(why);}
+  if(typeof p.conditions==="string"&&p.conditions.trim()){const limits=document.createElement("span");limits.className="workout-context";const label=document.createElement("b");label.textContent="Conditions : ";limits.append(label,document.createTextNode(p.conditions));row.append(limits);}
+  workoutList.append(row);
+ });
  if(data.checkin){["energy","fatigue","soreness","pain","available_minutes"].forEach(k=>{const el=document.getElementById(k==="available_minutes"?"available-minutes":k);if(el&&data.checkin[k]!=null)el.value=data.checkin[k];});document.getElementById("checkin-notes").value=data.checkin.notes||"";}
 }
 async function loadPrivateData(session){
@@ -152,7 +277,7 @@ async function loadPrivateData(session){
  currentSession=session;authCard.hidden=true;dashboard.hidden=false;renderDashboard(body);
  }catch(error){authStatus.textContent="Impossible de charger les données : "+(error&&error.message?error.message:"erreur réseau");}
 }
-supabaseClient.auth.onAuthStateChange((event,session)=>{if(session){currentSession=session;setTimeout(()=>loadPrivateData(session),0);}else{currentSession=null;authCard.hidden=false;dashboard.hidden=true;authStatus.textContent=event==="SIGNED_OUT"?"Déconnecté.":"Aucune session ouverte.";}}); 
+supabaseClient.auth.onAuthStateChange((event,session)=>{if(session){currentSession=session;setTimeout(()=>loadPrivateData(session),0);}else{currentSession=null;aiConversation=[];aiMessages.replaceChildren();const empty=document.createElement("div");empty.className="ai-empty";empty.textContent="Ton coach est prêt. Connecte-toi pour commencer.";aiMessages.append(empty);aiConsent.checked=false;updateAiConsent();authCard.hidden=false;dashboard.hidden=true;authStatus.textContent=event==="SIGNED_OUT"?"Déconnecté.":"Aucune session ouverte.";}}); 
 document.getElementById("checkin-form").addEventListener("submit",async e=>{
  e.preventDefault();if(!currentSession)return;const status=document.getElementById("checkin-status");status.textContent="Enregistrement…";
  const payload={action:"checkin",energy:Number(document.getElementById("energy").value),fatigue:Number(document.getElementById("fatigue").value),soreness:Number(document.getElementById("soreness").value),pain:Number(document.getElementById("pain").value),available_minutes:Number(document.getElementById("available-minutes").value),notes:document.getElementById("checkin-notes").value};
@@ -179,6 +304,17 @@ function scanLegacyData(){
  }catch(error){status.textContent="Lecture locale indisponible : "+(error&&error.message?error.message:"accès refusé");}
 }
 document.getElementById("scan-legacy-data").addEventListener("click",scanLegacyData);
+let deferredInstallPrompt=null;
+const installButton=document.getElementById("install-app");
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;installButton.hidden=false;});
+window.addEventListener("appinstalled",()=>{installButton.textContent="CORE installé";installButton.disabled=true;deferredInstallPrompt=null;});
+installButton.addEventListener("click",async()=>{
+ if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;return;}
+ const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ if(isIOS){alert("Pour installer CORE sur ton iPhone : touche Partager dans Safari, puis « Sur l’écran d’accueil » et confirme avec Ajouter.");return;}
+ alert("Ouvre le menu de ton navigateur puis choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».");
+});
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}
 document.getElementById("export-legacy-data").addEventListener("click",()=>{
  const status=document.getElementById("legacy-data-status");
  try{

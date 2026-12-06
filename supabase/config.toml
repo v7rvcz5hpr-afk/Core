@@ -4,5 +4,8 @@ verify_jwt = true
 [functions.coach-hub]
 verify_jwt = true
 
+[functions.coach-ai]
+verify_jwt = true
+
 [functions.diary]
 verify_jwt = true
