@@ -628,7 +628,23 @@ body.duo-unified :is(#screen,#app,.clear-pane) :is(input,select,textarea){max-wi
 @media print{body.duo-unified :is(.journal-toggle,.journal-index){display:none!important}}
 }
 </style><link rel="stylesheet" href="./duo-clean.css?v=2">
-</head>
+<style id="core-site-nav-style"><nav class="core-site-nav" aria-label="Navigation commune CORE">
+<div class="core-site-nav-top"><a class="core-site-brand" href="/?view=today">CORE</a><div class="core-site-links"><a href="/?view=today">Aujourd’hui</a><a href="/?view=training">Entraînement</a><a href="/?view=coach">Coach</a><a href="/?view=progress">Progression</a><a href="/?view=profile">Profil</a></div></div>
+<div class="core-site-module-links"><span>MODULES</span><a href="/imports/forge-sillage-public-backup/forge-sillage/index.html" aria-current="page">FORGE · Force</a><a href="/imports/forge-sillage-public-backup/forge-sillage/sillage/index.html" >SILLAGE · Endurance</a></div>
+</nav>
+.core-site-nav{position:sticky;top:0;z-index:10000;background:rgba(8,11,16,.96);color:#f4f1e9;border-bottom:1px solid rgba(216,189,139,.22);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font:13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.core-site-nav *{box-sizing:border-box}
+.core-site-nav-top{display:flex;align-items:center;gap:14px;min-height:48px;padding:8px 12px;max-width:1280px;margin:auto}
+.core-site-brand{flex:0 0 auto;color:#171b22;background:linear-gradient(135deg,#f0d9a8,#c5a873);border-radius:10px;padding:7px 12px;font-weight:900;letter-spacing:.1em;text-decoration:none}
+.core-site-links{display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;min-width:0}
+.core-site-links::-webkit-scrollbar,.core-site-module-links::-webkit-scrollbar{display:none}
+.core-site-links a,.core-site-module-links a{display:inline-flex;align-items:center;min-height:32px;padding:6px 9px;border-radius:9px;color:#c3cad4;text-decoration:none;font-weight:650}
+.core-site-links a:hover,.core-site-module-links a:hover{background:rgba(255,255,255,.08);color:#fff}
+.core-site-module-links{display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;padding:0 12px 8px;max-width:1280px;margin:auto}
+.core-site-module-links span{color:#8f9aa8;font-size:10px;letter-spacing:.12em;font-weight:800;padding:0 5px}
+.core-site-module-links a[aria-current="page"]{background:rgba(216,189,139,.16);color:#f0d9a8;border:1px solid rgba(216,189,139,.28)}
+@media(min-width:760px){.core-site-nav-top,.core-site-module-links{padding-left:24px;padding-right:24px}.core-site-nav-top{min-height:54px}.core-site-links a{padding:7px 12px}}
+</style></head>
 <body data-premium="forge" data-atmosphere="momentum" data-daylight="day" class="nova-ui"><div class="momentum-atmosphere" aria-hidden="true"></div>
 <div class="shell">
  <aside class="sidebar" aria-label="Navigation principale">
