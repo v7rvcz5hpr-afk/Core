@@ -189,3 +189,91 @@ footer{padding-top:24px;padding-bottom:24px}
   .card,.action,.module-launch{transition:none!important}
   .action:active,.module-launch:hover{transform:none!important}
 }
+
+
+/* CORE UX refinement — mobile-first navigation, legibility and touch comfort */
+:root{
+  --core-border:rgba(222,198,151,.14);
+  --core-focus:#f3dba9;
+  --core-glass:rgba(10,14,21,.88);
+}
+html{scroll-padding-top:18px}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,a,input,textarea{ -webkit-tap-highlight-color:transparent }
+button{touch-action:manipulation}
+header{padding-top:calc(14px + env(safe-area-inset-top))}
+.brand{min-height:44px}
+.mark{flex:0 0 42px}
+.hero{margin-bottom:14px}
+.hero p{max-width:60ch}
+.tabs{
+  isolation:isolate;
+  border-top:1px solid var(--core-border);
+  padding-left:max(12px,env(safe-area-inset-left))!important;
+  padding-right:max(12px,env(safe-area-inset-right))!important;
+  gap:7px!important;
+}
+.tabs button{
+  min-height:50px;
+  min-width:0;
+  flex:1 1 0;
+  padding:8px 4px;
+  border:1px solid transparent;
+  border-radius:14px;
+  font-size:clamp(10px,2.7vw,12px)!important;
+  line-height:1.15;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.tabs button span{font-size:16px;flex:0 0 auto}
+.tabs button[aria-selected="true"]{font-weight:800}
+.view.active{animation:core-panel-enter .16s ease-out both}
+@keyframes core-panel-enter{
+  from{opacity:.72;transform:translateY(3px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.section-title{scroll-margin-top:16px}
+.card{border-color:var(--core-border)}
+.card:focus-within{border-color:rgba(216,189,139,.28)}
+.action,.module-launch,.tabs button{touch-action:manipulation}
+.action{font-weight:750}
+.action.secondary{border-color:rgba(255,255,255,.13)}
+.field input,.field textarea{font-size:16px}
+.ai-panel{scroll-margin-bottom:110px}
+.ai-messages{scrollbar-width:thin;scrollbar-color:rgba(216,189,139,.28) transparent}
+.ai-composer{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.ai-form textarea{font-size:16px;line-height:1.5}
+.integration-row{min-height:58px}
+.integration-state{flex:0 0 auto}
+footer{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+@media(min-width:800px){
+  header{padding-top:24px}
+  .tabs{border-top:0!important;padding-left:0!important;padding-right:0!important}
+  .tabs button{font-size:12px!important}
+  .view.active{animation-duration:.18s}
+}
+@media(max-width:520px){
+  .brand{gap:10px}
+  .hero{padding:18px}
+  .hero h2{max-width:13ch}
+  .status{gap:6px}
+  .pill{font-size:10px;padding:6px 9px}
+  .tabs{bottom:0;padding-top:8px!important;padding-bottom:calc(8px + env(safe-area-inset-bottom))!important}
+  .tabs button{min-height:48px;border-radius:12px;gap:4px}
+  .tabs button span{font-size:15px}
+  main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+  .ai-composer{bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){
+  .tabs{gap:3px!important;padding-left:7px!important;padding-right:7px!important}
+  .tabs button{font-size:9px!important;padding-inline:2px}
+  .tabs button span{font-size:14px}
+  .brand p{font-size:11px}
+}
+@media(hover:hover) and (pointer:fine){
+  .tabs button:hover{border-color:rgba(216,189,139,.24)}
+}
+@media(prefers-reduced-motion:reduce){
+  .view.active{animation:none!important}
+  .tabs button:hover{transform:none!important}
+}
