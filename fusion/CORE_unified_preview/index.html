@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -101,8 +101,8 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 <article class="card" id="today-coach-card"><div class="card-head"><div class="symbol core">✦</div><div><h3>Coach du jour</h3><span class="state" id="today-coach-state">Espace privé à connecter</span></div></div><p id="today-coach-summary">Connecte ton espace privé pour consulter les données de récupération et ton dernier check-in.</p><div class="actions"><button class="action" data-view-link="coach">Ouvrir mon coach</button></div></article>
 
 <div class="grid">
-<article class="card"><div class="card-head"><div class="symbol forge">F</div><div><h3>FORGE · Force</h3><span class="state">Musculation & préparation physique</span></div></div><p>Retrouve tes séances et ton journal dans le module existant.</p><div class="actions"><button class="action" data-open-module="forge">Accéder à FORGE ↗</button></div></article>
-<article class="card"><div class="card-head"><div class="symbol sillage">S</div><div><h3>SILLAGE · Endurance</h3><span class="state">Course & objectifs</span></div></div><p>Retrouve tes plans et tes outils d’endurance dans le module existant.</p><div class="actions"><button class="action" data-open-module="sillage">Accéder à SILLAGE ↗</button></div></article>
+<article class="card"><div class="card-head"><div class="symbol forge">F</div><div><h3>FORGE · Force</h3><span class="state">Musculation &amp; préparation physique</span></div></div><p>Retrouve tes séances et ton journal dans le module existant.</p><div class="actions"><button class="action" data-open-module="forge">Accéder à FORGE ↗</button></div></article>
+<article class="card"><div class="card-head"><div class="symbol sillage">S</div><div><h3>SILLAGE · Endurance</h3><span class="state">Course &amp; objectifs</span></div></div><p>Retrouve tes plans et tes outils d’endurance dans le module existant.</p><div class="actions"><button class="action" data-open-module="sillage">Accéder à SILLAGE ↗</button></div></article>
 <article class="card"><div class="card-head"><div class="symbol core">↗</div><div><h3>Prochaine étape</h3><span class="state">Connexion des services</span></div></div><p>Réunir l’authentification, les données de suivi et les actions du coach derrière le même espace CORE.</p><div class="actions"><button class="action secondary" data-view-link="profile">Voir l’état de l’intégration</button></div></article>
 </div>
 </section>
@@ -119,14 +119,14 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 <h2 class="section-title" id="progress-title">Progression</h2>
 <div class="card" id="progress-summary-card">
 <h3>Repères récents</h3>
-<div class="metric-grid" aria-label="Résumé des activités reçues">
+<div class="metric-grid" role="group" aria-label="Résumé des activités reçues">
 <div class="metric"><strong id="progress-count">—</strong><span>Activités reçues</span></div>
 <div class="metric"><strong id="progress-distance">—</strong><span>Distance (toutes activités)</span></div>
 <div class="metric"><strong id="progress-duration">—</strong><span>Durée cumulée</span></div>
 </div>
 <p class="note" id="progress-scope">Les indicateurs apparaîtront après connexion à ton espace privé.</p>
 </div>
-<div class="card"><h3>Activités récentes</h3><div id="progress-activity-list" role="list" aria-live="polite"><p class="note">Connecte-toi pour afficher tes activités importées.</p></div></div>
+<div class="card"><h3>Activités récentes</h3><ul id="progress-activity-list" class="progress-list" aria-live="polite"><p class="note">Connecte-toi pour afficher tes activités importées.</p></ul></div>
 <div class="card"><h3>Historique détaillé</h3><p>Les historiques FORGE et SILLAGE restent consultables dans leurs modules sources. CORE affiche ici uniquement les activités réellement retournées par son service, sans inventer de données ni extrapoler la progression.</p><div class="actions"><button class="action secondary" data-open-module="forge">Ouvrir FORGE</button><button class="action secondary" data-open-module="sillage">Ouvrir SILLAGE</button></div></div>
 </section>
 <section id="coach" class="view" role="tabpanel" aria-labelledby="tab-coach" tabindex="0" hidden>
@@ -138,7 +138,7 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
  <div class="ai-privacy">Pour répondre, tes métriques sportives utiles, séances et check-in sont transmis à Groq. Aucun GPS, e-mail ni identifiant Garmin. <a href="https://console.groq.com/docs/your-data" target="_blank" rel="noopener">Confidentialité Groq</a>.</div>
  <label class="ai-consent"><input id="ai-consent" type="checkbox"> J’autorise l’envoi de mon contexte sportif à Groq pour cette conversation.</label>
  <div class="ai-starts" id="ai-starts"><button type="button" data-prompt="Analyse ma récupération actuelle et explique les indicateurs importants.">Analyser ma récupération</button><button type="button" data-prompt="Aide-moi à adapter ma prochaine séance FORGE ou SILLAGE selon mon état du jour.">Adapter ma prochaine séance</button><button type="button" data-prompt="Fais le point sur ma progression et mes objectifs sportifs.">Faire le point sur mes objectifs</button></div>
- <div id="ai-messages" class="ai-messages" aria-live="polite" aria-label="Conversation avec le coach"><div class="ai-empty">Salut ! Je suis ton coach FORGE × SILLAGE. Pose-moi une question sur ton entraînement, ta récupération ou tes objectifs. La conversation reste ouverte tant que tu ne l’effaces pas ou ne te déconnectes pas.</div></div>
+ <div id="ai-messages" class="ai-messages" role="log" aria-live="polite" aria-label="Conversation avec le coach"><div class="ai-empty">Salut ! Je suis ton coach FORGE × SILLAGE. Pose-moi une question sur ton entraînement, ta récupération ou tes objectifs. La conversation reste ouverte tant que tu ne l’effaces pas ou ne te déconnectes pas.</div></div>
  <form id="ai-chat-form" class="ai-form ai-composer"><label class="sr-only" for="ai-question">Message au coach IA</label><textarea id="ai-question" rows="2" maxlength="1400" placeholder="Écris à ton coach…" required></textarea><div class="ai-actions"><button type="button" class="ai-clear" id="ai-clear">＋ Nouvelle conversation</button><button type="submit" class="action" id="ai-send" disabled>Envoyer ↗</button></div></form>
  <p id="ai-status" class="auth-status ai-status" role="status">Coche ton consentement pour commencer la conversation.</p>
  <p class="ai-footnote">La conversation n’est pas enregistrée sur un serveur pour le moment et disparaît à la déconnexion ou à l’effacement. Le coach conseille, mais ne modifie jamais tes séances ni tes données.</p>
@@ -148,7 +148,7 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 <div class="card" id="coach-next-step"><h3>Ton coach sportif</h3><p>Le Coach IA est ici, avec ton historique Garmin, tes activités et tes séances FORGE × SILLAGE dès que tu es connecté.</p><div class="actions"><button class="action" type="button" data-focus-coach>Accéder à la conversation</button></div><span class="state">Tes séances ne sont jamais modifiées sans validation.</span></div>
 </section>
 <section id="profile" class="view" role="tabpanel" aria-labelledby="tab-profile" tabindex="0" hidden>
-<h2 class="section-title" id="profile-title">Profil & intégration</h2>
+<h2 class="section-title" id="profile-title">Profil &amp; intégration</h2>
 <div class="card"><h3>Services reliés à CORE</h3><div class="integration-list">
 <div class="integration-row"><span class="integration-icon">⌁</span><div><strong>Garmin</strong><small>Mesures importées dans Supabase · pas de synchronisation directe depuis CORE</small></div><span class="integration-state">Import</span></div>
 <div class="integration-row"><span class="integration-icon">◈</span><div><strong>Supabase</strong><small>Authentification, base sportive et données privées</small></div><span class="integration-state">Raccordé</span></div>
@@ -248,9 +248,9 @@ function renderProgression(activities){
  document.getElementById("progress-duration").textContent=durationValues.length?(hours?hours+" h "+String(minutes).padStart(2,"0"):minutes+" min"):"—";
  document.getElementById("progress-scope").textContent=records.length?"Calculé sur les "+records.length+" activités récentes reçues par CORE (distance renseignée pour "+distanceValues.length+" activités, durée pour "+durationValues.length+"). Ce n’est pas l’historique sportif complet.":"Aucune activité récente n’a été retournée. Les chiffres restent vides plutôt que d’être estimés.";
  const host=document.getElementById("progress-activity-list");host.replaceChildren();
- if(!records.length){const empty=document.createElement("p");empty.className="note";empty.textContent="Aucune activité importée disponible pour le moment.";host.append(empty);return;}
+ if(!records.length){const empty=document.createElement("li");empty.className="note";empty.textContent="Aucune activité importée disponible pour le moment.";host.append(empty);return;}
  records.forEach(a=>{
-  const x=a.payload||{},row=document.createElement("div");row.className="activity";row.setAttribute("role","listitem");
+  const x=a.payload||{},row=document.createElement("li");row.className="activity";
   const title=document.createElement("strong");title.textContent=x.activity_name||x.name||x.discipline||x.activity_type||"Activité";
   const detail=document.createElement("span");
   const date=a.activity_date||x.date||"Date inconnue";
