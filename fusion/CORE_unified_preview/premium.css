@@ -13,13 +13,7 @@ body{
     var(--bg);
   color:var(--ink);letter-spacing:-.01em;
 }
-body:before{
-  content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;
-  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
-  background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 75%);
-  z-index:-1;
-}
+
 header{padding-left:clamp(16px,3vw,30px);padding-right:clamp(16px,3vw,30px)}
 .mark{box-shadow:0 8px 26px rgba(216,189,139,.18);border:1px solid rgba(255,255,255,.2)}
 h1{letter-spacing:.08em}
@@ -69,18 +63,7 @@ footer{letter-spacing:.04em}
   *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
 
-
-/* Respect system motion preferences, including overrides in this theme layer. */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto !important; }
-  .tabs button:hover,
-  .open-app:hover { transform: none !important; filter: none !important; }
-  .tabs button,
-  .open-app { transition: none !important; }
-}
-
-
-/* Respect reduced-motion preferences, including overrides in this theme layer. */
+/* Theme overrides must preserve the operating-system motion preference. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
   .tabs button:hover,
