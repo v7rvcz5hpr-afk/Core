@@ -1,0 +1,5 @@
+[functions.coach-dashboard]
+verify_jwt = true
+
+[functions.coach-hub]
+verify_jwt = true
