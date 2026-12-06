@@ -69,6 +69,7 @@ main{max-width:1180px;margin:auto;padding:0 14px calc(100px + env(safe-area-inse
 <section id="profile" class="view" aria-labelledby="profile-title">
 <h2 class="section-title" id="profile-title">Profil & intégration</h2>
 <div class="card"><h3>État des services</h3><ul class="list"><li>Navigation CORE : active</li><li>Modules FORGE et SILLAGE : routes plein écran sur le domaine CORE, migration vers une seule application encore à réaliser</li><li>Authentification Supabase : intégrée, session à vérifier sur l’appareil</li><li>Tableau de bord coach-hub : raccordé dans CORE, test de connexion réel à confirmer</li><li>Synchronisation unique des historiques : à finaliser</li><li>Domaine personnalisé : à configurer après validation</li></ul></div>
+<div class="card" id="legacy-data-card"><h3>Historiques locaux</h3><p>Avant la fusion des modules, CORE peut vérifier les données déjà présentes sur cet appareil. Cette analyse est en lecture seule. L’export crée un fichier local et n’envoie rien au serveur.</p><div class="actions"><button class="action secondary" id="scan-legacy-data" type="button">Analyser les données</button><button class="action" id="export-legacy-data" type="button">Exporter une sauvegarde</button></div><p class="auth-status" id="legacy-data-status" role="status">Analyse non lancée.</p></div>
 <div class="card"><h3>Préservation des données</h3><p>Les modules sources sont conservés. Ne supprime pas leurs anciennes versions ni leurs stockages tant que la migration et les contrôles de cohérence n’ont pas été validés.</p></div>
 </section>
 <footer>CORE · espace sportif en consolidation · les fonctions non raccordées sont indiquées explicitement</footer>
@@ -129,6 +130,34 @@ document.getElementById("checkin-form").addEventListener("submit",async e=>{
  status.textContent="Check-in enregistré.";await loadPrivateData(currentSession);
 });
 document.getElementById("logout").addEventListener("click",async()=>{await supabaseClient.auth.signOut();});
+// Legacy training-data audit/export: explicit user action, read-only, no Supabase auth tokens.
+const LEGACY_EXACT=["forge-v2-2026","forge-ui-v2-2026","sillage-v1","sillage-pins-v1","duo-coach-hub-v1","forge23-model","hybrid-chat-v1","hybrid-coach-context-v2","hybrid-coach-context-v3","duo-coach-lab-v1","duo-daily-extra-v1"];
+const LEGACY_PREFIXES=["duo-win-force-","duo-win-course-","duo-coach-line-v3-"];
+function collectLegacyData(){
+ const keys=new Set(LEGACY_EXACT.filter(k=>localStorage.getItem(k)!==null));
+ for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&LEGACY_PREFIXES.some(p=>k.startsWith(p)))keys.add(k);}
+ const items={};for(const key of [...keys].sort()){if(/supabase|auth-token/i.test(key))continue;const raw=localStorage.getItem(key);if(raw===null)continue;try{items[key]=JSON.parse(raw)}catch{items[key]=raw}}
+ return {schema:"CORE-legacy-backup-v1",exportedAt:new Date().toISOString(),note:"Legacy local training data and preferences only. Supabase authentication tokens are excluded.",items};
+}
+function scanLegacyData(){
+ const status=document.getElementById("legacy-data-status");
+ try{
+  const data=collectLegacyData(),items=data.items,forge=items["forge-v2-2026"]||{},sillage=items["sillage-v1"]||{},hub=items["duo-coach-hub-v1"]||{},pins=items["sillage-pins-v1"]||{};
+  const sessions=Object.values(forge.sessions||{}),completed=sessions.filter(x=>x&&x.completed),logs=Array.isArray(sillage.logs)?sillage.logs:[],edits=Object.keys(sillage.edits||{}),days=Object.keys(hub.days||{});
+  status.textContent=Object.keys(items).length?Object.keys(items).length+" clés sauvegardables · "+completed.length+" séances FORGE terminées · "+logs.length+" activités SILLAGE · "+edits.length+" modifications de planning · "+Object.keys(pins).length+" fiches épinglées · "+days.length+" jours de check-in. Rien n’a été modifié.":"Aucune clé legacy connue détectée sur ce domaine/appareil.";
+ }catch(error){status.textContent="Lecture locale indisponible : "+(error&&error.message?error.message:"accès refusé");}
+}
+document.getElementById("scan-legacy-data").addEventListener("click",scanLegacyData);
+document.getElementById("export-legacy-data").addEventListener("click",()=>{
+ const status=document.getElementById("legacy-data-status");
+ try{
+  const data=collectLegacyData();if(!Object.keys(data.items).length){status.textContent="Aucune donnée legacy connue à exporter.";return;}
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="CORE-sauvegarde-legacy-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  status.textContent="Sauvegarde locale préparée · "+Object.keys(data.items).length+" clés exportées. Conserve ce fichier en lieu sûr.";
+ }catch(error){status.textContent="Export impossible : "+(error&&error.message?error.message:"erreur locale");}
+});
+
 
 </script>
 </body></html>
