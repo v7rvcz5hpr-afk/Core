@@ -63,3 +63,26 @@ Les données historiques ne doivent pas être supprimées, renommées ou réécr
 - Aucun historique perdu ou dupliqué ; migration réversible et documentée.
 - Aucun chiffre de démonstration dans les données personnelles.
 - Build, tests de routes et vérification mobile réalisés ; les tests non effectués restent explicitement signalés.
+
+## Détail du schéma legacy confirmé (lecture statique)
+
+Les structures ci-dessous sont celles observées dans les principaux scripts consultés ; elles ne constituent pas encore un schéma exhaustif de toutes les clés dynamiques.
+
+### FORGE
+- `forge-v2-2026` : objet principal `DB`. Le code initialise notamment `sessions`, `drafts`, `weight`, `notes`, `program` et `flex`. `program` contient des paramètres de durée, objectifs et préférences de circuit ; `flex` contient au moins `modes`, `records` et `goals`. Les séances réalisées sont stockées dans `DB.sessions`, avec des items et métadonnées de réalisation.
+- `forge-ui-v2-2026` : préférences d’interface, dont `week`, `session`, `duration` et `venue`. Cette clé ne doit pas être confondue avec les données d’entraînement.
+- `duo-win-force-<id>` : texte de victoire et horodatage associé à une séance.
+- `duo-coach-hub-v1` : données journalières de check-in, notamment douleur (champ `pain` dans les données date-indexées).
+- `forge23-model` : choix du modèle local (valeurs `lite`, `pro`, `ultra`).
+- `hybrid-chat-v1` : historique de conversation local.
+- `hybrid-coach-context-v2/v3` : contexte/préférences du coach local.
+
+### SILLAGE
+- `sillage-v1` : objet principal du carnet. Les scripts consultés utilisent notamment `edits`, `logs`, `links` et `program`; le plan contient aussi `calendar` et `readiness`. Les activités importées et les séances modifiées sont dans `logs` et `edits`.
+- `sillage-pins-v1` : fiches épinglées/offline, avec données descriptives de séance.
+- `duo-win-course-<id>` : texte de victoire et horodatage d’une séance course.
+
+Le code de SILLAGE et plusieurs fonctions de FORGE lisent/écrivent la clé `sillage-v1` commune. Toute migration doit donc préserver les échanges entre modules, pas seulement les données d’une page isolée.
+
+### Conséquence technique
+Le premier adaptateur doit lire les objets existants sans les réinitialiser, normaliser uniquement à la lecture, puis exposer une interface versionnée. La copie vers une nouvelle structure doit être idempotente, accompagnée d’un export/backup, et validée par comparaison des nombres de séances, activités, dates, logs et liens avant d’autoriser toute écriture dans le nouveau format.
