@@ -38,9 +38,9 @@ main{max-width:1180px;margin:auto;padding:0 14px calc(100px + env(safe-area-inse
 </nav>
 <section id="today" class="view active" aria-labelledby="today-title">
 <h2 class="section-title" id="today-title">Ton espace du jour</h2>
+<article class="card" id="today-coach-card"><div class="card-head"><div class="symbol core">✦</div><div><h3>Coach du jour</h3><span class="state" id="today-coach-state">Espace privé à connecter</span></div></div><p id="today-coach-summary">Connecte ton espace privé pour consulter les données de récupération et ton dernier check-in.</p><div class="actions"><button class="action" data-view-link="coach">Ouvrir mon coach</button></div></article>
+
 <div class="grid">
-<article class="card" id="auth-card"><h3>Connecter ton espace privé</h3><p>Utilise l’adresse e-mail vérifiée autorisée sur ton projet Supabase. Un lien de connexion sécurisé sera envoyé par e-mail.</p><form id="magic-link-form"><div class="field"><label for="auth-email">Adresse e-mail</label><input id="auth-email" type="email" autocomplete="email" required placeholder="nom@exemple.fr"></div><button class="action" type="submit">Recevoir mon lien de connexion</button></form><p class="auth-status" id="auth-status" role="status">Aucune session ouverte.</p></article>
-<div class="card" id="dashboard-data" hidden><div class="card-head"><div class="symbol core">✓</div><div><h3>Données privées connectées</h3><span class="state" id="data-source">Import Garmin enregistré · pas de rafraîchissement live</span></div></div><div class="metric-grid" id="metric-grid"></div><p class="note" id="data-fetched"></p><h3>Activités récentes</h3><div id="activity-list"></div><h3 class="section-title">Check-in du jour</h3><form id="checkin-form"><div class="form-grid"><div class="field"><label for="energy">Énergie (0–10)</label><input id="energy" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="fatigue">Fatigue (0–10)</label><input id="fatigue" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="soreness">Courbatures (0–10)</label><input id="soreness" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="pain">Douleur (0–10)</label><input id="pain" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="available-minutes">Temps disponible (min)</label><input id="available-minutes" type="number" min="0" max="180" step="1" required></div></div><div class="field"><label for="checkin-notes">Notes (facultatif)</label><textarea id="checkin-notes" rows="2" maxlength="600" placeholder="Comment te sens-tu ?"></textarea></div><button class="action" type="submit">Enregistrer mon check-in</button><p class="auth-status" id="checkin-status" role="status"></p></form><div class="actions"><button class="action secondary" id="logout" type="button">Déconnexion</button></div></div>
 <article class="card"><div class="card-head"><div class="symbol forge">F</div><div><h3>FORGE · Force</h3><span class="state">Musculation & préparation physique</span></div></div><p>Retrouve tes séances et ton journal dans le module existant.</p><div class="actions"><button class="action" data-open-module="forge">Accéder à FORGE ↗</button></div></article>
 <article class="card"><div class="card-head"><div class="symbol sillage">S</div><div><h3>SILLAGE · Endurance</h3><span class="state">Course & objectifs</span></div></div><p>Retrouve tes plans et tes outils d’endurance dans le module existant.</p><div class="actions"><button class="action" data-open-module="sillage">Accéder à SILLAGE ↗</button></div></article>
 <article class="card"><div class="card-head"><div class="symbol core">↗</div><div><h3>Prochaine étape</h3><span class="state">Connexion des services</span></div></div><p>Réunir l’authentification, les données de suivi et les actions du coach derrière le même espace CORE.</p><div class="actions"><button class="action secondary" data-view-link="profile">Voir l’état de l’intégration</button></div></article>
@@ -56,8 +56,11 @@ main{max-width:1180px;margin:auto;padding:0 14px calc(100px + env(safe-area-inse
 <small class="note">Les modules utilisent encore certains stockages historiques. Leur migration vers le modèle de données commun reste distincte et sera vérifiée avant suppression des anciennes sources.</small></section>
 <section id="coach" class="view" aria-labelledby="coach-title">
 <h2 class="section-title" id="coach-title">Coach</h2>
-<div class="card"><div class="card-head"><div class="symbol core">✦</div><div><h3>Coach FORGE × SILLAGE</h3><span class="state"><span class="dot"></span>Connexion sécurisée à finaliser</span></div></div><p>Les fonctions du coach et le tableau de bord sécurisé utilisent des services Supabase protégés. Cette page ne les interroge pas encore : il faut relier l’authentification CORE à la session autorisée avant d’afficher tes données personnelles.</p><div class="actions"><button class="action" data-open-module="sillage">Ouvrir le coach SILLAGE ↗</button><button class="action secondary" data-view-link="profile">État de connexion</button></div></div>
-<div class="card"><h3>Ce qui sera relié ici</h3><ul class="list"><li>Check-in quotidien et disponibilité</li><li>Récupération et métriques Garmin importées</li><li>Proposition de séance et adaptation</li><li>Journal des séances FORGE et SILLAGE</li></ul></div>
+<div class="card"><div class="card-head"><div class="symbol core">✦</div><div><h3>Coach FORGE × SILLAGE</h3><span class="state"><span class="dot"></span>Tableau de bord privé</span></div></div><p>Connecte-toi pour consulter les données Garmin importées, tes activités et enregistrer ton check-in. Les propositions de séances automatiques seront ajoutées après raccordement du moteur de coaching ; aucune séance fictive n’est affichée.</p></div>
+<article class="card" id="auth-card"><h3>Connecter ton espace privé</h3><p>Utilise l’adresse e-mail vérifiée autorisée sur ton projet Supabase. Un lien de connexion sécurisé sera envoyé par e-mail.</p><form id="magic-link-form"><div class="field"><label for="auth-email">Adresse e-mail</label><input id="auth-email" type="email" autocomplete="email" required placeholder="nom@exemple.fr"></div><button class="action" type="submit">Recevoir mon lien de connexion</button></form><p class="auth-status" id="auth-status" role="status">Aucune session ouverte.</p></article>
+<div class="card" id="dashboard-data" hidden><div class="card-head"><div class="symbol core">✓</div><div><h3>Données privées connectées</h3><span class="state" id="data-source">Import Garmin enregistré · pas de rafraîchissement live</span></div></div><div class="metric-grid" id="metric-grid"></div><p class="note" id="data-fetched"></p><h3>Activités récentes</h3><div id="activity-list"></div><h3 class="section-title">Check-in du jour</h3><form id="checkin-form"><div class="form-grid"><div class="field"><label for="energy">Énergie (0–10)</label><input id="energy" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="fatigue">Fatigue (0–10)</label><input id="fatigue" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="soreness">Courbatures (0–10)</label><input id="soreness" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="pain">Douleur (0–10)</label><input id="pain" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="available-minutes">Temps disponible (min)</label><input id="available-minutes" type="number" min="0" max="180" step="1" required></div></div><div class="field"><label for="checkin-notes">Notes (facultatif)</label><textarea id="checkin-notes" rows="2" maxlength="600" placeholder="Comment te sens-tu ?"></textarea></div><button class="action" type="submit">Enregistrer mon check-in</button><p class="auth-status" id="checkin-status" role="status"></p></form><div class="actions"><button class="action secondary" id="logout" type="button">Déconnexion</button></div></div>
+
+<div class="card" id="coach-next-step"><h3>Prochaine intégration</h3><p>Relier le moteur de coaching aux données de récupération et aux séances planifiées, puis afficher une recommandation avec ses raisons et son niveau de confiance.</p><span class="state">Fonctionnalité en cours de raccordement</span></div>
 </section>
 <section id="progress" class="view" aria-labelledby="progress-title">
 <h2 class="section-title" id="progress-title">Progression</h2>
@@ -65,15 +68,15 @@ main{max-width:1180px;margin:auto;padding:0 14px calc(100px + env(safe-area-inse
 </section>
 <section id="profile" class="view" aria-labelledby="profile-title">
 <h2 class="section-title" id="profile-title">Profil & intégration</h2>
-<div class="card"><h3>État des services</h3><ul class="list"><li>Navigation CORE : active</li><li>Modules FORGE et SILLAGE : intégrés en tant qu’applications existantes</li><li>Authentification Supabase dans CORE : à connecter</li><li>Tableau de bord coach sécurisé : non raccordé à cette interface</li><li>Synchronisation unique des historiques : à finaliser</li><li>Domaine personnalisé : à configurer après validation</li></ul></div>
+<div class="card"><h3>État des services</h3><ul class="list"><li>Navigation CORE : active</li><li>Modules FORGE et SILLAGE : routes plein écran sur le domaine CORE, migration vers une seule application encore à réaliser</li><li>Authentification Supabase : intégrée, session à vérifier sur l’appareil</li><li>Tableau de bord coach-hub : raccordé dans CORE, test de connexion réel à confirmer</li><li>Synchronisation unique des historiques : à finaliser</li><li>Domaine personnalisé : à configurer après validation</li></ul></div>
 <div class="card"><h3>Préservation des données</h3><p>Les modules sources sont conservés. Ne supprime pas leurs anciennes versions ni leurs stockages tant que la migration et les contrôles de cohérence n’ont pas été validés.</p></div>
 </section>
-<footer>CORE · interface d’intégration · les fonctions non raccordées sont indiquées explicitement</footer>
+<footer>CORE · espace sportif en consolidation · les fonctions non raccordées sont indiquées explicitement</footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const buttons=[...document.querySelectorAll("[data-view]")],views=[...document.querySelectorAll(".view")];
-function showView(id){buttons.forEach(b=>b.setAttribute("aria-selected",String(b.dataset.view===id)));views.forEach(v=>v.classList.toggle("active",v.id===id));if(id==="training")loadTraining();history.replaceState(null,"","/?view="+encodeURIComponent(id));}
+function showView(id){buttons.forEach(b=>b.setAttribute("aria-selected",String(b.dataset.view===id)));views.forEach(v=>v.classList.toggle("active",v.id===id));history.replaceState(null,"","/?view="+encodeURIComponent(id));}
 buttons.forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 const requestedView=new URLSearchParams(location.search).get("view");if(requestedView&&views.some(v=>v.id===requestedView))showView(requestedView);
 document.querySelectorAll("[data-view-link]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.viewLink)));
@@ -81,8 +84,6 @@ const forgePath="imports/forge-sillage-public-backup/forge-sillage/index.html";
 const sillagePath="imports/forge-sillage-public-backup/forge-sillage/sillage/index.html";
 
 function setModule(name){const path=name==="forge"?forgePath:sillagePath;window.location.assign(path);}
-function loadTraining(){}
-function loadCoach(){if(!coachLoaded){const frame=document.getElementById("coach-frame");if(frame){frame.src=sillagePath;coachLoaded=true;}}}
 document.querySelectorAll("[data-module]").forEach(b=>b.addEventListener("click",()=>setModule(b.dataset.module)));
 document.querySelectorAll("[data-open-module]").forEach(b=>b.addEventListener("click",()=>setModule(b.dataset.openModule)));
 
@@ -94,7 +95,7 @@ let currentSession=null;
 document.getElementById("magic-link-form").addEventListener("submit",async e=>{
  e.preventDefault();const email=document.getElementById("auth-email").value.trim();
  authStatus.textContent="Envoi du lien de connexion…";
- const {error}=await supabaseClient.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.origin}});
+ const {error}=await supabaseClient.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.origin+"/?view=coach"}});
  authStatus.textContent=error?"Erreur : "+error.message:"Lien envoyé si l’adresse est autorisée. Ouvre l’e-mail sur cet appareil pour te connecter.";
 });
 function metric(label,value,unit){if(value===null||value===undefined||value==="")return;const el=document.createElement("div");el.className="metric";const strong=document.createElement("strong");strong.textContent=String(value)+(unit?" "+unit:"");const span=document.createElement("span");span.textContent=label;el.append(strong,span);document.getElementById("metric-grid").append(el);}
@@ -103,6 +104,8 @@ function renderDashboard(body){
  const grid=document.getElementById("metric-grid");grid.replaceChildren();
  metric("Sommeil",p.sleep_hours,"h");metric("Score sommeil",p.sleep_score,"/100");metric("HRV",p.hrv_ms,"ms");metric("FC au repos",p.resting_hr_bpm,"bpm");metric("Pas",p.steps,"");metric("Stress quotidien",p.stress_daily,"");metric("Body Battery max",p.body_battery_max,"");metric("Distance quotidienne",p.daily_distance_km,"km");
  document.getElementById("data-source").textContent="Dernier import Garmin : "+(latest.date||latest.metric_date||"date non disponible")+" · données enregistrées";
+ const todayState=document.getElementById("today-coach-state"),todaySummary=document.getElementById("today-coach-summary");
+ if(data.checkin){todayState.textContent="Dernier check-in chargé";todaySummary.textContent="Énergie "+data.checkin.energy+"/10 · fatigue "+data.checkin.fatigue+"/10 · douleur "+data.checkin.pain+"/10. Les métriques et activités sont disponibles dans l’onglet Coach.";}else{todayState.textContent="Données privées connectées";todaySummary.textContent="Aucun check-in disponible dans les données reçues. Tu peux en enregistrer un dans l’onglet Coach.";}
  document.getElementById("data-fetched").textContent="Récupéré le "+new Date(body.fetched_at||Date.now()).toLocaleString("fr-FR")+" · actualisation Garmin en direct non activée.";
  const list=document.getElementById("activity-list");list.replaceChildren();const activities=(data.activities||[]).slice(0,6);
  if(!activities.length){list.textContent="Aucune activité importée disponible.";}else activities.forEach(a=>{const x=a.payload||{};const row=document.createElement("div");row.className="activity";const title=document.createElement("strong");title.textContent=x.activity_name||x.name||x.discipline||x.activity_type||"Activité";const detail=document.createElement("span");const distance=x.distance_km!=null?Number(x.distance_km).toLocaleString("fr-FR",{maximumFractionDigits:2})+" km":"distance non renseignée";const mins=x.duration_min!=null?x.duration_min+" min":x.duration_s!=null?Math.round(x.duration_s/60)+" min":x.duration_seconds!=null?Math.round(x.duration_seconds/60)+" min":"";detail.textContent=(a.activity_date||x.date||"date inconnue")+" · "+distance+(mins?" · "+mins:"");row.append(title,detail);list.append(row);});
@@ -110,10 +113,12 @@ function renderDashboard(body){
 }
 async function loadPrivateData(session){
  authStatus.textContent="Session reconnue. Chargement des données privées…";
+ try{
  const response=await fetch(SUPABASE_URL+"/functions/v1/coach-hub",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+session.access_token}});
  const body=await response.json().catch(()=>({error:"invalid_response"}));
  if(!response.ok){authStatus.textContent=body.error==="account_not_authorized"?"Cette adresse n’est pas autorisée pour le tableau de bord sportif.":body.error==="verified_account_required"?"Compte e-mail vérifié requis.":"Connexion impossible : "+(body.error||response.status);return;}
  currentSession=session;authCard.hidden=true;dashboard.hidden=false;renderDashboard(body);
+ }catch(error){authStatus.textContent="Impossible de charger les données : "+(error&&error.message?error.message:"erreur réseau");}
 }
 supabaseClient.auth.onAuthStateChange((event,session)=>{if(session){currentSession=session;setTimeout(()=>loadPrivateData(session),0);}else{currentSession=null;authCard.hidden=false;dashboard.hidden=true;authStatus.textContent=event==="SIGNED_OUT"?"Déconnecté.":"Aucune session ouverte.";}}); 
 document.getElementById("checkin-form").addEventListener("submit",async e=>{
