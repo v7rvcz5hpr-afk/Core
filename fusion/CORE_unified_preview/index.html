@@ -91,7 +91,8 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 <section class="hero"><div class="kicker">Espace sportif unifié</div><h2>Un cap.<br>Deux disciplines.</h2><p>Un point d’entrée pour la force et l’endurance. Les modules d’origine sont conservés pendant la consolidation, afin de préserver les programmes et les historiques existants.</p><div class="status"><span class="pill">FORGE · musculation</span><span class="pill">SILLAGE · endurance</span><span class="pill">Données sources préservées</span></div></section>
 <nav class="tabs" role="tablist" aria-label="Navigation CORE" aria-orientation="horizontal">
 <button type="button" id="tab-today" role="tab" data-view="today" aria-controls="today" aria-selected="true" tabindex="0"><span aria-hidden="true">⌂</span> Aujourd’hui</button>
-<button type="button" id="tab-training" role="tab" data-view="training" aria-controls="training" aria-selected="false" tabindex="-1"><span aria-hidden="true">▤</span> Séances</button>
+<button type="button" id="tab-training" role="tab" data-view="training" aria-controls="training" aria-selected="false" tabindex="-1"><span aria-hidden="true">▤</span> Entraînement</button>
+<button type="button" id="tab-progress" role="tab" data-view="progress" aria-controls="progress" aria-selected="false" tabindex="-1"><span aria-hidden="true">↗</span> Progression</button>
 <button type="button" id="tab-coach" role="tab" data-view="coach" aria-controls="coach" aria-selected="false" tabindex="-1"><span aria-hidden="true">✦</span> Coach</button>
 <button type="button" id="tab-profile" role="tab" data-view="profile" aria-controls="profile" aria-selected="false" tabindex="-1"><span aria-hidden="true">◉</span> Profil</button>
 </nav>
@@ -114,6 +115,20 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 </div>
 <article class="card"><h3>Progression</h3><p>Retrouve tes repères et tes historiques FORGE et SILLAGE. Les données non encore agrégées dans CORE restent accessibles dans chaque module source.</p><div class="actions"><button class="action secondary" data-open-module="forge">Progression FORGE</button><button class="action secondary" data-open-module="sillage">Progression SILLAGE</button></div></article>
 <small class="note">Les modules utilisent encore certains stockages historiques. Leur migration vers le modèle de données commun reste distincte et sera vérifiée avant suppression des anciennes sources.</small></section>
+<section id="progress" class="view" role="tabpanel" aria-labelledby="tab-progress" tabindex="0" hidden>
+<h2 class="section-title" id="progress-title">Progression</h2>
+<div class="card" id="progress-summary-card">
+<h3>Repères récents</h3>
+<div class="metric-grid" aria-label="Résumé des activités reçues">
+<div class="metric"><strong id="progress-count">—</strong><span>Activités reçues</span></div>
+<div class="metric"><strong id="progress-distance">—</strong><span>Distance cumulée</span></div>
+<div class="metric"><strong id="progress-duration">—</strong><span>Durée cumulée</span></div>
+</div>
+<p class="note" id="progress-scope">Les indicateurs apparaîtront après connexion à ton espace privé.</p>
+</div>
+<div class="card"><h3>Activités récentes</h3><div id="progress-activity-list" role="list" aria-live="polite"><p class="note">Connecte-toi pour afficher tes activités importées.</p></div></div>
+<div class="card"><h3>Historique détaillé</h3><p>Les historiques FORGE et SILLAGE restent consultables dans leurs modules sources. CORE affiche ici uniquement les activités réellement retournées par son service, sans inventer de données ni extrapoler la progression.</p><div class="actions"><button class="action secondary" data-open-module="forge">Ouvrir FORGE</button><button class="action secondary" data-open-module="sillage">Ouvrir SILLAGE</button></div></div>
+</section>
 <section id="coach" class="view" role="tabpanel" aria-labelledby="tab-coach" tabindex="0" hidden>
 <h2 class="section-title" id="coach-title">Coach</h2>
 <div class="card"><div class="card-head"><div class="symbol core">✦</div><div><h3>Coach FORGE × SILLAGE</h3><span class="state"><span class="dot"></span>Ton espace de conversation</span></div></div><p>Une conversation continue avec ton coach sportif. Pose tes questions, approfondis ses réponses et repars du contexte réel de tes données FORGE, SILLAGE et Garmin.</p></div>
@@ -132,7 +147,7 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 
 <div class="card" id="coach-next-step"><h3>Ton coach sportif</h3><p>Le Coach IA est ici, avec ton historique Garmin, tes activités et tes séances FORGE × SILLAGE dès que tu es connecté.</p><div class="actions"><button class="action" type="button" data-focus-coach>Accéder à la conversation</button></div><span class="state">Tes séances ne sont jamais modifiées sans validation.</span></div>
 </section>
-remove old progress panel<section id="profile" class="view" role="tabpanel" aria-labelledby="tab-profile" tabindex="0" hidden>
+<section id="profile" class="view" role="tabpanel" aria-labelledby="tab-profile" tabindex="0" hidden>
 <h2 class="section-title" id="profile-title">Profil & intégration</h2>
 <div class="card"><h3>Services reliés à CORE</h3><div class="integration-list">
 <div class="integration-row"><span class="integration-icon">⌁</span><div><strong>Garmin</strong><small>Mesures importées dans Supabase · pas de synchronisation directe depuis CORE</small></div><span class="integration-state">Import</span></div>
@@ -148,7 +163,6 @@ remove old progress panel<section id="profile" class="view" role="tabpanel" aria
 <script>
 const buttons=[...document.querySelectorAll('[role="tab"][data-view]')],views=[...document.querySelectorAll('[role="tabpanel"].view')];
 function showView(id,moveFocus=false){
- if(id==="progress")id="training";
  const selected=buttons.find(b=>b.dataset.view===id);if(!selected)return;
  buttons.forEach(b=>{const active=b===selected;b.setAttribute("aria-selected",String(active));b.tabIndex=active?0:-1;});
  views.forEach(v=>{const active=v.id===id;v.classList.toggle("active",active);v.hidden=!active;});
@@ -167,7 +181,7 @@ tabList.addEventListener("keydown",event=>{
  else return;
  event.preventDefault();showView(buttons[next].dataset.view,true);
 });
-const requestedView=new URLSearchParams(location.search).get("view");if(requestedView==="progress")showView("training");else if(requestedView&&views.some(v=>v.id===requestedView))showView(requestedView);
+const requestedView=new URLSearchParams(location.search).get("view");if(requestedView&&views.some(v=>v.id===requestedView))showView(requestedView);
 document.querySelectorAll("[data-view-link]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.viewLink)));
 document.querySelectorAll("[data-focus-coach]").forEach(b=>b.addEventListener("click",()=>{const dashboard=document.getElementById("dashboard-data"),target=dashboard.hidden?document.getElementById("auth-card"):document.getElementById("ai-panel");target?.scrollIntoView({behavior:"smooth",block:"start"});(dashboard.hidden?document.getElementById("auth-email"):document.getElementById("ai-question"))?.focus({preventScroll:true});}));
 const forgePath="imports/forge-sillage-public-backup/forge-sillage/index.html";
@@ -222,6 +236,31 @@ document.getElementById("magic-link-form").addEventListener("submit",async e=>{
  authStatus.textContent=error?"Erreur : "+error.message:"Lien envoyé si l’adresse est autorisée. Ouvre l’e-mail sur cet appareil pour te connecter.";
 });
 function metric(label,value,unit){if(value===null||value===undefined||value==="")return;const el=document.createElement("div");el.className="metric";const strong=document.createElement("strong");strong.textContent=String(value)+(unit?" "+unit:"");const span=document.createElement("span");span.textContent=label;el.append(strong,span);document.getElementById("metric-grid").append(el);}
+function renderProgression(activities){
+ const records=Array.isArray(activities)?activities:[];
+ const distanceValues=records.map(a=>{const x=a.payload||{};return x.distance_km==null?null:Number(x.distance_km);}).filter(n=>n!==null&&Number.isFinite(n)&&n>=0);
+ const durationValues=records.map(a=>{const x=a.payload||{};const raw=x.duration_min!=null?Number(x.duration_min):x.duration_s!=null?Number(x.duration_s)/60:x.duration_seconds!=null?Number(x.duration_seconds)/60:null;return raw!==null&&Number.isFinite(raw)&&raw>=0?raw:null;}).filter(n=>n!==null);
+ const totalDistance=distanceValues.reduce((sum,n)=>sum+n,0);
+ const totalMinutes=durationValues.reduce((sum,n)=>sum+n,0);
+ document.getElementById("progress-count").textContent=String(records.length);
+ document.getElementById("progress-distance").textContent=distanceValues.length?totalDistance.toLocaleString("fr-FR",{maximumFractionDigits:1})+" km":"—";
+ const hours=Math.floor(totalMinutes/60),minutes=Math.round(totalMinutes%60);
+ document.getElementById("progress-duration").textContent=durationValues.length?(hours?hours+" h "+String(minutes).padStart(2,"0"):minutes+" min"):"—";
+ document.getElementById("progress-scope").textContent=records.length?"Calculé sur les "+records.length+" activités récentes reçues par CORE (distance renseignée pour "+distanceValues.length+" activités, durée pour "+durationValues.length+"). Ce n’est pas l’historique sportif complet.":"Aucune activité récente n’a été retournée. Les chiffres restent vides plutôt que d’être estimés.";
+ const host=document.getElementById("progress-activity-list");host.replaceChildren();
+ if(!records.length){const empty=document.createElement("p");empty.className="note";empty.textContent="Aucune activité importée disponible pour le moment.";host.append(empty);return;}
+ records.forEach(a=>{
+  const x=a.payload||{},row=document.createElement("div");row.className="activity";row.setAttribute("role","listitem");
+  const title=document.createElement("strong");title.textContent=x.activity_name||x.name||x.discipline||x.activity_type||"Activité";
+  const detail=document.createElement("span");
+  const date=a.activity_date||x.date||"Date inconnue";
+  const distance=x.distance_km!=null&&Number.isFinite(Number(x.distance_km))?Number(x.distance_km).toLocaleString("fr-FR",{maximumFractionDigits:2})+" km":"distance non renseignée";
+  const mins=x.duration_min!=null?Number(x.duration_min):x.duration_s!=null?Number(x.duration_s)/60:x.duration_seconds!=null?Number(x.duration_seconds)/60:null;
+  const duration=mins!==null&&Number.isFinite(mins)&&mins>=0?(mins>=60?Math.floor(mins/60)+" h "+String(Math.round(mins%60)).padStart(2,"0"):Math.round(mins)+" min"):"durée non renseignée";
+  detail.textContent=date+" · "+distance+" · "+duration;
+  row.append(title,detail);host.append(row);
+ });
+}
 function renderDashboard(body){
  const data=body.data||{};const latest=(data.garmin||[])[0]||{};const p=latest.payload||{};
  const grid=document.getElementById("metric-grid");grid.replaceChildren();
@@ -235,6 +274,7 @@ function renderDashboard(body){
  const historyHost=document.getElementById("garmin-history");historyHost.replaceChildren();const historyRows=(data.garmin||[]).slice(0,7);if(!historyRows.length){historyHost.textContent="Aucune mesure Garmin importée.";}else{const table=document.createElement("table");table.className="garmin-history-table";const thead=document.createElement("thead"),head=document.createElement("tr");["Date","Sommeil","HRV","FC repos","Stress","Body Battery","Pas"].forEach(label=>{const th=document.createElement("th");th.textContent=label;head.append(th);});thead.append(head);table.append(thead);const tbody=document.createElement("tbody");historyRows.forEach(entry=>{const p=entry.payload||{},tr=document.createElement("tr");const vals=[entry.date||entry.metric_date||"—",p.sleep_hours!=null?Number(p.sleep_hours).toFixed(1)+" h":"—",p.hrv_ms!=null?p.hrv_ms+" ms":"—",p.resting_hr_bpm!=null?p.resting_hr_bpm+" bpm":"—",p.stress_daily!=null?p.stress_daily:"—",p.body_battery_max!=null?p.body_battery_max:"—",p.steps!=null?Number(p.steps).toLocaleString("fr-FR"):"—"];vals.forEach((value,i)=>{const td=document.createElement("td");td.textContent=String(value);tr.append(td);});tbody.append(tr);});table.append(tbody);historyHost.append(table);}
  const list=document.getElementById("activity-list");list.replaceChildren();const activities=(data.activities||[]).slice(0,6);
  if(!activities.length){list.textContent="Aucune activité importée disponible.";}else activities.forEach(a=>{const x=a.payload||{};const row=document.createElement("div");row.className="activity";const title=document.createElement("strong");title.textContent=x.activity_name||x.name||x.discipline||x.activity_type||"Activité";const detail=document.createElement("span");const distance=x.distance_km!=null?Number(x.distance_km).toLocaleString("fr-FR",{maximumFractionDigits:2})+" km":"distance non renseignée";const mins=x.duration_min!=null?x.duration_min+" min":x.duration_s!=null?Math.round(x.duration_s/60)+" min":x.duration_seconds!=null?Math.round(x.duration_seconds/60)+" min":"";const pace=x.avg_pace||x.avg_pace_min_km&&Number(x.avg_pace_min_km).toFixed(2)+" min/km"||"";const hr=x.avg_hr_bpm||x.average_hr_bpm? "FC moy. "+(x.avg_hr_bpm||x.average_hr_bpm)+" bpm":"";const elevation=x.elevation_gain_m!=null?"D+ "+Math.round(x.elevation_gain_m)+" m":"";detail.textContent=(a.activity_date||x.date||"date inconnue")+" · "+distance+(mins?" · "+mins:"")+(pace?" · "+pace:"")+(hr?" · "+hr:"")+(elevation?" · "+elevation:"");row.append(title,detail);list.append(row);});
+ renderProgression(activities);
  const workoutList=document.getElementById("workout-list");workoutList.replaceChildren();
  const todayKey=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
  const workouts=(data.all_workouts||data.workouts||[]).filter(w=>{
