@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080b10">
+<meta name="theme-color" content="#080b10"><meta name="theme-color" content="#080b10">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CORE">
+<link rel="apple-touch-icon" href="/icon.svg">
 <meta name="description" content="CORE — espace sportif réunissant FORGE et SILLAGE.">
 <title>CORE — FORGE × SILLAGE</title>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -34,13 +39,27 @@ main{max-width:1180px;margin:auto;padding:0 14px calc(100px + env(safe-area-inse
 .tabs button:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold2,#f0d9a8);outline-offset:3px}
 @media(min-width:800px){.tabs{position:static;overflow:visible}.tabs button{flex:1 1 0}}
 @media(max-width:520px){.tabs{gap:5px}.tabs button{flex-basis:86px;padding-inline:8px;font-size:12px}}
+/* Application mobile CORE */
+header{padding-bottom:8px}.brand{position:relative;padding-right:94px}.install-app{margin-left:auto;border:1px solid rgba(216,189,139,.32);background:rgba(216,189,139,.09);color:var(--gold);border-radius:999px;padding:8px 11px;font:inherit;font-size:12px;font-weight:750;white-space:nowrap;cursor:pointer}
+.tabs{position:fixed!important;top:auto!important;bottom:0;left:0;right:0;width:min(100%,680px);margin:0 auto;padding:9px 10px calc(9px + env(safe-area-inset-bottom));display:flex;gap:5px;overflow:visible;border-top:1px solid rgba(216,189,139,.18);background:rgba(8,11,16,.94);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 -12px 35px rgba(0,0,0,.25)}
+.tabs button{flex:1 1 0;min-width:0;min-height:48px;padding:8px 2px;border-radius:13px;font-size:11px;white-space:nowrap}
+main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
+@media(min-width:800px){header{padding-top:22px}.tabs{position:sticky!important;top:0!important;bottom:auto;width:100%;max-width:920px;padding:8px 0 12px;border:0;background:linear-gradient(var(--bg) 80%,transparent);box-shadow:none}.tabs button{min-height:44px}}
+.ai-panel{background:linear-gradient(145deg,rgba(24,31,42,.98),rgba(12,18,27,.98));border:1px solid rgba(216,189,139,.24);border-radius:20px;padding:16px;margin:16px 0;box-shadow:0 16px 42px rgba(0,0,0,.2)}
+.ai-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.ai-head h3{margin:4px 0;font-size:20px}.ai-head p{margin:0;color:var(--muted);font-size:13px}.ai-kicker{font-size:10px;letter-spacing:.14em;color:var(--gold);font-weight:800}.ai-model{font-size:10px;color:var(--gold);border:1px solid rgba(216,189,139,.25);border-radius:999px;padding:6px 8px;white-space:nowrap}
+.ai-privacy{font-size:11px;line-height:1.5;color:var(--muted);padding:10px 11px;background:rgba(255,255,255,.035);border-radius:11px;margin:12px 0}.ai-privacy a{color:var(--gold)}
+.ai-consent{display:flex;gap:9px;align-items:flex-start;color:var(--muted);font-size:12px;line-height:1.45;margin:10px 0 12px}.ai-consent input{margin-top:2px;accent-color:var(--gold)}
+.ai-messages{display:grid;gap:10px;max-height:430px;overflow:auto;padding:3px 1px 12px}.ai-message{max-width:94%;padding:11px 13px;border-radius:15px;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.ai-message.user{justify-self:end;background:rgba(216,189,139,.15);border:1px solid rgba(216,189,139,.2)}.ai-message.assistant{justify-self:start;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08)}.ai-empty{color:var(--muted);font-size:12px;padding:12px;text-align:center;border:1px dashed rgba(255,255,255,.12);border-radius:12px}
+.ai-form textarea{width:100%;resize:vertical;min-height:62px;max-height:150px;border:1px solid rgba(255,255,255,.14);border-radius:13px;background:#0b1018;color:var(--ink);font:inherit;font-size:14px;padding:12px}.ai-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}.ai-clear{background:transparent;border:0;color:var(--muted);font:inherit;font-size:11px;text-decoration:underline;cursor:pointer}.ai-form button:disabled{opacity:.45;cursor:not-allowed}.ai-footnote{font-size:10px;color:var(--muted);margin:8px 0 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:420px){.brand{padding-right:86px}.install-app{position:absolute;right:0;top:5px;padding:7px 9px;font-size:11px}.ai-panel{padding:13px}.ai-head h3{font-size:18px}}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.tabs button:hover,.open-app:hover,.module-launch:hover{transform:none!important;filter:none!important}}
 </style>
 <link rel="stylesheet" href="./premium.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Aller au contenu</a>
-<header><div class="brand"><div class="mark" aria-hidden="true">C</div><div><h1>CORE</h1><p>FORGE × SILLAGE · espace sportif</p></div></div></header>
+<header><div class="brand"><div class="mark" aria-hidden="true">C</div><div><h1>CORE</h1><p>FORGE × SILLAGE · ton espace sportif</p></div><button type="button" class="install-app" id="install-app" aria-label="Installer CORE">＋ Installer</button></div></header>
 <main id="main-content" tabindex="-1">
 <section class="hero"><div class="kicker">Espace sportif unifié</div><h2>Un cap.<br>Deux disciplines.</h2><p>Un point d’entrée pour la force et l’endurance. Les modules d’origine sont conservés pendant la consolidation, afin de préserver les programmes et les historiques existants.</p><div class="status"><span class="pill">FORGE · musculation</span><span class="pill">SILLAGE · endurance</span><span class="pill">Données sources préservées</span></div></section>
 <nav class="tabs" role="tablist" aria-label="Navigation CORE" aria-orientation="horizontal">
@@ -72,7 +91,15 @@ main{max-width:1180px;margin:auto;padding:0 14px calc(100px + env(safe-area-inse
 <h2 class="section-title" id="coach-title">Coach</h2>
 <div class="card"><div class="card-head"><div class="symbol core">✦</div><div><h3>Coach FORGE × SILLAGE</h3><span class="state"><span class="dot"></span>Tableau de bord privé</span></div></div><p>Connecte-toi pour consulter les données Garmin importées, tes activités et enregistrer ton check-in. Les propositions de séances automatiques seront ajoutées après raccordement du moteur de coaching ; aucune séance fictive n’est affichée.</p></div>
 <article class="card" id="auth-card"><h3>Connecter ton espace privé</h3><p>Utilise l’adresse e-mail vérifiée autorisée sur ton projet Supabase. Un lien de connexion sécurisé sera envoyé par e-mail.</p><form id="magic-link-form"><div class="field"><label for="auth-email">Adresse e-mail</label><input id="auth-email" type="email" autocomplete="email" required placeholder="nom@exemple.fr"></div><button class="action" type="submit">Recevoir mon lien de connexion</button></form><p class="auth-status" id="auth-status" role="status">Aucune session ouverte.</p></article>
-<div class="card" id="dashboard-data" hidden><div class="card-head"><div class="symbol core">✓</div><div><h3>Données privées connectées</h3><span class="state" id="data-source">Import Garmin enregistré · pas de rafraîchissement live</span></div></div><div class="metric-grid" id="metric-grid"></div><p class="note" id="data-fetched"></p><h3>Activités récentes</h3><div id="activity-list"></div><h3 class="section-title">Séances planifiées</h3><div id="workout-list" aria-live="polite"><p class="note">Chargement des séances enregistrées…</p></div><h3 class="section-title">Check-in du jour</h3><form id="checkin-form"><div class="form-grid"><div class="field"><label for="energy">Énergie (0–10)</label><input id="energy" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="fatigue">Fatigue (0–10)</label><input id="fatigue" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="soreness">Courbatures (0–10)</label><input id="soreness" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="pain">Douleur (0–10)</label><input id="pain" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="available-minutes">Temps disponible (min)</label><input id="available-minutes" type="number" min="0" max="180" step="1" required></div></div><div class="field"><label for="checkin-notes">Notes (facultatif)</label><textarea id="checkin-notes" rows="2" maxlength="600" placeholder="Comment te sens-tu ?"></textarea></div><button class="action" type="submit">Enregistrer mon check-in</button><p class="auth-status" id="checkin-status" role="status"></p></form><div class="actions"><button class="action secondary" id="logout" type="button">Déconnexion</button></div></div>
+<div class="card" id="dashboard-data" hidden><div class="card-head"><div class="symbol core">✓</div><div><h3>Données privées connectées</h3><span class="state" id="data-source">Import Garmin enregistré · pas de rafraîchissement live</span></div></div><div class="metric-grid" id="metric-grid"></div><p class="note" id="data-fetched"></p><h3>Activités récentes</h3><div id="activity-list"></div><h3 class="section-title">Séances planifiées</h3><div id="workout-list" aria-live="polite"><p class="note">Chargement des séances enregistrées…</p></div><section class="ai-panel" aria-labelledby="ai-title">
+ <div class="ai-head"><div><span class="ai-kicker">COACH INTELLIGENT</span><h3 id="ai-title">Ton Coach IA</h3><p>Pose une question sur ta récupération, tes séances ou ta progression.</p></div><span class="ai-model">Groq · gratuit*</span></div>
+ <div class="ai-privacy">Les métriques sportives utiles, les séances et ton check-in seront transmis à Groq pour générer la réponse. Aucun GPS, e-mail ou identifiant Garmin n’est envoyé. <a href="https://console.groq.com/docs/your-data" target="_blank" rel="noopener">Confidentialité Groq</a>.</div>
+ <label class="ai-consent"><input id="ai-consent" type="checkbox"> J’accepte cet envoi de mon contexte sportif à Groq pour cette conversation.</label>
+ <div id="ai-messages" class="ai-messages" aria-live="polite"><div class="ai-empty">Ton coach est prêt. Demande-lui par exemple : « Comment adapter ma séance de demain ? »</div></div>
+ <form id="ai-chat-form" class="ai-form"><label class="sr-only" for="ai-question">Ta question au coach IA</label><textarea id="ai-question" rows="2" maxlength="1400" placeholder="Écris ta question…" required></textarea><div class="ai-actions"><button type="button" class="ai-clear" id="ai-clear">Effacer la conversation</button><button type="submit" class="action" id="ai-send" disabled>Envoyer ↗</button></div><p id="ai-status" class="auth-status" role="status">Clé API à configurer côté serveur avant le premier échange.</p></form>
+ <p class="ai-footnote">* Offre gratuite soumise aux quotas Groq. Le coach conseille mais ne modifie jamais ton programme ni tes données.</p>
+ </section>
+ <h3 class="section-title">Check-in du jour</h3><form id="checkin-form"><div class="form-grid"><div class="field"><label for="energy">Énergie (0–10)</label><input id="energy" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="fatigue">Fatigue (0–10)</label><input id="fatigue" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="soreness">Courbatures (0–10)</label><input id="soreness" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="pain">Douleur (0–10)</label><input id="pain" type="number" min="0" max="10" step="1" required></div><div class="field"><label for="available-minutes">Temps disponible (min)</label><input id="available-minutes" type="number" min="0" max="180" step="1" required></div></div><div class="field"><label for="checkin-notes">Notes (facultatif)</label><textarea id="checkin-notes" rows="2" maxlength="600" placeholder="Comment te sens-tu ?"></textarea></div><button class="action" type="submit">Enregistrer mon check-in</button><p class="auth-status" id="checkin-status" role="status"></p></form><div class="actions"><button class="action secondary" id="logout" type="button">Déconnexion</button></div></div>
 
 <div class="card" id="coach-next-step"><h3>Prochaine intégration</h3><p>Relier le moteur de coaching aux données de récupération et aux séances planifiées, puis afficher une recommandation avec ses raisons et son niveau de confiance.</p><span class="state">Fonctionnalité en cours de raccordement</span></div>
 </section>
@@ -124,6 +151,32 @@ const SUPABASE_KEY="sb_publishable_V8MoV-ouGO4ecFo5xOMc9Q_R2-VM9Cc";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const authCard=document.getElementById("auth-card"),dashboard=document.getElementById("dashboard-data"),authStatus=document.getElementById("auth-status");
 let currentSession=null;
+let aiConversation=[];
+const aiMessages=document.getElementById("ai-messages"),aiConsent=document.getElementById("ai-consent"),aiSend=document.getElementById("ai-send"),aiStatus=document.getElementById("ai-status");
+function updateAiConsent(){aiSend.disabled=!aiConsent.checked;}
+aiConsent.addEventListener("change",updateAiConsent);
+function appendAiMessage(role,content){
+ const empty=aiMessages.querySelector(".ai-empty");if(empty)empty.remove();
+ const node=document.createElement("div");node.className="ai-message "+(role==="user"?"user":"assistant");node.textContent=content;aiMessages.append(node);aiMessages.scrollTop=aiMessages.scrollHeight;
+}
+document.getElementById("ai-chat-form").addEventListener("submit",async e=>{
+ e.preventDefault();if(!currentSession||!aiConsent.checked)return;
+ const input=document.getElementById("ai-question"),question=input.value.trim();if(!question)return;
+ aiConversation.push({role:"user",content:question});appendAiMessage("user",question);input.value="";aiSend.disabled=true;aiStatus.textContent="Le coach analyse tes données sportives…";
+ try{
+  const {data,error}=await supabaseClient.functions.invoke("coach-ai",{body:{messages:aiConversation.slice(-8)}});
+  if(error)throw error;
+  if(!data||typeof data.answer!=="string")throw new Error(data?.error||"Réponse invalide");
+  aiConversation.push({role:"assistant",content:data.answer});appendAiMessage("assistant",data.answer);aiStatus.textContent="Réponse générée par "+(data.model||"Groq")+" · données privées consultées à l’instant.";
+ }catch(error){
+  const message=String(error?.message||"Erreur inconnue");
+  aiStatus.textContent=message.includes("FunctionsHttpError")?"Service IA indisponible ou clé Groq non configurée.":message;
+  if(message.includes("Failed to send a request")||message.includes("404"))aiStatus.textContent="Le service IA n’est pas encore déployé.";
+  aiConversation.pop();
+ }finally{updateAiConsent();}
+});
+document.getElementById("ai-clear").addEventListener("click",()=>{aiConversation=[];aiMessages.replaceChildren();const empty=document.createElement("div");empty.className="ai-empty";empty.textContent="Conversation effacée de cette session.";aiMessages.append(empty);aiStatus.textContent="Aucun historique de conversation n’est enregistré dans le navigateur.";});
+
 document.getElementById("magic-link-form").addEventListener("submit",async e=>{
  e.preventDefault();const email=document.getElementById("auth-email").value.trim();
  authStatus.textContent="Envoi du lien de connexion…";
@@ -210,6 +263,17 @@ function scanLegacyData(){
  }catch(error){status.textContent="Lecture locale indisponible : "+(error&&error.message?error.message:"accès refusé");}
 }
 document.getElementById("scan-legacy-data").addEventListener("click",scanLegacyData);
+let deferredInstallPrompt=null;
+const installButton=document.getElementById("install-app");
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;installButton.hidden=false;});
+window.addEventListener("appinstalled",()=>{installButton.textContent="CORE installé";installButton.disabled=true;deferredInstallPrompt=null;});
+installButton.addEventListener("click",async()=>{
+ if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;return;}
+ const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ if(isIOS){alert("Pour installer CORE sur ton iPhone : touche Partager dans Safari, puis « Sur l’écran d’accueil » et confirme avec Ajouter.");return;}
+ alert("Ouvre le menu de ton navigateur puis choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».");
+});
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}
 document.getElementById("export-legacy-data").addEventListener("click",()=>{
  const status=document.getElementById("legacy-data-status");
  try{
