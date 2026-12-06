@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080b10"><meta name="theme-color" content="#080b10">
+<meta name="theme-color" content="#080b10">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -93,6 +93,7 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 <button type="button" id="tab-today" role="tab" data-view="today" aria-controls="today" aria-selected="true" tabindex="0"><span aria-hidden="true">⌂</span> Aujourd’hui</button>
 <button type="button" id="tab-training" role="tab" data-view="training" aria-controls="training" aria-selected="false" tabindex="-1"><span aria-hidden="true">▤</span> Séances</button>
 <button type="button" id="tab-coach" role="tab" data-view="coach" aria-controls="coach" aria-selected="false" tabindex="-1"><span aria-hidden="true">✦</span> Coach</button>
+<button type="button" id="tab-progress" role="tab" data-view="progress" aria-controls="progress" aria-selected="false" tabindex="-1"><span aria-hidden="true">↗</span> Progression</button>
 <button type="button" id="tab-profile" role="tab" data-view="profile" aria-controls="profile" aria-selected="false" tabindex="-1"><span aria-hidden="true">◉</span> Profil</button>
 </nav>
 <section id="today" class="view active" role="tabpanel" aria-labelledby="tab-today" tabindex="0">
@@ -114,6 +115,16 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 </div>
 <article class="card"><h3>Progression</h3><p>Retrouve tes repères et tes historiques FORGE et SILLAGE. Les données non encore agrégées dans CORE restent accessibles dans chaque module source.</p><div class="actions"><button class="action secondary" data-open-module="forge">Progression FORGE</button><button class="action secondary" data-open-module="sillage">Progression SILLAGE</button></div></article>
 <small class="note">Les modules utilisent encore certains stockages historiques. Leur migration vers le modèle de données commun reste distincte et sera vérifiée avant suppression des anciennes sources.</small></section>
+</section>
+<section id="progress" class="view" role="tabpanel" aria-labelledby="tab-progress" tabindex="0" hidden>
+<h2 class="section-title" id="progress-title">Progression</h2>
+<article class="card"><div class="card-head"><div class="symbol core">↗</div><div><h3>Ton évolution, sans données inventées</h3><span class="state">Historiques FORGE & SILLAGE</span></div></div><p>Les historiques et records sont conservés dans leurs modules sources. Ouvre celui de ta discipline pour consulter tes données enregistrées et suivre tes objectifs.</p></article>
+<div class="module-launch-grid">
+<button type="button" class="module-launch" data-open-module="forge"><strong>FORGE</strong><span>Force · Records · Préparation physique</span><em>Voir ma progression ↗</em></button>
+<button type="button" class="module-launch" data-open-module="sillage"><strong>SILLAGE</strong><span>Course · Historique · Objectifs</span><em>Voir ma progression ↗</em></button>
+</div>
+<small class="note">Les indicateurs consolidés dans CORE seront affichés ici lorsqu’ils seront reliés à la base commune. Aucun chiffre n’est simulé.</small>
+</section>
 <section id="coach" class="view" role="tabpanel" aria-labelledby="tab-coach" tabindex="0" hidden>
 <h2 class="section-title" id="coach-title">Coach</h2>
 <div class="card"><div class="card-head"><div class="symbol core">✦</div><div><h3>Coach FORGE × SILLAGE</h3><span class="state"><span class="dot"></span>Ton espace de conversation</span></div></div><p>Une conversation continue avec ton coach sportif. Pose tes questions, approfondis ses réponses et repars du contexte réel de tes données FORGE, SILLAGE et Garmin.</p></div>
