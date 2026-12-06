@@ -1,0 +1,444 @@
+{
+  "rewrites": [
+    {
+      "source": "/recovery/",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/recovery/index.html"
+    },
+    {
+      "source": "/recovery",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/recovery/index.html"
+    },
+    {
+      "source": "/recovery/:path*",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/recovery/:path*"
+    },
+    {
+      "source": "/coach-hub/",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/coach-hub/index.html"
+    },
+    {
+      "source": "/coach-hub",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/coach-hub/index.html"
+    },
+    {
+      "source": "/coach-hub/:path*",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/coach-hub/:path*"
+    },
+    {
+      "source": "/sillage/",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/sillage/index.html"
+    },
+    {
+      "source": "/sillage",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/sillage/index.html"
+    },
+    {
+      "source": "/sillage/:path*",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/sillage/:path*"
+    },
+    {
+      "source": "/adaptive-coach-v3.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/adaptive-coach-v3.css"
+    },
+    {
+      "source": "/adaptive-coach-v3.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/adaptive-coach-v3.js"
+    },
+    {
+      "source": "/atmosphere.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/atmosphere.css"
+    },
+    {
+      "source": "/atmosphere.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/atmosphere.js"
+    },
+    {
+      "source": "/bilan.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/bilan.js"
+    },
+    {
+      "source": "/carnet-duo.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/carnet-duo.css"
+    },
+    {
+      "source": "/carnet-duo.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/carnet-duo.js"
+    },
+    {
+      "source": "/carnet-review.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/carnet-review.js"
+    },
+    {
+      "source": "/centered16.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/centered16.css"
+    },
+    {
+      "source": "/centered16.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/centered16.js"
+    },
+    {
+      "source": "/clarity17.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/clarity17.css"
+    },
+    {
+      "source": "/clear-home.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/clear-home.css"
+    },
+    {
+      "source": "/clear-home.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/clear-home.js"
+    },
+    {
+      "source": "/coach-lab-core.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/coach-lab-core.js"
+    },
+    {
+      "source": "/coach-lab-ui.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/coach-lab-ui.js"
+    },
+    {
+      "source": "/coach.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/coach.css"
+    },
+    {
+      "source": "/coach.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/coach.js"
+    },
+    {
+      "source": "/compact-home.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/compact-home.css"
+    },
+    {
+      "source": "/compact-home.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/compact-home.js"
+    },
+    {
+      "source": "/companion.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/companion.css"
+    },
+    {
+      "source": "/companion.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/companion.js"
+    },
+    {
+      "source": "/daily-extra-core.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/daily-extra-core.js"
+    },
+    {
+      "source": "/daily-extra-ui.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/daily-extra-ui.js"
+    },
+    {
+      "source": "/daily-home.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/daily-home.css"
+    },
+    {
+      "source": "/daily-home.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/daily-home.js"
+    },
+    {
+      "source": "/daily-quote.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/daily-quote.css"
+    },
+    {
+      "source": "/daily-quote.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/daily-quote.js"
+    },
+    {
+      "source": "/daily21.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/daily21.css"
+    },
+    {
+      "source": "/dashboard.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/dashboard.js"
+    },
+    {
+      "source": "/dialogue19.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/dialogue19.css"
+    },
+    {
+      "source": "/duo-air.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/duo-air.css"
+    },
+    {
+      "source": "/duo-clean.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/duo-clean.css"
+    },
+    {
+      "source": "/duo-clean.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/duo-clean.js"
+    },
+    {
+      "source": "/duo-five-core.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/duo-five-core.js"
+    },
+    {
+      "source": "/duo-five-ui.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/duo-five-ui.js"
+    },
+    {
+      "source": "/duo-flow.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/duo-flow.css"
+    },
+    {
+      "source": "/duo-flow.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/duo-flow.js"
+    },
+    {
+      "source": "/duo-read.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/duo-read.css"
+    },
+    {
+      "source": "/duo-session-ui.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/duo-session-ui.css"
+    },
+    {
+      "source": "/duo-session-ui.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/duo-session-ui.js"
+    },
+    {
+      "source": "/duo-visual-assets/forge-home.webp",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/duo-visual-assets/forge-home.webp"
+    },
+    {
+      "source": "/duo-visual-assets/forge-training.webp",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/duo-visual-assets/forge-training.webp"
+    },
+    {
+      "source": "/duo-visual-assets/sillage-trail.webp",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/duo-visual-assets/sillage-trail.webp"
+    },
+    {
+      "source": "/duo-weekly-core.mjs",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/duo-weekly-core.mjs"
+    },
+    {
+      "source": "/duo-weekly.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/duo-weekly.css"
+    },
+    {
+      "source": "/duo-weekly.mjs",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/duo-weekly.mjs"
+    },
+    {
+      "source": "/duo-weeks.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/duo-weeks.js"
+    },
+    {
+      "source": "/field.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/field.js"
+    },
+    {
+      "source": "/garmin-fit.mjs",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/garmin-fit.mjs"
+    },
+    {
+      "source": "/garmin-mobile.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/garmin-mobile.js"
+    },
+    {
+      "source": "/glass-luminous-v1.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/glass-luminous-v1.css"
+    },
+    {
+      "source": "/glass-nav-v2.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/glass-nav-v2.css"
+    },
+    {
+      "source": "/glass-nav-v2.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/glass-nav-v2.js"
+    },
+    {
+      "source": "/hybrid-engine.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-engine.js"
+    },
+    {
+      "source": "/hybrid-foundation/daily21-ui.mjs",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-foundation/daily21-ui.mjs"
+    },
+    {
+      "source": "/hybrid-foundation/daily21.mjs",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-foundation/daily21.mjs"
+    },
+    {
+      "source": "/hybrid-foundation/duo-daily-tracker.mjs",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-foundation/duo-daily-tracker.mjs"
+    },
+    {
+      "source": "/hybrid-foundation/hybrid-assessment.mjs",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-foundation/hybrid-assessment.mjs"
+    },
+    {
+      "source": "/hybrid-foundation/hybrid-bridge.mjs",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-foundation/hybrid-bridge.mjs"
+    },
+    {
+      "source": "/hybrid-foundation/hybrid-foundation.mjs",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-foundation/hybrid-foundation.mjs"
+    },
+    {
+      "source": "/hybrid-foundation/hybrid-goals.mjs",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-foundation/hybrid-goals.mjs"
+    },
+    {
+      "source": "/hybrid-foundation/performance18-ui.mjs",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-foundation/performance18-ui.mjs"
+    },
+    {
+      "source": "/hybrid-foundation/performance18.mjs",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-foundation/performance18.mjs"
+    },
+    {
+      "source": "/hybrid-foundation/weekly20-ui.mjs",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-foundation/weekly20-ui.mjs"
+    },
+    {
+      "source": "/hybrid-foundation/weekly20.mjs",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-foundation/weekly20.mjs"
+    },
+    {
+      "source": "/hybrid-llm-worker.mjs",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-llm-worker.mjs"
+    },
+    {
+      "source": "/hybrid-ui.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-ui.css"
+    },
+    {
+      "source": "/hybrid-ui.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-ui.js"
+    },
+    {
+      "source": "/icon.svg",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/icon.svg"
+    },
+    {
+      "source": "/insights.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/insights.js"
+    },
+    {
+      "source": "/lecture-3e479b5c6c.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/lecture-3e479b5c6c.css"
+    },
+    {
+      "source": "/local-coach.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/local-coach.js"
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/manifest.webmanifest"
+    },
+    {
+      "source": "/minimal14.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/minimal14.css"
+    },
+    {
+      "source": "/minimal14.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/minimal14.js"
+    },
+    {
+      "source": "/mobile-sheet.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/mobile-sheet.js"
+    },
+    {
+      "source": "/nova-glass-core.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/nova-glass-core.js"
+    },
+    {
+      "source": "/nova-glass-ui.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/nova-glass-ui.js"
+    },
+    {
+      "source": "/nova-glass.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/nova-glass.css"
+    },
+    {
+      "source": "/portrait15.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/portrait15.css"
+    },
+    {
+      "source": "/portrait15.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/portrait15.js"
+    },
+    {
+      "source": "/premium-glass.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/premium-glass.css"
+    },
+    {
+      "source": "/premium-glass.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/premium-glass.js"
+    },
+    {
+      "source": "/readability.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/readability.css"
+    },
+    {
+      "source": "/session-chooser.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/session-chooser.js"
+    },
+    {
+      "source": "/session-readability.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/session-readability.css"
+    },
+    {
+      "source": "/sheet-vendor/pdf-lib.min.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/sheet-vendor/pdf-lib.min.js"
+    },
+    {
+      "source": "/sillage-tabs-v3.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/sillage-tabs-v3.css"
+    },
+    {
+      "source": "/strength.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/strength.js"
+    },
+    {
+      "source": "/styles17-19231cb69b97.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/styles17-19231cb69b97.css"
+    },
+    {
+      "source": "/styles17-230cd0ebc72a.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/styles17-230cd0ebc72a.css"
+    },
+    {
+      "source": "/styles17-2e3b3c74607e.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/styles17-2e3b3c74607e.css"
+    },
+    {
+      "source": "/styles17-3d49807c78c7.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/styles17-3d49807c78c7.css"
+    },
+    {
+      "source": "/styles17-867d71bedb9e.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/styles17-867d71bedb9e.css"
+    },
+    {
+      "source": "/styles17-da92ba94cea3.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/styles17-da92ba94cea3.css"
+    },
+    {
+      "source": "/styles17-e7ec511a444a.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/styles17-e7ec511a444a.css"
+    },
+    {
+      "source": "/sync.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/sync.js"
+    },
+    {
+      "source": "/training-tools.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/training-tools.js"
+    },
+    {
+      "source": "/ui-polish-v4.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/ui-polish-v4.css"
+    },
+    {
+      "source": "/ultimate.css",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/ultimate.css"
+    },
+    {
+      "source": "/ultimate.js",
+      "destination": "/imports/forge-sillage-public-backup/forge-sillage/ultimate.js"
+    }
+  ]
+}
