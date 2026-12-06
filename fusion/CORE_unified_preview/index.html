@@ -169,7 +169,7 @@ tabList.addEventListener("keydown",event=>{
 });
 const requestedView=new URLSearchParams(location.search).get("view");if(requestedView==="progress")showView("training");else if(requestedView&&views.some(v=>v.id===requestedView))showView(requestedView);
 document.querySelectorAll("[data-view-link]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.viewLink)));
-document.querySelectorAll("[data-focus-coach]").forEach(b=>b.addEventListener("click",()=>{const panel=document.getElementById("ai-panel");if(panel){panel.scrollIntoView({behavior:"smooth",block:"start"});document.getElementById("ai-question")?.focus({preventScroll:true});}}));
+document.querySelectorAll("[data-focus-coach]").forEach(b=>b.addEventListener("click",()=>{const dashboard=document.getElementById("dashboard-data"),target=dashboard.hidden?document.getElementById("auth-card"):document.getElementById("ai-panel");target?.scrollIntoView({behavior:"smooth",block:"start"});(dashboard.hidden?document.getElementById("auth-email"):document.getElementById("ai-question"))?.focus({preventScroll:true});}));
 const forgePath="imports/forge-sillage-public-backup/forge-sillage/index.html";
 const sillagePath="imports/forge-sillage-public-backup/forge-sillage/sillage/index.html";
 
