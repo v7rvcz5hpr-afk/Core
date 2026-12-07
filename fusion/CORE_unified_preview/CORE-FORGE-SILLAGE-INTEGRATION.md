@@ -164,3 +164,10 @@ La vue Entraînement dispose maintenant d'un bouton pour prévisualiser une chro
 La chronologie affiche date, type d'enregistrement, provenance, statut, distance et durée quand ces champs existent. Elle limite l'affichage aux 40 entrées les plus récentes pour rester lisible sur mobile. Les données serveur et archives locales sont volontairement affichées avec leur provenance distincte ; elles peuvent se recouper. Aucun dédoublonnage, calcul de progression à partir des archives, transfert, stockage ou écriture Supabase n'est effectué. La prévisualisation des archives doit être lancée à la demande ; elle ne se lance pas automatiquement.
 
 Vérifications : 3 scripts inline de la page ont passé le contrôle de syntaxe JavaScript ; les points d'intégration et la feuille CSS sont présents. Ce contrôle statique ne remplace pas un test navigateur, iPhone ou avec des archives réelles.
+
+
+## Tranche — accès clavier de l'overlay historique
+
+L'ouverture des modules FORGE/SILLAGE dans CORE conserve maintenant le focus sur le bouton de retour, ferme aussi l'overlay en cliquant sur son arrière-plan, met à jour le titre accessible de l'iframe selon le module, et rend le header et le contenu principal CORE inertes tant que le dialogue est ouvert. La navigation Tab est cyclée dans les contrôles du dialogue et Échap ferme l'overlay ; le focus revient au déclencheur à la fermeture.
+
+Vérification : scripts inline contrôlés syntaxiquement après modification. La navigation réelle au clavier, VoiceOver/iOS et le comportement de l'iframe doivent encore être vérifiés dans un navigateur.
