@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
 
 const appRoot = "fusion/CORE_unified_preview";
 const moduleRoot = path.join(appRoot, "imports/forge-sillage-public-backup/forge-sillage");
@@ -90,3 +91,23 @@ for (const file of jsFiles) {
   execFileSync(process.execPath, ["--check", file], { stdio: "inherit" });
 }
 console.log(`JavaScript syntax checked: ${jsFiles.length} files.`);
+
+
+const inlinePages = [path.join(appRoot, "index.html"), ...activePages];
+for (const page of inlinePages) {
+  const html = fs.readFileSync(page, "utf8");
+  let inlineIndex = 0;
+  for (const [, attributes, body] of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi)) {
+    if (/\\bsrc\\s*=/.test(attributes) || /type\\s*=\\s*["'](?:application\\/(?:json|ld\\+json)|importmap)["']/i.test(attributes)) continue;
+    if (!body.trim()) continue;
+    const isModule = /type\\s*=\\s*["']module["']/i.test(attributes);
+    const temp = path.join(os.tmpdir(), `core-inline-${process.pid}-${inlineIndex++}.${isModule ? "mjs" : "js"}`);
+    try {
+      fs.writeFileSync(temp, body, "utf8");
+      execFileSync(process.execPath, ["--check", temp], { stdio: "inherit" });
+    } finally {
+      try { fs.unlinkSync(temp); } catch {}
+    }
+  }
+}
+console.log(`Inline scripts syntax checked: ${inlinePages.length} HTML pages.`);
