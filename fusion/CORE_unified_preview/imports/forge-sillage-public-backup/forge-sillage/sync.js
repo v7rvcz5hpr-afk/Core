@@ -9,7 +9,7 @@
  };
  const event=()=>window.dispatchEvent(new Event('diary-status'));
  let panel=null,panelStatus=null,panelMeta=null,panelGarmin=null,panelForge=null,panelButton=null,panelIcon=null;
- const stateOf=t=>/Synchronisation en cours|Synchronisation demandée/i.test(t)?'syncing':/^Synchronisé/i.test(t)?'synced':/Hors ligne/i.test(t)?'offline':/Enregistré sur cet appareil|Sur cet appareil/i.test(t)?'local':/attente|non confirmé|Reconnecte|refusée|erreur/i.test(t)?'pending':'neutral';
+ const stateOf=t=>/Synchronisation en cours|Synchronisation demandée|Sauvegarde FORGE en cours/i.test(t)?'syncing':/^Synchronisé/i.test(t)?'synced':/Hors ligne/i.test(t)?'offline':/Enregistré sur cet appareil|Sur cet appareil/i.test(t)?'local':/attente|non confirmé|Reconnecte|refusée|erreur/i.test(t)?'pending':'neutral';
  function paintPanel(){
   if(!panel)return;
   const text=window.diaryStatus||'Préparation de la synchronisation…',state=stateOf(text);
@@ -22,7 +22,7 @@
   const garmin=document.querySelector('[data-hc="status"]'),garminText=(garmin?.textContent||'').trim().replace(/\s+/g,' ').slice(0,140);
   if(panelGarmin)panelGarmin.textContent='Bilan Garmin · '+(garminText||'statut non disponible dans cette vue');
   if(panelForge){const cloud=window.forgeSyncStatus||'';const auth=read('forge-cloud-auth-v1',{});panelForge.textContent='Cloud FORGE · '+(cloud|| (auth?.token?'Compte connecté · prêt à synchroniser':'Compte non connecté · données locales conservées'));}
-  if(panelButton)panelButton.disabled=busy;
+  if(panelButton)panelButton.disabled=busy||!!window.__forgeSyncBusy;
   if(panelIcon)panelIcon.classList.toggle('is-spinning',state==='syncing');
  }
  function mountPanel(){
