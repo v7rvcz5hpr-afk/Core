@@ -118,11 +118,19 @@ function addPlan(e){e.preventDefault();const f=e.currentTarget,d=new FormData(f)
 }
 function goalsDb(){const x=read(GOAL_KEY,{goals:[],records:[],legacyImports:[]});x.goals=Array.isArray(x.goals)?x.goals:[];x.records=Array.isArray(x.records)?x.records:[];x.legacyImports=Array.isArray(x.legacyImports)?x.legacyImports:[];return x}
 function renderGoals(){
- const db=goalsDb(),gh=$("native-goals-list"),rh=$("native-records-list");gh.replaceChildren();rh.replaceChildren();
+ const db=goalsDb(),gh=$("native-goals-list"),rh=$("native-records-list"),bestHost=$("native-strength-best");gh.replaceChildren();rh.replaceChildren();bestHost.replaceChildren();
  db.goals.forEach(g=>{const card=el("article","native-record");card.append(el("strong","",g.title),el("p","native-record-meta","Cible "+g.target+" "+g.unit+(g.date?" · échéance "+g.date:"")));gh.append(card)});
  if(!db.goals.length)gh.append(el("p","native-empty","Aucun objectif natif. Les objectifs historiques seront importés depuis les archives détectées."));
  db.records.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,60).forEach(r=>{const card=el("article","native-record");card.append(el("strong","",r.title),el("p","native-record-meta",r.value+" "+r.unit+" · "+r.date+" · "+r.source));rh.append(card)});
  if(!db.records.length)rh.append(el("p","native-empty","Aucun résultat enregistré."));
+ const best=new Map();read(KEY,[]).filter(x=>x&&x.sport==="forge"&&Array.isArray(x.items)).forEach(session=>(session.items||[]).forEach(item=>(item.sets||[]).forEach(set=>{
+  const name=String(item.name||item.id||"Exercice"),row=best.get(name)||{name,maxKg:null,maxReps:null,date:session.date};
+  if(Number.isFinite(set.kg)&&(row.maxKg===null||set.kg>row.maxKg)){row.maxKg=set.kg;row.loadDate=session.date}
+  if(Number.isFinite(set.reps)&&(row.maxReps===null||set.reps>row.maxReps)){row.maxReps=set.reps;row.repsDate=session.date}
+  best.set(name,row);
+ }))));
+ if(!best.size)bestHost.append(el("p","native-empty","Les meilleures séries apparaîtront après l’enregistrement ou la copie de séances avec leurs séries."));
+ [...best.values()].sort((a,b)=>a.name.localeCompare(b.name)).forEach(x=>{const card=el("article","native-record");card.append(el("strong","",x.name));const bits=[];if(x.maxKg!==null)bits.push("charge maximale saisie : "+x.maxKg+" kg ("+(x.loadDate||"date non renseignée")+")");if(x.maxReps!==null)bits.push("meilleure série en répétitions : "+x.maxReps+" ("+(x.repsDate||"date non renseignée")+")");card.append(el("p","native-record-meta",bits.join(" · ")||"Aucune mesure"));bestHost.append(card)});
  if(db.legacyImports.length){const card=el("article","native-record");card.append(el("strong","","Éléments d’objectifs legacy conservés"),el("p","native-record-meta",db.legacyImports.map(x=>x.sourceKey).join(" · ")));gh.append(card)}
 }
 function addGoal(e){e.preventDefault();const d=new FormData(e.currentTarget),title=String(d.get("title")||"").trim(),target=n(d.get("target"),0.01,100000);if(!title||!target)return;const db=goalsDb();db.goals.push({id:id(),title,target,unit:String(d.get("unit")||"").trim(),date:validDate(String(d.get("date")||""))?String(d.get("date")):null,sport:String(d.get("sport")||"hybrid"),source:"native"});if(!write(GOAL_KEY,db)){alert("Stockage local indisponible.");return}e.currentTarget.reset();renderGoals()}
