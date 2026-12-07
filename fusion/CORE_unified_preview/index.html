@@ -505,7 +505,7 @@ function renderLegacyArchiveSummary(){
  const rows=[
   ["FORGE",forgeSessions.length+" séances de renforcement terminées"],
   ["SILLAGE",sillageLogs.length+" activités importées · "+sillageEdits.length+" séances marquées réalisées"],
-  ["CORE",Array.isArray(goals)?goals.length:0+" objectifs locaux"]
+  ["CORE",String(Array.isArray(goals)?goals.length:0)+" objectifs locaux"]
  ];
  rows.forEach(([label,value])=>{const row=document.createElement("div");row.className="activity";const strong=document.createElement("strong"),meta=document.createElement("span");strong.textContent=label;meta.textContent=String(value);row.append(strong,meta);details.append(row)});
 }
