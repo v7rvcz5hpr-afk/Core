@@ -80,6 +80,13 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 @media(max-width:360px){.tabs{gap:2px;padding-inline:5px}.tabs button{border-radius:13px}.tabs .tab-label{font-size:9px}}
 @media(min-width:800px){.tabs{height:auto;align-items:center;gap:8px;padding:8px 10px 12px;border:1px solid rgba(216,189,139,.12);border-radius:20px;background:rgba(13,17,24,.82);box-shadow:0 10px 28px rgba(0,0,0,.16)}.tabs button{flex-direction:row;gap:9px;min-height:48px;padding:8px 16px;border-radius:14px;font-size:12px}.tabs .tab-icon{width:28px;height:28px}.tabs .tab-label{font-size:12px}.tabs button[aria-selected="true"]::before{top:-9px}}
 @media(prefers-reduced-motion:reduce){.tabs button,.tabs .tab-icon{transition:none!important}.tabs button:active{transform:none}}
+
+/* Coach IA — saisie mobile et clavier virtuel */
+.ai-messages{scroll-padding-bottom:18px;-webkit-overflow-scrolling:touch}
+.ai-composer{scroll-margin-bottom:calc(88px + env(safe-area-inset-bottom))}
+.ai-actions button{min-height:44px;touch-action:manipulation}
+@media(max-width:520px){.ai-messages{min-height:clamp(220px,38vh,360px);max-height:48vh;padding-bottom:16px}.ai-form textarea{font-size:16px;line-height:1.5}.ai-composer{bottom:calc(64px + env(safe-area-inset-bottom))}}
+@supports(height:100dvh){@media(max-width:520px){.ai-messages{max-height:48dvh;min-height:min(38dvh,360px)}}}
 </style>
 <style>
 /* Simplification CORE — navigation compacte, onglets stables et accès direct au Coach IA */
@@ -287,7 +294,7 @@ button,a,input,select,textarea{touch-action:manipulation}
  <div class="ai-privacy">Pour répondre, tes métriques sportives utiles, séances et check-in sont transmis à Groq. Aucun GPS, e-mail ni identifiant Garmin. <a href="https://console.groq.com/docs/your-data" target="_blank" rel="noopener">Confidentialité Groq</a>.</div>
  <label class="ai-consent"><input id="ai-consent" type="checkbox"> J’autorise l’envoi de mon contexte sportif à Groq pour cette conversation.</label>
  <div class="ai-starts" id="ai-starts"><button type="button" data-prompt="Analyse ma récupération actuelle et explique les indicateurs importants.">Analyser ma récupération</button><button type="button" data-prompt="Aide-moi à adapter ma prochaine séance FORGE ou SILLAGE selon mon état du jour.">Adapter ma prochaine séance</button><button type="button" data-prompt="Fais le point sur ma progression et mes objectifs sportifs.">Faire le point sur mes objectifs</button></div>
- <div id="ai-messages" class="ai-messages" aria-live="polite" aria-label="Conversation avec le coach"><div class="ai-empty">Salut ! Je suis ton coach FORGE × SILLAGE. Pose-moi une question sur ton entraînement, ta récupération ou tes objectifs. La conversation reste ouverte tant que tu ne l’effaces pas ou ne te déconnectes pas.</div></div>
+ <div id="ai-messages" class="ai-messages" role="log" aria-live="polite" aria-relevant="additions text" aria-atomic="false" aria-label="Conversation avec le coach"><div class="ai-empty">Salut ! Je suis ton coach FORGE × SILLAGE. Pose-moi une question sur ton entraînement, ta récupération ou tes objectifs. La conversation reste ouverte tant que tu ne l’effaces pas ou ne te déconnectes pas.</div></div>
  <form id="ai-chat-form" class="ai-form ai-composer"><label class="sr-only" for="ai-question">Message au coach IA</label><textarea id="ai-question" rows="2" maxlength="1400" placeholder="Écris à ton coach…" required></textarea><div class="ai-composer-meta"><span id="ai-char-count">0 / 1400</span><span>Entrée · envoyer&nbsp;&nbsp; Shift + Entrée · retour à la ligne</span></div><div class="ai-actions"><button type="button" class="ai-clear" id="ai-clear">＋ Nouveau fil</button><button type="button" class="ai-clear" id="ai-retry" hidden>↻ Réessayer</button><button type="submit" class="action" id="ai-send" disabled>Envoyer ↗</button></div></form>
  <p id="ai-status" class="auth-status ai-status" role="status">Coche ton consentement pour commencer la conversation.</p>
  <p class="ai-footnote">La conversation n’est pas enregistrée sur un serveur pour le moment et disparaît à la déconnexion ou à l’effacement. Le coach conseille, mais ne modifie jamais tes séances ni tes données.</p>
@@ -529,27 +536,41 @@ function appendAiMessage(role,content){
  const node=document.createElement("div");node.className="ai-message "+(role==="user"?"user":"assistant");node.textContent=content;node.setAttribute("dir","auto");aiMessages.append(node);aiMessages.scrollTop=aiMessages.scrollHeight;
 }
 function setAiBusy(busy){aiRequestPending=busy;aiSend.textContent=busy?"Analyse…":"Envoyer ↗";aiRetry.hidden=busy||!aiConversation.length||aiConversation[aiConversation.length-1]?.role!=="user";updateAiConsent();}
+function buildAiRequestMessages(){
+ const selected=[];let total=0;
+ for(let i=aiConversation.length-1;i>=0&&selected.length<8;i--){
+  const item=aiConversation[i];
+  if(!item||!["user","assistant"].includes(item.role)||typeof item.content!=="string")continue;
+  const max=item.role==="user"?1400:2200;
+  let content=item.content.trim();
+  if(content.length>max)content=content.slice(0,max)+"\n[réponse précédente abrégée]";
+  if(!content||total+content.length>6500)break;
+  selected.push({role:item.role,content});total+=content.length;
+ }
+ selected.reverse();
+ return selected;
+}
 async function requestAiAnswer(){
  if(!currentSession||!aiConsent.checked||aiRequestPending)return;
  const last=aiConversation[aiConversation.length-1];if(!last||last.role!=="user")return;
  setAiBusy(true);aiStatus.textContent="Le coach consulte tes données sportives et prépare sa réponse…";
  try{
-  const {data,error}=await supabaseClient.functions.invoke("coach-ai",{body:{messages:aiConversation.slice(-8)}});
+  const {data,error}=await supabaseClient.functions.invoke("coach-ai",{body:{messages:buildAiRequestMessages()}});
   if(error){
    let code=data?.error||"";
    if(!code&&error.context&&typeof error.context.json==="function"){try{const detail=await error.context.json();code=detail?.error||"";}catch{}}
-   const labels={ai_not_configured:"Le service IA n’est pas configuré.",rate_limit:"Le quota IA est temporairement atteint. Réessaie plus tard.",provider_authentication_failed:"La clé du fournisseur IA est invalide.",private_context_unavailable:"Les données privées du coach sont momentanément indisponibles.",account_not_authorized:"Ce compte n’est pas autorisé à accéder au coach.",verified_account_required:"Un compte e-mail vérifié est requis."};
+   const labels={ai_not_configured:"Le service IA n’est pas configuré.",configuration_unavailable:"La configuration sécurisée du coach est indisponible.",rate_limit:"Le quota IA est temporairement atteint. Réessaie plus tard.",provider_authentication_failed:"Le fournisseur IA refuse la configuration. Réessaie plus tard.",private_context_unavailable:"Les données privées du coach sont momentanément indisponibles.",account_not_authorized:"Ce compte n’est pas autorisé à accéder au coach.",verified_account_required:"Un compte e-mail vérifié est requis.",invalid_session:"Ta session a expiré. Reconnecte-toi.",invalid_messages:"Le fil est trop long ou invalide. Efface-le puis réessaie.",request_too_large:"Le message est trop volumineux. Raccourcis-le puis réessaie.",unsupported_media_type:"Format de requête non pris en charge.",origin_not_allowed:"Cette origine n’est pas autorisée.",provider_unavailable:"Le fournisseur IA est momentanément indisponible.",empty_provider_response:"Le coach n’a pas généré de réponse. Réessaie.",service_unavailable:"Le coach est momentanément indisponible. Réessaie dans un instant."};
    throw new Error(labels[code]||"Le service IA n’a pas répondu. Tu peux réessayer.");
   }
   if(!data||typeof data.answer!=="string"||!data.answer.trim())throw new Error("La réponse du coach est vide. Tu peux réessayer.");
-  aiConversation.push({role:"assistant",content:data.answer});appendAiMessage("assistant",data.answer);
+  aiConversation.push({role:"assistant",content:data.answer});if(aiConversation.length>12)aiConversation.splice(0,aiConversation.length-12);appendAiMessage("assistant",data.answer);
   aiStatus.textContent="Réponse générée par "+(data.model||"Coach IA")+" · contexte sportif daté.";
   aiRetry.hidden=true;
  }catch(error){
   const message=String(error?.message||"Erreur inconnue");
   aiStatus.textContent=message.includes("FunctionsHttpError")?"Le service IA est indisponible. Réessaie dans un instant.":message;
   aiRetry.hidden=false;
- }finally{setAiBusy(false);aiQuestion.focus();}
+ }finally{setAiBusy(false);}
 }
 document.getElementById("ai-chat-form").addEventListener("submit",async e=>{
  e.preventDefault();if(!currentSession||!aiConsent.checked||aiRequestPending)return;
