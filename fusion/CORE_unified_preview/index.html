@@ -179,6 +179,7 @@ button,a,input,select,textarea{touch-action:manipulation}
 <a class="module-launch" href="#" data-open-module="sillage" aria-label="Afficher SILLAGE dans CORE"><strong>SILLAGE</strong><span>Course à pied · Endurance · Objectifs</span><em>Ouvrir SILLAGE ↗</em></a>
 </div>
 <div class="card"><h3>Activités récentes</h3><div id="training-activities"><p class="note">Aucune activité chargée.</p></div></div>
+<div class="card" id="core-source-audit-card"><h3>Traçabilité des données</h3><p class="note" id="core-source-audit-summary">Inventaire des données reçues…</p><div id="core-source-audit-details"></div><small class="note">Cet inventaire décrit ce que CORE reçoit. Il ne fusionne ni ne supprime de lignes et ne prouve pas qu’un identifiant répété est un doublon.</small></div>
 <div class="card" id="legacy-archive-card"><h3>Archives locales FORGE × SILLAGE</h3><p class="note" id="legacy-archive-summary">Lecture des historiques locaux…</p><div id="legacy-archive-details"></div><small class="note">Archives locales sur cet appareil/origine. Non fusionnées avec les données Supabase et non comptées dans les volumes CORE pour éviter les doublons.</small></div>
 <small class="note">Les séances et activités sont affichées depuis les données reçues par CORE. Les sources historiques FORGE/SILLAGE restent conservées.</small></section>
 <section id="progression" class="view" role="tabpanel" aria-labelledby="tab-progression" tabindex="0" hidden>
@@ -509,7 +510,27 @@ function renderLegacyArchiveSummary(){
  ];
  rows.forEach(([label,value])=>{const row=document.createElement("div");row.className="activity";const strong=document.createElement("strong"),meta=document.createElement("span");strong.textContent=label;meta.textContent=String(value);row.append(strong,meta);details.append(row)});
 }
+function renderCoreSourceAudit(data,body){
+ const summary=document.getElementById("core-source-audit-summary"),host=document.getElementById("core-source-audit-details");
+ if(!summary||!host)return;host.replaceChildren();
+ const garmin=Array.isArray(data.garmin)?data.garmin:[],activities=Array.isArray(data.activities)?data.activities:[],workouts=Array.isArray(data.all_workouts)?data.all_workouts:Array.isArray(data.workouts)?data.workouts:[],checkin=data.checkin||null;
+ const ids=new Map();let missingIds=0;
+ activities.forEach(row=>{const p=row&&row.payload||{},id=row&&(row.id??row.activity_id??row.garmin_activity_id)??p.id??p.activity_id??p.garmin_activity_id;if(id===null||id===undefined||String(id).trim()===""){missingIds++;return;}const key=String(id);ids.set(key,(ids.get(key)||0)+1);});
+ const repeated=[...ids.values()].filter(n=>n>1).reduce((sum,n)=>sum+n-1,0);
+ const latest=garmin.map(row=>row&& (row.imported_at||row.date||row.metric_date)).filter(Boolean).sort().slice(-1)[0]||null;
+ summary.textContent="Données reçues · "+activities.length+" activités · "+workouts.length+" séances/plannings · "+garmin.length+" relevés Garmin"+(repeated?" · "+repeated+" occurrence(s) d’identifiant répétée(s) à vérifier":"")+".";
+ const rows=[
+  ["Activités",activities.length+" reçues par le tableau CORE"],
+  ["Identifiants",repeated+" répétition(s) d’ID détectée(s) · "+missingIds+" activité(s) sans ID stable exploitable"],
+  ["Séances/plannings",workouts.length+" entrées reçues · statuts conservés tels que fournis"],
+  ["Garmin",garmin.length+" relevé(s) · dernier repère daté "+(latest||"non disponible")],
+  ["Check-in",checkin?"présent dans la réponse":"aucun check-in dans la réponse"],
+  ["Récupération",body&&body.fetched_at?"réponse reçue le "+new Date(body.fetched_at).toLocaleString("fr-FR"):"horodatage de réponse absent"]
+ ];
+ rows.forEach(([label,value])=>{const row=document.createElement("div");row.className="activity";const strong=document.createElement("strong"),meta=document.createElement("span");strong.textContent=label;meta.textContent=value;row.append(strong,meta);host.append(row);});
+}
 function renderTrainingProgress(data,body){
+ renderCoreSourceAudit(data,body);
  renderLegacyArchiveSummary();
  const garmin=Array.isArray(data.garmin)?data.garmin:[],latest=garmin[0]||{},p=latest.payload||{};
  const sync=document.getElementById("training-sync-state");
