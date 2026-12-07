@@ -675,6 +675,33 @@ body.nova-ui hr{border-color:var(--core-edge)!important}
 body.nova-ui .momentum-atmosphere{opacity:.16!important}
 @media(max-width:800px){body.nova-ui .main-wrap{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}body.nova-ui .mobile-nav{padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important}}
 @media(prefers-reduced-motion:reduce){body.nova-ui *,body.nova-ui *::before,body.nova-ui *::after{transition:none!important;animation:none!important}}
+</style><style id="core-premium-module-fix">
+/* CORE parity: override legacy light tokens used by the original module UI */
+:root{color-scheme:dark!important}
+html:has(body.nova-ui),body.nova-ui{background:#080b10!important;color:#f4f1e9!important}
+body.nova-ui{--core-bg:#080b10!important;--core-panel:rgba(20,27,37,.88)!important;--core-edge:rgba(216,189,139,.18)!important;--core-text:#f4f1e9!important;--core-muted:#a5afbd!important;--duo-bg:rgba(20,27,37,.88)!important;--duo-ink:#f4f1e9!important;--duo-muted:#a5afbd!important;--duo-edge:rgba(216,189,139,.22)!important;--duo-accent:var(--core-accent)!important}
+body.nova-ui[data-premium="forge"]{--core-accent:#c68c58!important;--core-accent-soft:rgba(198,140,88,.14)!important}
+body.nova-ui[data-premium="sillage"]{--core-accent:#8fc9c1!important;--core-accent-soft:rgba(143,201,193,.14)!important}
+body.nova-ui :is(.shell,.main-wrap,main,.wrap,#app,#screen){background:transparent!important;color:var(--core-text)!important}
+body.nova-ui :is(.panel,.card,.hc-recommend,.daily-plan,.duo-priority,.duo-progress,.duo-routine,.duo-performance-card,.duo-planned,.duo-result,.duo-goal-result,.metric,.stat,.hc-metric,.metric-card,.data-card,.hero,.side-note){background:var(--core-panel)!important;background-color:var(--core-panel)!important;color:var(--core-text)!important;border:1px solid var(--core-edge)!important;border-radius:18px!important;box-shadow:0 12px 32px rgba(0,0,0,.18)!important}
+body.nova-ui :is(.duo-priority,.duo-progress,.duo-routine,.duo-performance-card,.duo-planned,.duo-result,.duo-goal-result,.hc-recommend) :is(h1,h2,h3,h4,p,small,strong,li,label,summary){color:inherit!important;background:transparent!important}
+body.nova-ui :is(.hc-top,.hc-status,.hc-note,.topbar-sub,.overline,.sidebar-section,.hybrid-nav-label,.side-note p,.brand small){color:var(--core-muted)!important}
+body.nova-ui :is(button,input,select,textarea){color:var(--core-text)!important}
+body.nova-ui :is(input,select,textarea){background:rgba(255,255,255,.045)!important;border:1px solid var(--core-edge)!important;border-radius:12px!important}
+body.nova-ui button{background:rgba(255,255,255,.045)!important;border-color:var(--core-edge)!important;border-radius:12px!important}
+body.nova-ui :is(button,.nav-item,.mobile-link,.p15-dock>button[data-p15]):is(.active,[aria-current="page"],[aria-pressed="true"]){background:var(--core-accent-soft)!important;color:var(--core-accent)!important;border-color:color-mix(in srgb,var(--core-accent) 36%,transparent)!important}
+body.nova-ui .sport-switch{background:rgba(10,14,20,.82)!important;color:var(--core-text)!important;border:1px solid var(--core-edge)!important}
+body.nova-ui .sport-switch :is(a,span){color:var(--core-muted)!important}
+body.nova-ui .sport-switch :is([aria-current="page"],.active){background:var(--core-accent-soft)!important;color:var(--core-text)!important;border:1px solid color-mix(in srgb,var(--core-accent) 34%,transparent)!important;border-radius:14px!important}
+body.nova-ui :is(.topbar,header:not(.core-module-bar)){background:rgba(8,11,16,.68)!important;border-color:var(--core-edge)!important;color:var(--core-text)!important}
+body.nova-ui :is(.mobile-nav,.p15-dock,nav[aria-label="Rubriques"]){background:rgba(8,11,16,.96)!important;color:var(--core-text)!important;border:1px solid var(--core-edge)!important;border-radius:20px!important;box-shadow:0 -8px 34px rgba(0,0,0,.28)!important;backdrop-filter:blur(24px)!important;-webkit-backdrop-filter:blur(24px)!important}
+body.nova-ui :is(.mobile-nav,.p15-dock,nav[aria-label="Rubriques"]) button{color:var(--core-muted)!important;background:transparent!important;border-color:transparent!important}
+body.nova-ui :is(.mobile-nav,.p15-dock,nav[aria-label="Rubriques"]) button:is(.active,[aria-current="page"],[aria-selected="true"]){background:var(--core-accent-soft)!important;color:var(--core-accent)!important;border-color:color-mix(in srgb,var(--core-accent) 30%,transparent)!important}
+body.nova-ui .momentum-atmosphere{opacity:.13!important}
+body.nova-ui :is(a,.nav-item,.mobile-link){color:var(--core-accent)!important}
+body.nova-ui :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--core-accent)!important;outline-offset:3px!important}
+@media(max-width:800px){body.nova-ui :is(.main-wrap,main,.wrap){padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}}
+@media(prefers-reduced-motion:reduce){body.nova-ui *,body.nova-ui *::before,body.nova-ui *::after{transition:none!important;animation:none!important}}
 </style></head>
 <body data-premium="forge" data-atmosphere="momentum" data-daylight="day" class="nova-ui"><div class="momentum-atmosphere" aria-hidden="true"></div>
 <div class="shell">
