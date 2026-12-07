@@ -6,7 +6,7 @@ const localDate=()=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris",yea
 Deno.serve(async req=>{
  const origin=req.headers.get("origin");
  const headers:Record<string,string>={"Content-Type":"application/json","Cache-Control":"no-store, private","Vary":"Origin","X-Content-Type-Options":"nosniff"};
- if(origin&&isAllowedOrigin(origin)){headers["Access-Control-Allow-Origin"]=origin;headers["Access-Control-Allow-Headers"]="authorization, apikey, content-type, x-client-info";headers["Access-Control-Allow-Methods"]="GET, OPTIONS";}
+ if(origin&&isAllowedOrigin(origin)){headers["Access-Control-Allow-Origin"]=origin;headers["Access-Control-Allow-Headers"]="authorization, apikey, content-type, x-client-info, x-retry-count, traceparent, tracestate, baggage";headers["Access-Control-Allow-Methods"]="GET, OPTIONS";}
  const respond=(status:number,body:unknown)=>new Response(JSON.stringify(body),{status,headers});
  if(origin&&!isAllowedOrigin(origin))return respond(403,{error:"origin_not_allowed"});
  if(req.method==="OPTIONS")return new Response(null,{status:204,headers});
