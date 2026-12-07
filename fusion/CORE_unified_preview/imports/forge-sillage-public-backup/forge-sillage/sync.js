@@ -19,7 +19,7 @@
   const last=read('duo-last-sync',null),stamp=last?Date.parse(last):NaN;
   const lastText=Number.isFinite(stamp)?'Dernière synchronisation confirmée · '+new Date(stamp).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'Aucune synchronisation confirmée';
   panelMeta.textContent=count.toLocaleString('fr-FR')+' élément'+(count>1?'s':'')+' du carnet sur cet appareil · '+lastText;
-  const garmin=document.querySelector('[data-hc="status"]'),garminText=(garmin?.textContent||'').trim().replace(/\\s+/g,' ').slice(0,140);
+  const garmin=document.querySelector('[data-hc="status"]'),garminText=(garmin?.textContent||'').trim().replace(/\s+/g,' ').slice(0,140);
   if(panelGarmin)panelGarmin.textContent='Bilan Garmin · '+(garminText||'statut non disponible dans cette vue');
   if(panelButton)panelButton.disabled=busy;
   if(panelIcon)panelIcon.classList.toggle('is-spinning',state==='syncing');
