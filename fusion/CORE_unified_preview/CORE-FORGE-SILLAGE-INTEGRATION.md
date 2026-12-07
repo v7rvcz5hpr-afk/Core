@@ -124,3 +124,17 @@ L’aperçu local peut maintenant exporter, après clic explicite, un fichier JS
 - L’export crée un fichier côté navigateur à la demande. Il ne modifie pas `localStorage`, n’appelle aucune API et n’écrit pas dans Supabase.
 
 Vérifications réalisées : les scripts inline de la page passent un contrôle de syntaxe JavaScript ; un test isolé avec données synthétiques a produit les trois types de candidats, vérifié les identifiants stables et confirmé que le payload brut est absent du JSON exporté. Reste à tester sur iPhone avec un fichier de sauvegarde copié et à faire une revue visuelle. Aucun test utilisateur réel ni déploiement n’est présumé.
+
+## Étape suivante — modèle canonique de lecture CORE
+
+CORE charge désormais `core-training-model.js` avant son script principal. Ce module fournit une normalisation pure commune aux données reçues par CORE :
+
+- `running_activity` / `activity` pour les activités importées ;
+- `planned_workout` pour les séances/plannings ;
+- champs homogènes : `id`, `source`, `sourceKey`, `date`, `title`, `sport`, `distanceKm`, `durationMinutes`, `status`, `missingFields` ;
+- dates invalides restent marquées comme absentes ; les vues qui exigent une date les écartent de l’affichage daté ;
+- les statuts annulé/supprimé/remplacé sont exclus de la liste de planning, sans toucher à la source.
+
+La vue Entraînement utilise maintenant ce modèle pour afficher les activités et l’agenda. Le modèle ne lit ni n’écrit `localStorage`, ne fait aucun appel réseau et n’accède pas à Supabase. Il ne fusionne pas encore les archives locales avec les activités serveur ; l’aperçu/export des archives reste distinct afin d’éviter le double comptage. Le fichier est ajouté au cache applicatif PWA.
+
+Vérification isolée avec données synthétiques : activité de course normalisée à 10 km / 50 min, date impossible détectée, séance annulée filtrée, scripts inline et module JavaScript syntaxiquement valides. Ce contrôle n’est pas un test navigateur ou iPhone.
