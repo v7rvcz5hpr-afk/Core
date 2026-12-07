@@ -213,7 +213,10 @@
     "CORE": [
       "core-theme",
       "core_progression_goals",
-      "core-native-journeys-v1"
+      "core-native-journeys-v1",
+      "core-native-sillage-plan-v1",
+      "core-native-goals-v1",
+      "core-native-recovery-v1"
     ],
     "legacyExact": [
       "forge-v2-2026",
