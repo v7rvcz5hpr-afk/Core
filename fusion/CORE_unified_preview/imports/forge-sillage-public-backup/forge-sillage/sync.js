@@ -8,7 +8,7 @@
   return read('forge-cloud-auth-v1',{});
  };
  const event=()=>window.dispatchEvent(new Event('diary-status'));
- let panel=null,panelStatus=null,panelMeta=null,panelButton=null,panelIcon=null;
+ let panel=null,panelStatus=null,panelMeta=null,panelGarmin=null,panelButton=null,panelIcon=null;
  const stateOf=t=>/Synchronisation en cours|Synchronisation demandée/i.test(t)?'syncing':/^Synchronisé/i.test(t)?'synced':/Hors ligne/i.test(t)?'offline':/Enregistré sur cet appareil|Sur cet appareil/i.test(t)?'local':/attente|non confirmé|Reconnecte|refusée|erreur/i.test(t)?'pending':'neutral';
  function paintPanel(){
   if(!panel)return;
@@ -19,6 +19,8 @@
   const last=read('duo-last-sync',null),stamp=last?Date.parse(last):NaN;
   const lastText=Number.isFinite(stamp)?'Dernière synchronisation confirmée · '+new Date(stamp).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'Aucune synchronisation confirmée';
   panelMeta.textContent=count.toLocaleString('fr-FR')+' élément'+(count>1?'s':'')+' du carnet sur cet appareil · '+lastText;
+  const garmin=document.querySelector('[data-hc="status"]'),garminText=(garmin?.textContent||'').trim().replace(/\\s+/g,' ').slice(0,140);
+  if(panelGarmin)panelGarmin.textContent='Bilan Garmin · '+(garminText||'statut non disponible dans cette vue');
   if(panelButton)panelButton.disabled=busy;
   if(panelIcon)panelIcon.classList.toggle('is-spinning',state==='syncing');
  }
@@ -33,13 +35,15 @@
   const title=document.createElement('strong');title.className='core-sync-title';title.textContent='Données du carnet';
   panelStatus=document.createElement('p');panelStatus.className='core-sync-status';panelStatus.setAttribute('role','status');panelStatus.setAttribute('aria-live','polite');
   panelMeta=document.createElement('small');panelMeta.className='core-sync-meta';
-  copy.append(title,panelStatus,panelMeta);
+  panelGarmin=document.createElement('small');panelGarmin.className='core-sync-garmin';panelGarmin.setAttribute('aria-label','État du bilan Garmin');
+  copy.append(title,panelStatus,panelMeta,panelGarmin);
   panelButton=document.createElement('button');panelButton.type='button';panelButton.className='core-sync-button';panelButton.setAttribute('aria-label','Synchroniser les données du carnet');
   panelIcon=document.createElementNS('http://www.w3.org/2000/svg','svg');panelIcon.setAttribute('viewBox','0 0 24 24');panelIcon.setAttribute('aria-hidden','true');
   const path1=document.createElementNS('http://www.w3.org/2000/svg','path');path1.setAttribute('d','M20 7v5h-5M4 17v-5h5');
   const path2=document.createElementNS('http://www.w3.org/2000/svg','path');path2.setAttribute('d','M6.2 9a6.5 6.5 0 0 1 11-2L20 12M4 12l2.8 5a6.5 6.5 0 0 0 11-2');
   panelIcon.append(path1,path2);const label=document.createElement('span');label.textContent='Synchroniser';panelButton.append(panelIcon,label);
   panel.append(mark,copy,panelButton);main.before(panel);
+  const garminStatus=document.querySelector('[data-hc="status"]');if(garminStatus)new MutationObserver(paintPanel).observe(garminStatus,{childList:true,subtree:true,characterData:true});
   panelButton.addEventListener('click',async()=>{if(busy)return;status('Synchronisation demandée…');await sync();paintPanel()});
   paintPanel();
  }
@@ -98,7 +102,7 @@
   }catch(e){status(e.message+' Données conservées sur cet appareil.')}finally{busy=false}
  }
  const later=()=>{clearTimeout(timer);timer=setTimeout(sync,1500)};
- window.duoSync=sync;mountPanel();window.addEventListener('diary-status',paintPanel);window.addEventListener('online',paintPanel);window.addEventListener('offline',()=>{status('Hors ligne · données conservées sur cet appareil.')});window.addEventListener('diary-change',()=>{status(auth().token?'Modifications sur cet appareil · synchronisation en attente.':'Enregistré sur cet appareil.');later()});window.addEventListener('online',later);
+ window.duoSync=sync;mountPanel();window.addEventListener('diary-status',paintPanel);window.addEventListener('diary-restored',paintPanel);window.addEventListener('storage',paintPanel);window.addEventListener('online',paintPanel);window.addEventListener('offline',()=>{status('Hors ligne · données conservées sur cet appareil.')});window.addEventListener('diary-change',()=>{status(auth().token?'Modifications sur cet appareil · synchronisation en attente.':'Enregistré sur cet appareil.');later()});window.addEventListener('online',later);
  window.addEventListener('storage',e=>{if(e.key&&!e.key.startsWith('duo-sync-')&&e.key!=='duo-last-sync'&&!e.key.startsWith('training-weather-'))later()});window.addEventListener('focus',later);setInterval(()=>{if(!document.hidden)sync()},60000);later();
 })();
 
