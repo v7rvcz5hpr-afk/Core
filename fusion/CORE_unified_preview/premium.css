@@ -465,3 +465,52 @@ html[data-core-theme="light"] .core-module-shell iframe{background:#f3f5f8!impor
 @media (prefers-reduced-motion: reduce) {
   .tabs button:active { transform: none !important; }
 }
+
+
+/* CORE accessibility pass — focus, browser chrome, and resilient states */
+:root {
+  --core-focus: #f0d9a8;
+  --core-selection: rgba(216,189,139,.28);
+  accent-color: #c5a873;
+  scrollbar-color: rgba(216,189,139,.42) transparent;
+  scrollbar-width: thin;
+}
+html[data-core-theme="light"] {
+  --core-focus: #785c2b;
+  --core-selection: rgba(120,92,43,.18);
+  accent-color: #785c2b;
+  scrollbar-color: rgba(120,92,43,.42) transparent;
+}
+::selection { background: var(--core-selection); color: inherit; }
+:where(a,button,input,textarea,select,summary,[tabindex]):focus-visible {
+  outline: 3px solid var(--core-focus) !important;
+  outline-offset: 3px !important;
+}
+:where(a):not([class]) { text-underline-offset: .18em; text-decoration-thickness: 1px; }
+:where(input,textarea,select) { caret-color: var(--core-focus); }
+:where(button,input,textarea,select) { font: inherit; }
+:where(button,[role="button"],.action,.open-app,.module-launch) { touch-action: manipulation; }
+:where(button:disabled,input:disabled,textarea:disabled,select:disabled,[aria-disabled="true"]) {
+  cursor: not-allowed !important;
+  opacity: .58;
+  filter: none !important;
+  transform: none !important;
+}
+:where(button,[role="button"],.action,.open-app,.module-launch,.theme-toggle,.install-app) {
+  -webkit-tap-highlight-color: transparent;
+}
+html[data-core-theme="light"] ::selection { color: #17202c; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+@media (forced-colors: active) {
+  :where(a,button,input,textarea,select,summary,[tabindex]):focus-visible {
+    outline: 2px solid Highlight !important;
+  }
+}
