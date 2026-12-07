@@ -112,3 +112,15 @@ Un bouton « Préparer l’aperçu de fusion » dans l’archive locale génère
 La simulation distingue les types `strength_session`, `running_activity` et `planned_session_completed`. Elle affiche un résumé par namespace et quelques exemples récents. Les lignes sans date exploitable sont exclues de l’aperçu, mais restent dans les archives brutes. Les mesures manquantes restent nulles, jamais estimées.
 
 **Aucune écriture** : cet aperçu ne modifie pas `localStorage`, n’appelle pas Supabase, ne fusionne pas les courses Garmin avec les courses manuelles et ne supprime rien. Il s’agit d’une première préparation côté client, pas encore d’un modèle canonique serveur ni d’une migration multi-appareil.
+
+## Étape suivante — export normalisé de l’aperçu (sans transfert)
+
+L’aperçu local peut maintenant exporter, après clic explicite, un fichier JSON `CORE-legacy-unification-preview-v1` contenant uniquement les candidats dont la date est exploitable et les champs normalisés (pas le payload brut complet). Chaque candidat reçoit un identifiant déterministe fondé sur son namespace et sa clé source, ainsi que la version `CORE-legacy-normalized-v1`.
+
+- Les champs numériques absents restent `null` et sont listés dans `missingFields`.
+- Les dates calendaires SILLAGE sont vérifiées avant normalisation ; les candidats sans date valide sont exclus du fichier, sans suppression de l’archive.
+- Des groupes ayant le même type, jour, distance et durée sont signalés comme **rapprochements possibles**. Ce n’est pas une déduplication et cela peut produire des faux rapprochements si des champs manquent.
+- Le JSON inclut la date de génération, le nombre de candidats et les exclusions liées aux dates. Il ne contient pas les données brutes complètes.
+- L’export crée un fichier côté navigateur à la demande. Il ne modifie pas `localStorage`, n’appelle aucune API et n’écrit pas dans Supabase.
+
+Contrôles statiques à effectuer ensuite : validation syntaxique complète des scripts, inspection de l’export sur un jeu de données de test, puis test iPhone avec un fichier de sauvegarde copié. Aucun test utilisateur réel ni déploiement n’est présumé.
