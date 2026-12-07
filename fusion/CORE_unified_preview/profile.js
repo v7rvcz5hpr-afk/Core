@@ -52,7 +52,9 @@
     const {error}=await supabaseClient.auth.signOut();
     if(error){button.disabled=false;button.textContent="Se déconnecter";if(accountStatus)accountStatus.textContent="Erreur de déconnexion";}
   });
-  document.getElementById("profile-title")?.addEventListener("click",()=>{});
+  document.getElementById("profile-open-theme")?.addEventListener("click",()=>{
+    const card=document.getElementById("profile-theme-card");card?.scrollIntoView({behavior:"smooth",block:"center"});themeButton?.focus({preventScroll:true});
+  });
   if(typeof supabaseClient!=="undefined"){
     supabaseClient.auth.getSession().then(({data})=>syncProfile(data.session)).catch(()=>syncProfile(null));
     supabaseClient.auth.onAuthStateChange((_event,session)=>syncProfile(session));
