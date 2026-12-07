@@ -7,9 +7,12 @@
  const positive=value=>{const n=number(value);return n!==null&&n>0?n:null};
  function isoDate(value){
   if(!value)return null;
-  if(typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value)){
-   const [y,m,d]=value.split("-").map(Number),check=new Date(Date.UTC(y,m-1,d));
-   if(check.getUTCFullYear()!==y||check.getUTCMonth()!==m-1||check.getUTCDate()!==d)return null;
+  if(typeof value==="string"){
+   const match=value.match(/^(\d{4})-(\d{2})-(\d{2})(?:$|T)/);
+   if(match){
+    const y=Number(match[1]),m=Number(match[2]),d=Number(match[3]),check=new Date(Date.UTC(y,m-1,d));
+    if(check.getUTCFullYear()!==y||check.getUTCMonth()!==m-1||check.getUTCDate()!==d)return null;
+   }
   }
   const date=new Date(value);return Number.isFinite(date.getTime())?date.toISOString():null;
  }
