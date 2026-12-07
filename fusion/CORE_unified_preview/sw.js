@@ -1,5 +1,5 @@
-const CACHE_NAME="core-pwa-v3-training-model";
-const APP_SHELL=["/","/manifest.webmanifest","/icon.svg","/premium.css","/legacy-module-route-map.json","/core-training-model.js"];
+const CACHE_NAME="core-pwa-v4-native-journeys";
+const APP_SHELL=["/","/manifest.webmanifest","/icon.svg","/premium.css","/legacy-module-route-map.json","/core-training-model.js","/core-native-journeys.js?v=1","/core-native-journeys.css?v=1"];
 const LEGACY_MAP_URL="/legacy-module-route-map.json";
 
 self.addEventListener("install",event=>{
