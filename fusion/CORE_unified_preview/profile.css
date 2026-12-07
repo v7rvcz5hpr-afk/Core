@@ -1,0 +1,61 @@
+/* CORE Profile — premium compact settings screen */
+.profile-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.profile-layout .card{margin:0}
+.profile-identity{display:flex;align-items:center;gap:14px;padding:17px;background:linear-gradient(145deg,rgba(28,37,49,.98),rgba(15,21,30,.98));border-color:rgba(216,189,139,.22)}
+.profile-avatar{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border-radius:50%;font-size:23px;font-weight:800;color:#171b22;background:linear-gradient(145deg,#f0d9a8,#c5a873);box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.profile-identity-copy{min-width:0;display:grid;gap:3px}
+.profile-identity-copy h3{margin:0;font-size:18px;letter-spacing:-.03em}
+.profile-identity-copy p{margin:0;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.profile-account-status{display:inline-flex;width:max-content;max-width:100%;margin-top:5px;border:1px solid rgba(216,189,139,.22);border-radius:999px;padding:4px 8px;color:var(--gold);font-size:10px}
+.profile-section h3{margin-bottom:10px}
+.profile-row{display:flex;align-items:center;gap:11px;min-width:0;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.profile-row:last-of-type{border-bottom:0}
+.profile-row-icon{width:34px;height:34px;flex:0 0 34px;border-radius:11px;display:grid;place-items:center;background:rgba(216,189,139,.1);color:var(--gold);font-size:17px}
+.profile-row-copy{display:grid;gap:3px;min-width:0;flex:1}
+.profile-row-copy strong{font-size:13px;font-weight:750}
+.profile-row-copy small{color:var(--muted);font-size:11px;line-height:1.45}
+.profile-status{flex:0 0 auto;max-width:100px;border:1px solid rgba(216,189,139,.22);border-radius:999px;padding:5px 7px;color:var(--gold);font-size:10px;text-align:center}
+.profile-row-action{flex:0 0 auto;min-height:34px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(255,255,255,.035);color:var(--ink);font:inherit;font-size:17px;padding:5px 10px;cursor:pointer}
+.profile-theme-toggle{flex:0 0 auto;border:1px solid rgba(216,189,139,.28);border-radius:999px;background:rgba(216,189,139,.1);color:var(--gold);font:inherit;font-size:11px;font-weight:750;padding:9px 11px;cursor:pointer}
+.profile-data-actions{display:flex;flex-wrap:wrap;gap:6px}
+.profile-data-actions .profile-row-action{font-size:11px}
+.profile-logout-row{display:flex;justify-content:flex-end;margin-top:12px}
+.profile-section .note{margin-bottom:0}
+.profile-theme-toggle:focus-visible,.profile-row-action:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(min-width:760px){.profile-layout{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-identity{grid-column:1/-1}.profile-section:last-child{grid-column:1/-1}}
+@media(max-width:390px){.profile-identity{gap:11px;padding:14px}.profile-avatar{width:50px;height:50px;flex-basis:50px}.profile-status{max-width:78px;font-size:9px;padding:4px 6px}.profile-theme-toggle{padding:8px 9px;font-size:10px}.profile-row{gap:8px}}
+/* Manual light theme, applied consistently across the CORE shell */
+body[data-theme="light"]{background:linear-gradient(180deg,#f4f6fa,#e9edf4);color:#18202b;color-scheme:light}
+body[data-theme="light"] header{color:#18202b}
+body[data-theme="light"] .hero,
+body[data-theme="light"] .card,
+body[data-theme="light"] .module-launch,
+body[data-theme="light"] .ai-panel{background:linear-gradient(145deg,#fff,#f2f5f9);border-color:rgba(49,67,91,.13);box-shadow:0 10px 28px rgba(36,49,66,.08)}
+body[data-theme="light"] .hero p,
+body[data-theme="light"] .card p,
+body[data-theme="light"] .module-launch span,
+body[data-theme="light"] .note,
+body[data-theme="light"] .profile-row-copy small,
+body[data-theme="light"] .profile-identity-copy p{color:#5c6878}
+body[data-theme="light"] .tabs{background:rgba(245,247,251,.94);border-color:rgba(49,67,91,.12);box-shadow:0 -8px 24px rgba(36,49,66,.08)}
+body[data-theme="light"] .tabs button{background:#e8edf4;color:#596678;border-color:rgba(49,67,91,.12)}
+body[data-theme="light"] .tabs button[aria-selected="true"]{background:linear-gradient(135deg,#e7c98f,#c5a873);color:#171b22;border-color:#c5a873}
+body[data-theme="light"] .profile-identity{background:linear-gradient(145deg,#fff,#f3f5f8)}
+body[data-theme="light"] .profile-row{border-color:rgba(49,67,91,.1)}
+body[data-theme="light"] .profile-row-action{background:#f1f4f8;color:#18202b;border-color:rgba(49,67,91,.13)}
+body[data-theme="light"] .profile-theme-toggle{background:rgba(188,145,67,.12);color:#805b20;border-color:rgba(188,145,67,.3)}
+body[data-theme="light"] .profile-status{color:#805b20;border-color:rgba(188,145,67,.25)}
+body[data-theme="light"] .profile-account-status{color:#805b20;border-color:rgba(188,145,67,.25)}
+body[data-theme="light"] .field input,body[data-theme="light"] .field textarea{background:#fff;color:#18202b;border-color:rgba(49,67,91,.2)}
+body[data-theme="light"] .ai-composer{background:rgba(255,255,255,.94);border-color:rgba(49,67,91,.15)}
+body[data-theme="light"] .ai-message.assistant{background:#eef2f7;color:#18202b;border-color:rgba(49,67,91,.1)}
+body[data-theme="light"] .ai-empty{color:#5c6878;border-color:rgba(49,67,91,.2)}
+body[data-theme="light"] .metric{background:#fff;border-color:rgba(49,67,91,.12)}
+body[data-theme="light"] .workout-block{background:#f3f6fa;border-color:rgba(49,67,91,.1)}
+body[data-theme="light"] .garmin-history-wrap{border-color:rgba(49,67,91,.12)}
+body[data-theme="light"] .garmin-history-table th{background:#e9edf4;color:#805b20}
+body[data-theme="light"] .garmin-history-table th,body[data-theme="light"] .garmin-history-table td{border-color:rgba(49,67,91,.1)}
+body[data-theme="light"] .ai-privacy{background:#eef2f7;color:#5c6878}
+body[data-theme="light"] footer{color:#667284}
+
+.profile-data-tools{align-items:flex-start;flex-wrap:wrap}.profile-data-tools .profile-row-copy{flex:1 1 150px}.profile-data-actions{flex:0 0 auto}
