@@ -646,7 +646,8 @@ function previewLegacyUnification(){
  host.append(exportButton);
 }
 let coreLastTrainingData=null;
-function validTimelineDate(value){if(typeof value!=="string"||!/^\\d{4}-\\d{2}-\\d{2}$/.test(value))return false;const a=value.split("-").map(Number),d=new Date(Date.UTC(a[0],a[1]-1,a[2]));return d.getUTCFullYear()===a[0]&&d.getUTCMonth()===a[1]-1&&d.getUTCDate()===a[2];}\nfunction renderUnifiedTrainingTimeline(){
+function validTimelineDate(value){if(typeof value!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const a=value.split("-").map(Number),d=new Date(Date.UTC(a[0],a[1]-1,a[2]));return d.getUTCFullYear()===a[0]&&d.getUTCMonth()===a[1]-1&&d.getUTCDate()===a[2];}
+function renderUnifiedTrainingTimeline(){
  const host=document.getElementById("unified-training-timeline");if(!host)return;host.replaceChildren();
  const model=window.CORETrainingModel;if(!model){host.textContent="Le modèle commun CORE est indisponible.";return;}
  previewLegacyUnification();
