@@ -683,7 +683,7 @@ function renderCoreSourceAudit(data,body){
  rows.forEach(([label,value])=>{const row=document.createElement("div");row.className="activity";const strong=document.createElement("strong"),meta=document.createElement("span");strong.textContent=label;meta.textContent=value;row.append(strong,meta);host.append(row);});
 }
 function renderTrainingProgress(data,body){
- coreLastTrainingData=data||{};
+ coreLastTrainingData=data||{};window.CORETrainingSnapshot=coreLastTrainingData;
  renderCoreSourceAudit(data,body);
  renderLegacyArchiveSummary();
  const garmin=Array.isArray(data.garmin)?data.garmin:[],latest=garmin[0]||{},p=latest.payload||{};
