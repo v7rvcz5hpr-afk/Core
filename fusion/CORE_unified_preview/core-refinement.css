@@ -588,3 +588,47 @@ button:disabled, .action:disabled, [aria-disabled="true"] {
   .ai-messages { min-height: 240px; }
   .profile-identity { padding: 16px; }
 }
+
+/* Final UX pass · clearer hierarchy and no compressed profile copy */
+.profile-row{align-items:start}
+.profile-row-copy{align-self:center;gap:7px;min-width:0;overflow-wrap:anywhere}
+.profile-row-copy strong{font-size:15.5px;line-height:1.35}
+.profile-row-copy small{display:block;max-width:48ch;font-size:13.5px;line-height:1.55;white-space:normal;overflow-wrap:anywhere}
+.profile-row-action{background:var(--panel,#141b25);border:1px solid var(--line,rgba(216,189,139,.2));color:var(--ink,#f4f1e9);font-size:22px;font-weight:500;box-shadow:none}
+.profile-status{max-width:none;align-self:center;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.profile-section .note{font-size:13px;line-height:1.6}
+.profile-data-actions{align-items:center}
+.profile-data-actions .profile-row-action{font-size:13px;font-weight:700}
+.tabs button{white-space:normal;overflow-wrap:anywhere}
+.tabs button .tab-label{display:block;max-width:100%;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+.tabs button .tab-icon svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card,.hero,.ai-panel,.module-launch{overflow-wrap:anywhere}
+.card p,.hero p,.ai-message,.workout-context,.activity span{word-break:normal;overflow-wrap:anywhere}
+.card :is(button,a),.hero :is(button,a),.ai-panel :is(button,a){touch-action:manipulation}
+.field label{color:var(--muted,#a5afbd);font-size:14px}
+.field :is(input,textarea,select){padding:12px 14px;border:1px solid var(--line,rgba(255,255,255,.14));background:var(--bg,#080b10);color:var(--ink,#f4f1e9)}
+.field :is(input,textarea,select)::placeholder{color:var(--muted,#a5afbd);opacity:.8}
+.metric span,.metric small{font-size:13px;line-height:1.45}
+.workout-item strong,.activity strong,.today-data-item strong{font-size:15px;line-height:1.4}
+.workout-item span,.activity span,.today-data-item span{font-size:13px;line-height:1.55}
+.ai-message{max-width:72ch;overflow-wrap:anywhere}
+.ai-composer :is(textarea,input){font-size:16px;line-height:1.5}
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--gold2,#f0d9a8);outline-offset:3px}
+@media(max-width:520px){
+ .profile-row{grid-template-columns:36px minmax(0,1fr) auto;gap:10px}
+ .profile-row-copy strong{font-size:15px}
+ .profile-row-copy small{font-size:13px}
+ .profile-status{max-width:82px;font-size:11px}
+ .profile-data-tools{grid-template-columns:36px minmax(0,1fr)}
+ .profile-data-tools .profile-data-actions{grid-column:2}
+ .tabs button{min-height:56px;padding:7px 3px;gap:5px}
+ .tabs button .tab-label{font-size:11px}
+ .metric-grid{gap:10px}
+ .metric{padding:14px}
+}
+@media(max-width:360px){
+ .profile-row{grid-template-columns:32px minmax(0,1fr)}
+ .profile-row-action,.profile-status{grid-column:2;justify-self:start}
+ .profile-status{max-width:none}
+ .tabs button .tab-label{font-size:10px}
+}
