@@ -57,3 +57,5 @@ body[data-theme="light"] .garmin-history-table th{background:#e9edf4;color:#805b
 body[data-theme="light"] .garmin-history-table th,body[data-theme="light"] .garmin-history-table td{border-color:rgba(49,67,91,.1)}
 body[data-theme="light"] .ai-privacy{background:#eef2f7;color:#5c6878}
 body[data-theme="light"] footer{color:#667284}
+
+.profile-data-tools{align-items:flex-start;flex-wrap:wrap}.profile-data-tools .profile-row-copy{flex:1 1 150px}.profile-data-actions{flex:0 0 auto}
