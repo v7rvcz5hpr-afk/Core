@@ -741,7 +741,77 @@ body.nova-ui :is(button,a,input,select,textarea,summary):focus-visible{outline:2
 @media(min-width:900px){body.nova-ui .main-wrap{padding:22px 30px 60px!important}body.nova-ui .hc-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media(max-width:800px){body.nova-ui .main-wrap{padding:12px 12px calc(118px + env(safe-area-inset-bottom))!important}body.nova-ui .sport-switch{margin:12px 12px 16px!important}}
 @media(prefers-reduced-motion:reduce){body.nova-ui *,body.nova-ui *::before,body.nova-ui *::after{transition:none!important;animation:none!important}}
-</style></head>
+</style><style id="core-total-design-system">
+:root{color-scheme:dark;--core-bg:#080b10;--core-bg-raised:#0e141d;--core-surface:#141b25;--core-surface-2:#18212d;--core-surface-3:#202b39;--core-line:rgba(222,198,151,.17);--core-line-soft:rgba(255,255,255,.085);--core-text:#f4f1e9;--core-muted:#b5c0ce;--core-dim:#8793a3;--core-accent:#c68c58;--core-accent-soft:rgba(198,140,88,.14);--core-shadow:0 18px 48px rgba(0,0,0,.2);--core-radius:18px;--core-radius-sm:13px;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:root[data-core-theme="light"]{color-scheme:light;--core-bg:#f3f5f8;--core-bg-raised:#f8fafc;--core-surface:#fff;--core-surface-2:#f6f8fb;--core-surface-3:#e9edf3;--core-line:#d6dee8;--core-line-soft:#e3e8ef;--core-text:#17202c;--core-muted:#526174;--core-dim:#667386;--core-shadow:0 10px 28px rgba(31,43,58,.065}
+:root[data-core-theme="light"] body.nova-ui[data-premium="forge"]{--core-accent:#925a2a;--core-accent-soft:rgba(146,90,42,.12)}
+:root[data-core-theme="light"] body.nova-ui[data-premium="sillage"]{--core-accent:#286c65;--core-accent-soft:rgba(40,108,101,.12)}
+body.nova-ui{background:radial-gradient(ellipse at 12% -10%,var(--core-accent-soft),transparent 38rem),radial-gradient(ellipse at 96% 15%,rgba(143,201,193,.055),transparent 34rem),var(--core-bg)!important;color:var(--core-text)!important;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-size:15px;line-height:1.55;letter-spacing:-.012em;min-height:100vh}
+body.nova-ui[data-premium="forge"]{--core-accent:#c68c58;--core-accent-soft:rgba(198,140,88,.14)}
+body.nova-ui[data-premium="sillage"]{--core-accent:#8fc9c1;--core-accent-soft:rgba(143,201,193,.14)}
+body.nova-ui :is(.shell,.main-wrap,main,.wrap,.content,.view,.pane){background:transparent!important;color:var(--core-text)}
+body.nova-ui :is(h1,h2,h3,h4){color:var(--core-text)!important;letter-spacing:-.035em!important;line-height:1.2!important}
+body.nova-ui h1{font-size:clamp(1.7rem,3.8vw,2.4rem)!important;font-weight:800!important}
+body.nova-ui h2{font-size:clamp(1.35rem,3vw,1.8rem)!important;font-weight:760!important}
+body.nova-ui h3{font-size:1.08rem!important;font-weight:740!important}
+body.nova-ui p{line-height:1.65}
+body.nova-ui :is(small,.muted,.subtle,.note,.state,.description,.topbar-sub,.overline,.sidebar-section,.hybrid-nav-label,.daily-date,.side-note p,.brand small){color:var(--core-muted)!important}
+body.nova-ui .shell{min-height:100vh}
+body.nova-ui .sidebar{background:color-mix(in srgb,var(--core-surface) 94%,transparent)!important;border-right:1px solid var(--core-line)!important;box-shadow:10px 0 42px rgba(0,0,0,.1)!important;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+body.nova-ui .brand{gap:12px!important;padding-bottom:22px!important;border-bottom:1px solid var(--core-line-soft)!important}
+body.nova-ui .brand-mark{background:linear-gradient(145deg,color-mix(in srgb,var(--core-accent) 88%,white),color-mix(in srgb,var(--core-accent) 45%,#202733))!important;border:1px solid color-mix(in srgb,var(--core-accent) 38%,transparent)!important;border-radius:15px!important;color:#111821!important;box-shadow:0 8px 24px color-mix(in srgb,var(--core-accent) 16%,transparent)!important}
+body.nova-ui .brand strong{color:var(--core-text)!important;font-size:16px!important;letter-spacing:.11em!important}
+body.nova-ui .nav-item{min-height:46px!important;display:flex!important;align-items:center!important;gap:12px!important;padding:10px 13px!important;border:1px solid transparent!important;border-radius:13px!important;background:transparent!important;color:var(--core-muted)!important;font-size:13px!important;font-weight:620!important;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+body.nova-ui .nav-item:hover{background:var(--core-surface-2)!important;color:var(--core-text)!important;transform:translateX(2px)}
+body.nova-ui .nav-item.active{background:var(--core-accent-soft)!important;border-color:color-mix(in srgb,var(--core-accent) 34%,transparent)!important;color:var(--core-accent)!important;box-shadow:inset 3px 0 var(--core-accent)!important}
+body.nova-ui .nav-icon{width:24px!important;height:24px!important;display:grid!important;place-items:center!important;border-radius:8px!important;background:var(--core-surface-2)!important;color:inherit!important;font-size:15px!important}
+body.nova-ui .nav-item.active .nav-icon{background:color-mix(in srgb,var(--core-accent) 15%,var(--core-surface))!important}
+body.nova-ui .side-note{background:var(--core-surface-2)!important;border:1px solid var(--core-line-soft)!important;border-radius:15px!important;padding:14px!important}
+body.nova-ui :is(header,.topbar){background:color-mix(in srgb,var(--core-bg) 80%,transparent)!important;border-bottom:1px solid var(--core-line-soft)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+body.nova-ui .topbar{min-height:72px!important;padding:14px clamp(16px,3vw,30px)!important}
+body.nova-ui .overline{font-size:10px!important;letter-spacing:.16em!important;font-weight:800!important;color:var(--core-accent)!important}
+body.nova-ui .topbar-sub{font-size:12px!important}
+body.nova-ui .sport-switch{position:sticky!important;top:0!important;z-index:50!important;background:color-mix(in srgb,var(--core-surface) 94%,transparent)!important;border:1px solid var(--core-line)!important;border-radius:17px!important;padding:5px!important;box-shadow:0 8px 24px rgba(0,0,0,.09)!important;backdrop-filter:blur(22px)!important}
+body.nova-ui .sport-switch>div{display:grid!important;grid-template-columns:1fr 1fr!important;gap:4px!important}
+body.nova-ui .sport-switch :is(a,span){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-height:48px!important;padding:7px 12px!important;border:1px solid transparent!important;border-radius:13px!important;color:var(--core-muted)!important;text-decoration:none!important}
+body.nova-ui .sport-switch :is(a,span) b{font-size:13px!important;font-weight:780!important;letter-spacing:.01em!important}
+body.nova-ui .sport-switch :is(a,span) small{font-size:11px!important;color:inherit!important}
+body.nova-ui .sport-switch [aria-current="page"]{background:var(--core-accent-soft)!important;border-color:color-mix(in srgb,var(--core-accent) 30%,transparent)!important;color:var(--core-accent)!important}
+body.nova-ui :is(.card,.panel,.hc-recommend,.daily-training,.metric,.target-card,.forge-disclosure,.training-card,.activity-card,.daily-plan,.duo-priority,.duo-result,.duo-progress,.duo-routine,.duo-performance-card,.duo-planned,.workout-block,.goal-form,.hc-home-forge,.hc-home-sillage,.section-card,.content-card){background:var(--core-surface)!important;border:1px solid var(--core-line-soft)!important;border-radius:var(--core-radius)!important;box-shadow:var(--core-shadow)!important;color:var(--core-text)!important}
+body.nova-ui :is(.card,.panel,.hc-recommend,.daily-training,.metric,.target-card,.forge-disclosure,.training-card,.activity-card,.daily-plan,.duo-priority,.duo-result,.duo-progress,.duo-routine,.duo-performance-card,.duo-planned,.workout-block,.goal-form,.section-card,.content-card){padding:clamp(15px,2.5vw,23px)!important}
+body.nova-ui :is(.card,.panel,.hc-recommend,.daily-training,.metric,.target-card,.forge-disclosure,.training-card,.activity-card,.daily-plan,.duo-priority,.duo-result,.duo-progress,.duo-routine,.duo-performance-card,.duo-planned,.workout-block,.goal-form,.section-card,.content-card) :is(h1,h2,h3,h4,strong,summary,label){color:var(--core-text)!important}
+body.nova-ui :is(.card,.panel,.hc-recommend,.daily-training,.metric,.target-card,.forge-disclosure,.training-card,.activity-card,.daily-plan,.duo-priority,.duo-result,.duo-progress,.duo-routine,.duo-performance-card,.duo-planned,.workout-block,.goal-form,.section-card,.content-card) :is(p,li,small){color:var(--core-muted)!important}
+body.nova-ui :is(.hc-recommend,.daily-training,.today-main-card){background:linear-gradient(145deg,var(--core-surface),var(--core-surface-2))!important;border-color:var(--core-line)!important}
+body.nova-ui :is(.hc-level,.badge,.pill,.status-pill,.tag){display:inline-flex!important;align-items:center!important;gap:6px!important;padding:6px 10px!important;border-radius:999px!important;background:var(--core-accent-soft)!important;border:1px solid color-mix(in srgb,var(--core-accent) 24%,transparent)!important;color:var(--core-accent)!important;font-size:11px!important;font-weight:760!important}
+body.nova-ui :is(button,.button,.btn,[role="button"],input[type="submit"],.action){min-height:42px;border-radius:12px!important;font-family:inherit!important;font-weight:680!important;transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+body.nova-ui :is(button,.button,.btn,[role="button"],input[type="submit"]):hover{transform:translateY(-1px)}
+body.nova-ui :is(.primary,button.primary,.action-primary,.btn-primary,.hc-button:not(.secondary)){background:var(--core-accent)!important;border:1px solid var(--core-accent)!important;color:#111820!important;box-shadow:0 6px 18px color-mix(in srgb,var(--core-accent) 16%,transparent)!important}
+body.nova-ui :is(.secondary,.btn-secondary,.action.secondary,.iconbutton,.momentum-toggle){background:var(--core-surface-2)!important;border:1px solid var(--core-line)!important;color:var(--core-text)!important}
+body.nova-ui :is(input,select,textarea){background:var(--core-bg-raised)!important;color:var(--core-text)!important;border:1px solid var(--core-line)!important;border-radius:12px!important;min-height:44px!important;font:inherit!important;padding:11px 13px!important}
+body.nova-ui :is(input,select,textarea)::placeholder{color:var(--core-dim)!important;opacity:1}
+body.nova-ui :is(input,select,textarea):focus-visible{outline:2px solid var(--core-accent)!important;outline-offset:2px!important}
+body.nova-ui :is(details,summary){border-color:var(--core-line)!important}
+body.nova-ui details{border-radius:13px!important}
+body.nova-ui summary{padding:12px 0!important;font-weight:700!important;color:var(--core-text)!important}
+body.nova-ui :is(table,th,td){border-color:var(--core-line)!important;color:var(--core-text)!important}
+body.nova-ui th{background:var(--core-surface-2)!important;color:var(--core-muted)!important;font-size:11px!important;letter-spacing:.04em}
+body.nova-ui a{color:var(--core-accent)}
+body.nova-ui :is(a,button,input,textarea,select,summary):focus-visible{outline:2px solid var(--core-accent)!important;outline-offset:3px!important}
+body.nova-ui :is(.mobile-nav,.hybrid-mobile-nav,.p15-dock){background:color-mix(in srgb,var(--core-surface) 95%,transparent)!important;border:1px solid var(--core-line)!important;border-radius:22px!important;box-shadow:0 12px 36px rgba(0,0,0,.18)!important;backdrop-filter:blur(24px)!important;-webkit-backdrop-filter:blur(24px)!important;padding:7px!important}
+body.nova-ui :is(.mobile-link,.hybrid-mobile-link,.p15-dock button){min-height:58px!important;border:1px solid transparent!important;border-radius:15px!important;background:transparent!important;color:var(--core-muted)!important;font-size:11px!important;font-weight:700!important}
+body.nova-ui :is(.mobile-link,.hybrid-mobile-link,.p15-dock button).active{background:var(--core-accent-soft)!important;border-color:color-mix(in srgb,var(--core-accent) 25%,transparent)!important;color:var(--core-accent)!important}
+body.nova-ui :is(.mobile-link,.hybrid-mobile-link) span{font-size:20px!important;line-height:1.1!important}
+body.nova-ui :is(.hybrid-more-sheet,.hybrid-menu-grid,.hybrid-more-overlay){background:var(--core-surface)!important;border-color:var(--core-line)!important;color:var(--core-text)!important}
+body.nova-ui .hybrid-more-sheet{border-radius:24px 24px 0 0!important;box-shadow:0 -20px 70px rgba(0,0,0,.25)!important}
+body.nova-ui .hybrid-menu-grid button{background:var(--core-surface-2)!important;border:1px solid var(--core-line-soft)!important;border-radius:15px!important;color:var(--core-text)!important}
+body.nova-ui .footerline{color:var(--core-dim)!important;border-color:var(--core-line-soft)!important;font-size:11px!important}
+body.nova-ui .momentum-atmosphere{opacity:.12!important}
+@media(min-width:900px){body.nova-ui .content{max-width:1180px!important;margin-inline:auto!important;padding:clamp(24px,3vw,42px)!important}body.nova-ui main.wrap{max-width:1180px!important;margin-inline:auto!important;padding-inline:clamp(20px,3vw,40px)!important}}
+@media(max-width:760px){body.nova-ui .topbar{min-height:60px!important;padding:12px 15px!important}body.nova-ui .brand{gap:9px!important}body.nova-ui .sport-switch{margin:8px 12px!important}body.nova-ui :is(.mobile-nav,.hybrid-mobile-nav,.p15-dock){position:fixed!important;left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;width:auto!important;display:grid!important;grid-auto-flow:column!important;grid-auto-columns:1fr!important;gap:4px!important;z-index:100!important}body.nova-ui :is(.mobile-link,.hybrid-mobile-link,.p15-dock button){padding:7px 2px!important;font-size:10px!important}body.nova-ui :is(.mobile-link,.hybrid-mobile-link) span{font-size:19px!important}body.nova-ui main,.duo-unified .content{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}body.nova-ui :is(.card,.panel,.hc-recommend,.daily-training,.metric,.target-card,.forge-disclosure,.training-card,.activity-card,.daily-plan,.duo-priority,.duo-result,.duo-progress,.duo-routine,.duo-performance-card,.duo-planned,.workout-block,.goal-form,.section-card,.content-card){border-radius:16px!important}}
+@media(max-width:390px){body.nova-ui :is(.mobile-link,.hybrid-mobile-link,.p15-dock button){font-size:9px!important}body.nova-ui .brand strong{font-size:14px!important}}
+@media(prefers-reduced-motion:reduce){body.nova-ui *{scroll-behavior:auto!important;transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
 <body data-premium="forge" data-atmosphere="momentum" data-daylight="day" class="nova-ui"><div class="momentum-atmosphere" aria-hidden="true"></div>
 <div class="shell">
  <aside class="sidebar" aria-label="Navigation principale">
