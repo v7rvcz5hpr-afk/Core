@@ -152,3 +152,15 @@ Test synthétique de l’aperçu/export : 3 candidats FORGE/SILLAGE, 3 types con
 - Ajout de `core-training-model.test.js`, un script de régression Node autonome couvrant le schéma, les activités, la durée convertie depuis les secondes, les dates calendaires, les statuts de planning et les champs manquants.
 - Exécution directe de contrôles synthétiques dans l'environnement de travail : date impossible rejetée, jour bissextile valide accepté, activité de 10 km / 50 min et filtrage du planning annulé.
 - Aucun test sur données personnelles, navigateur ou appareil réel n'a été exécuté.
+
+
+## Tranche — chronologie d'entraînement commune (aperçu en lecture seule)
+
+La vue Entraînement dispose maintenant d'un bouton pour prévisualiser une chronologie regroupant :
+- les activités normalisées reçues dans le snapshot CORE ;
+- les séances/plannings CORE normalisés ;
+- les candidats FORGE/SILLAGE locaux normalisés par le même modèle.
+
+La chronologie affiche date, type d'enregistrement, provenance, statut, distance et durée quand ces champs existent. Elle limite l'affichage aux 40 entrées les plus récentes pour rester lisible sur mobile. Les données serveur et archives locales sont volontairement affichées avec leur provenance distincte ; elles peuvent se recouper. Aucun dédoublonnage, calcul de progression à partir des archives, transfert, stockage ou écriture Supabase n'est effectué. La prévisualisation des archives doit être lancée à la demande ; elle ne se lance pas automatiquement.
+
+Vérifications : 3 scripts inline de la page ont passé le contrôle de syntaxe JavaScript ; les points d'intégration et la feuille CSS sont présents. Ce contrôle statique ne remplace pas un test navigateur, iPhone ou avec des archives réelles.
