@@ -78,3 +78,14 @@ for (const file of clientFiles) {
   assert.doesNotMatch(source, /SUPABASE_SERVICE_ROLE_KEY|GROQ_API_KEY|sb_secret_/i, `Server secret reference found in client file: ${file}`);
 }
 console.log("CORE predeploy static checks passed.");
+
+const { execFileSync } = await import("node:child_process");
+const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+  const full = path.join(dir, entry.name);
+  return entry.isDirectory() ? walk(full) : [full];
+});
+const jsFiles = walk(appRoot).filter((file) => file.endsWith(".js"));
+for (const file of jsFiles) {
+  execFileSync(process.execPath, ["--check", file], { stdio: "inherit" });
+}
+console.log(`JavaScript syntax checked: ${jsFiles.length} files.`);
