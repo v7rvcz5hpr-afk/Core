@@ -40,7 +40,7 @@ function renderForgeProgram(){
 function parseSets(raw){
  return String(raw||"").split(/\n+/).map(x=>x.trim()).filter(Boolean).map(line=>{
   const parts=line.split(/[;,x×\s]+/).filter(Boolean).map(Number);
-  if(parts.length<2||parts.length>3||parts.some(v=>!Number.isFinite(v)||v<0))return null;
+  if(parts.length<1||parts.length>3||parts.some(v=>!Number.isFinite(v)||v<0))return null;
   const kg=parts.length===1?0:parts[0],reps=parts.length===1?parts[0]:parts[1],rir=parts.length===3?parts[2]:null;
   if(reps<=0||reps>100||kg>500||(rir!==null&&rir>10))return null;
   return {kg,reps,rir};
