@@ -88,7 +88,7 @@ function importRunPlan(){
  const old=read("sillage-v1",{}),edits=old.edits||{};
  Object.entries(edits).forEach(([key,e])=>{if(!e||!e.status||!e.date)return;const p=all.find(x=>x.id===key||x.sourceId==="sillage-base:"+key);if(!p)return;Object.assign(p,{date:validDate(e.date)?e.date:p.date,title:e.title||p.title,minutes:n(e.minutes,0,600)??p.minutes,distanceKm:n(e.km,0,250)??p.distanceKm,note:e.note||p.note,status:e.status,completedAt:e.completedAt||null});});
  if(!write(PLAN_KEY,all)){$("native-plan-import-status").textContent="Stockage local indisponible.";return}
- $("native-plan-import-status").textContent=added+" créneau(x) importé(s) · "+Object.keys(edits).length+" modification(s) legacy appliquée(s). Les archives source restent intactes.";renderPlans();
+ migrateGoals();$("native-plan-import-status").textContent=added+" créneau(x) importé(s) · "+Object.keys(edits).length+" modification(s) legacy appliquée(s) · objectifs et records legacy copiés quand leur format est reconnu. Les archives source restent intactes.";renderPlans();
 }
 function addPlan(e){e.preventDefault();const f=e.currentTarget,d=new FormData(f),date=String(d.get("date")||""),title=String(d.get("title")||"").trim(),minutes=d.get("duration")===""?null:n(d.get("duration"),0,600),distance=d.get("distance")===""?null:n(d.get("distance"),0,250);
  if(!validDate(date)||!title){f.reportValidity();return}
