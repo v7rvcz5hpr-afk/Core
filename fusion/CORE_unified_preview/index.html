@@ -82,7 +82,7 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 @media(max-width:520px){.tabs{padding-left:12px!important;padding-right:12px!important}.tabs button{font-size:10px!important;gap:4px}.tabs button span{font-size:14px}.hero:after{font-size:72px}}
 @media(prefers-reduced-motion:reduce){.view.active{animation:none}}
 </style>
-<link rel="stylesheet" href="./premium.css">
+<link rel="stylesheet" href="./premium.css">\n<link rel="stylesheet" href="./profile.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Aller au contenu</a>
@@ -148,14 +148,84 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 <div class="card" id="coach-next-step"><h3>Ton coach sportif</h3><p>Le Coach IA est ici, avec ton historique Garmin, tes activités et tes séances FORGE × SILLAGE dès que tu es connecté.</p><div class="actions"><button class="action" type="button" data-focus-coach>Accéder à la conversation</button></div><span class="state">Tes séances ne sont jamais modifiées sans validation.</span></div>
 </section>
 <section id="profile" class="view" role="tabpanel" aria-labelledby="tab-profile" tabindex="0" hidden>
-<h2 class="section-title" id="profile-title">Profil &amp; intégration</h2>
-<div class="card"><h3>Services reliés à CORE</h3><div class="integration-list">
-<div class="integration-row"><span class="integration-icon">⌁</span><div><strong>Garmin</strong><small>Mesures importées dans Supabase · pas de synchronisation directe depuis CORE</small></div><span class="integration-state">Import</span></div>
-<div class="integration-row"><span class="integration-icon">◈</span><div><strong>Supabase</strong><small>Authentification, base sportive et données privées</small></div><span class="integration-state">Raccordé</span></div>
-<div class="integration-row"><span class="integration-icon">✦</span><div><strong>Coach IA</strong><small>Fonction Coach déployée · clé fournisseur Groq à configurer pour activer les réponses</small></div><span class="integration-state">À configurer</span></div>
-</div><p class="note">Les applications et plugins connectés à ChatGPT (par exemple Notion, Gmail, Canva ou autres) ne donnent pas automatiquement accès à CORE. Chacun nécessite une intégration API/OAuth dédiée avant d’être marqué comme connecté ici.</p></div>
-<div class="card" id="legacy-data-card"><h3>Historiques locaux</h3><p>Avant la fusion des modules, CORE peut vérifier les données déjà présentes sur cet appareil. Cette analyse est en lecture seule. L’export crée un fichier local et n’envoie rien au serveur.</p><div class="actions"><button class="action secondary" id="scan-legacy-data" type="button">Analyser les données</button><button class="action" id="export-legacy-data" type="button">Exporter une sauvegarde</button></div><p class="auth-status" id="legacy-data-status" role="status">Analyse non lancée.</p></div>
-<div class="card"><h3>Préservation des données</h3><p>Les modules sources sont conservés. Ne supprime pas leurs anciennes versions ni leurs stockages tant que la migration et les contrôles de cohérence n’ont pas été validés.</p></div>
+<h2 class="section-title" id="profile-title">Profil</h2>
+<div class="profile-layout">
+  <article class="card profile-identity" aria-labelledby="profile-name">
+    <div class="profile-avatar" id="profile-avatar" aria-hidden="true">C</div>
+    <div class="profile-identity-copy">
+      <h3 id="profile-name">Compte CORE</h3>
+      <p id="profile-email">Connecte-toi pour afficher ton compte</p>
+      <span class="profile-account-status" id="profile-account-status">Session non connectée</span>
+    </div>
+  </article>
+
+  <article class="card profile-section" aria-labelledby="profile-goals-title">
+    <h3 id="profile-goals-title">Mes objectifs</h3>
+    <div class="profile-row">
+      <span class="profile-row-icon" aria-hidden="true">◎</span>
+      <div class="profile-row-copy"><strong>Course &amp; endurance</strong><small>Objectifs et plans dans SILLAGE</small></div>
+      <button type="button" class="profile-row-action" data-open-module="sillage" aria-label="Ouvrir SILLAGE">›</button>
+    </div>
+    <div class="profile-row">
+      <span class="profile-row-icon" aria-hidden="true">↗</span>
+      <div class="profile-row-copy"><strong>Force &amp; compétences</strong><small>Records et programmes dans FORGE</small></div>
+      <button type="button" class="profile-row-action" data-open-module="forge" aria-label="Ouvrir FORGE">›</button>
+    </div>
+    <div class="profile-row">
+      <span class="profile-row-icon" aria-hidden="true">▥</span>
+      <div class="profile-row-copy"><strong>Ma progression</strong><small>Activités récemment reçues par CORE</small></div>
+      <button type="button" class="profile-row-action" data-view-link="progress" aria-label="Afficher la progression">›</button>
+    </div>
+  </article>
+
+  <article class="card profile-section" aria-labelledby="profile-connections-title">
+    <h3 id="profile-connections-title">Mes connexions</h3>
+    <div class="profile-row">
+      <span class="profile-row-icon" aria-hidden="true">⌁</span>
+      <div class="profile-row-copy"><strong>Garmin</strong><small>Import des données · pas de synchronisation en direct</small></div>
+      <span class="profile-status">Import</span>
+    </div>
+    <div class="profile-row">
+      <span class="profile-row-icon" aria-hidden="true">◈</span>
+      <div class="profile-row-copy"><strong>Supabase</strong><small>Authentification et données privées</small></div>
+      <span class="profile-status" id="profile-supabase-status">Session requise</span>
+    </div>
+    <div class="profile-row">
+      <span class="profile-row-icon" aria-hidden="true">✦</span>
+      <div class="profile-row-copy"><strong>Coach IA</strong><small>Réponses activées selon la configuration du service</small></div>
+      <span class="profile-status">CORE</span>
+    </div>
+    <p class="note">Les connexions sont indiquées selon les fonctions présentes dans CORE. Elles ne signifient pas que Garmin se synchronise en direct.</p>
+  </article>
+
+  <article class="card profile-section" aria-labelledby="profile-preferences-title">
+    <h3 id="profile-preferences-title">Mes préférences</h3>
+    <div class="profile-row">
+      <span class="profile-row-icon" id="profile-theme-icon" aria-hidden="true">☾</span>
+      <div class="profile-row-copy"><strong>Thème</strong><small id="profile-theme-label">Sombre</small></div>
+      <button type="button" class="profile-theme-toggle" id="profile-theme-toggle" aria-pressed="false">Passer au clair</button>
+    </div>
+  </article>
+
+  <article class="card profile-section" aria-labelledby="profile-about-title">
+    <h3 id="profile-about-title">À propos</h3>
+    <div class="profile-row">
+      <span class="profile-row-icon" aria-hidden="true">ⓘ</span>
+      <div class="profile-row-copy"><strong>CORE · FORGE × SILLAGE</strong><small>Version unifiée · données Garmin importées · historiques sources préservés</small></div>
+    </div>
+    <div class="profile-row profile-data-tools">
+      <span class="profile-row-icon" aria-hidden="true">▣</span>
+      <div class="profile-row-copy"><strong>Historiques locaux</strong><small>Analyse en lecture seule ou export local, sans envoi au serveur</small></div>
+      <div class="profile-data-actions">
+        <button type="button" class="profile-row-action" id="scan-legacy-data" aria-label="Analyser les données locales">Analyser</button>
+        <button type="button" class="profile-row-action" id="export-legacy-data" aria-label="Exporter une sauvegarde locale">Exporter</button>
+      </div>
+    </div>
+    <p class="auth-status" id="legacy-data-status" role="status">Analyse non lancée.</p>
+    <p class="note">Les anciens stockages FORGE et SILLAGE ne doivent pas être supprimés avant validation de la migration et de la sauvegarde.</p>
+    <div class="profile-logout-row"><button type="button" class="action secondary" id="profile-logout">Se déconnecter</button></div>
+  </article>
+</div>
 </section>
 <footer>CORE · espace sportif en consolidation · les fonctions non raccordées sont indiquées explicitement</footer>
 </main>
@@ -367,4 +437,4 @@ document.getElementById("export-legacy-data").addEventListener("click",()=>{
 
 
 </script>
-</body></html>
+<script src="./profile.js"></script>\n</body></html>
