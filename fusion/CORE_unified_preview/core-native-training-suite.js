@@ -1,0 +1,131 @@
+(()=>{"use strict";
+const KEY="core-native-journeys-v1",PLAN_KEY="core-native-sillage-plan-v1",GOAL_KEY="core-native-goals-v1",REC_KEY="core-native-recovery-v1";
+const $=id=>document.getElementById(id),today=()=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const read=(key,fallback)=>{try{const x=JSON.parse(localStorage.getItem(key)||"null");return x==null?fallback:x}catch{return fallback}};
+const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}};
+const id=()=>{try{return crypto.randomUUID()}catch{return "core-"+Date.now()+"-"+Math.random().toString(36).slice(2,8)}};
+const validDate=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&(()=>{const a=v.split("-").map(Number),d=new Date(Date.UTC(a[0],a[1]-1,a[2]));return d.getUTCFullYear()===a[0]&&d.getUTCMonth()===a[1]-1&&d.getUTCDate()===a[2]})();
+const n=(v,min,max)=>v!==""&&Number.isFinite(Number(v))&&Number(v)>=min&&Number(v)<=max?Number(v):null;
+const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=String(txt);return x};
+let forgeData=null,sillageData=null,selectedWeek=1,selectedSession="A";
+function setSuite(name){document.querySelectorAll("[data-native-suite-panel]").forEach(x=>x.hidden=x.dataset.nativeSuitePanel!==name);document.querySelectorAll("[data-native-suite]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.nativeSuite===name)));if(name==="forge-program")renderForgeProgram();if(name==="sillage-plan")renderPlans();if(name==="goals")renderGoals();if(name==="recovery")renderRecovery();}
+function nav(){
+ document.querySelectorAll("[data-native-suite]").forEach(b=>b.addEventListener("click",()=>setSuite(b.dataset.nativeSuite)));
+ const w=$("native-forge-week"),s=$("native-forge-session");
+ w.addEventListener("change",()=>{selectedWeek=Number(w.value)||1;fillSessions();renderForgeProgram()});
+ s.addEventListener("change",()=>{selectedSession=s.value;renderForgeProgram()});
+}
+function fillWeeks(){const w=$("native-forge-week");w.replaceChildren();(forgeData?.weeks||[]).forEach(x=>{const o=el("option","", "S"+String(x.n).padStart(2,"0")+" · "+x.name);o.value=x.n;w.append(o)});selectedWeek=Math.min(selectedWeek,forgeData?.weeks.length||1);w.value=String(selectedWeek);fillSessions();}
+function fillSessions(){const week=forgeData?.weeks.find(x=>x.n===selectedWeek),s=$("native-forge-session");s.replaceChildren();(week?.workouts||[]).forEach(x=>{const o=el("option","",x.key+" · "+x.title+(x.optional?" · facultative":""));o.value=x.key;s.append(o)});if(!week?.workouts.some(x=>x.key===selectedSession))selectedSession=week?.workouts[0]?.key||"A";s.value=selectedSession;}
+function renderForgeProgram(){
+ if(!forgeData)return;const week=forgeData.weeks.find(x=>x.n===selectedWeek),session=week?.workouts.find(x=>x.key===selectedSession);if(!week||!session)return;
+ const summary=$("native-forge-program-summary");summary.replaceChildren();
+ summary.append(el("strong","",week.phase+" · "+week.name));
+ summary.append(el("p","",week.start+" – "+week.end+" · RIR cible "+(week.rir||"—")));
+ summary.append(el("p","",week.note||"Programme d’origine FORGE."));
+ const host=$("native-forge-exercise-entry");host.replaceChildren();
+ const warm=el("details","native-warmup");const sum=el("summary","","Échauffement et consignes");warm.append(sum,el("p","",session.warmup||session.focus||"Prépare les mouvements progressivement."));
+ if(session.focus)warm.append(el("p","",session.focus));host.append(warm);
+ session.exercises.forEach((ex,index)=>{
+  const card=el("div","native-exercise");card.append(el("strong","",String(index+1)+". "+ex.name));
+  const info=[ex.group,ex.sets+" séries",ex.reps+" répétitions",ex.rest?"repos "+ex.rest:"",ex.rir?"RIR "+ex.rir:""].filter(Boolean).join(" · ");
+  card.append(el("p","native-record-meta",info));if(ex.cue)card.append(el("p","native-record-details",ex.cue));
+  const label=el("label","","Séries réalisées · une ligne par série");
+  const input=el("textarea");input.name="ex-"+index;input.rows=2;input.maxLength=400;input.placeholder="ex. 40,8,2\n40,8,2";input.dataset.exerciseIndex=String(index);label.append(input);card.append(label);
+  const hidden=el("input");hidden.type="hidden";hidden.name="ex-meta-"+index;hidden.value=JSON.stringify({id:ex.id,name:ex.name,group:ex.group,plannedSets:ex.sets,plannedReps:ex.reps,rest:ex.rest});card.append(hidden);host.append(card);
+ });
+ $("native-strength-session-form").dataset.week=String(week.n);$("native-strength-session-form").dataset.session=session.key;
+ $("native-strength-session-form").elements.date.value=today();
+}
+function parseSets(raw){
+ return String(raw||"").split(/\n+/).map(x=>x.trim()).filter(Boolean).map(line=>{
+  const parts=line.split(/[;,x×\s]+/).filter(Boolean).map(Number);
+  if(parts.length<2||parts.length>3||parts.some(v=>!Number.isFinite(v)||v<0))return null;
+  const kg=parts.length===2?0:parts[0],reps=parts.length===2?parts[0]:parts[1],rir=parts.length===3?parts[2]:null;
+  if(reps<=0||reps>100||kg>500||(rir!==null&&rir>10))return null;
+  return {kg,reps,rir};
+ });
+}
+function saveStrength(e){
+ e.preventDefault();const form=e.currentTarget,d=new FormData(form),date=String(d.get("date")||""),duration=n(d.get("duration"),1,240),fatigue=n(d.get("fatigue"),1,10);
+ if(!validDate(date)||!duration){form.reportValidity();return}
+ const items=[];let invalid=false;
+ document.querySelectorAll("[data-exercise-index]").forEach(input=>{
+  const sets=parseSets(input.value);if(!input.value.trim())return;
+  if(!sets.length||sets.some(x=>!x)){invalid=true;return}
+  const meta=JSON.parse(form.querySelector('[name="ex-meta-'+input.dataset.exerciseIndex+'"]').value);
+  items.push({...meta,sets});
+ });
+ if(invalid){$("native-forge-program-summary").textContent="Format invalide. Chaque ligne doit contenir répétitions (ou charge, répétitions, RIR).";return}
+ if(!items.length){$("native-forge-program-summary").textContent="Renseigne au moins une série réelle avant de valider.";return}
+ const rec={id:id(),sourceId:"native-strength:"+id(),source:"native",sport:"forge",recordType:"strength_session",date,title:"S"+form.dataset.week+" · "+form.dataset.session+" · "+forgeData.weeks.find(x=>x.n===Number(form.dataset.week)).workouts.find(x=>x.key===form.dataset.session).title,durationMinutes:duration,fatigue,items,details:String(d.get("notes")||"").slice(0,1200),week:Number(form.dataset.week),session:form.dataset.session};
+ const records=read(KEY,[]);records.push(rec);if(!write(KEY,records)){alert("Stockage local indisponible : la séance n’a pas été enregistrée.");return}
+ form.reset();renderForgeProgram();alert("Séance de force enregistrée dans CORE.");
+}
+function plans(){const x=read(PLAN_KEY,[]);return Array.isArray(x)?x:[]}
+function renderPlans(){
+ const host=$("native-plan-list");host.replaceChildren();const rows=plans().slice().sort((a,b)=>a.date.localeCompare(b.date));$("native-plan-count").textContent=rows.length+" créneau"+(rows.length>1?"s":"");
+ if(!rows.length){host.append(el("p","native-empty","Aucun créneau. Tu peux importer le plan de base ou ajouter une séance."));return}
+ rows.slice(0,100).forEach(p=>{
+  const card=el("article","native-record"),top=el("div","native-record-top");top.append(el("strong","",p.title),el("time","",new Date(p.date+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"})));card.append(top);
+  card.append(el("p","native-record-meta",[(p.type||"run"),p.minutes? p.minutes+" min":"",p.distanceKm?p.distanceKm+" km":"",p.status||"Prévue"].filter(Boolean).join(" · ")));
+  if(p.note)card.append(el("p","native-record-details",p.note));
+  const actions=el("div","native-record-actions");
+  const toggle=el("button","secondary-button",p.status==="Réalisée"?"Remettre à prévoir":"Marquer réalisée");toggle.type="button";toggle.dataset.planToggle=p.id;actions.append(toggle);
+  const remove=el("button","secondary-button","Annuler le créneau");remove.type="button";remove.dataset.planCancel=p.id;actions.append(remove);card.append(actions);host.append(card);
+ });
+ host.querySelectorAll("[data-plan-toggle]").forEach(b=>b.addEventListener("click",()=>{const all=plans(),p=all.find(x=>x.id===b.dataset.planToggle);if(!p)return;p.status=p.status==="Réalisée"?"Prévue":"Réalisée";p.completedAt=p.status==="Réalisée"?new Date().toISOString():null;write(PLAN_KEY,all);renderPlans()}));
+ host.querySelectorAll("[data-plan-cancel]").forEach(b=>b.addEventListener("click",()=>{const all=plans(),p=all.find(x=>x.id===b.dataset.planCancel);if(!p)return;p.status="Annulée";write(PLAN_KEY,all);renderPlans()}));
+}
+function importRunPlan(){
+ if(!sillageData?.sessions){$("native-plan-import-status").textContent="Le plan source n’a pas pu être chargé.";return}
+ const all=plans(),known=new Set(all.map(x=>x.sourceId||x.id));let added=0;
+ sillageData.sessions.forEach(x=>{const sourceId="sillage-base:"+x.id;if(known.has(sourceId))return;all.push({...x,id:id(),sourceId,source:"legacy-plan",status:"Prévue"});known.add(sourceId);added++});
+ const old=read("sillage-v1",{}),edits=old.edits||{};
+ Object.entries(edits).forEach(([key,e])=>{if(!e||!e.status||!e.date)return;const p=all.find(x=>x.id===key||x.sourceId==="sillage-base:"+key);if(!p)return;Object.assign(p,{date:validDate(e.date)?e.date:p.date,title:e.title||p.title,minutes:n(e.minutes,0,600)??p.minutes,distanceKm:n(e.km,0,250)??p.distanceKm,note:e.note||p.note,status:e.status,completedAt:e.completedAt||null});});
+ if(!write(PLAN_KEY,all)){$("native-plan-import-status").textContent="Stockage local indisponible.";return}
+ $("native-plan-import-status").textContent=added+" créneau(x) importé(s) · "+Object.keys(edits).length+" modification(s) legacy appliquée(s). Les archives source restent intactes.";renderPlans();
+}
+function addPlan(e){e.preventDefault();const f=e.currentTarget,d=new FormData(f),date=String(d.get("date")||""),title=String(d.get("title")||"").trim(),minutes=d.get("duration")===""?null:n(d.get("duration"),0,600),distance=d.get("distance")===""?null:n(d.get("distance"),0,250);
+ if(!validDate(date)||!title){f.reportValidity();return}
+ const all=plans();all.push({id:id(),sourceId:"native-plan:"+id(),source:"native",date,title,type:String(d.get("type")||"run"),minutes,distanceKm:distance,note:String(d.get("note")||"").slice(0,1200),status:"Prévue"});
+ if(!write(PLAN_KEY,all)){alert("Stockage local indisponible.");return}f.reset();f.elements.date.value=today();renderPlans();
+}
+function goalsDb(){const x=read(GOAL_KEY,{goals:[],records:[],legacyImports:[]});x.goals=Array.isArray(x.goals)?x.goals:[];x.records=Array.isArray(x.records)?x.records:[];x.legacyImports=Array.isArray(x.legacyImports)?x.legacyImports:[];return x}
+function renderGoals(){
+ const db=goalsDb(),gh=$("native-goals-list"),rh=$("native-records-list");gh.replaceChildren();rh.replaceChildren();
+ db.goals.forEach(g=>{const card=el("article","native-record");card.append(el("strong","",g.title),el("p","native-record-meta","Cible "+g.target+" "+g.unit+(g.date?" · échéance "+g.date:"")));gh.append(card)});
+ if(!db.goals.length)gh.append(el("p","native-empty","Aucun objectif natif. Les objectifs historiques seront importés depuis les archives détectées."));
+ db.records.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,60).forEach(r=>{const card=el("article","native-record");card.append(el("strong","",r.title),el("p","native-record-meta",r.value+" "+r.unit+" · "+r.date+" · "+r.source));rh.append(card)});
+ if(!db.records.length)rh.append(el("p","native-empty","Aucun résultat enregistré."));
+ if(db.legacyImports.length){const card=el("article","native-record");card.append(el("strong","","Éléments d’objectifs legacy conservés"),el("p","native-record-meta",db.legacyImports.map(x=>x.sourceKey).join(" · ")));gh.append(card)}
+}
+function addGoal(e){e.preventDefault();const d=new FormData(e.currentTarget),title=String(d.get("title")||"").trim(),target=n(d.get("target"),0.01,100000);if(!title||!target)return;const db=goalsDb();db.goals.push({id:id(),title,target,unit:String(d.get("unit")||"").trim(),date:validDate(String(d.get("date")||""))?String(d.get("date")):null,sport:String(d.get("sport")||"hybrid"),source:"native"});if(!write(GOAL_KEY,db)){alert("Stockage local indisponible.");return}e.currentTarget.reset();renderGoals()}
+function addRecord(e){e.preventDefault();const d=new FormData(e.currentTarget),title=String(d.get("title")||"").trim(),value=n(d.get("value"),0.01,100000),date=String(d.get("date")||"");if(!title||!value||!validDate(date))return;const db=goalsDb();db.records.push({id:id(),title,value,unit:String(d.get("unit")||"").trim(),date,source:String(d.get("source")||"Déclaré")});if(!write(GOAL_KEY,db)){alert("Stockage local indisponible.");return}e.currentTarget.reset();e.currentTarget.elements.date.value=today();renderGoals()}
+function migrateGoals(){
+ const db=goalsDb(),known=new Set(db.legacyImports.map(x=>x.sourceKey)),forge=read("forge-v2-2026",{}),hybrid=read("training-page-hybrid-goals-v1",null),sillage=read("sillage-v1",{});
+ const sources=[["FORGE objectifs",forge.program?.goals||{}],["FORGE records",forge.flex?.records||{}],["FORGE objectifs flex",forge.flex?.goals||{}],["Objectifs hybrides",hybrid],["SILLAGE objectif",sillage.program?.goal||{}]];
+ sources.forEach(([label,value])=>{if(value&&typeof value==="object"&&!known.has(label)){db.legacyImports.push({sourceKey:label,importedAt:new Date().toISOString(),data:value});known.add(label)}});
+ if(sillage.program?.goal?.name&&!db.goals.some(x=>x.sourceId==="sillage-goal"))db.goals.push({id:id(),sourceId:"sillage-goal",title:sillage.program.goal.name,target:sillage.program.goal.distance||null,unit:"km",date:validDate(sillage.program.goal.date)?sillage.program.goal.date:null,sport:"sillage",source:"legacy"});
+ if(!write(GOAL_KEY,db))return false;renderGoals();return true;
+}
+function recoveries(){const x=read(REC_KEY,[]);return Array.isArray(x)?x:[]}
+function renderRecovery(){
+ const host=$("native-recovery-list"),rows=recoveries().slice().sort((a,b)=>b.date.localeCompare(a.date));host.replaceChildren();
+ rows.slice(0,30).forEach(r=>{const card=el("article","native-record");card.append(el("strong","",r.date),el("p","native-record-meta",["Sommeil "+(r.sleep??"—")+" h","Énergie "+(r.energy??"—")+"/10","Fatigue "+(r.fatigue??"—")+"/10","Courbatures "+(r.soreness??"—")+"/10","Douleur "+(r.pain==="yes"?"oui":r.pain==="no"?"non":"non renseignée")].join(" · ")));if(r.notes)card.append(el("p","native-record-details",r.notes));host.append(card)});
+ if(!rows.length)host.append(el("p","native-empty","Aucun check-in natif."));
+ const latest=rows[0],advice=$("native-recovery-advice");advice.replaceChildren();
+ if(!latest){advice.textContent="Renseigne ton check-in pour afficher les repères.";return}
+ let flags=[];if(latest.pain==="yes")flags.push("Douleur déclarée : évite le mouvement déclencheur et réévalue.");if(latest.fatigue>=7)flags.push("Fatigue élevée : envisage repos ou séance très allégée.");if(latest.sleep!==null&&latest.sleep<6)flags.push("Sommeil court : ne force pas l’intensité.");if(latest.soreness>=7)flags.push("Courbatures marquées : privilégie récupération et mobilité indolore.");
+ advice.append(el("strong","",flags.length?"Repères prudents":"Check-in sans signal fort déclaré"));advice.append(el("p","",flags.join(" ")||"Ces réponses ne signalent pas de facteur défavorable majeur selon ces seuils simples. Ce n’est pas une mesure Garmin ni un diagnostic."));
+}
+function saveRecovery(e){e.preventDefault();const d=new FormData(e.currentTarget),date=String(d.get("date")||"");if(!validDate(date))return;const row={id:id(),date,sleep:n(d.get("sleep"),0,24),energy:n(d.get("energy"),1,10),fatigue:n(d.get("fatigue"),1,10),soreness:n(d.get("soreness"),0,10),pain:String(d.get("pain")||""),notes:String(d.get("notes")||"").slice(0,800)};const rows=recoveries().filter(x=>x.date!==date);rows.push(row);if(!write(REC_KEY,rows)){alert("Stockage local indisponible.");return}e.currentTarget.reset();e.currentTarget.elements.date.value=today();renderRecovery()}
+function init(){
+ nav();$("native-strength-session-form").addEventListener("submit",saveStrength);$("native-import-sillage-plan").addEventListener("click",importRunPlan);$("native-run-plan-form").addEventListener("submit",addPlan);$("native-goal-form").addEventListener("submit",addGoal);$("native-record-form").addEventListener("submit",addRecord);$("native-recovery-form").addEventListener("submit",saveRecovery);
+ $("native-goal-form").elements.date.value="";$("native-record-form").elements.date.value=today();$("native-recovery-form").elements.date.value=today();
+ Promise.all([fetch("./core-native-forge-program.json").then(r=>r.ok?r.json():Promise.reject()),fetch("./core-native-sillage-plan.json").then(r=>r.ok?r.json():Promise.reject())]).then(([f,s])=>{forgeData=f;sillageData=s;fillWeeks();renderForgeProgram();}).catch(()=>{$("native-forge-program-summary").textContent="Les données du programme ne sont pas disponibles hors connexion. Réessaie après chargement de CORE."});
+ renderPlans();renderGoals();renderRecovery();
+ $("native-migrate-legacy")?.addEventListener("click",()=>{setTimeout(()=>{migrateGoals();},0)});
+}
+document.addEventListener("DOMContentLoaded",init,{once:true});
+})();
