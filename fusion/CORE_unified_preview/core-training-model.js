@@ -51,8 +51,19 @@
   const missingFields=[];if(!date)missingFields.push("date");if(!durationMinutes)missingFields.push("durationMinutes");
   return {schemaVersion:VERSION,id:sourceKey?"core:"+source+":"+encodeURIComponent(sourceKey):null,source,sourceKey,recordType:"planned_workout",date,title,sport:text(row.sport||p.sport).toLowerCase(),durationMinutes,status,missingFields};
  }
+ function normalizeLegacyCandidate(candidate){
+  if(!candidate||typeof candidate!=="object")return null;
+  const source=text(candidate.source)||"legacy.unknown",sourceKey=text(candidate.sourceKey)||null;
+  const date=isoDate(candidate.date),recordType=text(candidate.type||candidate.recordType)||"legacy_record";
+  const distanceKm=positive(candidate.distanceKm),durationMinutes=positive(candidate.durationMinutes);
+  const title=text(candidate.title)||"Archive historique";
+  const sport=/forge/i.test(source)?"forge":/sillage/i.test(source)?"sillage":"hybrid";
+  const missingFields=[];if(!date)missingFields.push("date");if(recordType==="running_activity"&&!distanceKm)missingFields.push("distanceKm");if(!durationMinutes)missingFields.push("durationMinutes");
+  const exerciseCount=number(candidate.exerciseCount);
+  return {schemaVersion:VERSION,id:sourceKey?"legacy:"+source+":"+encodeURIComponent(sourceKey):null,source,sourceKey,recordType,date,title,sport,distanceKm,durationMinutes,status:text(candidate.status)||"recorded",missingFields,...(exerciseCount!==null?{exerciseCount}:{})};
+ }
  function normalizeWorkouts(rows){
   return (Array.isArray(rows)?rows:[]).map(normalizeWorkout).filter(Boolean).filter(x=>!["cancelled","deleted","superseded"].includes(x.status.toLowerCase())).sort((a,b)=>(a.date||"").localeCompare(b.date||""));
  }
- root.CORETrainingModel=Object.freeze({version:VERSION,normalizeActivity,normalizeActivities,normalizeWorkout,normalizeWorkouts});
+ root.CORETrainingModel=Object.freeze({version:VERSION,normalizeActivity,normalizeActivities,normalizeWorkout,normalizeWorkouts,normalizeLegacyCandidate});
 })(typeof window!=="undefined"?window:globalThis);
