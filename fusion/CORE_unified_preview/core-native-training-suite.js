@@ -65,15 +65,19 @@ function saveStrength(e){
 function plans(){const x=read(PLAN_KEY,[]);return Array.isArray(x)?x:[]}
 function renderPlans(){
  const host=$("native-plan-list");host.replaceChildren();const rows=plans().slice().sort((a,b)=>a.date.localeCompare(b.date));$("native-plan-count").textContent=rows.length+" créneau"+(rows.length>1?"s":"");
- if(!rows.length){host.append(el("p","native-empty","Aucun créneau. Tu peux importer le plan de base ou ajouter une séance."));return}
- rows.slice(0,100).forEach(p=>{
+ const query=String($("native-plan-filter")?.value||"").trim().toLowerCase();
+ const filtered=rows.filter(p=>[p.title,p.date,p.goalName,p.phase,p.type,p.status].join(" ").toLowerCase().includes(query));
+ const shown=filtered.slice(0,80);
+ if(!rows.length){host.append(el("p","native-empty","Aucun créneau. Tu peux importer le plan source ou ajouter une séance."));return}
+ if(!filtered.length){host.append(el("p","native-empty","Aucun créneau ne correspond à ce filtre."));return}
+ shown.forEach(p=>{
   const card=el("article","native-record"),top=el("div","native-record-top");top.append(el("strong","",p.title),el("time","",new Date(p.date+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"})));card.append(top);
-  card.append(el("p","native-record-meta",[(p.type||"run"),p.minutes? p.minutes+" min":"",p.distanceKm?p.distanceKm+" km":(p.distanceTarget?p.distanceTarget+" km cible":""),p.status||"Prévue"].filter(Boolean).join(" · ")));
-  if(p.note)card.append(el("p","native-record-details",p.note));
-  const actions=el("div","native-record-actions");
-  const toggle=el("button","secondary-button",p.status==="Réalisée"?"Remettre à prévoir":"Marquer réalisée");toggle.type="button";toggle.dataset.planToggle=p.id;actions.append(toggle);
+  const metrics=[p.type||"course",p.minutes?p.minutes+" min":"",p.distanceKm?p.distanceKm+" km":(p.distanceTarget?p.distanceTarget+" km cible":""),p.status||"Prévue"].filter(Boolean).join(" · ");
+  card.append(el("p","native-record-meta",metrics));if(p.goalName)card.append(el("p","native-record-meta",p.goalName+(p.phase?" · "+p.phase:"")));if(p.note)card.append(el("p","native-record-details",p.note));
+  const actions=el("div","native-record-actions"),toggle=el("button","secondary-button",p.status==="Réalisée"?"Remettre à prévoir":"Marquer réalisée");toggle.type="button";toggle.dataset.planToggle=p.id;actions.append(toggle);
   const remove=el("button","secondary-button","Annuler le créneau");remove.type="button";remove.dataset.planCancel=p.id;actions.append(remove);card.append(actions);host.append(card);
  });
+ if(filtered.length>shown.length)host.append(el("small","note",shown.length+" affichés sur "+filtered.length+" résultats. Affine le filtre pour consulter les autres."));
  host.querySelectorAll("[data-plan-toggle]").forEach(b=>b.addEventListener("click",()=>{const all=plans(),p=all.find(x=>x.id===b.dataset.planToggle);if(!p)return;p.status=p.status==="Réalisée"?"Prévue":"Réalisée";p.completedAt=p.status==="Réalisée"?new Date().toISOString():null;write(PLAN_KEY,all);renderPlans()}));
  host.querySelectorAll("[data-plan-cancel]").forEach(b=>b.addEventListener("click",()=>{const all=plans(),p=all.find(x=>x.id===b.dataset.planCancel);if(!p)return;p.status="Annulée";write(PLAN_KEY,all);renderPlans()}));
 }
@@ -136,7 +140,7 @@ function init(){
  nav();$("native-strength-session-form").addEventListener("submit",saveStrength);$("native-import-sillage-plan").addEventListener("click",importRunPlan);$("native-run-plan-form").addEventListener("submit",addPlan);$("native-goal-form").addEventListener("submit",addGoal);$("native-record-form").addEventListener("submit",addRecord);$("native-recovery-form").addEventListener("submit",saveRecovery);
  $("native-goal-form").elements.date.value="";$("native-record-form").elements.date.value=today();$("native-recovery-form").elements.date.value=today();
  Promise.all([fetch("./core-native-forge-program.json").then(r=>r.ok?r.json():Promise.reject()),fetch("./core-native-sillage-plan.json").then(r=>r.ok?r.json():Promise.reject())]).then(([f,s])=>{forgeData=f;sillageData=s;fillWeeks();renderForgeProgram();}).catch(()=>{$("native-forge-program-summary").textContent="Les données du programme ne sont pas disponibles hors connexion. Réessaie après chargement de CORE."});
- renderPlans();renderGoals();renderRecovery();
+ $("native-plan-filter")?.addEventListener("input",renderPlans);renderPlans();renderGoals();renderRecovery();
  $("native-migrate-legacy")?.addEventListener("click",()=>{setTimeout(()=>{migrateGoals();},0)});
 }
 document.addEventListener("DOMContentLoaded",init,{once:true});
