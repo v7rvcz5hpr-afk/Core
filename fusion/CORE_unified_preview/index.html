@@ -740,7 +740,7 @@ document.getElementById("checkin-form").addEventListener("submit",async e=>{
 });
 document.getElementById("logout").addEventListener("click",async()=>{await supabaseClient.auth.signOut();});
 // Legacy training-data audit/export: explicit user action, read-only, no Supabase auth tokens.
-const LEGACY_EXACT=["forge-v2-2026","forge-ui-v2-2026","sillage-v1","sillage-pins-v1","duo-coach-hub-v1","forge23-model","hybrid-chat-v1","hybrid-coach-context-v2","hybrid-coach-context-v3","duo-coach-lab-v1","duo-daily-extra-v1","training-page-hybrid-goals-v1","training-page-weekly20-v1","core-theme","core_progression_goals"];
+const LEGACY_EXACT=["forge-v2-2026","forge-ui-v2-2026","sillage-v1","sillage-pins-v1","duo-coach-hub-v1","forge23-model","hybrid-chat-v1","hybrid-coach-context-v2","hybrid-coach-context-v3","duo-coach-lab-v1","duo-daily-extra-v1","training-page-hybrid-goals-v1","training-page-weekly20-v1","core-theme","core_progression_goals","core-native-journeys-v1"];
 const LEGACY_PREFIXES=["duo-win-force-","duo-win-course-","duo-coach-line-v3-","training-page-hybrid-checkin-"];
 function collectLegacyData(){
  const keys=new Set(LEGACY_EXACT.filter(k=>localStorage.getItem(k)!==null));
