@@ -82,7 +82,8 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 @media(max-width:520px){.tabs{padding-left:12px!important;padding-right:12px!important}.tabs button{font-size:10px!important;gap:4px}.tabs button span{font-size:14px}.hero:after{font-size:72px}}
 @media(prefers-reduced-motion:reduce){.view.active{animation:none}}
 </style>
-<link rel="stylesheet" href="./premium.css">\n<link rel="stylesheet" href="./profile.css">
+<link rel="stylesheet" href="./premium.css">
+<link rel="stylesheet" href="./profile.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Aller au contenu</a>
@@ -201,8 +202,17 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
   <article class="card profile-section" aria-labelledby="profile-preferences-title">
     <h3 id="profile-preferences-title">Mes préférences</h3>
     <div class="profile-row">
+      <span class="profile-row-icon" aria-hidden="true">☷</span>
+      <div class="profile-row-copy"><strong>Affichage</strong><small>Thème et lisibilité de CORE</small></div>
+      <button type="button" class="profile-row-action" id="profile-open-theme" aria-label="Ouvrir les préférences de thème">›</button>
+    </div>
+  </article>
+
+  <article class="card profile-section" id="profile-theme-card" aria-labelledby="profile-theme-title">
+    <h3 id="profile-theme-title">Thème</h3>
+    <div class="profile-row">
       <span class="profile-row-icon" id="profile-theme-icon" aria-hidden="true">☾</span>
-      <div class="profile-row-copy"><strong>Thème</strong><small id="profile-theme-label">Sombre</small></div>
+      <div class="profile-row-copy"><strong>Mode d’affichage</strong><small id="profile-theme-label">Sombre</small></div>
       <button type="button" class="profile-theme-toggle" id="profile-theme-toggle" aria-pressed="false">Passer au clair</button>
     </div>
   </article>
@@ -437,4 +447,5 @@ document.getElementById("export-legacy-data").addEventListener("click",()=>{
 
 
 </script>
-<script src="./profile.js"></script>\n</body></html>
+<script src="./profile.js"></script>
+</body></html>
