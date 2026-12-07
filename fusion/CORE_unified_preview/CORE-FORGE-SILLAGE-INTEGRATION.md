@@ -185,3 +185,36 @@ La vue Séances dispose désormais de trois sous-parcours natifs : vue d'ensembl
 - Les archives d'origine ne sont ni modifiées ni supprimées. Les nouveaux journaux sont stockés localement, sans synchronisation Supabase dans cette tranche.
 - Les modules historiques restent accessibles pour les fonctionnalités avancées pas encore migrées : cette tranche ne constitue pas la migration complète des applications.
 - JS natif, service worker et trois scripts inline contrôlés syntaxiquement ; assets ajoutés au précache. Aucun test visuel réel, test iPhone/VoiceOver, round-trip de sauvegarde ou déploiement n'a été exécuté.
+
+
+## Deuxième tranche — migration des parcours d'entraînement natifs
+
+### FORGE
+- Le cycle source FORGE de 16 semaines et ses exercices/consignes ont été extraits de la sauvegarde publique versionnée dans `core-native-forge-program.json`.
+- Vue native de programme : choix semaine/séance, phase, dates, RIR, échauffement, exercices, séries et consignes.
+- Journal de séance natif : saisie des séries réellement effectuées (charge, répétitions, RIR), durée et fatigue ; les séries sont conservées sous forme structurée dans `core-native-journeys-v1`.
+- Les séances FORGE terminées déjà présentes dans `forge-v2-2026` sont copiées avec leurs séries, mesures et notes lorsqu'elles sont disponibles. Les sources restent intactes.
+
+### SILLAGE
+- `core-native-sillage-plan.json` contient 207 créneaux issus du plan public `sillage/plan.js` : 67 séances du cycle de base et 140 créneaux des programmes objectifs 2027 (Copenhague, Trace des Bulots, Valence).
+- Les distances exactes et les plages sont distinguées ; les plages comme « 3–4 km » ne sont pas converties en une valeur unique.
+- Planning natif : import manuel non destructif, ajout de séance, recherche, marquage Réalisée/Prévue et annulation. Le statut de planification ne crée pas une activité GPS ni une distance réalisée.
+- Les modifications legacy SILLAGE connues sont appliquées aux entrées correspondantes ; l'objectif du cycle est importé quand son format est reconnu.
+
+### Objectifs, records et récupération
+- Objectifs et records natifs : création d'objectifs, ajout de résultats datés et provenance déclarée.
+- Migration des cibles numériques FORGE, résultats hybrides et objectif SILLAGE quand les champs sont reconnaissables. Les sources legacy non normalisables restent dans les archives exportables et un résumé de provenance est conservé.
+- Check-in récupération local : sommeil déclaré, énergie, fatigue, courbatures, douleur et notes ; repères simples, sans diagnostic ni lecture Garmin live.
+- Les clés `core-native-sillage-plan-v1`, `core-native-goals-v1` et `core-native-recovery-v1` sont ajoutées à l'export local et à l'inventaire de stockage.
+- La chronologie unifiée affiche aussi le planning natif et ses objectifs.
+
+### Vérifications de cette tranche
+- Syntaxe du module natif, du module de parcours, du service worker et des scripts inline contrôlée.
+- JSON FORGE valide (16 semaines) ; JSON SILLAGE valide (207 créneaux).
+- Assets et données ajoutés au précache PWA ; version de cache incrémentée.
+- Aucun test de navigateur/iPhone, aucune restauration réelle, aucune synchronisation Supabase, aucune migration SQL et aucun déploiement réalisés.
+
+### Limites restant à traiter
+- Les modules historiques restent accessibles pour les fonctions avancées non réécrites : import/revue Garmin, détails de parcours/GPX et ravitaillement, fonctions de coach spécifiques, PDF et certains outils de programmation/records avancés.
+- Les nouvelles données natives sont locales à l'origine/appareil. La synchronisation cloud FORGE/SILLAGE n'est pas migrée ; la fonction `diary` / RPC devra être validée sur le projet et le schéma exact avant toute écriture.
+- Les plans de course sont importés comme données de planification. Leur adaptation à une nouvelle date/objectif doit être revue séparément ; aucune séance passée ou donnée réelle n'est modifiée.
