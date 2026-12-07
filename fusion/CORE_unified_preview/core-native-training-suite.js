@@ -62,7 +62,8 @@ function saveStrength(e){
  const records=read(KEY,[]);records.push(rec);if(!write(KEY,records)){alert("Stockage local indisponible : la séance n’a pas été enregistrée.");return}
  form.reset();renderForgeProgram();alert("Séance de force enregistrée dans CORE.");
 }
-function nativeRecords(){const x=read(KEY,[]);return Array.isArray(x)?x:[]}\nfunction plans(){const x=read(PLAN_KEY,[]);return Array.isArray(x)?x:[]}
+function nativeRecords(){const x=read(KEY,[]);return Array.isArray(x)?x:[]}
+function plans(){const x=read(PLAN_KEY,[]);return Array.isArray(x)?x:[]}
 const activityLinkChoices=new Map();
 function populatePlanLinkSelects(){
  const planSelect=$("native-plan-link-plan"),activitySelect=$("native-plan-link-activity");if(!planSelect||!activitySelect)return;
