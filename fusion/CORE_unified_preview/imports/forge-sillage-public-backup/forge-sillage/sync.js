@@ -21,7 +21,7 @@
   panelMeta.textContent=count.toLocaleString('fr-FR')+' élément'+(count>1?'s':'')+' du carnet sur cet appareil · '+lastText;
   const garmin=document.querySelector('[data-hc="status"]'),garminText=(garmin?.textContent||'').trim().replace(/\s+/g,' ').slice(0,140);
   if(panelGarmin)panelGarmin.textContent='Bilan Garmin · '+(garminText||'statut non disponible dans cette vue');
-  if(panelForge){const cloud=window.forgeSyncStatus||'';const auth=read('forge-cloud-auth-v1',{});panelForge.textContent='Cloud FORGE · '+(cloud|| (auth?.token?'Compte connecté · prêt à synchroniser':'Compte non connecté · données locales conservées'));}
+  if(panelForge){const cloud=window.forgeSyncStatus||'',auth=read('forge-cloud-auth-v1',{}),forgeRaw=read('forge-v2-2026',{}),forgeData=forgeRaw&&typeof forgeRaw==='object'?forgeRaw:{},completed=Object.values(forgeData.sessions||{}).filter(x=>x?.completed).length,planned=Object.values(forgeData.calendar||{}).reduce((sum,items)=>sum+(Array.isArray(items)?items.length:0),0);panelForge.textContent=document.body.dataset.premium==='forge'?'Cloud FORGE · '+(cloud||(auth?.token?'Compte connecté · prêt à synchroniser':'Compte non connecté · données locales conservées'))+' · '+completed+' séances validées localement · '+planned+' éléments au calendrier':'FORGE local · '+completed+' séances validées · '+planned+' éléments au calendrier · sauvegarde cloud à actualiser depuis FORGE';}
   if(panelButton)panelButton.disabled=busy||!!window.__forgeSyncBusy;
   if(panelIcon)panelIcon.classList.toggle('is-spinning',state==='syncing');
  }
@@ -37,7 +37,7 @@
   panelStatus=document.createElement('p');panelStatus.className='core-sync-status';panelStatus.setAttribute('role','status');panelStatus.setAttribute('aria-live','polite');
   panelMeta=document.createElement('small');panelMeta.className='core-sync-meta';
   panelGarmin=document.createElement('small');panelGarmin.className='core-sync-garmin';panelGarmin.setAttribute('aria-label','État du bilan Garmin');
-  if(document.body.dataset.premium==='forge'){panelForge=document.createElement('small');panelForge.className='core-sync-forge';panelForge.setAttribute('aria-label','État de la sauvegarde cloud FORGE');}
+  panelForge=document.createElement('small');panelForge.className='core-sync-forge';panelForge.setAttribute('aria-label',document.body.dataset.premium==='forge'?'État de la sauvegarde cloud FORGE':'Données FORGE disponibles localement');
   copy.append(title,panelStatus,panelMeta,panelGarmin);if(panelForge)copy.append(panelForge);
   panelButton=document.createElement('button');panelButton.type='button';panelButton.className='core-sync-button';panelButton.setAttribute('aria-label','Synchroniser les données du carnet');
   panelIcon=document.createElementNS('http://www.w3.org/2000/svg','svg');panelIcon.setAttribute('viewBox','0 0 24 24');panelIcon.setAttribute('aria-hidden','true');
