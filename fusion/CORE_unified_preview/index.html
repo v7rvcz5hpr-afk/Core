@@ -543,7 +543,7 @@ function buildAiRequestMessages(){
   if(!item||!["user","assistant"].includes(item.role)||typeof item.content!=="string")continue;
   const max=item.role==="user"?1400:2200;
   let content=item.content.trim();
-  if(content.length>max)content=content.slice(0,max)+"\n[réponse précédente abrégée]";
+  if(content.length>max){const suffix=item.role==="assistant"?"\n[réponse précédente abrégée]":"";content=content.slice(0,max-suffix.length)+suffix;}
   if(!content||total+content.length>6500)break;
   selected.push({role:item.role,content});total+=content.length;
  }
