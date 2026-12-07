@@ -100,3 +100,15 @@ CORE affiche désormais dans l'onglet Entraînement un inventaire en lecture seu
 - La réconciliation canonique reste une étape séparée : elle devra conserver l'identifiant source, le type de source, l'horodatage, le statut et le payload d'origine, avec une règle de déduplication testée avant toute écriture.
 
 Validation effectuée sur cette étape : les scripts inline de la page ont passé un contrôle de syntaxe JavaScript via le constructeur de fonction ; la comparaison de branche indique 16 commits devant main, 0 derrière. Aucun test visuel sur iPhone, test de restauration sur appareil ni test de bout en bout Supabase n'a été exécuté ici.
+
+
+## Étape suivante — aperçu local de normalisation (simulation)
+
+Un bouton « Préparer l’aperçu de fusion » dans l’archive locale génère, en mémoire et à la demande, des candidats normalisés à partir des structures historiques connues :
+- FORGE : séances de renforcement marquées terminées, avec date de réalisation, durée disponible et nombre d’exercices ;
+- SILLAGE : activités de course enregistrées dans `logs` ;
+- SILLAGE : séances de planning explicitement marquées « Réalisée » avec date de réalisation.
+
+La simulation distingue les types `strength_session`, `running_activity` et `planned_session_completed`. Elle affiche un résumé par namespace et quelques exemples récents. Les lignes sans date exploitable sont exclues de l’aperçu, mais restent dans les archives brutes. Les mesures manquantes restent nulles, jamais estimées.
+
+**Aucune écriture** : cet aperçu ne modifie pas `localStorage`, n’appelle pas Supabase, ne fusionne pas les courses Garmin avec les courses manuelles et ne supprime rien. Il s’agit d’une première préparation côté client, pas encore d’un modèle canonique serveur ni d’une migration multi-appareil.
