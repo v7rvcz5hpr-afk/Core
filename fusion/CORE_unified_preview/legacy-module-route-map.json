@@ -212,7 +212,8 @@
   "storage": {
     "CORE": [
       "core-theme",
-      "core_progression_goals"
+      "core_progression_goals",
+      "core-native-journeys-v1"
     ],
     "legacyExact": [
       "forge-v2-2026",
