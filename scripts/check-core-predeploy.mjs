@@ -1,0 +1,77 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+
+const appRoot = "fusion/CORE_unified_preview";
+const moduleRoot = path.join(appRoot, "imports/forge-sillage-public-backup/forge-sillage");
+const required = [
+  "index.html",
+  "profile.js",
+  "profile.css",
+  "core-refinement.css",
+  "manifest.webmanifest",
+  "icon.svg",
+  "imports/forge-sillage-public-backup/forge-sillage/index.html",
+  "imports/forge-sillage-public-backup/forge-sillage/sillage/index.html",
+  "imports/forge-sillage-public-backup/forge-sillage/coach-hub/index.html",
+  "imports/forge-sillage-public-backup/forge-sillage/recovery/index.html",
+];
+for (const file of required) {
+  assert.ok(fs.existsSync(path.join(appRoot, file)), `Missing CORE file: ${file}`);
+}
+
+const shell = fs.readFileSync(path.join(appRoot, "index.html"), "utf8");
+assert.match(shell, /const forgePath=["']\/imports\/forge-sillage-public-backup\/forge-sillage\/index\.html["']/);
+assert.match(shell, /const sillagePath=["']\/imports\/forge-sillage-public-backup\/forge-sillage\/sillage\/index\.html["']/);
+
+const activePages = [
+  path.join(moduleRoot, "index.html"),
+  path.join(moduleRoot, "sillage/index.html"),
+  path.join(moduleRoot, "coach-hub/index.html"),
+  path.join(moduleRoot, "recovery/index.html"),
+  path.join(moduleRoot, "sillage/fiches.html"),
+];
+const assetPattern = /<(?:script|link|img|iframe|source|video|audio)[^>]+(?:src|href)=["']([^"']+)["'][^>]*>/gi;
+for (const page of activePages) {
+  assert.ok(fs.existsSync(page), `Missing module page: ${page}`);
+  const html = fs.readFileSync(page, "utf8");
+  for (const [, raw] of html.matchAll(assetPattern)) {
+    if (/^(?:https?:)?\/\//i.test(raw) || /^(?:#|data:|blob:|javascript:|about:blank)/i.test(raw)) continue;
+    const clean = raw.split(/[?#]/, 1)[0];
+    const resolved = clean.startsWith("/")
+      ? path.join(moduleRoot, clean.slice(1))
+      : path.resolve(path.dirname(page), clean);
+    assert.ok(fs.existsSync(resolved), `Missing module asset ${raw} referenced by ${page}`);
+  }
+}
+
+const config = fs.readFileSync("supabase/config.toml", "utf8");
+for (const slug of ["coach-ai", "coach-dashboard", "coach-hub", "diary"]) {
+  assert.match(config, new RegExp(`\\[functions\\.${slug}\\]\\s*\\nverify_jwt\\s*=\\s*true`), `JWT verification must remain enabled for ${slug}`);
+  const source = fs.readFileSync(`supabase/functions/${slug}/index.ts`, "utf8");
+  assert.match(source, /isAllowedOrigin\(origin\)/, `Missing CORS preview validation in ${slug}`);
+  assert.match(source, /core-fusion-\(\?:git-/, `Missing CORE preview host restriction in ${slug}`);
+}
+
+const previewHost = /^https:\/\/core-fusion-(?:git-[a-z0-9-]+|[a-z0-9]{9})-dylanb2012-4699\.vercel\.app$/;
+for (const host of [
+  "https://core-fusion-git-main-dylanb2012-4699.vercel.app",
+  "https://core-fusion-git-feat-core-today-dashboard-dylanb2012-4699.vercel.app",
+  "https://core-fusion-git-ui-core-final-ux-clarity-de4f5e-dylanb2012-4699.vercel.app",
+  "https://core-fusion-i5jvc6qpg-dylanb2012-4699.vercel.app",
+]) assert.match(host, previewHost, `Expected CORE preview host to match: ${host}`);
+for (const host of [
+  "https://evil.example",
+  "https://core-fusion-other-team.vercel.app",
+  "https://core-premium-prototype-git-main-dylanb2012-4699.vercel.app",
+]) assert.doesNotMatch(host, previewHost, `Unexpected host accepted: ${host}`);
+
+const clientFiles = [
+  path.join(appRoot, "index.html"),
+  path.join(appRoot, "profile.js"),
+];
+for (const file of clientFiles) {
+  const source = fs.readFileSync(file, "utf8");
+  assert.doesNotMatch(source, /SUPABASE_SERVICE_ROLE_KEY|GROQ_API_KEY|sb_secret_/i, `Server secret reference found in client file: ${file}`);
+}
+console.log("CORE predeploy static checks passed.");
