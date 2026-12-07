@@ -52,13 +52,13 @@ function migrate(){
   if(!row||row.completed!==true||!row.completedAt||!Array.isArray(row.items))return;
   const rawDate=typeof row.completedAt==="string"?row.completedAt.slice(0,10):"",date=parseDate(rawDate),sourceId="legacy:forge:"+key;
   if(!date){invalid++;return}if(known.has(sourceId))return;
-  records.push({id:makeId(),sourceId,source:"legacy",sport:"forge",date,title:"FORGE · Renforcement",durationMinutes:num(row.duration,1,360),exerciseCount:row.items.length,details:"Séance terminée copiée depuis l’archive FORGE locale."});known.add(sourceId);added++;
+  records.push({id:makeId(),sourceId,source:"legacy",sport:"forge",recordType:"strength_session",date,title:String(row.title||"FORGE · Renforcement").slice(0,90),durationMinutes:num(row.duration,1,360),exerciseCount:row.items.length,fatigue:num(row.fatigue,1,10),recovery:num(row.recovery,1,10),rpe:num(row.rpe,1,10),items:row.items.map(item=>({id:item.id,name:item.name,sets:Array.isArray(item.sets)?item.sets.map(set=>({kg:num(set.kg,0,500),reps:num(set.reps,1,100),rir:num(set.rir,0,10)})):[]})),details:String(row.notes||row.victory||"Séance terminée copiée depuis l’archive FORGE locale.").slice(0,1600)});known.add(sourceId);added++;
  });
  (Array.isArray(sillage.logs)?sillage.logs:[]).forEach(row=>{
   if(!row||row.type!=="course"||row.id==null||String(row.id).trim()==="")return;
   const date=parseDate(String(row.date||"")),sourceId="legacy:sillage:log:"+String(row.id);
   if(!date){invalid++;return}if(known.has(sourceId))return;
-  records.push({id:makeId(),sourceId,source:"legacy",sport:"sillage",date,title:String(row.title||"SILLAGE · Course").slice(0,90),distanceKm:num(row.km,0.01,500),durationMinutes:num(row.minutes,1,1440),details:"Course copiée depuis l’archive SILLAGE locale."});known.add(sourceId);added++;
+  records.push({id:makeId(),sourceId,source:"legacy",sport:"sillage",recordType:"running_activity",date,title:String(row.title||"SILLAGE · Course").slice(0,90),distanceKm:num(row.km,0.01,500),durationMinutes:num(row.minutes,1,1440),rpe:num(row.rpe,1,10),details:String(row.notes||"Course copiée depuis l’archive SILLAGE locale.").slice(0,800)});known.add(sourceId);added++;
  });
  Object.entries(sillage.edits||{}).forEach(([key,row])=>{
   if(!row||row.status!=="Réalisée"||!row.completedAt)return;
