@@ -515,7 +515,7 @@ function renderCoreSourceAudit(data,body){
  if(!summary||!host)return;host.replaceChildren();
  const garmin=Array.isArray(data.garmin)?data.garmin:[],activities=Array.isArray(data.activities)?data.activities:[],workouts=Array.isArray(data.all_workouts)?data.all_workouts:Array.isArray(data.workouts)?data.workouts:[],checkin=data.checkin||null;
  const ids=new Map();let missingIds=0;
- activities.forEach(row=>{const p=row&&row.payload||{},id=row&&(row.id??row.activity_id??row.garmin_activity_id)??p.id??p.activity_id??p.garmin_activity_id;if(id===null||id===undefined||String(id).trim()===""){missingIds++;return;}const key=String(id);ids.set(key,(ids.get(key)||0)+1);});
+ activities.forEach(row=>{const p=row&&row.payload||{},id=(row&&(row.id??row.activity_id??row.garmin_activity_id))??p.id??p.activity_id??p.garmin_activity_id;if(id===null||id===undefined||String(id).trim()===""){missingIds++;return;}const key=String(id);ids.set(key,(ids.get(key)||0)+1);});
  const repeated=[...ids.values()].filter(n=>n>1).reduce((sum,n)=>sum+n-1,0);
  const latest=garmin.map(row=>row&& (row.imported_at||row.date||row.metric_date)).filter(Boolean).sort().slice(-1)[0]||null;
  summary.textContent="Données reçues · "+activities.length+" activités · "+workouts.length+" séances/plannings · "+garmin.length+" relevés Garmin"+(repeated?" · "+repeated+" occurrence(s) d’identifiant répétée(s) à vérifier":"")+".";
