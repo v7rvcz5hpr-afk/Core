@@ -63,6 +63,27 @@ function saveStrength(e){
  form.reset();renderForgeProgram();alert("Séance de force enregistrée dans CORE.");
 }
 function plans(){const x=read(PLAN_KEY,[]);return Array.isArray(x)?x:[]}
+const activityLinkChoices=new Map();
+function populatePlanLinkSelects(){
+ const planSelect=$("native-plan-link-plan"),activitySelect=$("native-plan-link-activity");if(!planSelect||!activitySelect)return;
+ const priorPlan=planSelect.value,priorActivity=activitySelect.value;planSelect.replaceChildren(el("option","","Choisir un créneau"));
+ plans().filter(p=>p.status!=="Annulée").forEach(p=>{const o=el("option","",p.date+" · "+p.title+(p.goalName?" · "+p.goalName:""));o.value=p.id;planSelect.append(o)});
+ activitySelect.replaceChildren(el("option","","Choisir une activité"));activityLinkChoices.clear();
+ read(KEY,[]).filter(x=>x&&x.sport==="sillage"&&validDate(x.date)).forEach(x=>{const key="native:"+x.id,choice={key,kind:"native",id:x.id,sourceId:x.sourceId,title:x.title,date:x.date,distanceKm:x.distanceKm,durationMinutes:x.durationMinutes};activityLinkChoices.set(key,choice);const o=el("option","",x.date+" · "+x.title+(x.distanceKm?" · "+x.distanceKm+" km":""));o.value=key;activitySelect.append(o)});
+ const snapshot=window.CORETrainingSnapshot||{},model=window.CORETrainingModel;
+ if(model){model.normalizeActivities(snapshot.activities||[]).filter(x=>/run|course|trail|foot|jog/i.test(String(x.sport||"")+" "+String(x.title||""))&&validDate(String(x.date||"").slice(0,10))).forEach(x=>{const sourceKey=x.sourceKey||x.id,key="core:"+sourceKey;if(activityLinkChoices.has(key))return;const date=String(x.date).slice(0,10),choice={key,kind:"core",id:x.id,sourceId:sourceKey,title:x.title,date,distanceKm:x.distanceKm,durationMinutes:x.durationMinutes,source:x.source};activityLinkChoices.set(key,choice);const o=el("option","",date+" · "+x.title+(x.distanceKm?" · "+x.distanceKm+" km":"")+" · CORE");o.value=key;activitySelect.append(o)})}
+ if([...planSelect.options].some(o=>o.value===priorPlan))planSelect.value=priorPlan;
+ if([...activitySelect.options].some(o=>o.value===priorActivity))activitySelect.value=priorActivity;
+}
+function submitPlanLink(e){
+ e.preventDefault();populatePlanLinkSelects();const form=e.currentTarget,planId=form.elements.planId.value,activityId=form.elements.activityId.value,all=plans(),p=all.find(x=>x.id===planId),activity=activityLinkChoices.get(activityId);
+ if(!p||!activity){$("native-plan-link-status").textContent="Choisis un créneau et une activité valide.";return}
+ const duplicate=all.find(x=>x.id!==p.id&&x.linkedActivity?.key===activity.key);
+ if(duplicate&&!confirm("Cette activité est déjà associée à un autre créneau. Associer quand même ?"))return;
+ p.linkedActivity={...activity,linkedAt:new Date().toISOString()};p.status="Réalisée";p.completedAt=activity.date?activity.date+"T12:00:00":new Date().toISOString();
+ if(!write(PLAN_KEY,all)){$("native-plan-link-status").textContent="Stockage local indisponible.";return}
+ $("native-plan-link-status").textContent="Association enregistrée. L’activité réelle reste dans sa source d’origine.";renderPlans();
+}
 function renderPlans(){
  const host=$("native-plan-list");host.replaceChildren();const rows=plans().slice().sort((a,b)=>a.date.localeCompare(b.date));$("native-plan-count").textContent=rows.length+" créneau"+(rows.length>1?"s":"");
  const query=String($("native-plan-filter")?.value||"").trim().toLowerCase();
@@ -73,12 +94,12 @@ function renderPlans(){
  shown.forEach(p=>{
   const card=el("article","native-record"),top=el("div","native-record-top");top.append(el("strong","",p.title),el("time","",new Date(p.date+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"})));card.append(top);
   const metrics=[p.type||"course",p.minutes?p.minutes+" min":"",p.distanceKm?p.distanceKm+" km":(p.distanceTarget?p.distanceTarget+" km cible":""),p.status||"Prévue"].filter(Boolean).join(" · ");
-  card.append(el("p","native-record-meta",metrics));if(p.goalName)card.append(el("p","native-record-meta",p.goalName+(p.phase?" · "+p.phase:"")));if(p.note)card.append(el("p","native-record-details",p.note));
+  card.append(el("p","native-record-meta",metrics));if(p.goalName)card.append(el("p","native-record-meta",p.goalName+(p.phase?" · "+p.phase:"")));if(p.note)card.append(el("p","native-record-details",p.note));if(p.linkedActivity){const linked=p.linkedActivity,actual=[linked.date,linked.distanceKm!=null?linked.distanceKm+" km":"",linked.durationMinutes?linked.durationMinutes+" min":""].filter(Boolean).join(" · ");card.append(el("p","native-record-meta","Activité liée · "+linked.title+(actual?" · "+actual:"")+" · "+linked.kind.toUpperCase()));const unlink=el("button","secondary-button","Dissocier l’activité");unlink.type="button";unlink.dataset.planUnlink=p.id;card.append(unlink)}
   const actions=el("div","native-record-actions"),toggle=el("button","secondary-button",p.status==="Réalisée"?"Remettre à prévoir":"Marquer réalisée");toggle.type="button";toggle.dataset.planToggle=p.id;actions.append(toggle);
   const remove=el("button","secondary-button","Annuler le créneau");remove.type="button";remove.dataset.planCancel=p.id;actions.append(remove);card.append(actions);host.append(card);
  });
  if(filtered.length>shown.length)host.append(el("small","note",shown.length+" affichés sur "+filtered.length+" résultats. Affine le filtre pour consulter les autres."));
- host.querySelectorAll("[data-plan-toggle]").forEach(b=>b.addEventListener("click",()=>{const all=plans(),p=all.find(x=>x.id===b.dataset.planToggle);if(!p)return;p.status=p.status==="Réalisée"?"Prévue":"Réalisée";p.completedAt=p.status==="Réalisée"?new Date().toISOString():null;write(PLAN_KEY,all);renderPlans()}));
+ host.querySelectorAll("[data-plan-unlink]").forEach(b=>b.addEventListener("click",()=>{const all=plans(),p=all.find(x=>x.id===b.dataset.planUnlink);if(!p)return;delete p.linkedActivity;write(PLAN_KEY,all);renderPlans()}));\n populatePlanLinkSelects();\n host.querySelectorAll("[data-plan-toggle]").forEach(b=>b.addEventListener("click",()=>{const all=plans(),p=all.find(x=>x.id===b.dataset.planToggle);if(!p)return;p.status=p.status==="Réalisée"?"Prévue":"Réalisée";p.completedAt=p.status==="Réalisée"?new Date().toISOString():null;write(PLAN_KEY,all);renderPlans()}));
  host.querySelectorAll("[data-plan-cancel]").forEach(b=>b.addEventListener("click",()=>{const all=plans(),p=all.find(x=>x.id===b.dataset.planCancel);if(!p)return;p.status="Annulée";write(PLAN_KEY,all);renderPlans()}));
 }
 function importRunPlan(){
@@ -137,7 +158,7 @@ function renderRecovery(){
 }
 function saveRecovery(e){e.preventDefault();const d=new FormData(e.currentTarget),date=String(d.get("date")||"");if(!validDate(date))return;const row={id:id(),date,sleep:n(d.get("sleep"),0,24),energy:n(d.get("energy"),1,10),fatigue:n(d.get("fatigue"),1,10),soreness:n(d.get("soreness"),0,10),pain:String(d.get("pain")||""),notes:String(d.get("notes")||"").slice(0,800)};const rows=recoveries().filter(x=>x.date!==date);rows.push(row);if(!write(REC_KEY,rows)){alert("Stockage local indisponible.");return}e.currentTarget.reset();e.currentTarget.elements.date.value=today();renderRecovery()}
 function init(){
- nav();$("native-strength-session-form").addEventListener("submit",saveStrength);$("native-import-sillage-plan").addEventListener("click",importRunPlan);$("native-run-plan-form").addEventListener("submit",addPlan);$("native-goal-form").addEventListener("submit",addGoal);$("native-record-form").addEventListener("submit",addRecord);$("native-recovery-form").addEventListener("submit",saveRecovery);
+ nav();$("native-strength-session-form").addEventListener("submit",saveStrength);$("native-import-sillage-plan").addEventListener("click",importRunPlan);$("native-run-plan-form").addEventListener("submit",addPlan);$("native-plan-link-form").addEventListener("submit",submitPlanLink);$("native-plan-link-plan").addEventListener("focus",populatePlanLinkSelects);$("native-plan-link-activity").addEventListener("focus",populatePlanLinkSelects);$("native-goal-form").addEventListener("submit",addGoal);$("native-record-form").addEventListener("submit",addRecord);$("native-recovery-form").addEventListener("submit",saveRecovery);
  $("native-goal-form").elements.date.value="";$("native-record-form").elements.date.value=today();$("native-recovery-form").elements.date.value=today();
  Promise.all([fetch("./core-native-forge-program.json").then(r=>r.ok?r.json():Promise.reject()),fetch("./core-native-sillage-plan.json").then(r=>r.ok?r.json():Promise.reject())]).then(([f,s])=>{forgeData=f;sillageData=s;fillWeeks();renderForgeProgram();}).catch(()=>{$("native-forge-program-summary").textContent="Les données du programme ne sont pas disponibles hors connexion. Réessaie après chargement de CORE."});
  $("native-plan-filter")?.addEventListener("input",renderPlans);renderPlans();renderGoals();renderRecovery();
