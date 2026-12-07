@@ -103,10 +103,22 @@ function renderGoals(){
 function addGoal(e){e.preventDefault();const d=new FormData(e.currentTarget),title=String(d.get("title")||"").trim(),target=n(d.get("target"),0.01,100000);if(!title||!target)return;const db=goalsDb();db.goals.push({id:id(),title,target,unit:String(d.get("unit")||"").trim(),date:validDate(String(d.get("date")||""))?String(d.get("date")):null,sport:String(d.get("sport")||"hybrid"),source:"native"});if(!write(GOAL_KEY,db)){alert("Stockage local indisponible.");return}e.currentTarget.reset();renderGoals()}
 function addRecord(e){e.preventDefault();const d=new FormData(e.currentTarget),title=String(d.get("title")||"").trim(),value=n(d.get("value"),0.01,100000),date=String(d.get("date")||"");if(!title||!value||!validDate(date))return;const db=goalsDb();db.records.push({id:id(),title,value,unit:String(d.get("unit")||"").trim(),date,source:String(d.get("source")||"Déclaré")});if(!write(GOAL_KEY,db)){alert("Stockage local indisponible.");return}e.currentTarget.reset();e.currentTarget.elements.date.value=today();renderGoals()}
 function migrateGoals(){
- const db=goalsDb(),known=new Set(db.legacyImports.map(x=>x.sourceKey)),forge=read("forge-v2-2026",{}),hybrid=read("training-page-hybrid-goals-v1",null),sillage=read("sillage-v1",{});
- const sources=[["FORGE objectifs",forge.program?.goals||{}],["FORGE records",forge.flex?.records||{}],["FORGE objectifs flex",forge.flex?.goals||{}],["Objectifs hybrides",hybrid],["SILLAGE objectif",sillage.program?.goal||{}]];
- sources.forEach(([label,value])=>{if(value&&typeof value==="object"&&!known.has(label)){db.legacyImports.push({sourceKey:label,importedAt:new Date().toISOString(),data:value});known.add(label)}});
- if(sillage.program?.goal?.name&&!db.goals.some(x=>x.sourceId==="sillage-goal"))db.goals.push({id:id(),sourceId:"sillage-goal",title:sillage.program.goal.name,target:sillage.program.goal.distance||null,unit:"km",date:validDate(sillage.program.goal.date)?sillage.program.goal.date:null,sport:"sillage",source:"legacy"});
+ const db=goalsDb(),forge=read("forge-v2-2026",{}),hybrid=read("training-page-hybrid-goals-v1",null),sillage=read("sillage-v1",{});
+ const addGoal=(sourceId,title,target,unit,date,sport)=>{if(!title||!Number.isFinite(Number(target))||Number(target)<=0||db.goals.some(x=>x.sourceId===sourceId))return;db.goals.push({id:id(),sourceId,title:String(title).slice(0,100),target:Number(target),unit:String(unit||"").slice(0,20),date:validDate(date)?date:null,sport:sport||"hybrid",source:"legacy"})};
+ const addResult=(sourceId,title,value,unit,date,source)=>{if(!title||!Number.isFinite(Number(value))||Number(value)<=0||!validDate(date)||db.records.some(x=>x.sourceId===sourceId))return;db.records.push({id:id(),sourceId,title:String(title).slice(0,100),value:Number(value),unit:String(unit||"").slice(0,20),date,source:String(source||"Déclaré")})};
+ const labels={pullups:["Tractions strictes","rép."],bench:["Développé couché","kg"],squat:["Squat","kg"],dead:["Soulevé de terre","kg"],pushups:["Pompes","rép."],dips:["Dips","rép."],burpees:["Burpees / min","rép."],plank:["Gainage ventral","s"]};
+ const targets=forgeData?.targets||[];
+ Object.entries(forge.program?.goals||{}).forEach(([key,value])=>{const target=targets.find(x=>x.key===key),label=labels[key]||[target?.title||key,target?.unit||""];addGoal("legacy:forge-target:"+key,label[0],value,label[1],null,"forge")});
+ Object.entries(forge.flex?.goals||{}).forEach(([key,value])=>{const val=typeof value==="object"?value.target??value.goal:value;const label=labels[key]||[key,""];addGoal("legacy:forge-flex-goal:"+key,label[0],val,label[1],null,"forge")});
+ if(hybrid&&typeof hybrid==="object"){
+  Object.entries(hybrid.targets||{}).forEach(([key,value])=>addGoal("legacy:hybrid-target:"+key,key,value,"",hybrid.competitionDate,"hybrid"));
+  (Array.isArray(hybrid.records)?hybrid.records:[]).forEach((r,index)=>{const label=labels[r.id]||[r.id,""];addResult("legacy:hybrid-record:"+r.id+":"+r.date+":"+index,label[0],r.value,label[1],r.date,r.source)});
+  if(hybrid.competition)addGoal("legacy:hybrid-competition",hybrid.competition,hybrid.targets?.competitionDistance||null,"km",hybrid.competitionDate,"sillage");
+ }
+ if(sillage.program?.goal?.name)addGoal("legacy:sillage-goal",sillage.program.goal.name,sillage.program.goal.distance,"km",sillage.program.goal.date,"sillage");
+ const sources=[["FORGE records",forge.flex?.records||{}],["FORGE objectifs flex",forge.flex?.goals||{}],["Objectifs hybrides",hybrid],["SILLAGE objectif",sillage.program?.goal||{}]];
+ const known=new Set(db.legacyImports.map(x=>x.sourceKey));
+ sources.forEach(([label,value])=>{if(value&&typeof value==="object"&&!known.has(label)){db.legacyImports.push({sourceKey:label,importedAt:new Date().toISOString(),dataKeys:Array.isArray(value)?String(value.length)+" éléments":Object.keys(value).slice(0,40)})}});
  if(!write(GOAL_KEY,db))return false;renderGoals();return true;
 }
 function recoveries(){const x=read(REC_KEY,[]);return Array.isArray(x)?x:[]}
