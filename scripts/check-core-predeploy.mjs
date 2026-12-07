@@ -54,6 +54,7 @@ for (const slug of ["coach-ai", "coach-dashboard", "coach-hub", "diary"]) {
   assert.match(source, /x-retry-count, traceparent, tracestate, baggage/i, `Missing Supabase SDK retry/trace CORS headers in ${slug}`);
   assert.match(source, /Access-Control-Allow-Origin/, `Missing explicit CORS origin header in ${slug}`);
   assert.doesNotMatch(source, /Access-Control-Allow-Origin.*["\']\*["\']/i, `Wildcard CORS origin forbidden in ${slug}`);
+  assert.match(source, /Bearer \\[[^\\n]*\\^\\\\s\\]/, `Bearer token validation must reject whitespace in ${slug}`);
 }
 
 const previewHost = /^https:\/\/core-fusion-(?:git-[a-z0-9-]+|[a-z0-9]{9})-dylanb2012-4699\.vercel\.app$/;
