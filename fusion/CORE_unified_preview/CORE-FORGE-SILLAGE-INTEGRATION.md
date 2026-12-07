@@ -171,3 +171,17 @@ Vérifications : 3 scripts inline de la page ont passé le contrôle de syntaxe 
 L'ouverture des modules FORGE/SILLAGE dans CORE conserve maintenant le focus sur le bouton de retour, ferme aussi l'overlay en cliquant sur son arrière-plan, met à jour le titre accessible de l'iframe selon le module, et rend le header et le contenu principal CORE inertes tant que le dialogue est ouvert. La navigation Tab est cyclée dans les contrôles du dialogue et Échap ferme l'overlay ; le focus revient au déclencheur à la fermeture.
 
 Vérification : scripts inline contrôlés syntaxiquement après modification. La navigation réelle au clavier, VoiceOver/iOS et le comportement de l'iframe doivent encore être vérifiés dans un navigateur.
+
+
+## Première migration des parcours natifs CORE — 7 décembre 2026
+
+La vue Séances dispose désormais de trois sous-parcours natifs : vue d'ensemble, FORGE et SILLAGE. Ils ne s'ouvrent plus dans l'iframe pour ces fonctions de journal de base.
+
+- FORGE natif : journal local d'une séance de renforcement (date, titre, durée, liste libre des exercices/séries).
+- SILLAGE natif : journal local d'une course (date, titre, distance, durée, RPE facultatif, notes).
+- Copie locale à la demande depuis les archives détectées sur la même origine : séances FORGE terminées, courses SILLAGE, séances SILLAGE marquées « Réalisée ».
+- Stockage core-native-journeys-v1 ; identifiants source déterministes pour éviter les copies répétées. La clé est ajoutée à la whitelist d'export local et à l'inventaire de stockage CORE.
+- La chronologie unifiée affiche également les entrées natives et migrées.
+- Les archives d'origine ne sont ni modifiées ni supprimées. Les nouveaux journaux sont stockés localement, sans synchronisation Supabase dans cette tranche.
+- Les modules historiques restent accessibles pour les fonctionnalités avancées pas encore migrées : cette tranche ne constitue pas la migration complète des applications.
+- JS natif, service worker et trois scripts inline contrôlés syntaxiquement ; assets ajoutés au précache. Aucun test visuel réel, test iPhone/VoiceOver, round-trip de sauvegarde ou déploiement n'a été exécuté.
