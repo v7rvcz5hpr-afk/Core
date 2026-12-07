@@ -58,6 +58,7 @@ La première tranche ajoute donc une carte explicite de routes et un routage du 
 
 ### Phase B — inventaire et sauvegarde des données
 - Première tranche ajoutée : export local étendu aux clés CORE et aux namespaces de la fondation hybride identifiés dans le dépôt.
+- Vue Entraînement : résumé en lecture seule des archives FORGE/SILLAGE détectées sur l'origine courante (séances terminées, logs course, séances marquées réalisées, objectifs locaux), clairement séparé des volumes CORE pour éviter le double comptage.
 - Restauration locale préparée avec validation du format, aperçu du nombre de clés, filtre par whitelist et bouton explicite d'application.
 - Restauration strictement non destructive : seules les clés absentes sont ajoutées ; clés identiques ignorées ; conflits existants conservés ; payloads bruts localStorage exportés/restaurés ; aucune clé source supprimée.
 - Les tokens Supabase/Auth sont exclus par motif et les clés hors whitelist rejetées.
