@@ -138,3 +138,9 @@ CORE charge désormais `core-training-model.js` avant son script principal. Ce m
 La vue Entraînement utilise maintenant ce modèle pour afficher les activités et l’agenda. Le modèle ne lit ni n’écrit `localStorage`, ne fait aucun appel réseau et n’accède pas à Supabase. Il ne fusionne pas encore les archives locales avec les activités serveur ; l’aperçu/export des archives reste distinct afin d’éviter le double comptage. Le fichier est ajouté au cache applicatif PWA.
 
 Vérification isolée avec données synthétiques : activité de course normalisée à 10 km / 50 min, date impossible détectée, séance annulée filtrée, scripts inline et module JavaScript syntaxiquement valides. Ce contrôle n’est pas un test navigateur ou iPhone.
+
+### Alignement des archives sur le schéma commun
+
+L’aperçu FORGE/SILLAGE passe maintenant ses candidats par `CORETrainingModel.normalizeLegacyCandidate`. Le JSON exporté utilise le même `schemaVersion: core-training-record-v1` et les mêmes champs canoniques que les activités/plannings CORE : `id`, `source`, `sourceKey`, `recordType`, `date`, `title`, `sport`, `distanceKm`, `durationMinutes`, `status`, `missingFields`. Les données brutes restent uniquement en mémoire pendant l’aperçu et sont exclues de l’export.
+
+Test synthétique de l’aperçu/export : 3 candidats FORGE/SILLAGE, 3 types conservés, schéma partagé confirmé, IDs stables, champs manquants présents, aucune donnée brute dans le JSON. Les scripts de la page et le service worker passent le contrôle syntaxique. Ce test n’utilise pas les données réelles de l’utilisateur.
