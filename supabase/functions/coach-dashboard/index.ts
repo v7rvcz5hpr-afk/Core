@@ -1,4 +1,5 @@
-const allowedOrigins = new Set(["https://core-fusion-rose.vercel.app","https://core-fusion-dylanb2012-4699.vercel.app","https://core-fusion-git-main-dylanb2012-4699.vercel.app","https://core-fusion-git-feat-core-unified-navigation-dylanb2012-4699.vercel.app","https://core-fusion-pgmz5uhzc-dylanb2012-4699.vercel.app","https://forge-musculation-dylan.vercel.app","https://sillage-ecotrail-dylan.vercel.app","https://forge-sillage-hub.vercel.app","https://forge-sillage-programmes-2027.vercel.app"]);
+const allowedOrigins = new Set(["https://core-fusion-rose.vercel.app","https://core-fusion-dylanb2012-4699.vercel.app",
+ "https://core-fusion-git-feat-core-today-dashboard-dylanb2012-4699.vercel.app","https://core-fusion-git-main-dylanb2012-4699.vercel.app","https://core-fusion-git-feat-core-unified-navigation-dylanb2012-4699.vercel.app","https://core-fusion-pgmz5uhzc-dylanb2012-4699.vercel.app","https://forge-musculation-dylan.vercel.app","https://sillage-ecotrail-dylan.vercel.app","https://forge-sillage-hub.vercel.app","https://forge-sillage-programmes-2027.vercel.app"]);
 const localDate=()=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 Deno.serve(async req=>{
  const origin=req.headers.get("origin");
