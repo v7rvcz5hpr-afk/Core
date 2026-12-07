@@ -97,11 +97,11 @@ const inlinePages = [path.join(appRoot, "index.html"), ...activePages];
 for (const page of inlinePages) {
   const html = fs.readFileSync(page, "utf8");
   let inlineIndex = 0;
-  for (const [, attributes, body] of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi)) {
-    if (/\\bsrc\\s*=/.test(attributes) || /type\\s*=\\s*["'](?:application\\/(?:json|ld\\+json)|importmap)["']/i.test(attributes)) continue;
+  for (const [, attributes, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
+    if (/\bsrc\s*=/.test(attributes) || /type\s*=\s*["'](?:application\/(?:json|ld\+json)|importmap)["']/i.test(attributes)) continue;
     if (!body.trim()) continue;
-    const isModule = /type\\s*=\\s*["']module["']/i.test(attributes);
-    const temp = path.join(os.tmpdir(), `core-inline-${process.pid}-${inlineIndex++}.${isModule ? "mjs" : "js"}`);
+    const isModule = /type\s*=\s*["']module["']/i.test(attributes);
+    const temp = path.join(os.tmpdir(), "core-inline-" + process.pid + "-" + inlineIndex++ + (isModule ? ".mjs" : ".js"));
     try {
       fs.writeFileSync(temp, body, "utf8");
       execFileSync(process.execPath, ["--check", temp], { stdio: "inherit" });
@@ -110,4 +110,4 @@ for (const page of inlinePages) {
     }
   }
 }
-console.log(`Inline scripts syntax checked: ${inlinePages.length} HTML pages.`);
+console.log("Inline scripts syntax checked: " + inlinePages.length + " HTML pages.");
