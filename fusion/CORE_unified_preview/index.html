@@ -180,7 +180,7 @@ button,a,input,select,textarea{touch-action:manipulation}
 </div>
 <div class="card"><h3>Activités récentes</h3><div id="training-activities"><p class="note">Aucune activité chargée.</p></div></div>
 <div class="card" id="core-source-audit-card"><h3>Traçabilité des données</h3><p class="note" id="core-source-audit-summary">Inventaire des données reçues…</p><div id="core-source-audit-details"></div><small class="note">Cet inventaire décrit ce que CORE reçoit. Il ne fusionne ni ne supprime de lignes et ne prouve pas qu’un identifiant répété est un doublon.</small></div>
-<div class="card" id="legacy-archive-card"><h3>Archives locales FORGE × SILLAGE</h3><p class="note" id="legacy-archive-summary">Lecture des historiques locaux…</p><div id="legacy-archive-details"></div><button type="button" class="secondary-button" id="preview-legacy-unification">Préparer l’aperçu de fusion</button><div id="legacy-unification-preview" aria-live="polite"></div><small class="note">Archives locales sur cet appareil/origine. Non fusionnées avec les données Supabase et non comptées dans les volumes CORE pour éviter les doublons.</small></div>
+<div class="card" id="legacy-archive-card"><h3>Archives locales FORGE × SILLAGE</h3><p class="note" id="legacy-archive-summary">Lecture des historiques locaux…</p><div id="legacy-archive-details"></div><button type="button" class="secondary-button" id="preview-legacy-unification">Préparer l’aperçu des archives</button><div id="legacy-unification-preview" aria-live="polite"></div><div class="unified-preview-actions"><button type="button" class="secondary-button" id="preview-unified-timeline">Prévisualiser la chronologie unifiée</button></div><div id="unified-training-timeline" aria-live="polite"></div><small class="note">Chronologie combinée en lecture seule : les données CORE reçues et les archives locales sont rapprochées visuellement, sans dédoublonnage ni écriture. Les historiques d’origine restent intacts.</small></div>
 <small class="note">Les séances et activités sont affichées depuis les données reçues par CORE. Les sources historiques FORGE/SILLAGE restent conservées.</small></section>
 <section id="progression" class="view" role="tabpanel" aria-labelledby="tab-progression" tabindex="0" hidden>
 <h2 class="section-title" id="progression-title">Progression</h2>
@@ -536,7 +536,7 @@ function previewLegacyUnification(){
   if(!row||row.status!=="Réalisée"||!row.completedAt)return;
   add({type:"planned_session_completed",source:"sillage-v1.edits",sourceKey:key,date:validDate(row.completedAt),status:"completed",title:String(row.title||"SILLAGE · Séance réalisée"),durationMinutes:finitePositive(row.minutes),raw:row});
  });
- const normalized=candidates.map(model.normalizeLegacyCandidate).filter(Boolean),valid=normalized.filter(x=>x.date),withoutDate=normalized.length-valid.length,bySource={};valid.forEach(x=>bySource[x.source]=(bySource[x.source]||0)+1);
+ const normalized=candidates.map(model.normalizeLegacyCandidate).filter(Boolean),valid=normalized.filter(x=>x.date),withoutDate=normalized.length-valid.length,bySource={};window.CORELegacyPreviewRecords=valid;valid.forEach(x=>bySource[x.source]=(bySource[x.source]||0)+1);
  const repeated=new Set(),seen=new Set();valid.forEach(x=>{const key=x.source+"::"+x.sourceKey;if(seen.has(key))repeated.add(key);seen.add(key)});
  const fingerprint=x=>[x.recordType,x.date.slice(0,10),x.distanceKm??"",x.durationMinutes??""].join("|");
  const fingerprints=new Map();valid.forEach(x=>{const key=fingerprint(x);if(!fingerprints.has(key))fingerprints.set(key,[]);fingerprints.get(key).push(x)});
@@ -554,6 +554,18 @@ function previewLegacyUnification(){
   link.href=url;link.download="core-forge-sillage-preview.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  });
  host.append(exportButton);
+}
+let coreLastTrainingData=null;
+function renderUnifiedTrainingTimeline(){
+ const host=document.getElementById("unified-training-timeline");if(!host)return;host.replaceChildren();
+ const model=window.CORETrainingModel;if(!model){host.textContent="Le modèle commun CORE est indisponible.";return;}
+ previewLegacyUnification();
+ const data=coreLastTrainingData||{},serverActivities=model.normalizeActivities(data.activities||[]),serverPlans=model.normalizeWorkouts(data.all_workouts||data.workouts||[]),legacy=Array.isArray(window.CORELegacyPreviewRecords)?window.CORELegacyPreviewRecords:[];
+ const records=[...serverActivities.map(x=>({...x,sourceGroup:"CORE · données reçues"})),...serverPlans.map(x=>({...x,sourceGroup:"CORE · planning"})),...legacy.map(x=>({...x,sourceGroup:"Archive locale"}))].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+ const note=document.createElement("p");note.className="note";note.textContent=records.length+" entrée(s) affichée(s) · aperçu non synchronisé. Les activités serveur et archives locales peuvent se recouper : aucune suppression ou déduplication n’est effectuée.";host.append(note);
+ if(!records.length){const empty=document.createElement("p");empty.className="note";empty.textContent="Aucune entrée disponible. Connecte-toi pour charger les données CORE ou ouvre les archives locales sur cette origine.";host.append(empty);return;}
+ const list=document.createElement("div");list.className="unified-training-list";records.slice(0,40).forEach(item=>{const row=document.createElement("div");row.className="activity unified-training-item";const title=document.createElement("strong"),meta=document.createElement("span");title.textContent=item.title||"Séance sans titre";const date=item.date?item.date.slice(0,10):"Date non renseignée";meta.textContent=date+" · "+item.recordType+" · "+item.sourceGroup+" · "+item.source+(item.status?" · "+item.status:"")+(item.distanceKm!=null?" · "+item.distanceKm+" km":"")+(item.durationMinutes!=null?" · "+Math.round(item.durationMinutes)+" min":"");row.append(title,meta);list.append(row)});host.append(list);
+ if(records.length>40){const tail=document.createElement("small");tail.className="note";tail.textContent="40 premières entrées affichées sur "+records.length+".";host.append(tail)}
 }
 function renderCoreSourceAudit(data,body){
  const summary=document.getElementById("core-source-audit-summary"),host=document.getElementById("core-source-audit-details");
@@ -575,6 +587,7 @@ function renderCoreSourceAudit(data,body){
  rows.forEach(([label,value])=>{const row=document.createElement("div");row.className="activity";const strong=document.createElement("strong"),meta=document.createElement("span");strong.textContent=label;meta.textContent=value;row.append(strong,meta);host.append(row);});
 }
 function renderTrainingProgress(data,body){
+ coreLastTrainingData=data||{};
  renderCoreSourceAudit(data,body);
  renderLegacyArchiveSummary();
  const garmin=Array.isArray(data.garmin)?data.garmin:[],latest=garmin[0]||{},p=latest.payload||{};
@@ -700,6 +713,7 @@ function scanLegacyData(){
 }
 document.getElementById("scan-legacy-data").addEventListener("click",scanLegacyData);
 document.getElementById("preview-legacy-unification").addEventListener("click",previewLegacyUnification);
+document.getElementById("preview-unified-timeline").addEventListener("click",renderUnifiedTrainingTimeline);
 let deferredInstallPrompt=null;
 const installButton=document.getElementById("install-app");
 window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;installButton.hidden=false;});
