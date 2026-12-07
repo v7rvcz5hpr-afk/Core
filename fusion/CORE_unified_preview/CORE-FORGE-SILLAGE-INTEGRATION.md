@@ -123,4 +123,4 @@ L’aperçu local peut maintenant exporter, après clic explicite, un fichier JS
 - Le JSON inclut la date de génération, le nombre de candidats et les exclusions liées aux dates. Il ne contient pas les données brutes complètes.
 - L’export crée un fichier côté navigateur à la demande. Il ne modifie pas `localStorage`, n’appelle aucune API et n’écrit pas dans Supabase.
 
-Contrôles statiques à effectuer ensuite : validation syntaxique complète des scripts, inspection de l’export sur un jeu de données de test, puis test iPhone avec un fichier de sauvegarde copié. Aucun test utilisateur réel ni déploiement n’est présumé.
+Vérifications réalisées : les scripts inline de la page passent un contrôle de syntaxe JavaScript ; un test isolé avec données synthétiques a produit les trois types de candidats, vérifié les identifiants stables et confirmé que le payload brut est absent du JSON exporté. Reste à tester sur iPhone avec un fichier de sauvegarde copié et à faire une revue visuelle. Aucun test utilisateur réel ni déploiement n’est présumé.
