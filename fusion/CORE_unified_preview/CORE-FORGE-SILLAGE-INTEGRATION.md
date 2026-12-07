@@ -144,3 +144,11 @@ Vérification isolée avec données synthétiques : activité de course normalis
 L’aperçu FORGE/SILLAGE passe maintenant ses candidats par `CORETrainingModel.normalizeLegacyCandidate`. Le JSON exporté utilise le même `schemaVersion: core-training-record-v1` et les mêmes champs canoniques que les activités/plannings CORE : `id`, `source`, `sourceKey`, `recordType`, `date`, `title`, `sport`, `distanceKm`, `durationMinutes`, `status`, `missingFields`. Les données brutes restent uniquement en mémoire pendant l’aperçu et sont exclues de l’export.
 
 Test synthétique de l’aperçu/export : 3 candidats FORGE/SILLAGE, 3 types conservés, schéma partagé confirmé, IDs stables, champs manquants présents, aucune donnée brute dans le JSON. Les scripts de la page et le service worker passent le contrôle syntaxique. Ce test n’utilise pas les données réelles de l’utilisateur.
+
+
+## Revue de régression du modèle canonique
+
+- Correction : les dates ISO avec heure sont désormais validées aussi sur leur partie calendrier. Par exemple, `2025-02-31T09:00:00Z` est rejetée au lieu d'être normalisée par le moteur de dates, tandis que le 29 février 2024 reste accepté.
+- Ajout de `core-training-model.test.js`, un script de régression Node autonome couvrant le schéma, les activités, la durée convertie depuis les secondes, les dates calendaires, les statuts de planning et les champs manquants.
+- Exécution directe de contrôles synthétiques dans l'environnement de travail : date impossible rejetée, jour bissextile valide accepté, activité de 10 km / 50 min et filtrage du planning annulé.
+- Aucun test sur données personnelles, navigateur ou appareil réel n'a été exécuté.
