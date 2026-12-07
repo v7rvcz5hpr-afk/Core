@@ -31,7 +31,7 @@ Deno.serve(async req=>{
    if(!["user","assistant"].includes(String(item?.role))||typeof item?.content!=="string"||item.content.length>1400)throw new Error("invalid_messages");
    return {role:String(item.role),content:item.content.trim()};
   });
-  if(messages[messages.length-1]?.role!=="user"||messages.reduce((n,m)=>n+m.content.length,0)>6500)return json(400,{error:"invalid_messages"},headers);
+  if(messages[messages.length-1]?.role!=="user"||messages.reduce((n: number,m: {content: string})=>n+m.content.length,0)>6500)return json(400,{error:"invalid_messages"},headers);
 
   const supabaseUrl=Deno.env.get("SUPABASE_URL");
   const publish=Deno.env.get("SUPABASE_ANON_KEY")||JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS")||"{}").default;
