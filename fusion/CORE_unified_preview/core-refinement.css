@@ -632,3 +632,37 @@ button:disabled, .action:disabled, [aria-disabled="true"] {
  .profile-status{max-width:none}
  .tabs button .tab-label{font-size:10px}
 }
+
+
+/* Coach IA · readable conversation and clear interaction states */
+.ai-panel{display:flex;flex-direction:column;gap:12px}
+.ai-head{align-items:flex-start;gap:14px}
+.ai-head p{max-width:48ch;font-size:13px;line-height:1.55}
+.ai-model{font-size:11px;letter-spacing:.01em}
+.ai-privacy{font-size:12px;line-height:1.65;padding:12px 14px}
+.ai-consent{font-size:13px;line-height:1.55;gap:12px}
+.ai-consent input{width:18px;height:18px;flex:0 0 18px}
+.ai-starts button{font-size:12.5px;line-height:1.4;padding:10px 13px;color:var(--ink,#f4f1e9)}
+.ai-messages{gap:14px;padding:14px 3px 22px;scroll-padding-bottom:24px}
+.ai-message{font-size:15px;line-height:1.72;padding:15px 17px;border-radius:18px}
+.ai-message.assistant{background:var(--panel,#141b25);border-color:var(--line,rgba(255,255,255,.1));color:var(--ink,#f4f1e9)}
+.ai-message.user{color:var(--ink,#f4f1e9);background:rgba(216,189,139,.15);border-color:rgba(216,189,139,.32)}
+.ai-empty{font-size:14px;line-height:1.7;padding:24px 18px}
+.ai-composer{gap:8px;padding:12px;background:var(--panel,#141b25);border-color:var(--line,rgba(216,189,139,.24))}
+.ai-form textarea{font-size:16px;line-height:1.55;min-height:72px;padding:12px 10px;color:var(--ink,#f4f1e9)}
+.ai-composer-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted,#a5afbd);font-size:11px;line-height:1.4;padding:0 8px;flex-wrap:wrap}
+.ai-actions{gap:8px;flex-wrap:wrap}
+.ai-clear{font-size:12.5px;min-height:38px;padding:8px 10px;border-radius:10px}
+.ai-status{font-size:12.5px;line-height:1.6;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.025)}
+.ai-footnote{font-size:11.5px;line-height:1.6}
+@media(max-width:520px){
+ .ai-head{flex-direction:column;gap:8px}
+ .ai-head h3{font-size:20px}
+ .ai-privacy{font-size:12px}
+ .ai-messages{min-height:300px;max-height:54vh}
+ .ai-message{max-width:96%;font-size:14px;line-height:1.7;padding:13px 14px}
+ .ai-composer-meta{font-size:10px}
+ .ai-actions{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+ .ai-actions #ai-send{grid-column:1/-1;width:100%;min-height:44px}
+ .ai-actions .ai-clear{width:100%}
+}
