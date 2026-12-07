@@ -62,3 +62,7 @@
 .native-divider{height:1px;background:var(--line);margin:18px 0}
 .native-suite-panel h4{margin:0 0 8px;font-size:15px}
 @media(max-width:420px){.native-suite-menu{grid-template-columns:minmax(0,1fr)}.native-program-controls,.native-form-grid{grid-template-columns:minmax(0,1fr)}.native-suite-panel{padding:11px}}
+
+.native-plan-filter{display:grid;gap:6px;margin:12px 0;color:var(--muted);font-size:13px;font-weight:650}
+.native-plan-filter input{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.native-plan-filter input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
