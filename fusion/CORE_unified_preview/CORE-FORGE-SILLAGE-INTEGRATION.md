@@ -57,10 +57,12 @@ La première tranche ajoute donc une carte explicite de routes et un routage du 
 - Conserver les anciens alias et les pages autonomes jusqu'à validation.
 
 ### Phase B — inventaire et sauvegarde des données
-- Étendre l'export local à toutes les clés et préfixes confirmés par lecture du code et par scan sur l'appareil.
-- Ajouter un import validé avec aperçu, collision par clé, sauvegarde préalable et annulation.
-- Ne jamais importer de tokens Supabase/Auth ; ne jamais supprimer les clés sources.
-- Faire un test aller-retour sur une copie de données, avec comparaison des clés, dates, séances réalisées, logs, records, plans et notes.
+- Première tranche ajoutée : export local étendu aux clés CORE et aux namespaces de la fondation hybride identifiés dans le dépôt.
+- Restauration locale préparée avec validation du format, aperçu du nombre de clés, filtre par whitelist et bouton explicite d'application.
+- Restauration strictement non destructive : seules les clés absentes sont ajoutées ; clés identiques ignorées ; conflits existants conservés ; payloads bruts localStorage exportés/restaurés ; aucune clé source supprimée.
+- Les tokens Supabase/Auth sont exclus par motif et les clés hors whitelist rejetées.
+- Limite : la sauvegarde/restauration est locale à l'origine et au fichier. Elle ne synchronise pas encore les données entre comptes/appareils ni les données Supabase.
+- À tester sur une copie de données : round-trip, dates, séances réalisées, logs, records, plans et notes.
 
 ### Phase C — modèle de données unifié
 - Définir un contrat commun pour `planned_workouts`, `activities`, `daily_checkins`, `personal_records`, `goals` et `source_provenance`.
