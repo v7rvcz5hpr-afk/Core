@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080b10"><meta name="theme-color" content="#080b10">
+<meta name="theme-color" content="#080b10">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="CORE">
 <link rel="apple-touch-icon" href="/icon.svg">
 <meta name="description" content="CORE — espace sportif réunissant FORGE et SILLAGE.">
+<script id="core-theme-prepaint">(()=>{try{const saved=localStorage.getItem("core-theme");if(saved==="light"||(saved!=="dark"&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.dataset.coreTheme="light"}catch(e){}})();</script>
 <title>CORE — FORGE × SILLAGE</title>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -107,7 +108,7 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 </head>
 <body>
 <a class="skip-link" href="#main-content">Aller au contenu</a>
-<header><div class="brand"><div class="mark" aria-hidden="true">C</div><div><h1>CORE</h1><p>FORGE × SILLAGE · ton espace sportif</p></div><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Passer au thème clair" aria-pressed="false" title="Changer le thème"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">Thème</span></button><button type="button" class="install-app" id="install-app" aria-label="Installer CORE">＋ Installer</button></div></header>
+<header><div class="brand"><div class="mark" aria-hidden="true">C</div><div><h1>CORE</h1><p>FORGE × SILLAGE · ton espace sportif</p></div><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Passer au mode jour" aria-pressed="false" title="Passer au mode jour"><span class="theme-toggle-icon" aria-hidden="true"><svg class="theme-icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.7 8.7 0 1 0 20.2 15.3Z"/></svg></span><span class="theme-toggle-label" id="theme-toggle-label">Jour</span></button><button type="button" class="install-app" id="install-app" aria-label="Installer CORE">＋ Installer</button></div></header>
 <main id="main-content" tabindex="-1">
 <section class="hero"><div class="kicker">Espace sportif unifié</div><h2>Un cap.<br>Deux disciplines.</h2><p>Un point d’entrée pour la force et l’endurance. Les modules d’origine sont conservés pendant la consolidation, afin de préserver les programmes et les historiques existants.</p><div class="status"><span class="pill">FORGE · musculation</span><span class="pill">SILLAGE · endurance</span><span class="pill">Données sources préservées</span></div></section>
 <nav class="tabs" role="tablist" aria-label="Navigation CORE" aria-orientation="horizontal">
@@ -202,19 +203,38 @@ const sillagePath="/imports/forge-sillage-public-backup/forge-sillage/sillage/in
 const moduleOverlay=document.getElementById("core-module-overlay"),moduleFrame=document.getElementById("core-module-frame"),moduleTitle=document.getElementById("core-module-title");
 if(!moduleOverlay||!moduleFrame||!moduleTitle){console.error("CORE module overlay markup missing");return;}
 let activeModule="forge",lastModuleTrigger=null;
-function applyModuleTheme(){try{const doc=moduleFrame.contentDocument;if(!doc||!doc.head)return;const sport=activeModule==="forge",accent=sport?"#c68c58":"#8fc9c1",soft=sport?"rgba(198,140,88,.16)":"rgba(143,201,193,.16)";let style=doc.getElementById("core-injected-theme");if(!style){style=doc.createElement("style");style.id="core-injected-theme";doc.head.append(style)}style.textContent=`
-:root{color-scheme:dark;--bg:#080b10!important;--side:#0d1119!important;--surface:#141b25!important;--surface2:#18212d!important;--surface3:#202b39!important;--border:rgba(222,198,151,.17)!important;--text:#f4f1e9!important;--muted:#a5afbd!important;--green:${accent}!important;--greenDeep:${soft}!important;--blue:${accent}!important;--orange:${accent}!important;--duo-accent:${accent}!important}
-html,body{background:#080b10!important;color:#f4f1e9!important}body{background-image:radial-gradient(ellipse at 12% 0%,${soft},transparent 42%),linear-gradient(180deg,#0b1018,#080b10)!important;background-attachment:fixed!important}
-.sidebar,header,.topbar,.bottom-nav,.mobile-nav{background:rgba(13,17,25,.94)!important;border-color:rgba(222,198,151,.13)!important;backdrop-filter:blur(22px)}
-:is(.card,.panel,.hc-recommend,.daily-training,.metric,.target-card,.forge-disclosure,.training-card,.activity-card,.daily-plan){background:linear-gradient(145deg,rgba(20,27,37,.96),rgba(14,19,27,.96))!important;border-color:rgba(222,198,151,.14)!important;box-shadow:0 12px 32px rgba(0,0,0,.18)!important;border-radius:18px!important}
-:is(button,.button,.btn,[role=button],input[type=submit]){border-radius:12px!important}
-:is(.primary,button.primary,.action-primary,.btn-primary,.nav-item.active,[aria-current=page]){border-color:${accent}!important}
-:is(.nav-item.active,.sport-switch [aria-current=page],.tab.active){background:${soft}!important;color:${accent}!important}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid ${accent}!important;outline-offset:3px}
-`}catch(e){console.warn("CORE module theme could not be applied",e)}}
+function applyModuleTheme(){try{
+const doc=moduleFrame.contentDocument;if(!doc||!doc.head)return;
+const sport=activeModule==="forge",light=document.documentElement.dataset.coreTheme==="light";
+const accent=sport?(light?"#925a2a":"#c68c58"):(light?"#286c65":"#8fc9c1");
+const soft=sport?(light?"rgba(146,90,42,.12)":"rgba(198,140,88,.16)"):(light?"rgba(40,108,101,.12)":"rgba(143,201,193,.16)");
+const bg=light?"#f3f5f8":"#080b10",side=light?"#ffffff":"#0d1119",surface=light?"#ffffff":"#141b25",surface2=light?"#f6f8fb":"#18212d",surface3=light?"#e9edf3":"#202b39",border=light?"#d6dee8":"rgba(222,198,151,.17)",text=light?"#17202c":"#f4f1e9",muted=light?"#526174":"#b5c0ce";
+let style=doc.getElementById("core-injected-theme");if(!style){style=doc.createElement("style");style.id="core-injected-theme";doc.head.append(style)}
+style.textContent=`
+:root{color-scheme:${light?"light":"dark"};--bg:${bg}!important;--side:${side}!important;--surface:${surface}!important;--surface2:${surface2}!important;--surface3:${surface3}!important;--border:${border}!important;--text:${text}!important;--muted:${muted}!important;--green:${accent}!important;--greenDeep:${soft}!important;--blue:${accent}!important;--orange:${accent}!important;--duo-accent:${accent}!important;--core-accent:${accent}!important}
+html,html:has(body.nova-ui),body,body.nova-ui{background:${bg}!important;color:${text}!important}
+body{background-image:radial-gradient(ellipse at 12% 0%,${soft},transparent 42%),linear-gradient(180deg,${light?"#f9fafc":"#0b1018"},${bg})!important;background-attachment:fixed!important}
+body.nova-ui :is(.sidebar,header,.topbar,.bottom-nav,.mobile-nav,.p15-dock){background:${light?"rgba(255,255,255,.94)":"rgba(13,17,25,.94)"}!important;border-color:${border}!important;color:${text}!important;backdrop-filter:blur(22px)}
+body.nova-ui :is(.card,.panel,.hc-recommend,.daily-training,.metric,.target-card,.forge-disclosure,.training-card,.activity-card,.daily-plan,.duo-priority,.duo-result,.duo-progress,.duo-routine,.duo-performance-card,.duo-planned){background:${light?"#ffffff":"linear-gradient(145deg,rgba(20,27,37,.96),rgba(14,19,27,.96))"}!important;border-color:${border}!important;box-shadow:${light?"0 8px 24px rgba(31,43,58,.06)":"0 12px 32px rgba(0,0,0,.18)"}!important;border-radius:16px!important;color:${text}!important}
+body.nova-ui :is(.card,.panel,.hc-recommend,.daily-training,.metric,.target-card,.forge-disclosure,.training-card,.activity-card,.daily-plan,.duo-priority,.duo-result,.duo-progress,.duo-routine,.duo-performance-card,.duo-planned) :is(h1,h2,h3,h4,p,strong,label,summary,li){color:${text}!important}
+body.nova-ui :is(.note,.state,.muted,.hc-note,.topbar-sub,.sidebar-section,.hybrid-nav-label,.daily-date,.subtle,.description){color:${muted}!important}
+body.nova-ui :is(button,.button,.btn,[role=button],input[type=submit]){border-radius:12px!important;color:${text}!important}
+body.nova-ui :is(.primary,button.primary,.action-primary,.btn-primary){background:${accent}!important;border-color:${accent}!important;color:${light?"#ffffff":"#10151c"}!important}
+body.nova-ui :is(.nav-item.active,.sport-switch [aria-current=page],.tab.active,.mobile-link.active){background:${soft}!important;color:${accent}!important;border-color:${accent}!important}
+body.nova-ui :is(input,select,textarea){background:${light?"#ffffff":"rgba(255,255,255,.045)"}!important;color:${text}!important;border:1px solid ${border}!important;border-radius:12px!important}
+body.nova-ui :is(input,select,textarea)::placeholder{color:${muted}!important;opacity:1}
+body.nova-ui .sport-switch{background:${light?"#e8edf3":"rgba(13,18,26,.82)"}!important;border:1px solid ${border}!important;color:${text}!important}
+body.nova-ui .sport-switch :is(a,span){color:${muted}!important}
+body.nova-ui .sport-switch :is([aria-current=page],.active){background:${soft}!important;color:${accent}!important;border-color:${accent}!important}
+body.nova-ui :is(table,th,td){border-color:${border}!important;color:${text}!important}
+body.nova-ui a{color:${accent}!important}
+body.nova-ui :is(a,button,input,textarea,select,summary):focus-visible{outline:2px solid ${accent}!important;outline-offset:3px}
+`;
+}catch(e){console.warn("CORE module theme could not be applied",e)}}
 function openModule(name,trigger){activeModule=name==="sillage"?"sillage":"forge";lastModuleTrigger=trigger||document.activeElement;moduleTitle.textContent=activeModule==="forge"?"FORGE · Force":"SILLAGE · Endurance";moduleOverlay.hidden=false;document.body.classList.add("core-module-open");moduleFrame.src=activeModule==="forge"?forgePath:sillagePath;document.getElementById("core-module-close").focus()}
 function closeModule(){moduleOverlay.hidden=true;document.body.classList.remove("core-module-open");moduleFrame.src="about:blank";lastModuleTrigger?.focus?.()}
 document.getElementById("core-module-close").addEventListener("click",closeModule);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!moduleOverlay.hidden)closeModule()});moduleFrame.addEventListener("load",()=>{applyModuleTheme();try{moduleFrame.contentWindow.addEventListener("pageshow",applyModuleTheme)}catch(e){}});
+window.addEventListener("core-theme-change",applyModuleTheme);
 document.querySelectorAll("[data-module]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();openModule(b.dataset.module,b)}));document.querySelectorAll("[data-open-module]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();openModule(b.dataset.openModule,b)}));
 });
 const SUPABASE_URL="https://fbdtqpmlnoqddnuxvppf.supabase.co";
@@ -421,6 +441,6 @@ document.getElementById("export-legacy-data").addEventListener("click",()=>{
 
 </script>
 <script id="core-theme-controller">
-(()=>{const root=document.documentElement,button=document.getElementById("theme-toggle");if(!button)return;let saved="dark";try{saved=localStorage.getItem("core-theme")||"dark"}catch{}if(saved==="light")root.dataset.coreTheme="light";function sync(){const light=root.dataset.coreTheme==="light";button.setAttribute("aria-pressed",String(light));button.setAttribute("aria-label",light?"Passer au thème sombre":"Passer au thème clair");const icon=button.querySelector(".theme-toggle-icon");if(icon)icon.textContent=light?"☾":"☼";document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute("content",light?"#f1f3f6":"#080b10"));}button.addEventListener("click",()=>{const light=root.dataset.coreTheme!=="light";if(light)root.dataset.coreTheme="light";else delete root.dataset.coreTheme;try{localStorage.setItem("core-theme",light?"light":"dark")}catch{}sync()});sync()})();
+(()=>{const root=document.documentElement,button=document.getElementById("theme-toggle");if(!button)return;const label=document.getElementById("theme-toggle-label");function sync(){const light=root.dataset.coreTheme==="light";button.setAttribute("aria-pressed",String(light));const action=light?"Passer au mode nuit":"Passer au mode jour";button.setAttribute("aria-label",action);button.title=action;if(label)label.textContent=light?"Nuit":"Jour";document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute("content",light?"#f3f5f8":"#080b10"));window.dispatchEvent(new CustomEvent("core-theme-change",{detail:{theme:light?"light":"dark"}}));}button.addEventListener("click",()=>{const light=root.dataset.coreTheme!=="light";if(light)root.dataset.coreTheme="light";else delete root.dataset.coreTheme;try{localStorage.setItem("core-theme",light?"light":"dark")}catch{}sync()});sync()})();
 </script>
 <div id="core-module-overlay" class="core-module-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="core-module-title"><div class="core-module-shell"><header class="core-module-bar"><div class="core-module-brand"><span class="core-module-mark">C.</span><div><strong id="core-module-title">FORGE · Force</strong><small>Dans CORE · tes données restent dans le module</small></div></div><button id="core-module-close" class="core-module-close" type="button" aria-label="Fermer le module et revenir à CORE">Retour à CORE <span aria-hidden="true">×</span></button></header><iframe id="core-module-frame" title="Module sportif CORE" src="about:blank" loading="eager" allow="clipboard-read; clipboard-write"></iframe></div></div></body></html>
