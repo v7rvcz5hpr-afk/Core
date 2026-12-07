@@ -15,7 +15,7 @@ const json=(status:number,body:unknown,headers:Record<string,string>)=>new Respo
 Deno.serve(async req=>{
  const origin=req.headers.get("origin");
  const headers:Record<string,string>={"Content-Type":"application/json","Cache-Control":"no-store, private","Vary":"Origin","X-Content-Type-Options":"nosniff"};
- if(origin&&isAllowedOrigin(origin)){headers["Access-Control-Allow-Origin"]=origin;headers["Access-Control-Allow-Headers"]="authorization, apikey, content-type, x-client-info";headers["Access-Control-Allow-Methods"]="POST, OPTIONS";}
+ if(origin&&isAllowedOrigin(origin)){headers["Access-Control-Allow-Origin"]=origin;headers["Access-Control-Allow-Headers"]="authorization, apikey, content-type, x-client-info, x-retry-count, traceparent, tracestate, baggage";headers["Access-Control-Allow-Methods"]="POST, OPTIONS";}
  if(origin&&!isAllowedOrigin(origin))return json(403,{error:"origin_not_allowed"},headers);
  if(req.method==="OPTIONS")return new Response(null,{status:204,headers});
  if(req.method!=="POST")return json(405,{error:"method_not_allowed"},headers);
