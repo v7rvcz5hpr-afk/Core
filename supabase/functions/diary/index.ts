@@ -18,7 +18,7 @@ const jsonHeaders = {
 };
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin");
-  const headers = { ...jsonHeaders };
+  const headers: Record<string, string> = { ...jsonHeaders };
   if (origin && isAllowedOrigin(origin)) {
     headers["Access-Control-Allow-Origin"] = origin;
     headers["Access-Control-Allow-Headers"] = "authorization, apikey, content-type, x-client-info, x-retry-count, traceparent, tracestate, baggage";
