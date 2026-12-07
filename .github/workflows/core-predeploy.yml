@@ -1,0 +1,28 @@
+name: CORE predeploy checks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "fusion/CORE_unified_preview/**"
+      - "supabase/functions/**"
+      - "supabase/config.toml"
+      - "scripts/check-core-predeploy.mjs"
+      - ".github/workflows/core-predeploy.yml"
+  push:
+    branches: [main]
+    paths:
+      - "fusion/CORE_unified_preview/**"
+      - "supabase/functions/**"
+      - "supabase/config.toml"
+      - "scripts/check-core-predeploy.mjs"
+      - ".github/workflows/core-predeploy.yml"
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-core-predeploy.mjs
