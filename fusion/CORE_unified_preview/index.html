@@ -179,6 +179,7 @@ button,a,input,select,textarea{touch-action:manipulation}
 <a class="module-launch" href="#" data-open-module="sillage" aria-label="Afficher SILLAGE dans CORE"><strong>SILLAGE</strong><span>Course à pied · Endurance · Objectifs</span><em>Ouvrir SILLAGE ↗</em></a>
 </div>
 <div class="card"><h3>Activités récentes</h3><div id="training-activities"><p class="note">Aucune activité chargée.</p></div></div>
+<div class="card" id="legacy-archive-card"><h3>Archives locales FORGE × SILLAGE</h3><p class="note" id="legacy-archive-summary">Lecture des historiques locaux…</p><div id="legacy-archive-details"></div><small class="note">Archives locales sur cet appareil/origine. Non fusionnées avec les données Supabase et non comptées dans les volumes CORE pour éviter les doublons.</small></div>
 <small class="note">Les séances et activités sont affichées depuis les données reçues par CORE. Les sources historiques FORGE/SILLAGE restent conservées.</small></section>
 <section id="progression" class="view" role="tabpanel" aria-labelledby="tab-progression" tabindex="0" hidden>
 <h2 class="section-title" id="progression-title">Progression</h2>
@@ -488,7 +489,28 @@ function renderToday(body){
  const acts=Array.isArray(d.activities)?d.activities:[],ah=document.getElementById('today-activity-content');ah.replaceChildren();if(!acts.length){let e=document.createElement('p');e.className='today-empty';e.textContent='Aucune activité importée disponible.';ah.append(e)}else{const dated=acts.map((a,index)=>{const x=a.payload||{},raw=a.activity_date||x.activity_date||x.start_time||x.date||'';const stamp=raw?Date.parse(raw):NaN;return{a,x,index,raw,stamp}}).filter(v=>Number.isFinite(v.stamp)).sort((a,b)=>b.stamp-a.stamp);const latest=dated[0]||{a:acts[0],x:acts[0].payload||{},raw:acts[0].activity_date||acts[0].payload?.date||'date inconnue'};const a=latest.a,x=latest.x,box=document.createElement('div'),b=document.createElement('strong'),c=document.createElement('span');box.className='today-data-item';b.textContent=x.activity_name||x.name||x.discipline||x.activity_type||'Activité importée';const stamp=Number.isFinite(latest.stamp)?new Date(latest.stamp).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'}):latest.raw;c.textContent=stamp+' · '+(x.distance_km!=null&&Number.isFinite(Number(x.distance_km))?Number(x.distance_km).toLocaleString('fr-FR',{maximumFractionDigits:2})+' km':'distance non renseignée');box.append(b,c);ah.append(box)}
 }
 
+function renderLegacyArchiveSummary(){
+ const summary=document.getElementById("legacy-archive-summary"),details=document.getElementById("legacy-archive-details");
+ if(!summary||!details)return;
+ details.replaceChildren();
+ const read=(key,fallback={})=>{try{return JSON.parse(localStorage.getItem(key)||"null")||fallback}catch{return fallback}};
+ const forge=read("forge-v2-2026"),sillage=read("sillage-v1"),goals=read("core_progression_goals",[]);
+ const forgeSessions=Object.values(forge.sessions||{}).filter(x=>x&&x.completed&&x.completedAt);
+ const sillageLogs=Array.isArray(sillage.logs)?sillage.logs:[];
+ const sillageEdits=Object.values(sillage.edits||{}).filter(x=>x&&x.status==="Réalisée");
+ const localKeys=LEGACY_EXACT.filter(k=>localStorage.getItem(k)!==null).length;
+ let prefixKeys=0;for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key&&LEGACY_PREFIXES.some(p=>key.startsWith(p)))prefixKeys++;}
+ if(!localKeys&&!prefixKeys){summary.textContent="Aucune archive locale FORGE/SILLAGE détectée sur cette origine. Les données de l’ancien domaine ne sont pas accessibles automatiquement.";return;}
+ summary.textContent="Données locales détectées · "+(localKeys+prefixKeys)+" clés reconnues.";
+ const rows=[
+  ["FORGE",forgeSessions.length+" séances de renforcement terminées"],
+  ["SILLAGE",sillageLogs.length+" activités importées · "+sillageEdits.length+" séances marquées réalisées"],
+  ["CORE",Array.isArray(goals)?goals.length:0+" objectifs locaux"]
+ ];
+ rows.forEach(([label,value])=>{const row=document.createElement("div");row.className="activity";const strong=document.createElement("strong"),meta=document.createElement("span");strong.textContent=label;meta.textContent=String(value);row.append(strong,meta);details.append(row)});
+}
 function renderTrainingProgress(data,body){
+ renderLegacyArchiveSummary();
  const garmin=Array.isArray(data.garmin)?data.garmin:[],latest=garmin[0]||{},p=latest.payload||{};
  const sync=document.getElementById("training-sync-state");
  sync.textContent=latest.imported_at?"Dernier import Garmin · "+new Date(latest.imported_at).toLocaleString("fr-FR")+" · les données ne sont pas en direct":"Aucun import Garmin daté dans les données reçues.";
