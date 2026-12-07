@@ -431,3 +431,37 @@ html[data-core-theme="light"] .core-module-close{background:#f1f4f8!important;bo
 html[data-core-theme="light"] .module-theme-toggle{background:#f4ead5!important;border-color:#d9c49b!important;color:#785c2b!important}
 html[data-core-theme="light"] .core-module-shell iframe{background:#f3f5f8!important}
 @media(max-width:420px){.module-theme-toggle{min-width:44px;padding:8px}.module-theme-toggle .theme-toggle-label{display:none}.core-module-bar{gap:7px!important}}
+
+
+/* CORE — navigation mobile plus lisible et confortable au toucher */
+@media (max-width: 600px) {
+  .tabs {
+    display: flex !important;
+    gap: 6px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 12px;
+    padding: 8px 0 12px !important;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button {
+    flex: 0 0 78px;
+    min-width: 78px !important;
+    min-height: 48px;
+    padding: 8px 5px !important;
+    scroll-snap-align: start;
+    white-space: nowrap;
+    font-size: 11px !important;
+    line-height: 1.2;
+  }
+  .tabs button .tab-icon { display: block; }
+  .tabs button .tab-label { display: block; white-space: nowrap; }
+  .tabs button:active { transform: scale(.98); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tabs button:active { transform: none !important; }
+}
