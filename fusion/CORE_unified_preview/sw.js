@@ -1,5 +1,5 @@
-const CACHE_NAME="core-pwa-v2-module-bridge";
-const APP_SHELL=["/","/manifest.webmanifest","/icon.svg","/premium.css","/legacy-module-route-map.json"];
+const CACHE_NAME="core-pwa-v3-training-model";
+const APP_SHELL=["/","/manifest.webmanifest","/icon.svg","/premium.css","/legacy-module-route-map.json","/core-training-model.js"];
 const LEGACY_MAP_URL="/legacy-module-route-map.json";
 
 self.addEventListener("install",event=>{
