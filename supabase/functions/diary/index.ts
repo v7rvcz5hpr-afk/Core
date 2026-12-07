@@ -21,7 +21,7 @@ Deno.serve(async (req: Request) => {
   const headers = { ...jsonHeaders };
   if (origin && isAllowedOrigin(origin)) {
     headers["Access-Control-Allow-Origin"] = origin;
-    headers["Access-Control-Allow-Headers"] = "authorization, apikey, content-type, x-client-info";
+    headers["Access-Control-Allow-Headers"] = "authorization, apikey, content-type, x-client-info, x-retry-count, traceparent, tracestate, baggage";
     headers["Access-Control-Allow-Methods"] = "POST, OPTIONS";
     headers["Access-Control-Max-Age"] = "600";
   }
