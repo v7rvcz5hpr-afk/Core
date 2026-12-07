@@ -1,0 +1,87 @@
+# CORE — chantier de fusion FORGE × SILLAGE
+
+## État de départ audité
+
+Référence du chantier : branche `feature/core-forge-sillage-route-unification-20261207`, issue de `main`. Aucun déploiement n'est autorisé dans ce chantier.
+
+### Routes et modules
+
+- CORE expose cinq vues dans `index.html` : Aujourd'hui, Séances, Progression, Coach et Profil, via `?view=`.
+- FORGE et SILLAGE sont déjà ouverts dans un overlay `iframe` depuis la vue Séances et depuis Profil. Le shell synchronise le thème clair/sombre et ferme l'overlay avec retour au déclencheur.
+- Entrées historiques repérées dans la copie publique : FORGE `/`, SILLAGE `/sillage/`, Récupération `/recovery/`, Coach Hub `/coach-hub/`, plus les pages `/sillage/fiches.html` et `/sillage/superhalfs.html`.
+- Des liens internes pointent encore vers l'ancien domaine `forge-musculation-dylan.vercel.app`. Le Hub `forge-sillage-hub.vercel.app` est une application séparée : ses données/serveur ne sont pas inclus dans la copie de sauvegarde.
+- La copie de ressources comporte 130 fichiers suivis sous le dossier FORGE/SILLAGE, dont de nombreux scripts et styles historiques. Le manifeste de sauvegarde répertorie 133 ressources publiques récupérées, mais précise qu'il ne contient ni API privée, ni données utilisateur locales, ni données serveur du Hub.
+
+### Problème de chargement constaté
+
+Les pages archivées chargent de nombreux fichiers par des URL absolues à la racine (`/strength.js`, `/sillage/plan.js`, `/recovery/`, etc.). Or elles sont servies sous `/imports/forge-sillage-public-backup/forge-sillage/`. Sans compatibilité de routes, les URL absolues peuvent atteindre la racine CORE et non les ressources archivées.
+
+La première tranche ajoute donc une carte explicite de routes et un routage du service worker limité aux clients iframe imbriqués. La navigation racine du navigateur reste CORE. Le routage ne touche pas les réponses Supabase.
+
+## Sources de données observées
+
+### CORE
+
+- Authentification Supabase JS avec compte e-mail vérifié.
+- `coach-hub` Edge Function : snapshot privé et check-in. Le snapshot annonce `refresh_source: stored_garmin_import` et `live_garmin_refresh: false` : les métriques sont issues d'un import stocké, pas d'une lecture Garmin en direct.
+- `coach-ai` Edge Function : conversation du Coach IA.
+- `core-theme` et `core_progression_goals` : stockage local CORE.
+- Les objectifs de progression CORE sont locaux à l'appareil/origine et ne sont pas encore reliés à un modèle commun FORGE/SILLAGE.
+
+### FORGE / SILLAGE historiques
+
+- Données d'entraînement et réglages stockés dans `localStorage`, notamment `forge-v2-2026`, `forge-ui-v2-2026`, `sillage-v1`, `sillage-pins-v1`, `duo-coach-hub-v1`, et les préfixes `duo-win-force-`, `duo-win-course-`, `duo-coach-line-v3-`.
+- Des modules récents ajoutent aussi `training-page-hybrid-goals-v1`, `training-page-weekly20-v1` et le préfixe `training-page-hybrid-checkin-`. La liste d'export CORE actuelle ne les inclut pas encore : le recensement de clés doit être complété avant migration.
+- Les clés `localStorage` sont isolées par origine et appareil. Les données présentes sur un autre domaine Vercel ne sont pas lisibles automatiquement depuis CORE ; elles nécessitent un export/import ou un parcours de migration sur la même origine.
+- Les imports Garmin historiques ne constituent pas une synchronisation live. Il faut distinguer activité importée, séance planifiée, séance réalisée et résultat/record déclaré.
+
+### Services serveur repérés
+
+- `coach-hub` : appelé par CORE.
+- `coach-ai` : appelé par CORE.
+- `coach-dashboard` : présent dans le dépôt, mais aucun appel n'a été trouvé dans le `index.html` CORE audité.
+- `diary` : Edge Function et RPC `coach_diary_sync` présents. Le RPC stocke des enregistrements versionnés `{t,v}` dans `coach_private.diary_sync_records`, avec merge par timestamp. Aucun appel à l'Edge Function `diary` n'a été trouvé dans l'index CORE actuel. Il s'agit d'une base possible pour la synchronisation, pas d'une migration déjà opérationnelle.
+- Les définitions complètes des RPC de snapshot ne sont pas présentes dans ce dépôt ; les vérifier côté Supabase avant de modifier le contrat de données.
+
+## Tranche 1 livrée dans cette branche
+
+1. `legacy-module-route-map.json` : carte de routes, ressources statiques, alias historiques et inventaire initial des namespaces de stockage.
+2. `sw.js` : route les chemins historiques uniquement pour un client iframe imbriqué, en laissant les chemins de premier niveau à CORE.
+3. `index.html` : accepte un chemin interne sûr depuis le module, met à jour le module actif lors de la navigation et intercepte les liens vers l'ancien domaine FORGE pour les ramener dans CORE.
+
+## Plan de fusion complet
+
+### Phase A — compatibilité et navigation
+- Valider les chemins archivés dans Preview, y compris les ressources CSS/JS et les pages récupération/coach hub.
+- Tester les liens internes, paramètres de query, retour, fermeture overlay, thème, historique du navigateur et navigation directe.
+- Conserver les anciens alias et les pages autonomes jusqu'à validation.
+
+### Phase B — inventaire et sauvegarde des données
+- Étendre l'export local à toutes les clés et préfixes confirmés par lecture du code et par scan sur l'appareil.
+- Ajouter un import validé avec aperçu, collision par clé, sauvegarde préalable et annulation.
+- Ne jamais importer de tokens Supabase/Auth ; ne jamais supprimer les clés sources.
+- Faire un test aller-retour sur une copie de données, avec comparaison des clés, dates, séances réalisées, logs, records, plans et notes.
+
+### Phase C — modèle de données unifié
+- Définir un contrat commun pour `planned_workouts`, `activities`, `daily_checkins`, `personal_records`, `goals` et `source_provenance`.
+- Garder les données brutes historiques et les références d'origine ; normaliser dans des tables/lectures dérivées, sans écraser les statuts legacy (`completed`, `superseded`, `conditional_option`, etc.).
+- Connecter le carnet local au RPC diary uniquement après validation du format `{t,v}`, de l'authentification, des limites et de la politique de conflits.
+- Harmoniser les sources Garmin et les imports manuels avec des dates, unités et provenance explicites.
+
+### Phase D — parcours et composants communs
+- Unifier le jour, l'entraînement, le détail d'une séance, les records, objectifs, calendrier, check-in et coach.
+- Réutiliser les composants CORE pour les contrôles et les états, tout en conservant les fonctionnalités spécifiques à FORGE et SILLAGE.
+- Passer progressivement de l'overlay iframe aux vues intégrées seulement quand les routes, données et tests sont validés.
+
+### Phase E — retrait éventuel des doublons
+- Ne retirer aucun ancien module, route ou stockage avant sauvegarde vérifiée, couverture de liens, tests de régression et accord explicite.
+- Déploiement séparé, uniquement après revue et autorisation.
+
+## Critères d'acceptation avant déploiement
+
+- Toutes les routes historiques importantes fonctionnent ou affichent une redirection explicite.
+- Les ressources de chaque module sont servies depuis la copie CORE, pas depuis une racine incorrecte ni un ancien domaine.
+- L'import/export conserve 100 % des clés sélectionnées et permet un rollback.
+- Les données planifiées, réalisées, importées et déclarées restent distinctes.
+- Tests mobile iOS, desktop, thème clair/sombre, session expirée, offline, retour navigateur et navigation directe réussis.
+- Aucune migration destructive, aucun déploiement automatique.
