@@ -1,20 +1,55 @@
-const CACHE_NAME="core-pwa-v1";
-const APP_SHELL=["/","/manifest.webmanifest","/icon.svg","/premium.css"];
+const CACHE_NAME="core-pwa-v2-module-bridge";
+const APP_SHELL=["/","/manifest.webmanifest","/icon.svg","/premium.css","/legacy-module-route-map.json"];
+const LEGACY_MAP_URL="/legacy-module-route-map.json";
+
 self.addEventListener("install",event=>{
- event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()));
+ event.waitUntil((async()=>{
+  const cache=await caches.open(CACHE_NAME);
+  await cache.addAll(APP_SHELL);
+  await self.skipWaiting();
+ })());
 });
 self.addEventListener("activate",event=>{
  event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("core-pwa-")&&key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));
 });
+async function legacyMap(){
+ const cache=await caches.open(CACHE_NAME);
+ const cached=await cache.match(LEGACY_MAP_URL);
+ if(cached)return cached.json();
+ const response=await fetch(LEGACY_MAP_URL,{cache:"no-cache"});
+ if(!response.ok)throw new Error("Legacy route map unavailable");
+ await cache.put(LEGACY_MAP_URL,response.clone());
+ return response.json();
+}
+async function routeLegacyRequest(request,url,clientId){
+ const client=clientId?await self.clients.get(clientId):null;
+ // Only nested module frames are routed. Top-level CORE paths stay untouched.
+ if(!client||client.frameType!=="nested")return null;
+ let map;
+ try{map=await legacyMap()}catch{return null}
+ const route=(request.mode==="navigate"?map.navigation?.[url.pathname]:null)||map.assets?.[url.pathname]||map.navigation?.[url.pathname];
+ if(!route)return null;
+ const target=new URL(route,self.location.origin);
+ target.search=url.search;
+ try{
+  const response=await fetch(target.href,{credentials:"same-origin",cache:request.cache});
+  if(response.ok)return response;
+ }catch{}
+ return null;
+}
 self.addEventListener("fetch",event=>{
  const request=event.request,url=new URL(request.url);
  if(request.method!=="GET"||url.origin!==self.location.origin||url.pathname.startsWith("/functions/")||url.pathname.startsWith("/rest/")||url.pathname.startsWith("/auth/"))return;
- if(request.mode==="navigate"){
-  event.respondWith(fetch(request).then(response=>{
-   if(response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put("/",copy));}
-   return response;
-  }).catch(async()=>await caches.match("/")||Response.error()));
-  return;
- }
- if(APP_SHELL.includes(url.pathname))event.respondWith(caches.match(request).then(cached=>cached||fetch(request)));
+ event.respondWith((async()=>{
+  const legacy=await routeLegacyRequest(request,url,event.clientId);
+  if(legacy)return legacy;
+  if(request.mode==="navigate"){
+   return fetch(request).then(response=>{
+    if(response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put("/",copy));}
+    return response;
+   }).catch(async()=>await caches.match("/")||Response.error());
+  }
+  if(APP_SHELL.includes(url.pathname))return caches.match(request).then(cached=>cached||fetch(request));
+  return fetch(request);
+ })());
 });
