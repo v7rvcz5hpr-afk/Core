@@ -296,6 +296,7 @@ button,a,input,select,textarea{touch-action:manipulation}
 <footer>CORE · espace sportif en consolidation · les fonctions non raccordées sont indiquées explicitement</footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./core-training-model.js?v=core-training-record-v1"></script>
 <script>
 const buttons=[...document.querySelectorAll('[role="tab"][data-view]')],views=[...document.querySelectorAll('[role="tabpanel"].view')];
 function showView(id,moveFocus=false){
@@ -581,10 +582,11 @@ function renderTrainingProgress(data,body){
  sync.textContent=latest.imported_at?"Dernier import Garmin · "+new Date(latest.imported_at).toLocaleString("fr-FR")+" · les données ne sont pas en direct":"Aucun import Garmin daté dans les données reçues.";
  const schedule=document.getElementById("training-schedule");schedule.replaceChildren();
  const todayKey=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
- const workouts=(data.all_workouts||data.workouts||[]).filter(w=>{const q=w.payload||{},date=String(w.training_date||w.date||"");return date&&!["cancelled","deleted","superseded"].includes(String(q.status||"").toLowerCase());}).sort((a,b)=>String(a.training_date||a.date||"").localeCompare(String(b.training_date||b.date||""))).slice(0,24);
+ const model=window.CORETrainingModel;
+ const workouts=(model?model.normalizeWorkouts(data.all_workouts||data.workouts||[]):[]).slice(0,24);
  if(!workouts.length){const empty=document.createElement("p");empty.className="note";empty.textContent="Aucune séance planifiée reçue. Aucune séance fictive n’est créée.";schedule.append(empty)}
- workouts.forEach(w=>{const q=w.payload||{},row=document.createElement("div");row.className="workout-item";const top=document.createElement("div");top.className="workout-top";const title=document.createElement("strong");title.textContent=q.title||q.name||String(w.sport||"Séance").toUpperCase();const status=document.createElement("span");status.className="workout-status";status.textContent=String(q.status||"Enregistrée");top.append(title,status);row.append(top);const meta=document.createElement("span");meta.textContent=String(w.training_date||w.date||"Date non renseignée")+" · "+String(w.sport||"").toUpperCase()+(q.duration_minutes!=null?" · "+q.duration_minutes+" min":q.duration_min!=null?" · "+q.duration_min+" min":"");row.append(meta);schedule.append(row)});
- const acts=(Array.isArray(data.activities)?data.activities:[]).map(a=>{const q=a.payload||{},date=a.activity_date||q.activity_date||q.start_time||q.date||"",dist=Number(q.distance_km??q.distanceKm??q.distance),dur=Number(q.duration_min??q.duration_minutes??(q.duration_s!=null?Number(q.duration_s)/60:q.elapsed_time_s!=null?Number(q.elapsed_time_s)/60:NaN));return{raw:a,q,date:date?new Date(date):null,dist:Number.isFinite(dist)&&dist>0?dist:null,dur:Number.isFinite(dur)&&dur>0?dur:null,sport:String(a.sport||q.sport||q.discipline||q.activity_type||q.type||"").toLowerCase(),name:q.activity_name||q.name||q.title||q.discipline||q.activity_type||"Activité"};}).filter(a=>a.date&&!isNaN(a.date.getTime())).sort((a,b)=>b.date-a.date);
+ workouts.forEach(w=>{const row=document.createElement("div");row.className="workout-item";const top=document.createElement("div");top.className="workout-top";const title=document.createElement("strong");title.textContent=w.title;const status=document.createElement("span");status.className="workout-status";status.textContent=w.status;top.append(title,status);row.append(top);const meta=document.createElement("span");meta.textContent=(w.date?w.date.slice(0,10):"Date non renseignée")+" · "+w.sport.toUpperCase()+(w.durationMinutes!=null?" · "+Math.round(w.durationMinutes)+" min":"");row.append(meta);schedule.append(row)});
+ const acts=(model?model.normalizeActivities(data.activities):[]).map(a=>({date:a.date?new Date(a.date):null,dist:a.distanceKm,dur:a.durationMinutes,sport:a.sport,name:a.title,recordType:a.recordType,source:a.source,sourceKey:a.sourceKey})).filter(a=>a.date&&!isNaN(a.date.getTime()));
  const running=a=>/run|course|trail|running|foot|jog/i.test(a.sport+" "+a.name);
  const runActs=acts.filter(a=>running(a)&&a.dist!=null);
  const activityHost=document.getElementById("training-activities");activityHost.replaceChildren();
