@@ -88,3 +88,15 @@ La première tranche ajoute donc une carte explicite de routes et un routage du 
 - Les données planifiées, réalisées, importées et déclarées restent distinctes.
 - Tests mobile iOS, desktop, thème clair/sombre, session expirée, offline, retour navigateur et navigation directe réussis.
 - Aucune migration destructive, aucun déploiement automatique.
+
+
+## Étape suivante — traçabilité avant réconciliation
+
+CORE affiche désormais dans l'onglet Entraînement un inventaire en lecture seule des données reçues par le snapshot : activités, séances/plannings, relevés Garmin, check-in et horodatage de réponse. Pour les activités, le contrôle compte les occurrences d'identifiants répétés et les lignes sans identifiant stable exploitable.
+
+- Un identifiant répété est un **signal à vérifier**, pas une preuve de doublon.
+- Aucun enregistrement n'est fusionné, supprimé ou réécrit par cet inventaire.
+- Les sources sont décrites comme « reçues par CORE » tant que le payload ne fournit pas une provenance vérifiable.
+- La réconciliation canonique reste une étape séparée : elle devra conserver l'identifiant source, le type de source, l'horodatage, le statut et le payload d'origine, avec une règle de déduplication testée avant toute écriture.
+
+Validation effectuée sur cette étape : les scripts inline de la page ont passé un contrôle de syntaxe JavaScript via le constructeur de fonction ; la comparaison de branche indique 16 commits devant main, 0 derrière. Aucun test visuel sur iPhone, test de restauration sur appareil ni test de bout en bout Supabase n'a été exécuté ici.
