@@ -181,6 +181,12 @@ function showView(id,moveFocus=false){
  views.forEach(v=>{const active=v.id===id;v.classList.toggle("active",active);v.hidden=!active;});
  history.replaceState(null,"","/?view="+encodeURIComponent(id));
  if(moveFocus)selected.focus();
+ // Keep the active tab visible on narrow screens, including direct links such as ?view=profile.
+ if(window.matchMedia("(max-width:600px)").matches){
+  const tabList=document.querySelector('[role="tablist"]'),tabRect=tabList.getBoundingClientRect(),selectedRect=selected.getBoundingClientRect();
+  if(selectedRect.left<tabRect.left)tabList.scrollLeft-=tabRect.left-selectedRect.left;
+  else if(selectedRect.right>tabRect.right)tabList.scrollLeft+=selectedRect.right-tabRect.right;
+ }
 }
 buttons.forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 const tabList=document.querySelector('[role="tablist"]');
