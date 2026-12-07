@@ -514,25 +514,45 @@ function previewLegacyUnification(){
  const host=document.getElementById("legacy-unification-preview");if(!host)return;host.replaceChildren();
  const read=(key,fallback={})=>{try{return JSON.parse(localStorage.getItem(key)||"null")||fallback}catch{return fallback}};
  const forge=read("forge-v2-2026"),sillage=read("sillage-v1"),candidates=[];
- const validDate=value=>{const d=new Date(value||"");return Number.isFinite(d.getTime())?d.toISOString():null};
+ const validDate=value=>{
+  if(typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value)){
+   const [y,m,d]=value.split("-").map(Number),check=new Date(Date.UTC(y,m-1,d));
+   if(check.getUTCFullYear()!==y||check.getUTCMonth()!==m-1||check.getUTCDate()!==d)return null;
+  }
+  const parsed=new Date(value||"");return Number.isFinite(parsed.getTime())?parsed.toISOString():null;
+ };
+ const finitePositive=value=>value!==null&&value!==undefined&&value!==""&&Number.isFinite(Number(value))&&Number(value)>0?Number(value):null;
+ const add=(record)=>{record.id="legacy:"+record.source+":"+encodeURIComponent(record.sourceKey);record.normalizationVersion="CORE-legacy-normalized-v1";record.missingFields=[];if(record.durationMinutes===null)record.missingFields.push("durationMinutes");if(record.type==="running_activity"&&record.distanceKm===null)record.missingFields.push("distanceKm");candidates.push(record)};
  Object.entries(forge.sessions||{}).forEach(([key,row])=>{
   if(!row||row.completed!==true||!row.completedAt||!Array.isArray(row.items))return;
-  candidates.push({type:"strength_session",source:"forge-v2-2026",sourceKey:key,date:validDate(row.completedAt),status:"completed",title:"FORGE · Renforcement",durationMinutes:row.duration!==null&&row.duration!==undefined&&row.duration!==""&&Number.isFinite(Number(row.duration))?Number(row.duration):null,exerciseCount:row.items.length,raw:row});
+  add({type:"strength_session",source:"forge-v2-2026.sessions",sourceKey:key,date:validDate(row.completedAt),status:"completed",title:"FORGE · Renforcement",durationMinutes:finitePositive(row.duration),exerciseCount:row.items.length,raw:row});
  });
- (Array.isArray(sillage.logs)?sillage.logs:[]).forEach((row,index)=>{
-  if(!row||row.type!=="course"||!row.id||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(String(row.date||"")))return;
-  candidates.push({type:"running_activity",source:"sillage-v1.logs",sourceKey:String(row.id),date:validDate(row.date),status:"recorded",title:String(row.title||"SILLAGE · Course"),distanceKm:row.km!==null&&row.km!==undefined&&row.km!==""&&Number.isFinite(Number(row.km))&&Number(row.km)>0?Number(row.km):null,durationMinutes:row.minutes!==null&&row.minutes!==undefined&&row.minutes!==""&&Number.isFinite(Number(row.minutes))&&Number(row.minutes)>0?Number(row.minutes):null,raw:row});
+ (Array.isArray(sillage.logs)?sillage.logs:[]).forEach(row=>{
+  if(!row||row.type!=="course"||row.id===null||row.id===undefined||String(row.id).trim()===""||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(String(row.date||"")))return;
+  add({type:"running_activity",source:"sillage-v1.logs",sourceKey:String(row.id),date:validDate(row.date),status:"recorded",title:String(row.title||"SILLAGE · Course"),distanceKm:finitePositive(row.km),durationMinutes:finitePositive(row.minutes),raw:row});
  });
  Object.entries(sillage.edits||{}).forEach(([key,row])=>{
   if(!row||row.status!=="Réalisée"||!row.completedAt)return;
-  candidates.push({type:"planned_session_completed",source:"sillage-v1.edits",sourceKey:key,date:validDate(row.completedAt),status:"completed",title:String(row.title||"SILLAGE · Séance réalisée"),durationMinutes:Number.isFinite(Number(row.minutes))&&Number(row.minutes)>0?Number(row.minutes):null,raw:row});
+  add({type:"planned_session_completed",source:"sillage-v1.edits",sourceKey:key,date:validDate(row.completedAt),status:"completed",title:String(row.title||"SILLAGE · Séance réalisée"),durationMinutes:finitePositive(row.minutes),raw:row});
  });
- const valid=candidates.filter(x=>x.date),bySource={};valid.forEach(x=>bySource[x.source]=(bySource[x.source]||0)+1);
+ const valid=candidates.filter(x=>x.date),withoutDate=candidates.length-valid.length,bySource={};valid.forEach(x=>bySource[x.source]=(bySource[x.source]||0)+1);
  const repeated=new Set(),seen=new Set();valid.forEach(x=>{const key=x.source+"::"+x.sourceKey;if(seen.has(key))repeated.add(key);seen.add(key)});
- const summary=document.createElement("p");summary.className="note";summary.textContent="Aperçu local · "+valid.length+" candidat(s) typé(s) · "+Object.entries(bySource).map(([k,v])=>k+": "+v).join(" · ")+" · "+repeated.size+" clé(s) source répétée(s). Aucun transfert ni changement effectué.";host.append(summary);
- const note=document.createElement("small");note.className="note";note.textContent="Les courses enregistrées et les séances marquées réalisées restent des types distincts. Les lignes sans date exploitable sont exclues de l’aperçu, mais restent dans les archives brutes.";host.append(note);
+ const fingerprint=x=>[x.type,x.date.slice(0,10),x.distanceKm??"",x.durationMinutes??""].join("|");
+ const fingerprints=new Map();valid.forEach(x=>{const key=fingerprint(x);if(!fingerprints.has(key))fingerprints.set(key,[]);fingerprints.get(key).push(x)});
+ const similar=[...fingerprints.values()].filter(group=>group.length>1);
+ const summary=document.createElement("p");summary.className="note";summary.textContent="Aperçu local · "+valid.length+" candidat(s) typé(s) · "+Object.entries(bySource).map(([k,v])=>k+": "+v).join(" · ")+" · "+repeated.size+" clé(s) source répétée(s) · "+withoutDate+" date(s) invalide(s)/absente(s). Aucun transfert ni changement effectué.";host.append(summary);
+ const note=document.createElement("small");note.className="note";note.textContent="Les courses enregistrées et les séances marquées réalisées restent des types distincts. Les lignes sans date exploitable sont exclues de l’export normalisé, mais restent dans les archives brutes. Les groupes similaires sont seulement des alertes de rapprochement, jamais des doublons confirmés.";host.append(note);
+ if(similar.length){const warning=document.createElement("p");warning.className="note";warning.textContent="Rapprochements possibles à examiner : "+similar.length+" groupe(s) avec type, jour, distance et durée identiques (les champs absents peuvent créer des faux rapprochements).";host.append(warning)}
  const list=document.createElement("div");list.className="activity";
- valid.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8).forEach(item=>{const row=document.createElement("div");row.className="activity";const title=document.createElement("strong"),meta=document.createElement("span");title.textContent=item.title;meta.textContent=item.date.slice(0,10)+" · "+item.type+" · "+item.source+" · "+item.sourceKey+(item.distanceKm?" · "+item.distanceKm+" km":"")+(item.durationMinutes?" · "+Math.round(item.durationMinutes)+" min":"");row.append(title,meta);list.append(row)});host.append(list);
+ valid.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8).forEach(item=>{const row=document.createElement("div");row.className="activity";const title=document.createElement("strong"),meta=document.createElement("span");title.textContent=item.title;meta.textContent=item.date.slice(0,10)+" · "+item.type+" · "+item.source+" · "+item.sourceKey+(item.distanceKm?" · "+item.distanceKm+" km":"")+(item.durationMinutes?" · "+Math.round(item.durationMinutes)+" min":"")+(item.missingFields.length?" · champs absents : "+item.missingFields.join(", "):"");row.append(title,meta);list.append(row)});host.append(list);
+ const exportButton=document.createElement("button");exportButton.type="button";exportButton.className="secondary-button";exportButton.textContent="Exporter les candidats normalisés (JSON)";
+ exportButton.addEventListener("click",()=>{
+  const records=valid.map(({raw,...record})=>record);
+  const payload={schema:"CORE-legacy-unification-preview-v1",generatedAt:new Date().toISOString(),mode:"preview-only",recordCount:records.length,excludedWithoutValidDate:withoutDate,possibleMatchGroups:similar.length,records};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json;charset=utf-8"}),url=URL.createObjectURL(blob),link=document.createElement("a");
+  link.href=url;link.download="core-forge-sillage-preview.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ });
+ host.append(exportButton);
 }
 function renderCoreSourceAudit(data,body){
  const summary=document.getElementById("core-source-audit-summary"),host=document.getElementById("core-source-audit-details");
