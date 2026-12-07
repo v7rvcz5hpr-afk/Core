@@ -218,3 +218,16 @@ La vue Séances dispose désormais de trois sous-parcours natifs : vue d'ensembl
 - Les modules historiques restent accessibles pour les fonctions avancées non réécrites : import/revue Garmin, détails de parcours/GPX et ravitaillement, fonctions de coach spécifiques, PDF et certains outils de programmation/records avancés.
 - Les nouvelles données natives sont locales à l'origine/appareil. La synchronisation cloud FORGE/SILLAGE n'est pas migrée ; la fonction `diary` / RPC devra être validée sur le projet et le schéma exact avant toute écriture.
 - Les plans de course sont importés comme données de planification. Leur adaptation à une nouvelle date/objectif doit être revue séparément ; aucune séance passée ou donnée réelle n'est modifiée.
+
+
+## Troisième tranche — liaison prévu/réalisé et récupération legacy
+
+- Ajout d'une association manuelle entre un créneau SILLAGE planifié et une activité native ou une activité CORE normalisée. L'association conserve la référence de l'activité source ; elle ne copie pas ses métriques et ne fusionne aucune ligne.
+- Un même activity ID peut être associé à plusieurs créneaux uniquement après confirmation explicite ; les liens sont révocables. Marquer un créneau Réalisé ne crée pas une activité.
+- Le snapshot d'activités CORE est exposé au module natif uniquement pour remplir le sélecteur d'association. Les activités sans identifiant stable ne sont pas proposées à l'association.
+- Migration des check-ins hybrides locaux `training-page-hybrid-checkin-YYYY-MM-DD` : copie des champs reconnus, douleur et symptômes, avec clé source déterministe. Les scores sommeil legacy sur 10 sont conservés comme scores et ne sont jamais convertis en heures.
+- Migration des objectifs de poids du corps FORGE (`program.bodyGoals`) et tests datés (`bodyweightTests`) vers les objectifs/résultats natifs quand les valeurs et dates sont valides.
+- Vue des meilleures séries de force : charge maximale et répétitions maximales réellement saisies par exercice, sans estimation de 1RM.
+- Les dates d'activités réelles, résultats et check-ins natifs futurs sont refusées ; les dates futures restent autorisées pour les objectifs et le planning.
+
+Vérification statique supplémentaire : syntaxe du module natif, service worker et scripts inline validée ; trois formats de séries testés (charge/répétitions/RIR, poids du corps, répétitions seules) ; 207 IDs de planning uniques et dates valides ; 62 distances en plages conservées sans valeur exacte. Toujours aucun test navigateur/iPhone ou test sur les données locales réelles.
