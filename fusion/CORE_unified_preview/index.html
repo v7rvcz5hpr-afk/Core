@@ -281,7 +281,8 @@ button,a,input,select,textarea{touch-action:manipulation}
       <div class="profile-data-actions">
         <button type="button" class="profile-row-action" id="scan-legacy-data" aria-label="Analyser les données locales">Analyser</button>
         <button type="button" class="profile-row-action" id="export-legacy-data" aria-label="Exporter une sauvegarde locale">Exporter</button>
-        <button type="button" class="profile-row-action" id="import-legacy-data" aria-label="Restaurer une sauvegarde locale">Restaurer</button>
+        <button type="button" class="profile-row-action" id="import-legacy-data" aria-label="Choisir une sauvegarde locale">Choisir</button>
+        <button type="button" class="profile-row-action" id="apply-legacy-restore" hidden>Ajouter les clés absentes</button>
       </div>
       <input id="legacy-backup-file" type="file" accept="application/json,.json" hidden>
       <p class="auth-status" id="legacy-data-status" role="status" aria-live="polite">Analyse non lancée.</p>
@@ -597,8 +598,8 @@ const LEGACY_PREFIXES=["duo-win-force-","duo-win-course-","duo-coach-line-v3-","
 function collectLegacyData(){
  const keys=new Set(LEGACY_EXACT.filter(k=>localStorage.getItem(k)!==null));
  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&LEGACY_PREFIXES.some(p=>k.startsWith(p)))keys.add(k);}
- const items={};for(const key of [...keys].sort()){if(/supabase|auth-token/i.test(key))continue;const raw=localStorage.getItem(key);if(raw===null)continue;try{items[key]=JSON.parse(raw)}catch{items[key]=raw}}
- return {schema:"CORE-legacy-backup-v1",exportedAt:new Date().toISOString(),note:"Legacy local training data and preferences only. Supabase authentication tokens are excluded.",items};
+ const items={},rawItems={};for(const key of [...keys].sort()){if(/supabase|auth-token|access_token|refresh_token/i.test(key))continue;const raw=localStorage.getItem(key);if(raw===null)continue;rawItems[key]=raw;try{items[key]=JSON.parse(raw)}catch{items[key]=raw}}
+ return {schema:"CORE-legacy-backup-v1",exportedAt:new Date().toISOString(),note:"Legacy local training data and preferences only. Supabase authentication tokens are excluded.",items,rawItems};
 }
 function scanLegacyData(){
  const status=document.getElementById("legacy-data-status");
@@ -629,41 +630,42 @@ document.getElementById("export-legacy-data").addEventListener("click",()=>{
   status.textContent="Sauvegarde locale préparée · "+Object.keys(data.items).length+" clés exportées. Conserve ce fichier en lieu sûr.";
  }catch(error){status.textContent="Export impossible : "+(error&&error.message?error.message:"erreur locale");}
 });
-const backupInput=document.getElementById("legacy-backup-file"),restoreButton=document.getElementById("import-legacy-data");
+const backupInput=document.getElementById("legacy-backup-file"),restoreButton=document.getElementById("import-legacy-data"),applyRestoreButton=document.getElementById("apply-legacy-restore");
 let pendingLegacyRestore=null;
 restoreButton.addEventListener("click",()=>{backupInput.value="";backupInput.click();});
 backupInput.addEventListener("change",async()=>{
  const status=document.getElementById("legacy-data-status"),file=backupInput.files&&backupInput.files[0];
- pendingLegacyRestore=null;
+ pendingLegacyRestore=null;applyRestoreButton.hidden=true;
  if(!file){status.textContent="Aucun fichier sélectionné.";return;}
  if(file.size>10*1024*1024){status.textContent="Fichier trop volumineux (limite 10 Mo).";return;}
  try{
   const backup=JSON.parse(await file.text());
   if(!backup||backup.schema!=="CORE-legacy-backup-v1"||!backup.items||typeof backup.items!=="object"||Array.isArray(backup.items)){status.textContent="Format de sauvegarde CORE non reconnu. Aucune donnée modifiée.";return;}
-  const allowedExact=new Set(LEGACY_EXACT),items={},rejected=[];
+  const allowedExact=new Set(LEGACY_EXACT),rawItems={},rejected=[];
   for(const [key,value] of Object.entries(backup.items)){
    if(typeof key!=="string"||(!allowedExact.has(key)&&!LEGACY_PREFIXES.some(prefix=>key.startsWith(prefix)))||/supabase|auth-token|access_token|refresh_token/i.test(key)){rejected.push(key);continue;}
-   if(value===undefined){rejected.push(key);continue;}
-   items[key]=value;
+   const raw=backup.rawItems&&typeof backup.rawItems[key]==="string"?backup.rawItems[key]:JSON.stringify(value);
+   if(typeof raw!=="string"||raw.length>2*1024*1024){rejected.push(key);continue;}
+   rawItems[key]=raw;
   }
   const absent=[],conflicts=[],same=[];
-  for(const [key,value] of Object.entries(items)){
+  for(const [key,raw] of Object.entries(rawItems)){
    const existing=localStorage.getItem(key);
    if(existing===null)absent.push(key);
-   else{let equal=false;try{equal=JSON.stringify(JSON.parse(existing))===JSON.stringify(value)}catch{equal=existing===String(value)}
-    (equal?same:conflicts).push(key);}
+   else (existing===raw?same:conflicts).push(key);
   }
-  pendingLegacyRestore={items,absent,conflicts,same,rejected};
-  status.textContent="Fichier vérifié · "+Object.keys(items).length+" clés reconnues. "+absent.length+" clés absentes pourront être ajoutées, "+conflicts.length+" conflits seront laissés intacts, "+same.length+" déjà identiques. "+rejected.length+" clés hors liste ignorées. Appuie à nouveau sur « Restaurer » pour ajouter uniquement les clés absentes.";
+  pendingLegacyRestore={rawItems,absent,conflicts,same,rejected};
+  status.textContent="Fichier vérifié · "+Object.keys(rawItems).length+" clés reconnues. "+absent.length+" clés absentes peuvent être ajoutées, "+conflicts.length+" conflits seront laissés intacts, "+same.length+" déjà identiques. "+rejected.length+" clés hors liste ignorées. Aucune donnée n’a encore été modifiée.";
+  applyRestoreButton.hidden=absent.length===0;
  }catch(error){status.textContent="Lecture du fichier impossible : "+(error&&error.message?error.message:"JSON invalide")+". Aucune donnée modifiée.";}
 });
-restoreButton.addEventListener("dblclick",()=>{
+applyRestoreButton.addEventListener("click",()=>{
  const status=document.getElementById("legacy-data-status");
  if(!pendingLegacyRestore){status.textContent="Sélectionne d’abord une sauvegarde JSON à restaurer.";return;}
  let written=0,failed=0;
- for(const key of pendingLegacyRestore.absent){try{localStorage.setItem(key,JSON.stringify(pendingLegacyRestore.items[key]));written++;}catch{failed++;}}
+ for(const key of pendingLegacyRestore.absent){try{localStorage.setItem(key,pendingLegacyRestore.rawItems[key]);written++;}catch{failed++;}}
  const conflicts=pendingLegacyRestore.conflicts.length;
- pendingLegacyRestore=null;
+ pendingLegacyRestore=null;applyRestoreButton.hidden=true;
  status.textContent="Restauration terminée · "+written+" clés ajoutées, "+conflicts+" conflits conservés sans écrasement, "+failed+" échecs. Les données sources et les autres clés restent intactes.";
 });
 </script>
