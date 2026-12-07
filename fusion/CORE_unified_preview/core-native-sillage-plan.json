@@ -11,6 +11,7 @@
       "title": "Repos après l’Épopée",
       "minutes": 0,
       "distanceKm": null,
+      "distanceTarget": null,
       "note": "Marche de 10–20 min facultative. Reprendre seulement lorsque la marche et les escaliers sont confortables. Si une douleur augmente, si un gonflement apparaît ou si la foulée change, arrêter. Si cela persiste, demander un avis médical ou kiné"
     },
     {
@@ -22,6 +23,7 @@
       "title": "Marche selon les sensations",
       "minutes": 0,
       "distanceKm": null,
+      "distanceTarget": null,
       "note": "Marche confortable selon ton service. Reprendre seulement lorsque la marche et les escaliers sont confortables. Si une douleur augmente, si un gonflement apparaît ou si la foulée change, arrêter. Si cela persiste, demander un avis médical ou kiné"
     },
     {
@@ -33,6 +35,7 @@
       "title": "Essai marche–course facultatif",
       "minutes": 25,
       "distanceKm": null,
+      "distanceTarget": null,
       "note": "Dimanche ou vendredi 27, une seule fois. 5 min de marche, 5 × (2 min de trot + 1 min de marche), 5 min de marche. Reprendre seulement lorsque la marche et les escaliers sont confortables. Si une douleur augmente, si un gonflement apparaît ou si la foulée change, arrêter. Si cela persiste, demander un avis médical ou kiné"
     },
     {
@@ -44,6 +47,7 @@
       "title": "Repos de course",
       "minutes": 0,
       "distanceKm": null,
+      "distanceTarget": null,
       "note": "Laisse passer une journée après le test de dimanche."
     },
     {
@@ -54,7 +58,8 @@
       "type": "run",
       "title": "Reprise sur plat",
       "minutes": 25,
-      "distanceKm": 3,
+      "distanceKm": null,
+      "distanceTarget": "3–4",
       "note": "20–25 min, si le premier essai et le lendemain sont confortables. Reprendre seulement lorsque la marche et les escaliers sont confortables. Si une douleur augmente, si un gonflement apparaît ou si la foulée change, arrêter. Si cela persiste, demander un avis médical ou kiné"
     },
     {
@@ -65,7 +70,8 @@
       "type": "run",
       "title": "Footing facultatif",
       "minutes": 25,
-      "distanceKm": 3,
+      "distanceKm": null,
+      "distanceTarget": "3–5",
       "note": "20–30 min si les contraintes de service et les jambes le permettent."
     },
     {
@@ -76,7 +82,8 @@
       "type": "run",
       "title": "Endurance de reprise",
       "minutes": 40,
-      "distanceKm": 5,
+      "distanceKm": null,
+      "distanceTarget": "5–7",
       "note": "35–45 min très faciles. Limiter à 25–30 min si c’est ta deuxième course depuis le trail."
     },
     {
@@ -87,7 +94,8 @@
       "type": "run",
       "title": "Footing de récupération",
       "minutes": 25,
-      "distanceKm": 3,
+      "distanceKm": null,
+      "distanceTarget": "3–4",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Si la longue de dimanche laisse des courbatures marquées, raccourcir ou récupérer."
     },
     {
@@ -98,7 +106,8 @@
       "type": "run",
       "title": "Endurance facile",
       "minutes": 35,
-      "distanceKm": 5,
+      "distanceKm": null,
+      "distanceTarget": "5–6",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Si les cuisses sont encore lourdes, remplacer la séance par un footing facile sur plat de même durée ou plus court"
     },
     {
@@ -109,7 +118,8 @@
       "type": "run",
       "title": "Footing facile",
       "minutes": 30,
-      "distanceKm": 4,
+      "distanceKm": null,
+      "distanceTarget": "4–5",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Privilégier le plat en cas de fatigue."
     },
     {
@@ -120,7 +130,8 @@
       "type": "run",
       "title": "Sortie longue sur chemins",
       "minutes": 55,
-      "distanceKm": 8,
+      "distanceKm": null,
+      "distanceTarget": "8–9",
       "note": "Parcours souple et régulier."
     },
     {
@@ -132,6 +143,7 @@
       "title": "Footing à Florence",
       "minutes": 25,
       "distanceKm": 4,
+      "distanceTarget": "4",
       "note": "Selon le trajet. Si la longue de dimanche laisse des courbatures marquées, raccourcir ou récupérer."
     },
     {
@@ -142,7 +154,8 @@
       "type": "run",
       "title": "Endurance en voyage",
       "minutes": 30,
-      "distanceKm": 4,
+      "distanceKm": null,
+      "distanceTarget": "4–5",
       "note": "Possible mardi. Si les journées sont chargées en marche, ce créneau est facultatif. Si les cuisses sont encore lourdes, remplacer la séance par un footing facile sur plat de même durée ou plus court"
     },
     {
@@ -153,7 +166,8 @@
       "type": "run",
       "title": "Footing facile",
       "minutes": 35,
-      "distanceKm": 5,
+      "distanceKm": null,
+      "distanceTarget": "5–6",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Privilégier le plat en cas de fatigue."
     },
     {
@@ -164,7 +178,8 @@
       "type": "run",
       "title": "Sortie longue facile",
       "minutes": 70,
-      "distanceKm": 10,
+      "distanceKm": null,
+      "distanceTarget": "10–12",
       "note": "Parcours facile après le voyage."
     },
     {
@@ -175,7 +190,8 @@
       "type": "run",
       "title": "Footing de récupération",
       "minutes": 30,
-      "distanceKm": 4,
+      "distanceKm": null,
+      "distanceTarget": "4–5",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Si la longue de dimanche laisse des courbatures marquées, raccourcir ou récupérer."
     },
     {
@@ -186,7 +202,8 @@
       "type": "run",
       "title": "Endurance vallonnée",
       "minutes": 40,
-      "distanceKm": 6,
+      "distanceKm": null,
+      "distanceTarget": "6–7",
       "note": "Courir en aisance sur les chemins de Versailles. Si les cuisses sont encore lourdes, remplacer la séance par un footing facile sur plat de même durée ou plus court"
     },
     {
@@ -197,7 +214,8 @@
       "type": "run",
       "title": "Footing de Noël",
       "minutes": 30,
-      "distanceKm": 4,
+      "distanceKm": null,
+      "distanceTarget": "4–5",
       "note": "Déplaçable selon les fêtes. Privilégier le plat en cas de fatigue."
     },
     {
@@ -208,7 +226,8 @@
       "type": "run",
       "title": "Sortie longue en forêt",
       "minutes": 85,
-      "distanceKm": 12,
+      "distanceKm": null,
+      "distanceTarget": "12–14",
       "note": "Viser environ 100–150 m D+."
     },
     {
@@ -219,7 +238,8 @@
       "type": "run",
       "title": "Footing de récupération",
       "minutes": 30,
-      "distanceKm": 4,
+      "distanceKm": null,
+      "distanceTarget": "4–5",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Si la longue de dimanche laisse des courbatures marquées, raccourcir ou récupérer."
     },
     {
@@ -230,7 +250,8 @@
       "type": "run",
       "title": "5 × 1 min en côte",
       "minutes": 45,
-      "distanceKm": 6,
+      "distanceKm": null,
+      "distanceTarget": "6–8",
       "note": "Après 12 min faciles, monter 1 min à effort de 5/10, redescendre tranquillement. Terminer en aisance. Si les cuisses sont encore lourdes, remplacer la séance par un footing facile sur plat de même durée ou plus court"
     },
     {
@@ -241,7 +262,8 @@
       "type": "run",
       "title": "Footing facile",
       "minutes": 35,
-      "distanceKm": 5,
+      "distanceKm": null,
+      "distanceTarget": "5–6",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Privilégier le plat en cas de fatigue."
     },
     {
@@ -252,7 +274,8 @@
       "type": "run",
       "title": "Longue avec retour sur plat",
       "minutes": 100,
-      "distanceKm": 14,
+      "distanceKm": null,
+      "distanceTarget": "14–17",
       "note": "Finir sur une portion roulante en reprenant un trot naturel."
     },
     {
@@ -263,7 +286,8 @@
       "type": "run",
       "title": "Footing de récupération",
       "minutes": 35,
-      "distanceKm": 5,
+      "distanceKm": null,
+      "distanceTarget": "5–6",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Si la longue de dimanche laisse des courbatures marquées, raccourcir ou récupérer."
     },
     {
@@ -274,7 +298,8 @@
       "type": "run",
       "title": "5 × 2 min en côte",
       "minutes": 50,
-      "distanceKm": 7,
+      "distanceKm": null,
+      "distanceTarget": "7–8",
       "note": "Après 12 min faciles, répéter 5 montées de 2 min à effort de 5/10. Récupérer dans la descente. Si les cuisses sont encore lourdes, remplacer la séance par un footing facile sur plat de même durée ou plus court"
     },
     {
@@ -285,7 +310,8 @@
       "type": "run",
       "title": "Footing facile",
       "minutes": 40,
-      "distanceKm": 6,
+      "distanceKm": null,
+      "distanceTarget": "6–7",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Privilégier le plat en cas de fatigue."
     },
     {
@@ -296,7 +322,8 @@
       "type": "run",
       "title": "Endurance vallonnée",
       "minutes": 115,
-      "distanceKm": 17,
+      "distanceKm": null,
+      "distanceTarget": "17–20",
       "note": "Environ 150–250 m D+."
     },
     {
@@ -308,6 +335,7 @@
       "title": "Footing de récupération",
       "minutes": 25,
       "distanceKm": 4,
+      "distanceTarget": "4",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Si la longue de dimanche laisse des courbatures marquées, raccourcir ou récupérer."
     },
     {
@@ -318,7 +346,8 @@
       "type": "run",
       "title": "Endurance facile",
       "minutes": 40,
-      "distanceKm": 6,
+      "distanceKm": null,
+      "distanceTarget": "6–7",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Si les cuisses sont encore lourdes, remplacer la séance par un footing facile sur plat de même durée ou plus court"
     },
     {
@@ -329,7 +358,8 @@
       "type": "run",
       "title": "Footing facile",
       "minutes": 30,
-      "distanceKm": 4,
+      "distanceKm": null,
+      "distanceTarget": "4–5",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Privilégier le plat en cas de fatigue."
     },
     {
@@ -340,7 +370,8 @@
       "type": "run",
       "title": "En duo • aisance en forêt",
       "minutes": 85,
-      "distanceKm": 12,
+      "distanceKm": null,
+      "distanceTarget": "12–14",
       "note": "Avec Marine. Terrain facile. Laisse-la choisir une allure de conversation."
     },
     {
@@ -351,7 +382,8 @@
       "type": "run",
       "title": "Footing de récupération",
       "minutes": 35,
-      "distanceKm": 5,
+      "distanceKm": null,
+      "distanceTarget": "5–6",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Si la longue de dimanche laisse des courbatures marquées, raccourcir ou récupérer."
     },
     {
@@ -362,7 +394,8 @@
       "type": "run",
       "title": "3 enchaînements côte–plat",
       "minutes": 50,
-      "distanceKm": 7,
+      "distanceKm": null,
+      "distanceTarget": "7–8",
       "note": "Monter 2–3 min à effort modéré, descendre souplement, puis courir 4 min sur le plat en pouvant parler. Trottiner 2 min entre deux passages Si les cuisses sont encore lourdes, remplacer la séance par un footing facile sur plat de même durée ou plus court"
     },
     {
@@ -373,7 +406,8 @@
       "type": "run",
       "title": "Footing facile",
       "minutes": 40,
-      "distanceKm": 6,
+      "distanceKm": null,
+      "distanceTarget": "6–7",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Privilégier le plat en cas de fatigue."
     },
     {
@@ -384,7 +418,8 @@
       "type": "run",
       "title": "Longue vallonnée",
       "minutes": 125,
-      "distanceKm": 18,
+      "distanceKm": null,
+      "distanceTarget": "18–21",
       "note": "Environ 200–300 m D+. Fin calme sur le plat."
     },
     {
@@ -395,7 +430,8 @@
       "type": "run",
       "title": "Footing de récupération",
       "minutes": 35,
-      "distanceKm": 5,
+      "distanceKm": null,
+      "distanceTarget": "5–6",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Si la longue de dimanche laisse des courbatures marquées, raccourcir ou récupérer."
     },
     {
@@ -406,7 +442,8 @@
       "type": "run",
       "title": "5 × 3 min en montée",
       "minutes": 55,
-      "distanceKm": 8,
+      "distanceKm": null,
+      "distanceTarget": "8–9",
       "note": "Après 12 min faciles, montées maîtrisées à effort de 5/10. Récupération en descente. Si les cuisses sont encore lourdes, remplacer la séance par un footing facile sur plat de même durée ou plus court"
     },
     {
@@ -417,7 +454,8 @@
       "type": "run",
       "title": "Footing facile",
       "minutes": 40,
-      "distanceKm": 6,
+      "distanceKm": null,
+      "distanceTarget": "6–7",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Privilégier le plat en cas de fatigue."
     },
     {
@@ -428,7 +466,8 @@
       "type": "run",
       "title": "En duo • retrouver le trot",
       "minutes": 140,
-      "distanceKm": 17,
+      "distanceKm": null,
+      "distanceTarget": "17–23",
       "note": "Avec Marine. 2 h à 2 h 20. Garder les 15 dernières minutes sur plat et laisser Marine décider quand relancer."
     },
     {
@@ -439,7 +478,8 @@
       "type": "run",
       "title": "Footing de récupération",
       "minutes": 35,
-      "distanceKm": 5,
+      "distanceKm": null,
+      "distanceTarget": "5–6",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Si la longue de dimanche laisse des courbatures marquées, raccourcir ou récupérer."
     },
     {
@@ -450,7 +490,8 @@
       "type": "run",
       "title": "2 × 10 min à l’effort du duo",
       "minutes": 55,
-      "distanceKm": 8,
+      "distanceKm": null,
+      "distanceTarget": "8–9",
       "note": "Après 12 min faciles, deux blocs contrôlés sur terrain ondulé avec 3 min faciles entre les blocs. Si les cuisses sont encore lourdes, remplacer la séance par un footing facile sur plat de même durée ou plus court"
     },
     {
@@ -461,7 +502,8 @@
       "type": "run",
       "title": "Footing facile",
       "minutes": 45,
-      "distanceKm": 7,
+      "distanceKm": null,
+      "distanceTarget": "7–8",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Privilégier le plat en cas de fatigue."
     },
     {
@@ -472,7 +514,8 @@
       "type": "run",
       "title": "En duo • tester le ravitaillement",
       "minutes": 155,
-      "distanceKm": 21,
+      "distanceKm": null,
+      "distanceTarget": "21–26",
       "note": "Avec Marine. Jusqu’à 2 h 35, environ 250–350 m D+. Emporter les sacs, simuler une pause ravito, repartir ensemble."
     },
     {
@@ -483,7 +526,8 @@
       "type": "run",
       "title": "Footing de récupération",
       "minutes": 30,
-      "distanceKm": 4,
+      "distanceKm": null,
+      "distanceTarget": "4–5",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Si la longue de dimanche laisse des courbatures marquées, raccourcir ou récupérer."
     },
     {
@@ -494,7 +538,8 @@
       "type": "run",
       "title": "Endurance facile",
       "minutes": 40,
-      "distanceKm": 6,
+      "distanceKm": null,
+      "distanceTarget": "6–7",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Si les cuisses sont encore lourdes, remplacer la séance par un footing facile sur plat de même durée ou plus court"
     },
     {
@@ -505,7 +550,8 @@
       "type": "run",
       "title": "Footing facile",
       "minutes": 35,
-      "distanceKm": 5,
+      "distanceKm": null,
+      "distanceTarget": "5–6",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Privilégier le plat en cas de fatigue."
     },
     {
@@ -516,7 +562,8 @@
       "type": "run",
       "title": "Longue de semaine allégée",
       "minutes": 100,
-      "distanceKm": 14,
+      "distanceKm": null,
+      "distanceTarget": "14–17",
       "note": "Courir en aisance."
     },
     {
@@ -527,7 +574,8 @@
       "type": "run",
       "title": "Footing de récupération",
       "minutes": 35,
-      "distanceKm": 5,
+      "distanceKm": null,
+      "distanceTarget": "5–6",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Si la longue de dimanche laisse des courbatures marquées, raccourcir ou récupérer."
     },
     {
@@ -538,7 +586,8 @@
       "type": "run",
       "title": "4 enchaînements côte–plat",
       "minutes": 55,
-      "distanceKm": 8,
+      "distanceKm": null,
+      "distanceTarget": "8–9",
       "note": "Monter 2–3 min à effort modéré, descendre souplement, puis courir 4 min sur le plat en pouvant parler. Trottiner 2 min entre deux passages Si les cuisses sont encore lourdes, remplacer la séance par un footing facile sur plat de même durée ou plus court"
     },
     {
@@ -549,7 +598,8 @@
       "type": "run",
       "title": "Footing facile",
       "minutes": 40,
-      "distanceKm": 6,
+      "distanceKm": null,
+      "distanceTarget": "6–7",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Privilégier le plat en cas de fatigue."
     },
     {
@@ -560,7 +610,8 @@
       "type": "run",
       "title": "Longue avant répétition",
       "minutes": 150,
-      "distanceKm": 19,
+      "distanceKm": null,
+      "distanceTarget": "19–24",
       "note": "2 h 15 à 2 h 30 faciles. Choisir la durée basse si les jambes sont lourdes."
     },
     {
@@ -571,7 +622,8 @@
       "type": "run",
       "title": "Footing de récupération",
       "minutes": 30,
-      "distanceKm": 4,
+      "distanceKm": null,
+      "distanceTarget": "4–5",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Si la longue de dimanche laisse des courbatures marquées, raccourcir ou récupérer."
     },
     {
@@ -582,7 +634,8 @@
       "type": "run",
       "title": "Endurance facile",
       "minutes": 45,
-      "distanceKm": 6,
+      "distanceKm": null,
+      "distanceTarget": "6–8",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Si les cuisses sont encore lourdes, remplacer la séance par un footing facile sur plat de même durée ou plus court"
     },
     {
@@ -593,7 +646,8 @@
       "type": "run",
       "title": "Footing facile",
       "minutes": 35,
-      "distanceKm": 4,
+      "distanceKm": null,
+      "distanceTarget": "4–6",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Privilégier le plat en cas de fatigue."
     },
     {
@@ -604,7 +658,8 @@
       "type": "run",
       "title": "En duo • répétition générale",
       "minutes": 180,
-      "distanceKm": 24,
+      "distanceKm": null,
+      "distanceTarget": "24–29",
       "note": "Avec Marine vers 10 h 30. Jusqu’à 3 h, 400–500 m D+. Tenue, sac, petit-déjeuner et ravitaillement prévus le jour J. Finir par 15–20 min sur le plat. Si la récupération après la dernière longue est insuffisante, limiter à 2 h 15–2 h 30."
     },
     {
@@ -615,7 +670,8 @@
       "type": "run",
       "title": "Footing de récupération",
       "minutes": 30,
-      "distanceKm": 4,
+      "distanceKm": null,
+      "distanceTarget": "4–5",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Si la longue de dimanche laisse des courbatures marquées, raccourcir ou récupérer."
     },
     {
@@ -626,7 +682,8 @@
       "type": "run",
       "title": "Endurance facile",
       "minutes": 45,
-      "distanceKm": 6,
+      "distanceKm": null,
+      "distanceTarget": "6–8",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Si les cuisses sont encore lourdes, remplacer la séance par un footing facile sur plat de même durée ou plus court"
     },
     {
@@ -637,7 +694,8 @@
       "type": "run",
       "title": "Footing facile",
       "minutes": 35,
-      "distanceKm": 5,
+      "distanceKm": null,
+      "distanceTarget": "5–6",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Privilégier le plat en cas de fatigue."
     },
     {
@@ -648,7 +706,8 @@
       "type": "run",
       "title": "Longue après intensification",
       "minutes": 105,
-      "distanceKm": 13,
+      "distanceKm": null,
+      "distanceTarget": "13–17",
       "note": "1 h 30–1 h 45 selon les sensations. Jusqu’à 2 h seulement si les jambes sont fraîches."
     },
     {
@@ -659,7 +718,8 @@
       "type": "run",
       "title": "Footing de récupération",
       "minutes": 30,
-      "distanceKm": 4,
+      "distanceKm": null,
+      "distanceTarget": "4–5",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Si la longue de dimanche laisse des courbatures marquées, raccourcir ou récupérer."
     },
     {
@@ -670,7 +730,8 @@
       "type": "run",
       "title": "Rappel en côte souple",
       "minutes": 40,
-      "distanceKm": 6,
+      "distanceKm": null,
+      "distanceTarget": "6–7",
       "note": "Seulement si frais, 4 × 2 min en côte avec récupération en descendant. Si les cuisses sont encore lourdes, remplacer la séance par un footing facile sur plat de même durée ou plus court"
     },
     {
@@ -681,7 +742,8 @@
       "type": "run",
       "title": "Footing facile",
       "minutes": 30,
-      "distanceKm": 4,
+      "distanceKm": null,
+      "distanceTarget": "4–5",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Privilégier le plat en cas de fatigue."
     },
     {
@@ -692,7 +754,8 @@
       "type": "run",
       "title": "Dernière longue facile",
       "minutes": 70,
-      "distanceKm": 9,
+      "distanceKm": null,
+      "distanceTarget": "9–12",
       "note": "1 h à 1 h 10 sur terrain connu et peu exigeant."
     },
     {
@@ -703,7 +766,8 @@
       "type": "run",
       "title": "Footing de récupération",
       "minutes": 30,
-      "distanceKm": 4,
+      "distanceKm": null,
+      "distanceTarget": "4–5",
       "note": "Aisance respiratoire, conversation en phrases entières (effort 2 à 3/10). Sur plat, 5 min 10–5 min 20/km et 145 bpm à la ceinture sont tes repères historiques, à ajuster selon la fatigue et le terrain Si la longue de dimanche laisse des courbatures marquées, raccourcir ou récupérer."
     },
     {
@@ -714,7 +778,8 @@
       "type": "run",
       "title": "Rappel d’allure en duo",
       "minutes": 30,
-      "distanceKm": 4,
+      "distanceKm": null,
+      "distanceTarget": "4–5",
       "note": "3 × 2 min à l’effort prévu au départ, entrecoupées de 2 min faciles."
     },
     {
@@ -725,7 +790,8 @@
       "type": "run",
       "title": "Dérouillage facultatif",
       "minutes": 20,
-      "distanceKm": 2,
+      "distanceKm": null,
+      "distanceTarget": "2–3",
       "note": "15–20 min si tu aimes courir la veille, sinon repos."
     },
     {
@@ -737,6 +803,7 @@
       "title": "EcoTrail Paris • 81,8 km avec Marine",
       "minutes": 0,
       "distanceKm": null,
+      "distanceTarget": "81,8",
       "note": "Samedi 20 mars. Départ à Élancourt entre 10 h 30 et 10 h 55, arrivée au 1er étage de la tour Eiffel. 1 200 m D+, temps limite 13 h 15. Marine mène le rythme. Suis le temps écoulé et les ravitaillements. Aucun objectif de durée imposé."
     }
   ]
