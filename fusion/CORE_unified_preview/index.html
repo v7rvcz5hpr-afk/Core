@@ -107,7 +107,7 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 </head>
 <body>
 <a class="skip-link" href="#main-content">Aller au contenu</a>
-<header><div class="brand"><div class="mark" aria-hidden="true">C</div><div><h1>CORE</h1><p>FORGE × SILLAGE · ton espace sportif</p></div><button type="button" class="install-app" id="install-app" aria-label="Installer CORE">＋ Installer</button></div></header>
+<header><div class="brand"><div class="mark" aria-hidden="true">C</div><div><h1>CORE</h1><p>FORGE × SILLAGE · ton espace sportif</p></div><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Passer au thème clair" aria-pressed="false" title="Changer le thème"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">Thème</span></button><button type="button" class="install-app" id="install-app" aria-label="Installer CORE">＋ Installer</button></div></header>
 <main id="main-content" tabindex="-1">
 <section class="hero"><div class="kicker">Espace sportif unifié</div><h2>Un cap.<br>Deux disciplines.</h2><p>Un point d’entrée pour la force et l’endurance. Les modules d’origine sont conservés pendant la consolidation, afin de préserver les programmes et les historiques existants.</p><div class="status"><span class="pill">FORGE · musculation</span><span class="pill">SILLAGE · endurance</span><span class="pill">Données sources préservées</span></div></section>
 <nav class="tabs" role="tablist" aria-label="Navigation CORE" aria-orientation="horizontal">
@@ -419,5 +419,8 @@ document.getElementById("export-legacy-data").addEventListener("click",()=>{
 });
 
 
+</script>
+<script id="core-theme-controller">
+(()=>{const root=document.documentElement,button=document.getElementById("theme-toggle");if(!button)return;let saved="dark";try{saved=localStorage.getItem("core-theme")||"dark"}catch{}if(saved==="light")root.dataset.coreTheme="light";function sync(){const light=root.dataset.coreTheme==="light";button.setAttribute("aria-pressed",String(light));button.setAttribute("aria-label",light?"Passer au thème sombre":"Passer au thème clair");const icon=button.querySelector(".theme-toggle-icon");if(icon)icon.textContent=light?"☾":"☼";document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute("content",light?"#f1f3f6":"#080b10"));}button.addEventListener("click",()=>{const light=root.dataset.coreTheme!=="light";if(light)root.dataset.coreTheme="light";else delete root.dataset.coreTheme;try{localStorage.setItem("core-theme",light?"light":"dark")}catch{}sync()});sync()})();
 </script>
 <div id="core-module-overlay" class="core-module-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="core-module-title"><div class="core-module-shell"><header class="core-module-bar"><div class="core-module-brand"><span class="core-module-mark">C.</span><div><strong id="core-module-title">FORGE · Force</strong><small>Dans CORE · tes données restent dans le module</small></div></div><button id="core-module-close" class="core-module-close" type="button" aria-label="Fermer le module et revenir à CORE">Retour à CORE <span aria-hidden="true">×</span></button></header><iframe id="core-module-frame" title="Module sportif CORE" src="about:blank" loading="eager" allow="clipboard-read; clipboard-write"></iframe></div></div></body></html>
