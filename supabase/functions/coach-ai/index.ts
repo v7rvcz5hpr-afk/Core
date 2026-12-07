@@ -1,6 +1,7 @@
 const allowedOrigins = new Set([
  "https://core-fusion-rose.vercel.app",
  "https://core-fusion-dylanb2012-4699.vercel.app",
+ "https://core-fusion-git-feat-core-today-dashboard-dylanb2012-4699.vercel.app",
  "https://core-fusion-m22c3pxh4-dylanb2012-4699.vercel.app",
  "https://core-fusion-git-feat-core-coach-sessions-dylanb2012-4699.vercel.app",
  "https://forge-musculation-dylan.vercel.app",

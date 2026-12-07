@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080b10"><meta name="theme-color" content="#080b10">
+<meta name="theme-color" content="#080b10">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="CORE">
 <link rel="apple-touch-icon" href="/icon.svg">
 <meta name="description" content="CORE — espace sportif réunissant FORGE et SILLAGE.">
+<script id="core-theme-prepaint">(()=>{try{const saved=localStorage.getItem("core-theme");if(saved==="light"||(saved!=="dark"&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.dataset.coreTheme="light"}catch(e){}})();</script>
 <title>CORE — FORGE × SILLAGE</title>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -58,6 +59,27 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 @media(max-width:420px){.brand{padding-right:86px}.install-app{position:absolute;right:0;top:5px;padding:7px 9px;font-size:11px}.ai-panel{padding:13px}.ai-head h3{font-size:18px}.ai-message{max-width:94%;font-size:13px}.ai-composer{bottom:calc(66px + env(safe-area-inset-bottom))}}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.tabs button:hover,.open-app:hover,.module-launch:hover{transform:none!important;filter:none!important}}
+/* CORE Today — responsive dashboard */
+.today-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:6px 0 14px}.today-heading .section-title{margin:4px 0 0}.today-date{margin:4px 0 0;color:var(--muted);font-size:12px}.today-live-state{font-size:10px;color:var(--gold);border:1px solid rgba(216,189,139,.24);background:rgba(216,189,139,.06);padding:7px 10px;border-radius:999px;max-width:145px;text-align:center}.today-main-card{background:linear-gradient(145deg,rgba(30,39,52,.96),rgba(15,20,29,.96));border-color:rgba(216,189,139,.24)}.today-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 8px}.today-metric{min-width:0;padding:13px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.035)}.today-metric strong{display:block;font-size:clamp(20px,5vw,25px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.today-metric span,.today-data-item span{display:block;margin-top:5px;color:var(--muted);font-size:11px}.today-note,.today-empty{font-size:11px;line-height:1.5;color:var(--muted);margin:10px 0 0}.today-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0}.today-data-item{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}.today-data-item strong{display:block;font-size:14px}.today-data-item span{font-size:12px;line-height:1.45}@media(min-width:700px){.today-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.today-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:380px){.today-heading{align-items:flex-start;flex-direction:column}.today-live-state{max-width:none}}
+/* Étape 2 — agenda et progression alimentés par les données reçues */
+.progression-bars{display:grid;gap:12px;margin:12px 0}.progression-bar-item{display:grid;grid-template-columns:52px minmax(0,1fr) 58px;align-items:center;gap:10px;font-size:11px;color:var(--muted)}.progression-bar-item strong{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}.progression-bar-track{height:10px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}.progression-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#8fc9c1,#c68c58);min-width:0}
+.garmin-trends{display:grid;gap:12px;margin-top:12px}.garmin-trend{padding:10px 0;border-top:1px solid var(--line)}.garmin-trend-head{display:flex;justify-content:space-between;gap:10px;font-size:12px}.garmin-trend-head span{font-variant-numeric:tabular-nums;color:var(--muted)}.garmin-trend-bars{height:42px;display:flex;align-items:flex-end;gap:4px;margin:8px 0}.garmin-trend-bars span{flex:1;min-width:3px;border-radius:4px 4px 1px 1px;background:linear-gradient(180deg,#8fc9c1,#c68c58)}.garmin-trend small{font-size:10px;color:var(--muted)}.goal-form{display:grid;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.goal-form label{font-size:12px;color:var(--muted)}.goal-form input,.goal-form select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:10px;font:inherit}.goal-form .action{margin-top:5px}.goal-item{padding:12px 0;border-bottom:1px solid var(--line)}.goal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.goal-delete{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:9px;padding:6px 9px}.goal-track{height:9px;background:rgba(255,255,255,.07);border-radius:999px;overflow:hidden;margin-top:8px}.goal-fill{height:100%;background:linear-gradient(90deg,#8fc9c1,#c68c58);border-radius:999px}\n/* Modules FORGE & SILLAGE intégrés dans CORE */
+.core-module-overlay[hidden]{display:none!important}.core-module-overlay{position:fixed;inset:0;z-index:9999;background:rgba(4,6,10,.76);backdrop-filter:blur(18px);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);display:flex}.core-module-shell{width:100%;height:100%;min-height:0;display:flex;flex-direction:column;background:#080b10;border:1px solid rgba(222,198,151,.16);border-radius:0;overflow:hidden}.core-module-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:rgba(15,20,29,.97);border-bottom:1px solid rgba(222,198,151,.14);flex:none}.core-module-brand{display:flex;align-items:center;gap:11px;min-width:0}.core-module-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:rgba(222,198,151,.12);color:var(--gold);font-weight:800}.core-module-brand strong{display:block;font-size:14px}.core-module-brand small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.core-module-close{border:1px solid rgba(222,198,151,.2);background:rgba(255,255,255,.04);color:var(--ink);border-radius:12px;padding:10px 13px;min-height:42px;font:inherit;font-size:12px;white-space:nowrap;cursor:pointer}.core-module-shell iframe{display:block;border:0;width:100%;flex:1;min-height:0;background:#080b10}.core-module-open{overflow:hidden!important}@media(min-width:700px){.core-module-overlay{padding:18px}.core-module-shell{border-radius:22px;max-width:1440px;margin:auto}.core-module-bar{padding:14px 20px}}@media(max-width:420px){.core-module-bar{padding:10px}.core-module-brand small{display:none}.core-module-close{padding:9px 10px;font-size:11px}}
+/* CORE bottom navigation — clear hierarchy, consistent icons, accessible selection */
+.tabs{height:auto;align-items:stretch;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));border-top:1px solid rgba(216,189,139,.14);background:rgba(7,10,15,.96);box-shadow:0 -16px 38px rgba(0,0,0,.32)}
+.tabs button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:1 1 0;min-width:0;min-height:58px;padding:5px 2px 6px;border:1px solid transparent;border-radius:16px;background:transparent;color:#8995a5;font-size:10px;font-weight:650;letter-spacing:-.01em;line-height:1.1;white-space:normal;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.tabs .tab-icon{display:grid;place-items:center;width:30px;height:28px;border-radius:10px;color:inherit;transition:background .18s ease,color .18s ease}
+.tabs .tab-icon svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabs .tab-label{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(9px,2.5vw,11px)}
+.tabs button[aria-selected="true"]{color:#f3dfb8;background:linear-gradient(180deg,rgba(216,189,139,.14),rgba(216,189,139,.055));border-color:rgba(216,189,139,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
+.tabs button[aria-selected="true"] .tab-icon{background:linear-gradient(145deg,#e4c995,#b99962);color:#171b22;box-shadow:0 4px 14px rgba(216,189,139,.18)}
+.tabs button[aria-selected="true"] .tab-label{font-weight:800;color:#f0d9a8}
+.tabs button[aria-selected="true"]::before{content:"";position:absolute;top:-8px;left:50%;width:18px;height:2px;transform:translateX(-50%);border-radius:0 0 3px 3px;background:#d8bd8b;box-shadow:0 0 10px rgba(216,189,139,.3)}
+.tabs button:active{transform:scale(.96)}
+.tabs button:focus-visible{outline:2px solid #f0d9a8;outline-offset:1px}
+@media(max-width:360px){.tabs{gap:2px;padding-inline:5px}.tabs button{border-radius:13px}.tabs .tab-label{font-size:9px}}
+@media(min-width:800px){.tabs{height:auto;align-items:center;gap:8px;padding:8px 10px 12px;border:1px solid rgba(216,189,139,.12);border-radius:20px;background:rgba(13,17,24,.82);box-shadow:0 10px 28px rgba(0,0,0,.16)}.tabs button{flex-direction:row;gap:9px;min-height:48px;padding:8px 16px;border-radius:14px;font-size:12px}.tabs .tab-icon{width:28px;height:28px}.tabs .tab-label{font-size:12px}.tabs button[aria-selected="true"]::before{top:-9px}}
+@media(prefers-reduced-motion:reduce){.tabs button,.tabs .tab-icon{transition:none!important}.tabs button:active{transform:none}}
 </style>
 <style>
 /* Simplification CORE — navigation compacte, onglets stables et accès direct au Coach IA */
@@ -82,38 +104,44 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 @media(max-width:520px){.tabs{padding-left:12px!important;padding-right:12px!important}.tabs button{font-size:10px!important;gap:4px}.tabs button span{font-size:14px}.hero:after{font-size:72px}}
 @media(prefers-reduced-motion:reduce){.view.active{animation:none}}
 </style>
-<link rel="stylesheet" href="./premium.css">
+<link rel="stylesheet" href="./premium.css?v=core-theme-20261207">
+<link rel="stylesheet" href="./profile.css?v=core-profile-20261207">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Aller au contenu</a>
-<header><div class="brand"><div class="mark" aria-hidden="true">C</div><div><h1>CORE</h1><p>FORGE × SILLAGE · ton espace sportif</p></div><button type="button" class="install-app" id="install-app" aria-label="Installer CORE">＋ Installer</button></div></header>
+<header><div class="brand"><div class="mark" aria-hidden="true">C</div><div><h1>CORE</h1><p>FORGE × SILLAGE · ton espace sportif</p></div><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Passer au mode jour" aria-pressed="false" title="Passer au mode jour"><span class="theme-toggle-icon" aria-hidden="true"><svg class="theme-icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.7 8.7 0 1 0 20.2 15.3Z"/></svg></span><span class="theme-toggle-label" id="theme-toggle-label">Jour</span></button><button type="button" class="install-app" id="install-app" aria-label="Installer CORE">＋ Installer</button></div></header>
 <main id="main-content" tabindex="-1">
 <section class="hero"><div class="kicker">Espace sportif unifié</div><h2>Un cap.<br>Deux disciplines.</h2><p>Un point d’entrée pour la force et l’endurance. Les modules d’origine sont conservés pendant la consolidation, afin de préserver les programmes et les historiques existants.</p><div class="status"><span class="pill">FORGE · musculation</span><span class="pill">SILLAGE · endurance</span><span class="pill">Données sources préservées</span></div></section>
 <nav class="tabs" role="tablist" aria-label="Navigation CORE" aria-orientation="horizontal">
-<button type="button" id="tab-today" role="tab" data-view="today" aria-controls="today" aria-selected="true" tabindex="0"><span aria-hidden="true">⌂</span> Aujourd’hui</button>
-<button type="button" id="tab-training" role="tab" data-view="training" aria-controls="training" aria-selected="false" tabindex="-1"><span aria-hidden="true">▤</span> Séances</button>
-<button type="button" id="tab-coach" role="tab" data-view="coach" aria-controls="coach" aria-selected="false" tabindex="-1"><span aria-hidden="true">✦</span> Coach</button>
-<button type="button" id="tab-profile" role="tab" data-view="profile" aria-controls="profile" aria-selected="false" tabindex="-1"><span aria-hidden="true">◉</span> Profil</button>
+<button type="button" id="tab-today" role="tab" data-view="today" aria-controls="today" aria-selected="true" tabindex="0"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3.5 10 8.5-7 8.5 7M5.5 9v11h13V9M9.5 20v-6h5v6"/></svg></span><span class="tab-label">Aujourd’hui</span></button>
+<button type="button" id="tab-training" role="tab" data-view="training" aria-controls="training" aria-selected="false" tabindex="-1"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="tab-label">Séances</span></button>
+<button type="button" id="tab-progression" role="tab" data-view="progression" aria-controls="progression" aria-selected="false" tabindex="-1"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-4 3 2 5-7"/><path d="M15.5 6H19v3.5"/></svg></span><span class="tab-label">Progression</span></button>
+<button type="button" id="tab-coach" role="tab" data-view="coach" aria-controls="coach" aria-selected="false" tabindex="-1"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg></span><span class="tab-label">Coach</span></button>
+<button type="button" id="tab-profile" role="tab" data-view="profile" aria-controls="profile" aria-selected="false" tabindex="-1"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="tab-label">Profil</span></button>
 </nav>
 <section id="today" class="view active" role="tabpanel" aria-labelledby="tab-today" tabindex="0">
-<h2 class="section-title" id="today-title">Ton espace du jour</h2>
-<article class="card" id="today-coach-card"><div class="card-head"><div class="symbol core">✦</div><div><h3>Coach du jour</h3><span class="state" id="today-coach-state">Espace privé à connecter</span></div></div><p id="today-coach-summary">Connecte ton espace privé pour consulter les données de récupération et ton dernier check-in.</p><div class="actions"><button class="action" data-view-link="coach">Ouvrir mon coach</button></div></article>
-
-<div class="grid">
-<article class="card"><div class="card-head"><div class="symbol forge">F</div><div><h3>FORGE · Force</h3><span class="state">Musculation & préparation physique</span></div></div><p>Retrouve tes séances et ton journal dans le module existant.</p><div class="actions"><button class="action" data-open-module="forge">Accéder à FORGE ↗</button></div></article>
-<article class="card"><div class="card-head"><div class="symbol sillage">S</div><div><h3>SILLAGE · Endurance</h3><span class="state">Course & objectifs</span></div></div><p>Retrouve tes plans et tes outils d’endurance dans le module existant.</p><div class="actions"><button class="action" data-open-module="sillage">Accéder à SILLAGE ↗</button></div></article>
-<article class="card"><div class="card-head"><div class="symbol core">↗</div><div><h3>Prochaine étape</h3><span class="state">Connexion des services</span></div></div><p>Réunir l’authentification, les données de suivi et les actions du coach derrière le même espace CORE.</p><div class="actions"><button class="action secondary" data-view-link="profile">Voir l’état de l’intégration</button></div></article>
-</div>
+<div class="today-heading"><div><h2 class="section-title">Aujourd’hui</h2><p id="today-date" class="today-date"></p></div><span id="today-data-state" class="today-live-state" role="status">Privé non connecté</span></div>
+<article class="card today-main-card"><div class="card-head"><div class="symbol core">✦</div><div><h3>Récupération · Garmin</h3><span class="state" id="today-data-date">Données affichées après connexion</span></div></div><div class="today-metrics" id="today-metrics"><div class="today-metric"><strong>—</strong><span>Sommeil</span></div><div class="today-metric"><strong>—</strong><span>HRV</span></div><div class="today-metric"><strong>—</strong><span>FC repos</span></div><div class="today-metric"><strong>—</strong><span>Body Battery</span></div></div><p class="today-note" id="today-data-note">Les données manquantes restent vides, sans estimation.</p></article>
+<div class="today-grid"><article class="card"><div class="card-head"><div class="symbol forge">F</div><div><h3>Séance du jour</h3><span class="state">Planification CORE</span></div></div><div id="today-workout-content"><p class="note">Aucune séance affichée avant connexion.</p></div><div class="actions"><button class="action secondary" data-view-link="training">Voir Entraînement</button></div></article>
+<article class="card"><div class="card-head"><div class="symbol core">✓</div><div><h3>Check-in</h3><span class="state" id="today-checkin-state">Non connecté</span></div></div><div id="today-checkin-content"><p class="note">Ton dernier check-in apparaîtra ici.</p></div><div class="actions"><button class="action secondary" data-view-link="coach">Faire mon check-in</button></div></article></div>
+<article class="card"><div class="card-head"><div class="symbol sillage">↗</div><div><h3>Dernière activité</h3><span class="state">Import sportif</span></div></div><div id="today-activity-content"><p class="note">Aucune activité connectée.</p></div><div class="actions"><button class="action secondary" data-view-link="coach">Voir mes données</button></div></article>
 </section>
 <section id="training" class="view" role="tabpanel" aria-labelledby="tab-training" tabindex="0" hidden>
 <h2 class="section-title" id="training-title">Entraînement</h2>
-<div class="card"><h3>Entraînement</h3><p>FORGE et SILLAGE font désormais partie de la navigation CORE : chaque module s’ouvre en plein écran sur le même domaine, sans cadre imbriqué.</p></div>
+<div class="card"><h3>Agenda des séances</h3><p class="note" id="training-sync-state">Connexion aux données sportives…</p><div id="training-schedule"><p class="note">Les séances apparaîtront ici lorsqu’elles seront chargées depuis CORE.</p></div></div>
 <div class="module-launch-grid">
-<a class="module-launch" href="imports/forge-sillage-public-backup/forge-sillage/index.html"><strong>FORGE</strong><span>Musculation · Force · Préparation physique</span><em>Ouvrir FORGE ↗</em></a>
-<a class="module-launch" href="imports/forge-sillage-public-backup/forge-sillage/sillage/index.html"><strong>SILLAGE</strong><span>Course à pied · Endurance · Objectifs</span><em>Ouvrir SILLAGE ↗</em></a>
+<a class="module-launch" href="#" data-open-module="forge" aria-label="Afficher FORGE dans CORE"><strong>FORGE</strong><span>Musculation · Force · Préparation physique</span><em>Ouvrir FORGE ↗</em></a>
+<a class="module-launch" href="#" data-open-module="sillage" aria-label="Afficher SILLAGE dans CORE"><strong>SILLAGE</strong><span>Course à pied · Endurance · Objectifs</span><em>Ouvrir SILLAGE ↗</em></a>
 </div>
-<article class="card"><h3>Progression</h3><p>Retrouve tes repères et tes historiques FORGE et SILLAGE. Les données non encore agrégées dans CORE restent accessibles dans chaque module source.</p><div class="actions"><button class="action secondary" data-open-module="forge">Progression FORGE</button><button class="action secondary" data-open-module="sillage">Progression SILLAGE</button></div></article>
-<small class="note">Les modules utilisent encore certains stockages historiques. Leur migration vers le modèle de données commun reste distincte et sera vérifiée avant suppression des anciennes sources.</small></section>
+<div class="card"><h3>Activités récentes</h3><div id="training-activities"><p class="note">Aucune activité chargée.</p></div></div>
+<small class="note">Les séances et activités sont affichées depuis les données reçues par CORE. Les sources historiques FORGE/SILLAGE restent conservées.</small></section>
+<section id="progression" class="view" role="tabpanel" aria-labelledby="tab-progression" tabindex="0" hidden>
+<h2 class="section-title" id="progression-title">Progression</h2>
+<div class="card"><h3>Volume de course · 4 semaines</h3><p class="note">Calculé à partir des activités importées, sans extrapolation.</p><div id="progression-volume" class="progression-bars"><p class="note">Données d’activités en attente.</p></div></div>
+<div class="card"><h3>Repères Garmin</h3><div id="progression-garmin" class="metric-grid"></div><div id="progression-garmin-trends" class="garmin-trends"></div><p class="note" id="progression-garmin-note">Historique Garmin disponible après connexion.</p></div>
+<div class="card"><h3>Records personnels</h3><div id="progression-records"><p class="note">Aucun record structuré reçu par CORE.</p></div></div>
+<div class="card"><h3>Objectifs</h3><div id="progression-goals"><p class="note">Aucun objectif défini.</p></div><form id="progression-goal-form" class="goal-form"><label for="goal-name">Nom de l’objectif</label><input id="goal-name" maxlength="70" required placeholder="Ex. Volume hebdomadaire"><label for="goal-metric">Mesure suivie</label><select id="goal-metric"><option value="weekly_km">Kilomètres de course cette semaine</option><option value="weekly_runs">Nombre de sorties cette semaine</option><option value="long_run">Plus longue sortie sur 28 jours (km)</option><option value="vo2max">VO₂ max</option></select><label for="goal-target">Cible</label><input id="goal-target" type="number" min="0.1" step="0.1" required placeholder="Ex. 35"><button type="submit" class="action">Ajouter l’objectif</button><small class="note">Objectifs stockés localement sur cet appareil. Tu peux les retirer à tout moment.</small></form></div>
+</section>
 <section id="coach" class="view" role="tabpanel" aria-labelledby="tab-coach" tabindex="0" hidden>
 <h2 class="section-title" id="coach-title">Coach</h2>
 <div class="card"><div class="card-head"><div class="symbol core">✦</div><div><h3>Coach FORGE × SILLAGE</h3><span class="state"><span class="dot"></span>Ton espace de conversation</span></div></div><p>Une conversation continue avec ton coach sportif. Pose tes questions, approfondis ses réponses et repars du contexte réel de tes données FORGE, SILLAGE et Garmin.</p></div>
@@ -133,14 +161,93 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 <div class="card" id="coach-next-step"><h3>Ton coach sportif</h3><p>Le Coach IA est ici, avec ton historique Garmin, tes activités et tes séances FORGE × SILLAGE dès que tu es connecté.</p><div class="actions"><button class="action" type="button" data-focus-coach>Accéder à la conversation</button></div><span class="state">Tes séances ne sont jamais modifiées sans validation.</span></div>
 </section>
 remove old progress panel<section id="profile" class="view" role="tabpanel" aria-labelledby="tab-profile" tabindex="0" hidden>
-<h2 class="section-title" id="profile-title">Profil & intégration</h2>
-<div class="card"><h3>Services reliés à CORE</h3><div class="integration-list">
-<div class="integration-row"><span class="integration-icon">⌁</span><div><strong>Garmin</strong><small>Mesures importées dans Supabase · pas de synchronisation directe depuis CORE</small></div><span class="integration-state">Import</span></div>
-<div class="integration-row"><span class="integration-icon">◈</span><div><strong>Supabase</strong><small>Authentification, base sportive et données privées</small></div><span class="integration-state">Raccordé</span></div>
-<div class="integration-row"><span class="integration-icon">✦</span><div><strong>Coach IA</strong><small>Fonction Coach déployée · clé fournisseur Groq à configurer pour activer les réponses</small></div><span class="integration-state">À configurer</span></div>
-</div><p class="note">Les applications et plugins connectés à ChatGPT (par exemple Notion, Gmail, Canva ou autres) ne donnent pas automatiquement accès à CORE. Chacun nécessite une intégration API/OAuth dédiée avant d’être marqué comme connecté ici.</p></div>
-<div class="card" id="legacy-data-card"><h3>Historiques locaux</h3><p>Avant la fusion des modules, CORE peut vérifier les données déjà présentes sur cet appareil. Cette analyse est en lecture seule. L’export crée un fichier local et n’envoie rien au serveur.</p><div class="actions"><button class="action secondary" id="scan-legacy-data" type="button">Analyser les données</button><button class="action" id="export-legacy-data" type="button">Exporter une sauvegarde</button></div><p class="auth-status" id="legacy-data-status" role="status">Analyse non lancée.</p></div>
-<div class="card"><h3>Préservation des données</h3><p>Les modules sources sont conservés. Ne supprime pas leurs anciennes versions ni leurs stockages tant que la migration et les contrôles de cohérence n’ont pas été validés.</p></div>
+<h2 class="section-title" id="profile-title">Profil</h2>
+<div class="profile-layout">
+  <article class="card profile-identity" aria-labelledby="profile-name">
+    <div class="profile-avatar" id="profile-avatar" aria-hidden="true">C</div>
+    <div class="profile-identity-copy">
+      <h3 id="profile-name">Compte CORE</h3>
+      <p id="profile-email">Connecte-toi pour afficher ton compte</p>
+      <span class="profile-account-status" id="profile-account-status">Session non connectée</span>
+    </div>
+  </article>
+
+  <article class="card profile-section" aria-labelledby="profile-goals-title">
+    <h3 id="profile-goals-title">Mes objectifs</h3>
+    <div class="profile-row">
+      <span class="profile-row-icon" aria-hidden="true">◎</span>
+      <div class="profile-row-copy"><strong>Course &amp; endurance</strong><small>Objectifs et plans dans SILLAGE</small></div>
+      <button type="button" class="profile-row-action" data-open-module="sillage" aria-label="Ouvrir SILLAGE">›</button>
+    </div>
+    <div class="profile-row">
+      <span class="profile-row-icon" aria-hidden="true">↗</span>
+      <div class="profile-row-copy"><strong>Force &amp; compétences</strong><small>Records et programmes dans FORGE</small></div>
+      <button type="button" class="profile-row-action" data-open-module="forge" aria-label="Ouvrir FORGE">›</button>
+    </div>
+    <div class="profile-row">
+      <span class="profile-row-icon" aria-hidden="true">▥</span>
+      <div class="profile-row-copy"><strong>Ma progression</strong><small>Activités récemment reçues par CORE</small></div>
+      <button type="button" class="profile-row-action" data-view-link="progression" aria-label="Afficher la progression">›</button>
+    </div>
+  </article>
+
+  <article class="card profile-section" aria-labelledby="profile-connections-title">
+    <h3 id="profile-connections-title">Mes connexions</h3>
+    <div class="profile-row">
+      <span class="profile-row-icon" aria-hidden="true">⌁</span>
+      <div class="profile-row-copy"><strong>Garmin</strong><small>Import des données · pas de synchronisation en direct</small></div>
+      <span class="profile-status">Import</span>
+    </div>
+    <div class="profile-row">
+      <span class="profile-row-icon" aria-hidden="true">◈</span>
+      <div class="profile-row-copy"><strong>Supabase</strong><small>Authentification et données privées</small></div>
+      <span class="profile-status" id="profile-supabase-status">Session requise</span>
+    </div>
+    <div class="profile-row">
+      <span class="profile-row-icon" aria-hidden="true">✦</span>
+      <div class="profile-row-copy"><strong>Coach IA</strong><small>Réponses activées selon la configuration du service</small></div>
+      <span class="profile-status">CORE</span>
+    </div>
+    <p class="note">Les connexions sont indiquées selon les fonctions présentes dans CORE. Elles ne signifient pas que Garmin se synchronise en direct.</p>
+  </article>
+
+  <article class="card profile-section" aria-labelledby="profile-preferences-title">
+    <h3 id="profile-preferences-title">Mes préférences</h3>
+    <div class="profile-row">
+      <span class="profile-row-icon" aria-hidden="true">☷</span>
+      <div class="profile-row-copy"><strong>Affichage</strong><small>Thème et lisibilité de CORE</small></div>
+      <button type="button" class="profile-row-action" id="profile-open-theme" aria-label="Ouvrir les préférences de thème">›</button>
+    </div>
+  </article>
+
+  <article class="card profile-section" id="profile-theme-card" aria-labelledby="profile-theme-title">
+    <h3 id="profile-theme-title">Thème</h3>
+    <div class="profile-row">
+      <span class="profile-row-icon" id="profile-theme-icon" aria-hidden="true">☾</span>
+      <div class="profile-row-copy"><strong>Mode d’affichage</strong><small id="profile-theme-label">Sombre</small></div>
+      <button type="button" class="profile-theme-toggle" id="profile-theme-toggle" aria-pressed="false">Passer au clair</button>
+    </div>
+  </article>
+
+  <article class="card profile-section" aria-labelledby="profile-about-title">
+    <h3 id="profile-about-title">À propos</h3>
+    <div class="profile-row">
+      <span class="profile-row-icon" aria-hidden="true">ⓘ</span>
+      <div class="profile-row-copy"><strong>CORE · FORGE × SILLAGE</strong><small>Version unifiée · données Garmin importées · historiques sources préservés</small></div>
+    </div>
+    <div class="profile-row profile-data-tools">
+      <span class="profile-row-icon" aria-hidden="true">▣</span>
+      <div class="profile-row-copy"><strong>Historiques locaux</strong><small>Analyse en lecture seule ou export local, sans envoi au serveur</small></div>
+      <div class="profile-data-actions">
+        <button type="button" class="profile-row-action" id="scan-legacy-data" aria-label="Analyser les données locales">Analyser</button>
+        <button type="button" class="profile-row-action" id="export-legacy-data" aria-label="Exporter une sauvegarde locale">Exporter</button>
+      </div>
+    </div>
+    <p class="auth-status" id="legacy-data-status" role="status">Analyse non lancée.</p>
+    <p class="note">Les anciens stockages FORGE et SILLAGE ne doivent pas être supprimés avant validation de la migration et de la sauvegarde.</p>
+    <div class="profile-logout-row"><button type="button" class="action secondary" id="profile-logout">Se déconnecter</button></div>
+  </article>
+</div>
 </section>
 <footer>CORE · espace sportif en consolidation · les fonctions non raccordées sont indiquées explicitement</footer>
 </main>
@@ -148,12 +255,18 @@ remove old progress panel<section id="profile" class="view" role="tabpanel" aria
 <script>
 const buttons=[...document.querySelectorAll('[role="tab"][data-view]')],views=[...document.querySelectorAll('[role="tabpanel"].view')];
 function showView(id,moveFocus=false){
- if(id==="progress")id="training";
+ 
  const selected=buttons.find(b=>b.dataset.view===id);if(!selected)return;
  buttons.forEach(b=>{const active=b===selected;b.setAttribute("aria-selected",String(active));b.tabIndex=active?0:-1;});
  views.forEach(v=>{const active=v.id===id;v.classList.toggle("active",active);v.hidden=!active;});
  history.replaceState(null,"","/?view="+encodeURIComponent(id));
  if(moveFocus)selected.focus();
+ // Keep the active tab visible on narrow screens, including direct links such as ?view=profile.
+ if(window.matchMedia("(max-width:600px)").matches){
+  const tabList=document.querySelector('[role="tablist"]'),tabRect=tabList.getBoundingClientRect(),selectedRect=selected.getBoundingClientRect();
+  if(selectedRect.left<tabRect.left)tabList.scrollLeft-=tabRect.left-selectedRect.left;
+  else if(selectedRect.right>tabRect.right)tabList.scrollLeft+=selectedRect.right-tabRect.right;
+ }
 }
 buttons.forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 const tabList=document.querySelector('[role="tablist"]');
@@ -167,16 +280,70 @@ tabList.addEventListener("keydown",event=>{
  else return;
  event.preventDefault();showView(buttons[next].dataset.view,true);
 });
-const requestedView=new URLSearchParams(location.search).get("view");if(requestedView==="progress")showView("training");else if(requestedView&&views.some(v=>v.id===requestedView))showView(requestedView);
+const requestedView=new URLSearchParams(location.search).get("view");if(requestedView&&views.some(v=>v.id===requestedView))showView(requestedView);
 document.querySelectorAll("[data-view-link]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.viewLink)));
 document.querySelectorAll("[data-focus-coach]").forEach(b=>b.addEventListener("click",()=>{const dashboard=document.getElementById("dashboard-data"),target=dashboard.hidden?document.getElementById("auth-card"):document.getElementById("ai-panel");target?.scrollIntoView({behavior:"smooth",block:"start"});(dashboard.hidden?document.getElementById("auth-email"):document.getElementById("ai-question"))?.focus({preventScroll:true});}));
-const forgePath="imports/forge-sillage-public-backup/forge-sillage/index.html";
-const sillagePath="imports/forge-sillage-public-backup/forge-sillage/sillage/index.html";
-
-function setModule(name){const path=name==="forge"?forgePath:sillagePath;window.location.assign(path);}
-document.querySelectorAll("[data-module]").forEach(b=>b.addEventListener("click",()=>setModule(b.dataset.module)));
-document.querySelectorAll("[data-open-module]").forEach(b=>b.addEventListener("click",()=>setModule(b.dataset.openModule)));
-
+document.addEventListener("DOMContentLoaded",()=>{
+const forgePath="/imports/forge-sillage-public-backup/forge-sillage/index.html";
+const sillagePath="/imports/forge-sillage-public-backup/forge-sillage/sillage/index.html";
+const moduleOverlay=document.getElementById("core-module-overlay"),moduleFrame=document.getElementById("core-module-frame"),moduleTitle=document.getElementById("core-module-title");
+if(!moduleOverlay||!moduleFrame||!moduleTitle){console.error("CORE module overlay markup missing");return;}
+let activeModule="forge",lastModuleTrigger=null;
+function applyModuleTheme(){try{
+const doc=moduleFrame.contentDocument;if(!doc||!doc.head)return;
+const sport=activeModule==="forge",light=document.documentElement.dataset.coreTheme==="light";doc.documentElement.dataset.coreTheme=light?"light":"dark";doc.documentElement.dataset.coreSport=sport?"forge":"sillage";
+const accent=sport?(light?"#925a2a":"#c68c58"):(light?"#286c65":"#8fc9c1");
+const soft=sport?(light?"rgba(146,90,42,.12)":"rgba(198,140,88,.16)"):(light?"rgba(40,108,101,.12)":"rgba(143,201,193,.16)");
+const bg=light?"#f3f5f8":"#080b10",side=light?"#ffffff":"#0d1119",surface=light?"#ffffff":"#141b25",surface2=light?"#f6f8fb":"#18212d",surface3=light?"#e9edf3":"#202b39",border=light?"#d6dee8":"rgba(222,198,151,.17)",text=light?"#17202c":"#f4f1e9",muted=light?"#526174":"#b5c0ce";
+let style=doc.getElementById("core-injected-theme");if(!style){style=doc.createElement("style");style.id="core-injected-theme";doc.head.append(style)}
+style.textContent=`
+:root{color-scheme:${light?"light":"dark"};--bg:${bg}!important;--side:${side}!important;--surface:${surface}!important;--surface2:${surface2}!important;--surface3:${surface3}!important;--border:${border}!important;--text:${text}!important;--muted:${muted}!important;--green:${accent}!important;--greenDeep:${soft}!important;--blue:${accent}!important;--orange:${accent}!important;--duo-accent:${accent}!important;--core-accent:${accent}!important}
+html,html:has(body.nova-ui),body,body.nova-ui{background:${bg}!important;color:${text}!important}
+body{background-image:radial-gradient(ellipse at 12% 0%,${soft},transparent 42%),linear-gradient(180deg,${light?"#f9fafc":"#0b1018"},${bg})!important;background-attachment:fixed!important}
+body.nova-ui :is(.sidebar,header,.topbar,.bottom-nav,.mobile-nav,.p15-dock){background:${light?"rgba(255,255,255,.94)":"rgba(13,17,25,.94)"}!important;border-color:${border}!important;color:${text}!important;backdrop-filter:blur(22px)}
+body.nova-ui :is(.card,.panel,.hc-recommend,.daily-training,.metric,.target-card,.forge-disclosure,.training-card,.activity-card,.daily-plan,.duo-priority,.duo-result,.duo-progress,.duo-routine,.duo-performance-card,.duo-planned){background:${light?"#ffffff":"linear-gradient(145deg,rgba(20,27,37,.96),rgba(14,19,27,.96))"}!important;border-color:${border}!important;box-shadow:${light?"0 8px 24px rgba(31,43,58,.06)":"0 12px 32px rgba(0,0,0,.18)"}!important;border-radius:16px!important;color:${text}!important}
+body.nova-ui :is(.card,.panel,.hc-recommend,.daily-training,.metric,.target-card,.forge-disclosure,.training-card,.activity-card,.daily-plan,.duo-priority,.duo-result,.duo-progress,.duo-routine,.duo-performance-card,.duo-planned) :is(h1,h2,h3,h4,p,strong,label,summary,li){color:${text}!important}
+body.nova-ui :is(.note,.state,.muted,.hc-note,.topbar-sub,.sidebar-section,.hybrid-nav-label,.daily-date,.subtle,.description){color:${muted}!important}
+body.nova-ui :is(button,.button,.btn,[role=button],input[type=submit]){border-radius:12px!important;color:${text}!important}
+body.nova-ui :is(.primary,button.primary,.action-primary,.btn-primary){background:${accent}!important;border-color:${accent}!important;color:${light?"#ffffff":"#10151c"}!important}
+body.nova-ui :is(.nav-item.active,.sport-switch [aria-current=page],.tab.active,.mobile-link.active){background:${soft}!important;color:${accent}!important;border-color:${accent}!important}
+body.nova-ui :is(input,select,textarea){background:${light?"#ffffff":"rgba(255,255,255,.045)"}!important;color:${text}!important;border:1px solid ${border}!important;border-radius:12px!important}
+body.nova-ui :is(input,select,textarea)::placeholder{color:${muted}!important;opacity:1}
+body.nova-ui .sport-switch{background:${light?"#e8edf3":"rgba(13,18,26,.82)"}!important;border:1px solid ${border}!important;color:${text}!important}
+body.nova-ui .sport-switch :is(a,span){color:${muted}!important}
+body.nova-ui .sport-switch :is([aria-current=page],.active){background:${soft}!important;color:${accent}!important;border-color:${accent}!important}
+body.nova-ui :is(table,th,td){border-color:${border}!important;color:${text}!important}
+body.nova-ui a{color:${accent}!important}
+body.nova-ui :is(a,button,input,textarea,select,summary):focus-visible{outline:2px solid ${accent}!important;outline-offset:3px}
+body.nova-ui{--core-bg:${bg}!important;--core-bg-raised:${surface2}!important;--core-surface:${surface}!important;--core-surface-2:${surface2}!important;--core-surface-3:${surface3}!important;--core-line:${border}!important;--core-line-soft:${light?"#e3e8ef":"rgba(255,255,255,.085)"}!important;--core-text:${text}!important;--core-muted:${muted}!important;--core-dim:${light?"#667386":"#8793a3"}!important;--core-accent:${accent}!important;--core-accent-soft:${soft}!important;--core-shadow:${light?"0 10px 28px rgba(31,43,58,.065)":"0 18px 48px rgba(0,0,0,.2)"}!important}
+body.nova-ui :is(.sidebar,header,.topbar,.bottom-nav,.mobile-nav,.p15-dock,.sport-switch){background:${light?"rgba(255,255,255,.94)":"rgba(13,17,25,.94)"}!important;border-color:${border}!important;color:${text}!important}
+body.nova-ui :is(.card,.panel,.hc-recommend,.daily-training,.metric,.target-card,.forge-disclosure,.training-card,.activity-card,.daily-plan,.duo-priority,.duo-result,.duo-progress,.duo-routine,.duo-performance-card,.duo-planned,.workout-block,.goal-form,.section-card,.content-card){background:${light?"#fff":"#141b25"}!important;border-color:${border}!important;color:${text}!important;box-shadow:${light?"0 10px 28px rgba(31,43,58,.065)":"0 18px 48px rgba(0,0,0,.2)"}!important}
+body.nova-ui :is(.card,.panel,.hc-recommend,.daily-training,.metric,.target-card,.forge-disclosure,.training-card,.activity-card,.daily-plan,.duo-priority,.duo-result,.duo-progress,.duo-routine,.duo-performance-card,.duo-planned,.workout-block,.goal-form,.section-card,.content-card) :is(h1,h2,h3,h4,strong,summary,label){color:${text}!important}
+body.nova-ui :is(.card,.panel,.hc-recommend,.daily-training,.metric,.target-card,.forge-disclosure,.training-card,.activity-card,.daily-plan,.duo-priority,.duo-result,.duo-progress,.duo-routine,.duo-performance-card,.duo-planned,.workout-block,.goal-form,.section-card,.content-card) :is(p,li,small){color:${muted}!important}
+body.nova-ui :is(.nav-item,.mobile-link,.hybrid-mobile-link,.p15-dock button){color:${muted}!important}
+body.nova-ui :is(.nav-item.active,.mobile-link.active,.hybrid-mobile-link.active,.p15-dock button.active,.sport-switch [aria-current=page]){background:${soft}!important;color:${accent}!important;border-color:${accent}!important}
+body.nova-ui :is(.hybrid-more-sheet,.hybrid-menu-grid,.hybrid-more-overlay){background:${surface}!important;border-color:${border}!important;color:${text}!important}
+body.nova-ui .hybrid-menu-grid button{background:${surface2}!important;border-color:${border}!important;color:${text}!important}
+body.nova-ui :is(.mobile-nav,.hybrid-mobile-nav,.p15-dock){background:${light?"rgba(255,255,255,.95)":"rgba(20,27,37,.95)"}!important;border-color:${border}!important}
+body.nova-ui :is(input,select,textarea){background:${light?"#fff":"#0e141d"}!important;color:${text}!important;border-color:${border}!important}
+body.nova-ui :is(input,select,textarea)::placeholder{color:${muted}!important}
+body.nova-ui :is(.brand strong,.topbar h1,.topbar h2){color:${text}!important}
+body.nova-ui .brand small{color:${muted}!important}
+body.nova-ui .sport-switch :is(a,span){color:${muted}!important}
+body.nova-ui .sport-switch [aria-current=page]{background:${soft}!important;color:${accent}!important;border-color:${accent}!important}
+body.nova-ui :is(.hc-level,.badge,.pill,.status-pill,.tag){background:${soft}!important;color:${accent}!important;border-color:${border}!important}
+body.nova-ui :is(.primary,button.primary,.action-primary,.btn-primary,.hc-button:not(.secondary)){background:${accent}!important;border-color:${accent}!important;color:${light?"#fff":"#111820"}!important}
+body.nova-ui :is(.secondary,.btn-secondary,.action.secondary,.iconbutton,.momentum-toggle){background:${surface2}!important;border-color:${border}!important;color:${text}!important}
+body.nova-ui .footerline{color:${muted}!important;border-color:${border}!important}
+`;
+}catch(e){console.warn("CORE module theme could not be applied",e)}}
+function openModule(name,trigger){activeModule=name==="sillage"?"sillage":"forge";lastModuleTrigger=trigger||document.activeElement;moduleTitle.textContent=activeModule==="forge"?"FORGE · Force":"SILLAGE · Endurance";moduleOverlay.hidden=false;document.body.classList.add("core-module-open");moduleFrame.src=activeModule==="forge"?forgePath:sillagePath;document.getElementById("core-module-close").focus()}
+function closeModule(){moduleOverlay.hidden=true;document.body.classList.remove("core-module-open");moduleFrame.src="about:blank";lastModuleTrigger?.focus?.()}
+document.getElementById("core-module-close").addEventListener("click",closeModule);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!moduleOverlay.hidden)closeModule()});moduleFrame.addEventListener("load",()=>{applyModuleTheme();try{moduleFrame.contentWindow.addEventListener("pageshow",applyModuleTheme)}catch(e){}});
+window.addEventListener("core-theme-change",applyModuleTheme);
+window.addEventListener("message",event=>{if(event.origin!==window.location.origin||event.source!==moduleFrame.contentWindow)return;const data=event.data;if(!data||data.type!=="core-open-module"||!["forge","sillage"].includes(data.module))return;openModule(data.module,lastModuleTrigger);});
+document.querySelectorAll("[data-module]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();openModule(b.dataset.module,b)}));document.querySelectorAll("[data-open-module]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();openModule(b.dataset.openModule,b)}));
+});
 const SUPABASE_URL="https://fbdtqpmlnoqddnuxvppf.supabase.co";
 const SUPABASE_KEY="sb_publishable_V8MoV-ouGO4ecFo5xOMc9Q_R2-VM9Cc";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -222,8 +389,60 @@ document.getElementById("magic-link-form").addEventListener("submit",async e=>{
  authStatus.textContent=error?"Erreur : "+error.message:"Lien envoyé si l’adresse est autorisée. Ouvre l’e-mail sur cet appareil pour te connecter.";
 });
 function metric(label,value,unit){if(value===null||value===undefined||value==="")return;const el=document.createElement("div");el.className="metric";const strong=document.createElement("strong");strong.textContent=String(value)+(unit?" "+unit:"");const span=document.createElement("span");span.textContent=label;el.append(strong,span);document.getElementById("metric-grid").append(el);}
+function renderToday(body){
+ const d=body.data||{},g=d.garmin||[],r=g[0]||{},p=r.payload||{};
+ document.getElementById('today-date').textContent=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Paris'}).format(new Date());
+ document.getElementById('today-data-state').textContent=g.length?'Garmin importé':'Données privées connectées';
+ document.getElementById('today-data-date').textContent=(r.date||r.metric_date)?'Dernier import · '+(r.date||r.metric_date):'Aucune mesure Garmin datée';
+ const h=document.getElementById('today-metrics');h.replaceChildren();[['Sommeil',p.sleep_hours,' h',1],['HRV',p.hrv_ms,' ms',0],['FC repos',p.resting_hr_bpm,' bpm',0],['Body Battery',p.body_battery_max,'/100',0]].forEach(([n,v,u,k])=>{let a=document.createElement('div'),b=document.createElement('strong'),c=document.createElement('span');a.className='today-metric';b.textContent=v==null||v===''?'—':(typeof v==='number'?v.toFixed(k):String(v))+u;c.textContent=n;a.append(b,c);h.append(a)});
+ document.getElementById('today-data-note').textContent=r.imported_at?'Import reçu le '+new Date(r.imported_at).toLocaleString('fr-FR')+' · Garmin n’est pas actualisé en direct.':'Valeurs manquantes affichées « — », sans estimation.';
+ const key=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),ws=(d.all_workouts||d.workouts||[]).filter(w=>{let x=w.payload||{};return(w.training_date||w.date||'')===key&&!['cancelled','deleted','superseded'].includes(String(x.status||'').toLowerCase())});
+ const wh=document.getElementById('today-workout-content');wh.replaceChildren();if(!ws.length){let e=document.createElement('p');e.className='today-empty';e.textContent='Aucune séance planifiée pour aujourd’hui dans CORE.';wh.append(e)}else ws.forEach(w=>{let x=w.payload||{},a=document.createElement('div'),b=document.createElement('strong'),c=document.createElement('span'),dur=x.duration_minutes??x.duration_min;a.className='today-data-item';b.textContent=x.title||x.name||String(w.sport||'Séance').toUpperCase()+' · séance';c.textContent=String(w.sport||'').toUpperCase()+(dur!=null?' · '+dur+' min':'');a.append(b,c);wh.append(a)});
+ const ci=d.checkin,ch=document.getElementById('today-checkin-content');ch.replaceChildren();document.getElementById('today-checkin-state').textContent=ci?'Check-in enregistré':'À renseigner';if(!ci){let e=document.createElement('p');e.className='today-empty';e.textContent='Aucun check-in reçu. Tu peux le saisir dans Coach.';ch.append(e)}else{let a=document.createElement('div'),b=document.createElement('strong'),c=document.createElement('span');a.className='today-data-item';b.textContent='Énergie '+(ci.energy??'—')+'/10 · fatigue '+(ci.fatigue??'—')+'/10';c.textContent='Courbatures '+(ci.soreness??'—')+'/10 · douleur '+(ci.pain??'—')+'/10';a.append(b,c);ch.append(a)}
+ const acts=Array.isArray(d.activities)?d.activities:[],ah=document.getElementById('today-activity-content');ah.replaceChildren();if(!acts.length){let e=document.createElement('p');e.className='today-empty';e.textContent='Aucune activité importée disponible.';ah.append(e)}else{const dated=acts.map((a,index)=>{const x=a.payload||{},raw=a.activity_date||x.activity_date||x.start_time||x.date||'';const stamp=raw?Date.parse(raw):NaN;return{a,x,index,raw,stamp}}).filter(v=>Number.isFinite(v.stamp)).sort((a,b)=>b.stamp-a.stamp);const latest=dated[0]||{a:acts[0],x:acts[0].payload||{},raw:acts[0].activity_date||acts[0].payload?.date||'date inconnue'};const a=latest.a,x=latest.x,box=document.createElement('div'),b=document.createElement('strong'),c=document.createElement('span');box.className='today-data-item';b.textContent=x.activity_name||x.name||x.discipline||x.activity_type||'Activité importée';const stamp=Number.isFinite(latest.stamp)?new Date(latest.stamp).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'}):latest.raw;c.textContent=stamp+' · '+(x.distance_km!=null&&Number.isFinite(Number(x.distance_km))?Number(x.distance_km).toLocaleString('fr-FR',{maximumFractionDigits:2})+' km':'distance non renseignée');box.append(b,c);ah.append(box)}
+}
+
+function renderTrainingProgress(data,body){
+ const garmin=Array.isArray(data.garmin)?data.garmin:[],latest=garmin[0]||{},p=latest.payload||{};
+ const sync=document.getElementById("training-sync-state");
+ sync.textContent=latest.imported_at?"Dernier import Garmin · "+new Date(latest.imported_at).toLocaleString("fr-FR")+" · les données ne sont pas en direct":"Aucun import Garmin daté dans les données reçues.";
+ const schedule=document.getElementById("training-schedule");schedule.replaceChildren();
+ const todayKey=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+ const workouts=(data.all_workouts||data.workouts||[]).filter(w=>{const q=w.payload||{},date=String(w.training_date||w.date||"");return date&&!["cancelled","deleted","superseded"].includes(String(q.status||"").toLowerCase());}).sort((a,b)=>String(a.training_date||a.date||"").localeCompare(String(b.training_date||b.date||""))).slice(0,24);
+ if(!workouts.length){const empty=document.createElement("p");empty.className="note";empty.textContent="Aucune séance planifiée reçue. Aucune séance fictive n’est créée.";schedule.append(empty)}
+ workouts.forEach(w=>{const q=w.payload||{},row=document.createElement("div");row.className="workout-item";const top=document.createElement("div");top.className="workout-top";const title=document.createElement("strong");title.textContent=q.title||q.name||String(w.sport||"Séance").toUpperCase();const status=document.createElement("span");status.className="workout-status";status.textContent=String(q.status||"Enregistrée");top.append(title,status);row.append(top);const meta=document.createElement("span");meta.textContent=String(w.training_date||w.date||"Date non renseignée")+" · "+String(w.sport||"").toUpperCase()+(q.duration_minutes!=null?" · "+q.duration_minutes+" min":q.duration_min!=null?" · "+q.duration_min+" min":"");row.append(meta);schedule.append(row)});
+ const acts=(Array.isArray(data.activities)?data.activities:[]).map(a=>{const q=a.payload||{},date=a.activity_date||q.activity_date||q.start_time||q.date||"",dist=Number(q.distance_km??q.distanceKm??q.distance),dur=Number(q.duration_min??q.duration_minutes??(q.duration_s!=null?Number(q.duration_s)/60:q.elapsed_time_s!=null?Number(q.elapsed_time_s)/60:NaN));return{raw:a,q,date:date?new Date(date):null,dist:Number.isFinite(dist)&&dist>0?dist:null,dur:Number.isFinite(dur)&&dur>0?dur:null,sport:String(a.sport||q.sport||q.discipline||q.activity_type||q.type||"").toLowerCase(),name:q.activity_name||q.name||q.title||q.discipline||q.activity_type||"Activité"};}).filter(a=>a.date&&!isNaN(a.date.getTime())).sort((a,b)=>b.date-a.date);
+ const running=a=>/run|course|trail|running|foot|jog/i.test(a.sport+" "+a.name);
+ const runActs=acts.filter(a=>running(a)&&a.dist!=null);
+ const activityHost=document.getElementById("training-activities");activityHost.replaceChildren();
+ if(!acts.length){const e=document.createElement("p");e.className="note";e.textContent="Aucune activité importée disponible.";activityHost.append(e)}
+ acts.slice(0,12).forEach(a=>{const row=document.createElement("div");row.className="activity";const title=document.createElement("strong");title.textContent=a.name;const meta=document.createElement("span");meta.textContent=a.date.toLocaleDateString("fr-FR")+" · "+(a.dist!=null?a.dist.toLocaleString("fr-FR",{maximumFractionDigits:2})+" km":"distance non renseignée")+(a.dur!=null?" · "+Math.round(a.dur)+" min":"");row.append(title,meta);activityHost.append(row)});
+ const vol=document.getElementById("progression-volume");vol.replaceChildren();const now=new Date(),weeks=[];
+ const mondayOffset=(now.getDay()+6)%7;
+ for(let n=7;n>=0;n--){const start=new Date(now);start.setDate(start.getDate()-mondayOffset-7*n);start.setHours(0,0,0,0);const end=new Date(start);end.setDate(end.getDate()+7);let km=0,sessions=0;runActs.forEach(a=>{if(a.date>=start&&a.date<end){km+=a.dist;sessions++}});weeks.push({label:start.toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"}),km,sessions});}
+ const max=Math.max(1,...weeks.map(w=>w.km));weeks.forEach(w=>{const item=document.createElement("div");item.className="progression-bar-item";const label=document.createElement("span");label.textContent=w.label;const track=document.createElement("div");track.className="progression-bar-track";track.setAttribute("role","img");track.setAttribute("aria-label",w.label+" : "+w.km.toLocaleString("fr-FR",{maximumFractionDigits:1})+" kilomètres, "+w.sessions+" sorties");const fill=document.createElement("div");fill.className="progression-bar-fill";fill.style.width=(w.km/max*100)+"%";track.append(fill);const value=document.createElement("strong");value.textContent=w.km.toLocaleString("fr-FR",{maximumFractionDigits:1})+" km";item.append(label,track,value);vol.append(item)});
+ const gm=document.getElementById("progression-garmin");gm.replaceChildren();const metrics=[["VO₂ max",p.vo2max_ml_kg_min,"ml/kg/min"],["HRV",p.hrv_ms,"ms"],["FC repos",p.resting_hr_bpm,"bpm"],["Body Battery",p.body_battery_max,"/100"]];metrics.forEach(([name,value,unit])=>{const box=document.createElement("div");box.className="metric";const strong=document.createElement("strong");strong.textContent=value==null?"—":String(value)+(unit?" "+unit:"");const label=document.createElement("span");label.textContent=name;box.append(strong,label);gm.append(box)});
+ const gnote=document.getElementById("progression-garmin-note");gnote.textContent=garmin.length>1?"Dernier relevé affiché parmi "+garmin.length+" imports. La tendance dépend de la présence de dates et de valeurs cohérentes.":garmin.length?"Un seul relevé reçu : la tendance Garmin ne peut pas encore être calculée.":"Aucun historique Garmin reçu.";
+ const trendHost=document.getElementById("progression-garmin-trends");trendHost.replaceChildren();
+ const trendMetrics=[["HRV","hrv_ms","ms"],["VO₂ max","vo2max_ml_kg_min","ml/kg/min"],["FC repos","resting_hr_bpm","bpm"],["Sommeil","sleep_hours","h"]];
+ const history=garmin.map(r=>({r,p:r.payload||{},date:new Date(r.date||r.metric_date||r.imported_at||"")})).filter(x=>!isNaN(x.date.getTime())).sort((a,b)=>a.date-b.date);
+ let trendCount=0;
+ trendMetrics.forEach(([label,key,unit])=>{const points=history.map(x=>({date:x.date,value:Number(x.p[key])})).filter(x=>Number.isFinite(x.value)&&x.value>0);if(points.length<2)return;trendCount++;const first=points[0],last=points[points.length-1],delta=last.value-first.value;const row=document.createElement("div");row.className="garmin-trend";const heading=document.createElement("div");heading.className="garmin-trend-head";const title=document.createElement("strong");title.textContent=label;const change=document.createElement("span");change.textContent=(delta>0?"+":delta<0?"−":"")+Math.abs(delta).toLocaleString("fr-FR",{maximumFractionDigits:1})+" "+unit;heading.append(title,change);const bars=document.createElement("div");bars.className="garmin-trend-bars";const min=Math.min(...points.map(x=>x.value)),max=Math.max(...points.map(x=>x.value)),range=max-min||1;points.slice(-12).forEach(pt=>{const bar=document.createElement("span");bar.style.height=(18+((pt.value-min)/range)*82)+"%";bar.title=pt.date.toLocaleDateString("fr-FR")+" · "+pt.value+" "+unit;bar.setAttribute("aria-hidden","true");bars.append(bar)});const caption=document.createElement("small");caption.textContent=first.date.toLocaleDateString("fr-FR")+" → "+last.date.toLocaleDateString("fr-FR")+" · "+points.length+" mesures";row.append(heading,bars,caption);trendHost.append(row)});
+ if(!trendCount){const note=document.createElement("p");note.className="note";note.textContent="Il faut au moins deux mesures datées pour afficher une tendance Garmin.";trendHost.append(note)}
+
+ const records=document.getElementById("progression-records");records.replaceChildren();
+ const recordList=[];
+ if(runActs.length){const longest=runActs.reduce((a,b)=>a.dist>=b.dist?a:b);recordList.push(["Plus longue sortie importée",longest.dist.toLocaleString("fr-FR",{maximumFractionDigits:2})+" km · "+longest.date.toLocaleDateString("fr-FR")]);const paced=runActs.filter(a=>a.dur!=null&&a.dist>=5);if(paced.length){const best=paced.reduce((a,b)=>a.dur/a.dist<=b.dur/b.dist?a:b);const pace=best.dur/best.dist;recordList.push(["Allure moyenne la plus rapide (≥ 5 km)",Math.floor(pace)+":"+String(Math.round((pace%1)*60)).padStart(2,"0")+"/km · "+best.dist.toLocaleString("fr-FR",{maximumFractionDigits:1})+" km"]);}const far=runActs.filter(a=>a.dist>=10&&a.dur!=null).reduce((a,b)=>!a||b.dur<a.dur?b:a,null);if(far)recordList.push(["Durée la plus courte d’une activité ≥ 10 km",Math.round(far.dur)+" min · "+far.dist.toLocaleString("fr-FR",{maximumFractionDigits:1})+" km"]);}
+ if(!recordList.length){const e=document.createElement("p");e.className="note";e.textContent="Les records seront calculés quand des activités de course avec distance et durée seront disponibles.";records.append(e)}else recordList.forEach(([name,value])=>{const row=document.createElement("div");row.className="activity";const t=document.createElement("strong"),d=document.createElement("span");t.textContent=name;d.textContent=value;row.append(t,d);records.append(row)});
+ const goalsHost=document.getElementById("progression-goals");goalsHost.replaceChildren();
+ const goalForm=document.getElementById("progression-goal-form");if(goalForm&&!goalForm.dataset.bound){goalForm.dataset.bound="1";goalForm.addEventListener("submit",e=>{e.preventDefault();const name=document.getElementById("goal-name").value.trim(),metric=document.getElementById("goal-metric").value,target=Number(document.getElementById("goal-target").value);if(!name||!Number.isFinite(target)||target<=0)return;let saved=[];try{saved=JSON.parse(localStorage.getItem("core_progression_goals")||"[]")}catch(_){}saved.push({id:Date.now(),name,metric,target});try{localStorage.setItem("core_progression_goals",JSON.stringify(saved))}catch(_){}document.getElementById("goal-name").value="";document.getElementById("goal-target").value="";renderTrainingProgress(data,body)});}
+ let savedGoals=[];try{savedGoals=JSON.parse(localStorage.getItem("core_progression_goals")||"[]")}catch(_){}
+ if(!savedGoals.length){const e=document.createElement("p");e.className="note";e.textContent="Ajoute un objectif personnel ci-dessous. Il sera conservé sur cet appareil uniquement, sans écriture dans Supabase.";goalsHost.append(e)}
+ savedGoals.forEach(goal=>{let current=0,unit="";if(goal.metric==="weekly_km"){current=weeks[7]?.km||0;unit="km cette semaine"}else if(goal.metric==="weekly_runs"){current=weeks[7]?.sessions||0;unit="sorties cette semaine"}else if(goal.metric==="long_run"){current=runActs.filter(a=>a.date>=new Date(now.getTime()-28*86400000)).reduce((m,a)=>Math.max(m,a.dist||0),0);unit="km · plus longue sortie (28 j)"}else if(goal.metric==="vo2max"){current=Number(p.vo2max_ml_kg_min)||0;unit="ml/kg/min"}
+ const wrap=document.createElement("div");wrap.className="goal-item";const head=document.createElement("div");head.className="goal-head";const title=document.createElement("strong");title.textContent=goal.name;const del=document.createElement("button");del.type="button";del.className="goal-delete";del.textContent="Retirer";del.setAttribute("aria-label","Retirer l’objectif "+goal.name);del.addEventListener("click",()=>{const next=savedGoals.filter(g=>g.id!==goal.id);try{localStorage.setItem("core_progression_goals",JSON.stringify(next))}catch(_){}renderTrainingProgress(data,body)});head.append(title,del);const meta=document.createElement("span");meta.className="note";meta.textContent=current.toLocaleString("fr-FR",{maximumFractionDigits:1})+" / "+Number(goal.target).toLocaleString("fr-FR",{maximumFractionDigits:1})+" "+unit;const track=document.createElement("div");track.className="goal-track";const fill=document.createElement("div");fill.className="goal-fill";fill.style.width=Math.min(100,Math.max(0,current/goal.target*100))+"%";track.append(fill);wrap.append(head,meta,track);goalsHost.append(wrap)});
+}
 function renderDashboard(body){
- const data=body.data||{};const latest=(data.garmin||[])[0]||{};const p=latest.payload||{};
+ const data=body.data||{};renderTrainingProgress(data,body);const latest=(data.garmin||[])[0]||{};const p=latest.payload||{};
  const grid=document.getElementById("metric-grid");grid.replaceChildren();
  metric("Sommeil",p.sleep_hours,"h");metric("Score sommeil",p.sleep_score,"/100");metric("Sommeil profond",p.sleep_deep_hours,"h");metric("Sommeil paradoxal",p.sleep_rem_hours,"h");metric("HRV nocturne",p.hrv_ms,"ms");metric("FC au repos",p.resting_hr_bpm,"bpm");metric("FC moyenne",p.avg_hr_bpm,"bpm");metric("Pas",p.steps,"");metric("Distance quotidienne",p.daily_distance_km,"km");metric("Minutes actives",p.active_minutes,"min");metric("Stress moyen",p.stress_daily,"");metric("Stress max",p.stress_max,"");metric("Body Battery max",p.body_battery_max,"");metric("Body Battery min",p.body_battery_min,"");metric("Body Battery chargé",p.body_battery_charged,"");metric("Body Battery dépensé",p.body_battery_drained,"");metric("VO₂ max",p.vo2max_ml_kg_min,"ml/kg/min");metric("Âge fitness",p.fitness_age_years,"ans");
  document.getElementById("data-source").textContent="📊 Data from Garmin · dernier import : "+(latest.date||latest.metric_date||"date non disponible")+" · "+(p.garmin_device||"appareil Garmin");
@@ -267,6 +486,7 @@ function renderDashboard(body){
   workoutList.append(row);
  });
  if(data.checkin){["energy","fatigue","soreness","pain","available_minutes"].forEach(k=>{const el=document.getElementById(k==="available_minutes"?"available-minutes":k);if(el&&data.checkin[k]!=null)el.value=data.checkin[k];});document.getElementById("checkin-notes").value=data.checkin.notes||"";}
+ renderToday(body);
 }
 async function loadPrivateData(session){
  authStatus.textContent="Session reconnue. Chargement des données privées…";
@@ -327,4 +547,8 @@ document.getElementById("export-legacy-data").addEventListener("click",()=>{
 
 
 </script>
+<script id="core-theme-controller">
+(()=>{const root=document.documentElement,toggles=[...document.querySelectorAll("#theme-toggle,#core-module-theme-toggle")];if(!toggles.length)return;function sync(){const light=root.dataset.coreTheme==="light",action=light?"Passer au mode nuit":"Passer au mode jour";toggles.forEach(button=>{button.setAttribute("aria-pressed",String(light));button.setAttribute("aria-label",action);button.title=action;const label=button.querySelector(".theme-toggle-label");if(label)label.textContent=light?"Nuit":"Jour"});document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute("content",light?"#f3f5f8":"#080b10"));window.dispatchEvent(new CustomEvent("core-theme-change",{detail:{theme:light?"light":"dark"}}));}function toggleTheme(){const light=root.dataset.coreTheme!=="light";if(light)root.dataset.coreTheme="light";else delete root.dataset.coreTheme;try{localStorage.setItem("core-theme",light?"light":"dark")}catch{}sync()}toggles.forEach(button=>button.addEventListener("click",toggleTheme));sync()})();
+</script>
+<div id="core-module-overlay" class="core-module-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="core-module-title"><div class="core-module-shell"><header class="core-module-bar"><div class="core-module-brand"><span class="core-module-mark">C.</span><div><strong id="core-module-title">FORGE · Force</strong><small>Dans CORE · tes données restent dans le module</small></div></div><button type="button" class="module-theme-toggle" id="core-module-theme-toggle" aria-label="Passer au mode jour" aria-pressed="false" title="Passer au mode jour"><span class="theme-toggle-icon" aria-hidden="true"><svg class="theme-icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.7 8.7 0 1 0 20.2 15.3Z"/></svg></span><span class="theme-toggle-label">Jour</span></button><button id="core-module-close" class="core-module-close" type="button" aria-label="Fermer le module et revenir à CORE">Retour à CORE <span aria-hidden="true">×</span></button></header><iframe id="core-module-frame" title="Module sportif CORE" src="about:blank" loading="eager" allow="clipboard-read; clipboard-write"></iframe></div></div><script src="./profile.js?v=core-profile-20261207"></script>
 </body></html>

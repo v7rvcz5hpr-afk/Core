@@ -628,6 +628,243 @@ body.duo-unified :is(#screen,#app,.clear-pane) :is(input,select,textarea){max-wi
 @media print{body.duo-unified :is(.journal-toggle,.journal-index){display:none!important}}
 }
 </style><link rel="stylesheet" href="./duo-clean.css?v=2">
+<style id="core-premium-module-theme">
+:root{color-scheme:dark}
+body.nova-ui{--core-bg:#080b10;--core-panel:rgba(20,27,37,.88);--core-edge:rgba(216,189,139,.16);--core-text:#f4f1e9;--core-muted:#a5afbd;--core-accent:var(--duo-accent,#c68c58);background:radial-gradient(ellipse at 50% -18%,color-mix(in srgb,var(--core-accent) 15%,transparent),transparent 42%),#080b10!important;color:var(--core-text)!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+body.nova-ui[data-premium="forge"]{--core-accent:#c68c58;--core-accent-soft:rgba(198,140,88,.13)}
+body.nova-ui[data-premium="sillage"]{--core-accent:#8fc9c1;--core-accent-soft:rgba(143,201,193,.13)}
+body.nova-ui :is(.shell,.main-wrap,main,.wrap){background:transparent!important}
+body.nova-ui .sidebar{background:rgba(10,14,20,.94)!important;border-right:1px solid var(--core-edge)!important;box-shadow:12px 0 42px rgba(0,0,0,.18)!important;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+body.nova-ui :is(.brand-mark,.brand strong){color:var(--core-text)!important}
+body.nova-ui .brand-mark{background:linear-gradient(145deg,color-mix(in srgb,var(--core-accent) 90%,white),color-mix(in srgb,var(--core-accent) 55%,#191d25))!important;border-radius:14px!important;box-shadow:0 8px 26px color-mix(in srgb,var(--core-accent) 18%,transparent)!important}
+body.nova-ui :is(.sidebar-section,.hybrid-nav-label,.overline,.topbar-sub,.side-note p,.brand small){color:var(--core-muted)!important}
+body.nova-ui .nav-item{border:1px solid transparent!important;border-radius:13px!important;color:var(--core-muted)!important;background:transparent!important;transition:background .18s ease,border-color .18s ease,color .18s ease}
+body.nova-ui .nav-item:is(.active,[aria-current="page"]){background:var(--core-accent-soft)!important;border-color:color-mix(in srgb,var(--core-accent) 25%,transparent)!important;color:var(--core-text)!important;box-shadow:inset 3px 0 var(--core-accent)!important}
+body.nova-ui .nav-icon{color:var(--core-accent)!important}
+body.nova-ui :is(.topbar,header:not(.core-module-bar)){border-color:var(--core-edge)!important}
+body.nova-ui .topbar{background:rgba(8,11,16,.55)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+body.nova-ui .sport-switch{background:rgba(10,14,20,.76)!important;border:1px solid var(--core-edge)!important;border-radius:18px!important;padding:7px!important;box-shadow:0 10px 28px rgba(0,0,0,.2)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+body.nova-ui .sport-switch>div{gap:6px!important}
+body.nova-ui .sport-switch :is(a,span[aria-current="page"]){border-radius:13px!important;padding:9px 14px!important}
+body.nova-ui .sport-switch span[aria-current="page"]{background:linear-gradient(135deg,color-mix(in srgb,var(--core-accent) 88%,white),var(--core-accent))!important;color:#10151b!important;box-shadow:0 5px 18px color-mix(in srgb,var(--core-accent) 18%,transparent)!important}
+body.nova-ui .sport-switch a{color:var(--core-muted)!important}
+body.nova-ui :is(.panel,.card,.hero,.hc-recommend,.daily-plan,.daily-training,.nova-dashboard,.focus-actions,.side-note,.hybrid-more-sheet,.clear-pane,.daily-card,.training-card){background:linear-gradient(145deg,rgba(24,31,42,.96),rgba(13,18,26,.96))!important;color:var(--core-text)!important;border:1px solid var(--core-edge)!important;border-radius:20px!important;box-shadow:0 14px 36px rgba(0,0,0,.18)!important}
+body.nova-ui :is(.panel,.card,.hc-recommend,.daily-plan,.daily-training,.clear-pane){padding:clamp(15px,3vw,23px)!important}
+body.nova-ui :is(.panel,.card,.hero,.hc-recommend,.daily-plan,.daily-training,.nova-dashboard,.focus-actions) :is(h1,h2,h3,h4,strong){color:var(--core-text)!important}
+body.nova-ui :is(.panel,.card,.hero,.hc-recommend,.daily-plan,.daily-training,.nova-dashboard,.focus-actions) :is(p,small,.muted,.description){color:var(--core-muted)!important}
+body.nova-ui .hc-recommend{border-color:color-mix(in srgb,var(--core-accent) 30%,transparent)!important;background:linear-gradient(145deg,color-mix(in srgb,var(--core-accent) 7%,#171e28),rgba(13,18,26,.98))!important}
+body.nova-ui :is(button,.button,.btn,.hc-button,.action){font-family:inherit!important;border-radius:13px!important;transition:transform .16s ease,filter .16s ease,background .16s ease!important}
+body.nova-ui :is(button,.button,.btn,.hc-button):not(.nav-item):not(.mobile-link):not(.p15-icon){border-color:var(--core-edge)}
+body.nova-ui :is(button,.button,.btn,.hc-button).primary,body.nova-ui :is(button,.button,.btn,.hc-button)[data-primary]{background:var(--core-accent)!important;color:#10151b!important;border-color:var(--core-accent)!important;font-weight:750!important}
+body.nova-ui :is(input,select,textarea){background:rgba(7,11,17,.82)!important;color:var(--core-text)!important;border:1px solid rgba(255,255,255,.13)!important;border-radius:12px!important}
+body.nova-ui :is(input,select,textarea)::placeholder{color:#7f8b9b!important}
+body.nova-ui :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--core-accent)!important;outline-offset:3px!important}
+body.nova-ui :is(.mobile-nav,.p15-dock){background:rgba(8,11,16,.94)!important;border:1px solid var(--core-edge)!important;border-radius:20px!important;box-shadow:0 -8px 34px rgba(0,0,0,.25)!important;backdrop-filter:blur(24px)!important;-webkit-backdrop-filter:blur(24px)!important}
+body.nova-ui :is(.mobile-link,.p15-dock>button[data-p15]){border-radius:14px!important;color:var(--core-muted)!important;background:transparent!important;min-height:48px!important}
+body.nova-ui :is(.mobile-link,.p15-dock>button[data-p15]):is(.active,[aria-current="page"],[aria-selected="true"]){background:var(--core-accent-soft)!important;color:var(--core-accent)!important;border:1px solid color-mix(in srgb,var(--core-accent) 24%,transparent)!important}
+body.nova-ui .p15-dock>button[data-p15] .m14-label{color:inherit!important}
+body.nova-ui .p15-dock>button[data-p15]:is(.active,.m14-selected,[aria-current="page"]):not(.m14-unselected) .m14-label{font-weight:750!important;text-decoration:none!important}
+body.nova-ui .mobile-link span:first-child{color:inherit!important}
+body.nova-ui .mobile-nav{padding:7px!important;gap:4px!important}
+body.nova-ui .hybrid-more-sheet{border-radius:24px 24px 0 0!important}
+body.nova-ui .hybrid-menu-grid button{background:rgba(255,255,255,.035)!important;border:1px solid var(--core-edge)!important;border-radius:14px!important;color:var(--core-text)!important}
+body.nova-ui .side-note{background:rgba(20,27,37,.7)!important}
+body.nova-ui .side-note a,body.nova-ui .side-bottom a{color:var(--core-accent)!important}
+body.nova-ui :is(.metric,.stat,.hc-metric,.metric-card,.data-card){background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:15px!important;color:var(--core-text)!important}
+body.nova-ui hr{border-color:var(--core-edge)!important}
+body.nova-ui .momentum-atmosphere{opacity:.16!important}
+@media(max-width:800px){body.nova-ui .main-wrap{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}body.nova-ui .mobile-nav{padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important}}
+@media(prefers-reduced-motion:reduce){body.nova-ui *,body.nova-ui *::before,body.nova-ui *::after{transition:none!important;animation:none!important}}
+</style><style id="core-premium-module-fix">
+/* CORE parity: override legacy light tokens used by the original module UI */
+:root{color-scheme:dark!important}
+html:has(body.nova-ui),body.nova-ui{background:#080b10!important;color:#f4f1e9!important}
+body.nova-ui{--core-bg:#080b10!important;--core-panel:rgba(20,27,37,.88)!important;--core-edge:rgba(216,189,139,.18)!important;--core-text:#f4f1e9!important;--core-muted:#a5afbd!important;--duo-bg:rgba(20,27,37,.88)!important;--duo-ink:#f4f1e9!important;--duo-muted:#a5afbd!important;--duo-edge:rgba(216,189,139,.22)!important;--duo-accent:var(--core-accent)!important}
+body.nova-ui[data-premium="forge"]{--core-accent:#c68c58!important;--core-accent-soft:rgba(198,140,88,.14)!important}
+body.nova-ui[data-premium="sillage"]{--core-accent:#8fc9c1!important;--core-accent-soft:rgba(143,201,193,.14)!important}
+body.nova-ui :is(.shell,.main-wrap,main,.wrap,#app,#screen){background:transparent!important;color:var(--core-text)!important}
+body.nova-ui :is(.panel,.card,.hc-recommend,.daily-plan,.duo-priority,.duo-progress,.duo-routine,.duo-performance-card,.duo-planned,.duo-result,.duo-goal-result,.metric,.stat,.hc-metric,.metric-card,.data-card,.hero,.side-note){background:var(--core-panel)!important;background-color:var(--core-panel)!important;color:var(--core-text)!important;border:1px solid var(--core-edge)!important;border-radius:18px!important;box-shadow:0 12px 32px rgba(0,0,0,.18)!important}
+body.nova-ui :is(.duo-priority,.duo-progress,.duo-routine,.duo-performance-card,.duo-planned,.duo-result,.duo-goal-result,.hc-recommend) :is(h1,h2,h3,h4,p,small,strong,li,label,summary){color:inherit!important;background:transparent!important}
+body.nova-ui :is(.hc-top,.hc-status,.hc-note,.topbar-sub,.overline,.sidebar-section,.hybrid-nav-label,.side-note p,.brand small){color:var(--core-muted)!important}
+body.nova-ui :is(button,input,select,textarea){color:var(--core-text)!important}
+body.nova-ui :is(input,select,textarea){background:rgba(255,255,255,.045)!important;border:1px solid var(--core-edge)!important;border-radius:12px!important}
+body.nova-ui button{background:rgba(255,255,255,.045)!important;border-color:var(--core-edge)!important;border-radius:12px!important}
+body.nova-ui :is(button,.nav-item,.mobile-link,.p15-dock>button[data-p15]):is(.active,[aria-current="page"],[aria-pressed="true"]){background:var(--core-accent-soft)!important;color:var(--core-accent)!important;border-color:color-mix(in srgb,var(--core-accent) 36%,transparent)!important}
+body.nova-ui .sport-switch{background:rgba(10,14,20,.82)!important;color:var(--core-text)!important;border:1px solid var(--core-edge)!important}
+body.nova-ui .sport-switch :is(a,span){color:var(--core-muted)!important}
+body.nova-ui .sport-switch :is([aria-current="page"],.active){background:var(--core-accent-soft)!important;color:var(--core-text)!important;border:1px solid color-mix(in srgb,var(--core-accent) 34%,transparent)!important;border-radius:14px!important}
+body.nova-ui :is(.topbar,header:not(.core-module-bar)){background:rgba(8,11,16,.68)!important;border-color:var(--core-edge)!important;color:var(--core-text)!important}
+body.nova-ui :is(.mobile-nav,.p15-dock,nav[aria-label="Rubriques"]){background:rgba(8,11,16,.96)!important;color:var(--core-text)!important;border:1px solid var(--core-edge)!important;border-radius:20px!important;box-shadow:0 -8px 34px rgba(0,0,0,.28)!important;backdrop-filter:blur(24px)!important;-webkit-backdrop-filter:blur(24px)!important}
+body.nova-ui :is(.mobile-nav,.p15-dock,nav[aria-label="Rubriques"]) button{color:var(--core-muted)!important;background:transparent!important;border-color:transparent!important}
+body.nova-ui :is(.mobile-nav,.p15-dock,nav[aria-label="Rubriques"]) button:is(.active,[aria-current="page"],[aria-selected="true"]){background:var(--core-accent-soft)!important;color:var(--core-accent)!important;border-color:color-mix(in srgb,var(--core-accent) 30%,transparent)!important}
+body.nova-ui .momentum-atmosphere{opacity:.13!important}
+body.nova-ui :is(a,.nav-item,.mobile-link){color:var(--core-accent)!important}
+body.nova-ui :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--core-accent)!important;outline-offset:3px!important}
+@media(max-width:800px){body.nova-ui :is(.main-wrap,main,.wrap){padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}}
+@media(prefers-reduced-motion:reduce){body.nova-ui *,body.nova-ui *::before,body.nova-ui *::after{transition:none!important;animation:none!important}}
+</style><style id="core-module-polish">
+body.nova-ui{background:radial-gradient(ellipse at 12% -12%,color-mix(in srgb,var(--core-accent) 15%,transparent),transparent 40%),#080b10!important;color:#f4f1e9!important;letter-spacing:-.012em}
+body.nova-ui .shell{max-width:1600px;margin:0 auto}
+body.nova-ui .main-wrap{max-width:1120px!important;margin:0 auto!important}
+body.nova-ui .sidebar{background:rgba(8,11,16,.91)!important;border-right-color:rgba(222,198,151,.14)!important}
+body.nova-ui .brand-mark{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.22)!important}
+body.nova-ui .topbar{border-bottom:1px solid rgba(222,198,151,.12)!important}
+body.nova-ui .sport-switch{max-width:560px;margin:16px auto 18px!important;padding:7px!important;border-radius:20px!important;background:rgba(13,18,26,.76)!important;box-shadow:0 12px 34px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.04)!important}
+body.nova-ui .sport-switch>div{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+body.nova-ui .sport-switch :is(a,span){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-height:54px!important;padding:8px 10px!important;border-radius:14px!important;text-align:center!important;text-decoration:none!important}
+body.nova-ui .sport-switch :is(a,span) b{font-size:14px!important;font-weight:800!important;letter-spacing:-.02em!important}
+body.nova-ui .sport-switch :is(a,span) small{font-size:10px!important;color:inherit!important;opacity:.78!important}
+body.nova-ui .sport-switch :is([aria-current="page"],.active){background:var(--core-accent-soft)!important;color:var(--core-accent)!important;border-color:color-mix(in srgb,var(--core-accent) 30%,transparent)!important;box-shadow:inset 0 1px rgba(255,255,255,.06)!important}
+body.nova-ui :is(.hc-home-forge,[data-home-coach="sillage"],.hc-recommend,.hc-grid,.hc-fields,.duo-priority,.duo-result,.duo-progress,.duo-routine,.duo-performance-card,.duo-planned,.duo-chart){border-radius:22px!important}
+body.nova-ui :is(.hc-home-forge,[data-home-coach="sillage"]){background:transparent!important;color:var(--core-text)!important}
+body.nova-ui .hc-recommend{background:linear-gradient(145deg,rgba(24,32,44,.96),rgba(12,17,25,.98))!important;border:1px solid var(--core-edge)!important;box-shadow:0 16px 42px rgba(0,0,0,.2)!important;padding:clamp(16px,3vw,24px)!important}
+body.nova-ui .hc-top{margin-bottom:14px!important}
+body.nova-ui .hc-top h2{font-size:clamp(21px,4vw,28px)!important;letter-spacing:-.04em!important}
+body.nova-ui .hc-status{padding:10px 12px!important;border-radius:12px!important;background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.06)!important}
+body.nova-ui .hc-grid{gap:9px!important}
+body.nova-ui .hc-grid :is(.hc-metric,.metric,.stat){background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.07)!important;border-radius:15px!important;padding:13px!important}
+body.nova-ui .hc-recommend :is(h1,h2,h3,h4){letter-spacing:-.035em!important;line-height:1.22!important}
+body.nova-ui .hc-level{display:inline-flex!important;padding:6px 10px!important;border-radius:999px!important;background:var(--core-accent-soft)!important;color:var(--core-accent)!important;border:1px solid color-mix(in srgb,var(--core-accent) 22%,transparent)!important}
+body.nova-ui :is(.hc-actions,.actions){gap:9px!important;flex-wrap:wrap!important}
+body.nova-ui :is(.hc-actions button,.hc-actions a,.secondary,.hc-button,.primary){min-height:44px!important;border-radius:13px!important}
+body.nova-ui :is(input,select,textarea){min-height:44px!important;background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:13px!important;color:#f4f1e9!important;padding:10px 12px!important}
+body.nova-ui :is(input,select,textarea)::placeholder{color:#7f8b9b!important}
+body.nova-ui :is(.card,.panel,.duo-result,.duo-priority,.duo-progress,.duo-routine,.duo-performance-card,.duo-planned){background:linear-gradient(145deg,rgba(24,32,44,.92),rgba(12,17,25,.96))!important;border:1px solid rgba(255,255,255,.075)!important;border-radius:20px!important;box-shadow:0 12px 32px rgba(0,0,0,.16)!important;color:#f4f1e9!important}
+body.nova-ui :is(.card,.panel,.duo-result,.duo-priority,.duo-progress,.duo-routine,.duo-performance-card,.duo-planned) :is(h1,h2,h3,h4,p,small,strong,li,label,summary){color:inherit}
+body.nova-ui :is(.hc-note,.note,.topbar-sub,.overline,.sidebar-section,.hybrid-nav-label){color:#a5afbd!important}
+body.nova-ui .nav-item{min-height:42px!important;padding:10px 12px!important}
+body.nova-ui :is(.mobile-nav,.p15-dock){max-width:700px!important;left:50%!important;transform:translateX(-50%)!important;width:calc(100% - 18px)!important;bottom:calc(8px + env(safe-area-inset-bottom))!important}
+body.nova-ui :is(.mobile-nav,.p15-dock){border-radius:22px!important;padding:8px!important}
+body.nova-ui .mobile-link{min-height:50px!important}
+body.nova-ui .p15-dock>button[data-p15]{min-height:50px!important}
+body.nova-ui :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--core-accent)!important;outline-offset:3px!important}
+@media(min-width:900px){body.nova-ui .main-wrap{padding:22px 30px 60px!important}body.nova-ui .hc-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:800px){body.nova-ui .main-wrap{padding:12px 12px calc(118px + env(safe-area-inset-bottom))!important}body.nova-ui .sport-switch{margin:12px 12px 16px!important}}
+@media(prefers-reduced-motion:reduce){body.nova-ui *,body.nova-ui *::before,body.nova-ui *::after{transition:none!important;animation:none!important}}
+</style><style id="core-total-design-system">
+:root{color-scheme:dark;--core-bg:#080b10;--core-bg-raised:#0e141d;--core-surface:#141b25;--core-surface-2:#18212d;--core-surface-3:#202b39;--core-line:rgba(222,198,151,.17);--core-line-soft:rgba(255,255,255,.085);--core-text:#f4f1e9;--core-muted:#b5c0ce;--core-dim:#8793a3;--core-accent:#c68c58;--core-accent-soft:rgba(198,140,88,.14);--core-shadow:0 18px 48px rgba(0,0,0,.2);--core-radius:18px;--core-radius-sm:13px;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:root[data-core-theme="light"]{color-scheme:light;--core-bg:#f3f5f8;--core-bg-raised:#f8fafc;--core-surface:#fff;--core-surface-2:#f6f8fb;--core-surface-3:#e9edf3;--core-line:#d6dee8;--core-line-soft:#e3e8ef;--core-text:#17202c;--core-muted:#526174;--core-dim:#667386;--core-shadow:0 10px 28px rgba(31,43,58,.065);}
+:root[data-core-theme="light"] body.nova-ui[data-premium="forge"]{--core-accent:#925a2a;--core-accent-soft:rgba(146,90,42,.12)}
+:root[data-core-theme="light"] body.nova-ui[data-premium="sillage"]{--core-accent:#286c65;--core-accent-soft:rgba(40,108,101,.12)}
+body.nova-ui{background:radial-gradient(ellipse at 12% -10%,var(--core-accent-soft),transparent 38rem),radial-gradient(ellipse at 96% 15%,rgba(143,201,193,.055),transparent 34rem),var(--core-bg)!important;color:var(--core-text)!important;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-size:15px;line-height:1.55;letter-spacing:-.012em;min-height:100vh}
+body.nova-ui[data-premium="forge"]{--core-accent:#c68c58;--core-accent-soft:rgba(198,140,88,.14)}
+body.nova-ui[data-premium="sillage"]{--core-accent:#8fc9c1;--core-accent-soft:rgba(143,201,193,.14)}
+body.nova-ui :is(.shell,.main-wrap,main,.wrap,.content,.view,.pane){background:transparent!important;color:var(--core-text)}
+body.nova-ui :is(h1,h2,h3,h4){color:var(--core-text)!important;letter-spacing:-.035em!important;line-height:1.2!important}
+body.nova-ui h1{font-size:clamp(1.7rem,3.8vw,2.4rem)!important;font-weight:800!important}
+body.nova-ui h2{font-size:clamp(1.35rem,3vw,1.8rem)!important;font-weight:760!important}
+body.nova-ui h3{font-size:1.08rem!important;font-weight:740!important}
+body.nova-ui p{line-height:1.65}
+body.nova-ui :is(small,.muted,.subtle,.note,.state,.description,.topbar-sub,.overline,.sidebar-section,.hybrid-nav-label,.daily-date,.side-note p,.brand small){color:var(--core-muted)!important}
+body.nova-ui .shell{min-height:100vh}
+body.nova-ui .sidebar{background:color-mix(in srgb,var(--core-surface) 94%,transparent)!important;border-right:1px solid var(--core-line)!important;box-shadow:10px 0 42px rgba(0,0,0,.1)!important;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+body.nova-ui .brand{gap:12px!important;padding-bottom:22px!important;border-bottom:1px solid var(--core-line-soft)!important}
+body.nova-ui .brand-mark{background:linear-gradient(145deg,color-mix(in srgb,var(--core-accent) 88%,white),color-mix(in srgb,var(--core-accent) 45%,#202733))!important;border:1px solid color-mix(in srgb,var(--core-accent) 38%,transparent)!important;border-radius:15px!important;color:#111821!important;box-shadow:0 8px 24px color-mix(in srgb,var(--core-accent) 16%,transparent)!important}
+body.nova-ui .brand strong{color:var(--core-text)!important;font-size:16px!important;letter-spacing:.11em!important}
+body.nova-ui .nav-item{min-height:46px!important;display:flex!important;align-items:center!important;gap:12px!important;padding:10px 13px!important;border:1px solid transparent!important;border-radius:13px!important;background:transparent!important;color:var(--core-muted)!important;font-size:13px!important;font-weight:620!important;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+body.nova-ui .nav-item:hover{background:var(--core-surface-2)!important;color:var(--core-text)!important;transform:translateX(2px)}
+body.nova-ui .nav-item.active{background:var(--core-accent-soft)!important;border-color:color-mix(in srgb,var(--core-accent) 34%,transparent)!important;color:var(--core-accent)!important;box-shadow:inset 3px 0 var(--core-accent)!important}
+body.nova-ui .nav-icon{width:24px!important;height:24px!important;display:grid!important;place-items:center!important;border-radius:8px!important;background:var(--core-surface-2)!important;color:inherit!important;font-size:15px!important}
+body.nova-ui .nav-item.active .nav-icon{background:color-mix(in srgb,var(--core-accent) 15%,var(--core-surface))!important}
+body.nova-ui .side-note{background:var(--core-surface-2)!important;border:1px solid var(--core-line-soft)!important;border-radius:15px!important;padding:14px!important}
+body.nova-ui :is(header,.topbar){background:color-mix(in srgb,var(--core-bg) 80%,transparent)!important;border-bottom:1px solid var(--core-line-soft)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+body.nova-ui .topbar{min-height:72px!important;padding:14px clamp(16px,3vw,30px)!important}
+body.nova-ui .overline{font-size:10px!important;letter-spacing:.16em!important;font-weight:800!important;color:var(--core-accent)!important}
+body.nova-ui .topbar-sub{font-size:12px!important}
+body.nova-ui .sport-switch{position:sticky!important;top:0!important;z-index:50!important;background:color-mix(in srgb,var(--core-surface) 94%,transparent)!important;border:1px solid var(--core-line)!important;border-radius:17px!important;padding:5px!important;box-shadow:0 8px 24px rgba(0,0,0,.09)!important;backdrop-filter:blur(22px)!important}
+body.nova-ui .sport-switch>div{display:grid!important;grid-template-columns:1fr 1fr!important;gap:4px!important}
+body.nova-ui .sport-switch :is(a,span){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-height:48px!important;padding:7px 12px!important;border:1px solid transparent!important;border-radius:13px!important;color:var(--core-muted)!important;text-decoration:none!important}
+body.nova-ui .sport-switch :is(a,span) b{font-size:13px!important;font-weight:780!important;letter-spacing:.01em!important}
+body.nova-ui .sport-switch :is(a,span) small{font-size:11px!important;color:inherit!important}
+body.nova-ui .sport-switch [aria-current="page"]{background:var(--core-accent-soft)!important;border-color:color-mix(in srgb,var(--core-accent) 30%,transparent)!important;color:var(--core-accent)!important}
+body.nova-ui :is(.card,.panel,.hc-recommend,.daily-training,.metric,.target-card,.forge-disclosure,.training-card,.activity-card,.daily-plan,.duo-priority,.duo-result,.duo-progress,.duo-routine,.duo-performance-card,.duo-planned,.workout-block,.goal-form,.hc-home-forge,.hc-home-sillage,.section-card,.content-card){background:var(--core-surface)!important;border:1px solid var(--core-line-soft)!important;border-radius:var(--core-radius)!important;box-shadow:var(--core-shadow)!important;color:var(--core-text)!important}
+body.nova-ui :is(.card,.panel,.hc-recommend,.daily-training,.metric,.target-card,.forge-disclosure,.training-card,.activity-card,.daily-plan,.duo-priority,.duo-result,.duo-progress,.duo-routine,.duo-performance-card,.duo-planned,.workout-block,.goal-form,.section-card,.content-card){padding:clamp(15px,2.5vw,23px)!important}
+body.nova-ui :is(.card,.panel,.hc-recommend,.daily-training,.metric,.target-card,.forge-disclosure,.training-card,.activity-card,.daily-plan,.duo-priority,.duo-result,.duo-progress,.duo-routine,.duo-performance-card,.duo-planned,.workout-block,.goal-form,.section-card,.content-card) :is(h1,h2,h3,h4,strong,summary,label){color:var(--core-text)!important}
+body.nova-ui :is(.card,.panel,.hc-recommend,.daily-training,.metric,.target-card,.forge-disclosure,.training-card,.activity-card,.daily-plan,.duo-priority,.duo-result,.duo-progress,.duo-routine,.duo-performance-card,.duo-planned,.workout-block,.goal-form,.section-card,.content-card) :is(p,li,small){color:var(--core-muted)!important}
+body.nova-ui :is(.hc-recommend,.daily-training,.today-main-card){background:linear-gradient(145deg,var(--core-surface),var(--core-surface-2))!important;border-color:var(--core-line)!important}
+body.nova-ui :is(.hc-level,.badge,.pill,.status-pill,.tag){display:inline-flex!important;align-items:center!important;gap:6px!important;padding:6px 10px!important;border-radius:999px!important;background:var(--core-accent-soft)!important;border:1px solid color-mix(in srgb,var(--core-accent) 24%,transparent)!important;color:var(--core-accent)!important;font-size:11px!important;font-weight:760!important}
+body.nova-ui :is(button,.button,.btn,[role="button"],input[type="submit"],.action){min-height:42px;border-radius:12px!important;font-family:inherit!important;font-weight:680!important;transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+body.nova-ui :is(button,.button,.btn,[role="button"],input[type="submit"]):hover{transform:translateY(-1px)}
+body.nova-ui :is(.primary,button.primary,.action-primary,.btn-primary,.hc-button:not(.secondary)){background:var(--core-accent)!important;border:1px solid var(--core-accent)!important;color:#111820!important;box-shadow:0 6px 18px color-mix(in srgb,var(--core-accent) 16%,transparent)!important}
+body.nova-ui :is(.secondary,.btn-secondary,.action.secondary,.iconbutton,.momentum-toggle){background:var(--core-surface-2)!important;border:1px solid var(--core-line)!important;color:var(--core-text)!important}
+body.nova-ui :is(input,select,textarea){background:var(--core-bg-raised)!important;color:var(--core-text)!important;border:1px solid var(--core-line)!important;border-radius:12px!important;min-height:44px!important;font:inherit!important;padding:11px 13px!important}
+body.nova-ui :is(input,select,textarea)::placeholder{color:var(--core-dim)!important;opacity:1}
+body.nova-ui :is(input,select,textarea):focus-visible{outline:2px solid var(--core-accent)!important;outline-offset:2px!important}
+body.nova-ui :is(details,summary){border-color:var(--core-line)!important}
+body.nova-ui details{border-radius:13px!important}
+body.nova-ui summary{padding:12px 0!important;font-weight:700!important;color:var(--core-text)!important}
+body.nova-ui :is(table,th,td){border-color:var(--core-line)!important;color:var(--core-text)!important}
+body.nova-ui th{background:var(--core-surface-2)!important;color:var(--core-muted)!important;font-size:11px!important;letter-spacing:.04em}
+body.nova-ui a{color:var(--core-accent)}
+body.nova-ui :is(a,button,input,textarea,select,summary):focus-visible{outline:2px solid var(--core-accent)!important;outline-offset:3px!important}
+body.nova-ui :is(.mobile-nav,.hybrid-mobile-nav,.p15-dock){background:color-mix(in srgb,var(--core-surface) 95%,transparent)!important;border:1px solid var(--core-line)!important;border-radius:22px!important;box-shadow:0 12px 36px rgba(0,0,0,.18)!important;backdrop-filter:blur(24px)!important;-webkit-backdrop-filter:blur(24px)!important;padding:7px!important}
+body.nova-ui :is(.mobile-link,.hybrid-mobile-link,.p15-dock button){min-height:58px!important;border:1px solid transparent!important;border-radius:15px!important;background:transparent!important;color:var(--core-muted)!important;font-size:11px!important;font-weight:700!important}
+body.nova-ui :is(.mobile-link,.hybrid-mobile-link,.p15-dock button).active{background:var(--core-accent-soft)!important;border-color:color-mix(in srgb,var(--core-accent) 25%,transparent)!important;color:var(--core-accent)!important}
+body.nova-ui :is(.mobile-link,.hybrid-mobile-link) span{font-size:20px!important;line-height:1.1!important}
+body.nova-ui :is(.hybrid-more-sheet,.hybrid-menu-grid,.hybrid-more-overlay){background:var(--core-surface)!important;border-color:var(--core-line)!important;color:var(--core-text)!important}
+body.nova-ui .hybrid-more-sheet{border-radius:24px 24px 0 0!important;box-shadow:0 -20px 70px rgba(0,0,0,.25)!important}
+body.nova-ui .hybrid-menu-grid button{background:var(--core-surface-2)!important;border:1px solid var(--core-line-soft)!important;border-radius:15px!important;color:var(--core-text)!important}
+body.nova-ui .footerline{color:var(--core-dim)!important;border-color:var(--core-line-soft)!important;font-size:11px!important}
+body.nova-ui .momentum-atmosphere{opacity:.12!important}
+@media(min-width:900px){body.nova-ui .content{max-width:1180px!important;margin-inline:auto!important;padding:clamp(24px,3vw,42px)!important}body.nova-ui main.wrap{max-width:1180px!important;margin-inline:auto!important;padding-inline:clamp(20px,3vw,40px)!important}}
+@media(max-width:760px){body.nova-ui .topbar{min-height:60px!important;padding:12px 15px!important}body.nova-ui .brand{gap:9px!important}body.nova-ui .sport-switch{margin:8px 12px!important}body.nova-ui :is(.mobile-nav,.hybrid-mobile-nav,.p15-dock){position:fixed!important;left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;width:auto!important;display:grid!important;grid-auto-flow:column!important;grid-auto-columns:1fr!important;gap:4px!important;z-index:100!important}body.nova-ui :is(.mobile-link,.hybrid-mobile-link,.p15-dock button){padding:7px 2px!important;font-size:10px!important}body.nova-ui :is(.mobile-link,.hybrid-mobile-link) span{font-size:19px!important}body.nova-ui main,.duo-unified .content{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}body.nova-ui :is(.card,.panel,.hc-recommend,.daily-training,.metric,.target-card,.forge-disclosure,.training-card,.activity-card,.daily-plan,.duo-priority,.duo-result,.duo-progress,.duo-routine,.duo-performance-card,.duo-planned,.workout-block,.goal-form,.section-card,.content-card){border-radius:16px!important}}
+@media(max-width:390px){body.nova-ui :is(.mobile-link,.hybrid-mobile-link,.p15-dock button){font-size:9px!important}body.nova-ui .brand strong{font-size:14px!important}}
+@media(prefers-reduced-motion:reduce){body.nova-ui *{scroll-behavior:auto!important;transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+<style id="core-forge-sillage-refinement">
+/* Unified training UI: legible states, shared controls, and a quiet motion language */
+body.nova-ui :is(.nav-item,.mobile-link,.hybrid-mobile-link,.sport-switch a,.momentum-toggle,.hc-actions button,.daily-location,.overview-toggle){
+ transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease,transform 160ms ease,box-shadow 160ms ease;
+}
+body.nova-ui :is(.nav-item,.mobile-link,.hybrid-mobile-link,.sport-switch a,.momentum-toggle,.hc-actions button,.daily-location,.overview-toggle):focus-visible{
+ outline:3px solid var(--core-accent,#c5a873)!important;outline-offset:3px!important;
+}
+body.nova-ui .hc-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+body.nova-ui .hc-top button,body.nova-ui [data-hc="refresh"]{min-height:44px;white-space:nowrap}
+body.nova-ui .hc-status{display:block;min-height:42px;line-height:1.55!important;overflow-wrap:anywhere}
+body.nova-ui .hc-grid{align-items:stretch}
+body.nova-ui .daily-home .hc-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+body.nova-ui .daily-home .hc-metric{display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:88px;padding:12px!important}
+body.nova-ui .daily-home .hc-metric strong{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+body.nova-ui .daily-home .hc-metric span{line-height:1.35!important}
+body.nova-ui .daily-plan{display:grid;gap:6px;padding:14px!important;border-radius:15px!important}
+body.nova-ui .daily-plan h3{margin:0!important}
+body.nova-ui .daily-plan p{line-height:1.6!important;margin:0!important}
+body.nova-ui #adaptive-coach-v3 :is(summary,button){min-height:44px;display:flex;align-items:center}
+body.nova-ui #adaptive-coach-v3 :is(input,select,textarea){min-height:44px}
+body.nova-ui[data-premium="forge"] .sidebar .desktop-nav{gap:4px}
+body.nova-ui[data-premium="forge"] .nav-item{min-height:48px!important}
+body.nova-ui[data-premium="forge"] .nav-item.active{font-weight:750!important}
+body.nova-ui[data-premium="forge"] #app :is(.section-title,h2){line-height:1.25;overflow-wrap:anywhere}
+body.nova-ui[data-premium="forge"] #app :is(button,.action,.open-app){min-height:44px}
+body.nova-ui[data-premium="forge"] #app :is(input,select,textarea){max-width:100%;font-size:16px}
+body.nova-ui[data-premium="sillage"] .sport-switch{padding:5px!important;border:1px solid var(--core-line,rgba(216,189,139,.18))!important;border-radius:16px!important;background:color-mix(in srgb,var(--core-surface,#141b25) 88%,transparent)!important}
+body.nova-ui[data-premium="sillage"] .sport-switch>div{display:flex;align-items:stretch;gap:5px}
+body.nova-ui[data-premium="sillage"] .sport-switch :is(a,[aria-current="page"]){display:flex;flex:1;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:46px;padding:8px 12px;border-radius:11px;text-decoration:none}
+body.nova-ui[data-premium="sillage"] .sport-switch a{color:var(--core-muted,#b5c0ce);border:1px solid transparent}
+body.nova-ui[data-premium="sillage"] .sport-switch a:hover{background:var(--core-surface-2,#18212d);color:var(--core-text,#f4f1e9)}
+body.nova-ui[data-premium="sillage"] .sport-switch [aria-current="page"]{background:var(--core-accent-soft,rgba(198,140,88,.14));border:1px solid color-mix(in srgb,var(--core-accent,#c68c58) 34%,transparent);color:var(--core-accent,#c68c58)}
+body.nova-ui[data-premium="sillage"] .sport-switch small{display:block;font-size:11px;line-height:1.3;opacity:.78}
+body.nova-ui[data-premium="sillage"] .momentum-toggle{min-height:44px;min-width:44px}
+body.nova-ui[data-premium="sillage"] main.wrap{display:flex;flex-direction:column;gap:14px}
+body.nova-ui[data-premium="sillage"] [data-daily-coach]{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+body.nova-ui[data-premium="sillage"] [data-daily-coach] p{line-height:1.55}
+@media(max-width:540px){
+ body.nova-ui .daily-home .hc-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.nova-ui .daily-home .hc-metric{min-height:82px;padding:10px!important}
+ body.nova-ui .hc-top{align-items:flex-start}
+ body.nova-ui .hc-top button{width:auto}
+ body.nova-ui[data-premium="sillage"] .sport-switch :is(a,[aria-current="page"]){padding:8px 6px;gap:5px}
+ body.nova-ui[data-premium="sillage"] .sport-switch b{font-size:12px}
+}
+@media(hover:hover) and (pointer:fine){
+ body.nova-ui[data-premium="forge"] .nav-item:hover{transform:translateX(2px)}
+ body.nova-ui[data-premium="sillage"] .sport-switch a:hover{transform:translateY(-1px)}
+}
+@media(prefers-reduced-motion:reduce){
+ body.nova-ui :is(.nav-item,.mobile-link,.hybrid-mobile-link,.sport-switch a,.momentum-toggle,.hc-actions button,.daily-location,.overview-toggle){transition:none!important}
+}
+</style>
 </head>
 <body data-premium="forge" data-atmosphere="momentum" data-daylight="day" class="nova-ui"><div class="momentum-atmosphere" aria-hidden="true"></div>
 <div class="shell">
@@ -652,10 +889,10 @@ body.duo-unified :is(#screen,#app,.clear-pane) :is(input,select,textarea){max-wi
    <button data-nav="reglages" class="nav-item"><span class="nav-icon">⚙</span>Données & cloud</button>
   </nav>
   <div class="side-note"><div class="tiny-green"></div><strong>3 séances + 1 en option</strong><p>Chaque série compte. Les charges ne sont jamais inventées.</p><a href="pdf/FORGE-programme-complet-16-semaines.pdf" download>PDF du cycle ↗</a></div>
-  <p class="side-bottom"><a href="/sillage/">Sillage · course à pied</a></p>
+  <p class="side-bottom"><a href="/sillage/" data-core-open-module="sillage">Sillage · course à pied</a></p>
  </aside>
  <div class="main-wrap">
-  <div class="sport-switch" role="navigation" aria-label="Mes carnets d’entraînement"><div><span aria-current="page"><b>FORGE</b><small>Musculation</small></span><a href="/sillage/"><b>Sillage</b><small>Course à pied</small></a></div></div><header class="topbar"><div><span class="overline">FORGE / MUSCULATION</span><span class="topbar-sub">23 novembre 2026 — 14 mars 2027</span></div><div class="top-actions"><button type="button" class="momentum-toggle" aria-pressed="false" aria-label="Mettre en pause le fond animé"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg><span class="momentum-label">Fond animé</span></button><span class="today-label" id="todayLabel"></span><button id="quickPdf" class="iconbutton" title="Fiche séance" aria-label="Exporter la séance sélectionnée">⇩</button></div></header>
+  <div class="sport-switch" role="navigation" aria-label="Mes carnets d’entraînement"><div><span aria-current="page"><b>FORGE</b><small>Musculation</small></span><a href="/sillage/" data-core-open-module="sillage"><b>Sillage</b><small>Course à pied</small></a></div></div><header class="topbar"><div><span class="overline">FORGE / MUSCULATION</span><span class="topbar-sub">23 novembre 2026 — 14 mars 2027</span></div><div class="top-actions"><button type="button" class="momentum-toggle" aria-pressed="false" aria-label="Mettre en pause le fond animé"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg><span class="momentum-label">Fond animé</span></button><span class="today-label" id="todayLabel"></span><button id="quickPdf" class="iconbutton" title="Fiche séance" aria-label="Exporter la séance sélectionnée">⇩</button></div></header>
   <section data-daily-coach aria-label="Motivation du jour"><div><small>LE MOT DU COACH · CHAQUE JOUR</small><p data-quote>🎯 La qualité avant la quantité.</p></div></section><section data-home-coach="forge" class="hc-home-forge" aria-labelledby="hc-title"><div class="hc-top"><div><small>GARMIN · BILAN DU JOUR</small><h2 id="hc-title">Ton coach aujourd’hui</h2></div><button type="button" class="secondary" data-hc="refresh" aria-label="Actualiser Garmin">↻ Actualiser</button></div><p class="hc-status" data-hc="status" role="status">Vérification de la connexion…</p><div class="hc-grid" data-hc="metrics" aria-label="Mesures Garmin"></div><div class="hc-recommend"><span class="hc-level" data-hc="verdict">Forme à confirmer</span><h3 data-hc="title">Séance conseillée</h3><p data-hc="duration"></p><ul data-hc="items"></ul><p data-hc="reason"></p><details><summary>Pourquoi cette recommandation ?</summary><ul data-hc="signals"></ul></details><div class="hc-actions"><button type="button" data-hc="planning">Mon programme</button><a class="hc-button secondary" data-hc="login" href="/recovery/">Connecter Garmin</a><a class="hc-button secondary" href="/coach-hub/">Coach commun</a></div></div><details><summary>Mon ressenti du jour</summary><form data-hc="check"><div class="hc-fields"><label>Fatigue /10<input data-hc="fatigue" type="number" min="0" max="10" required></label><label>Sommeil (h)<input data-hc="sleep" type="number" min="0" max="24" step=".1" required></label><label>Douleur inhabituelle<select data-hc="pain"><option value="unknown">Non renseignée</option><option value="no">Non</option><option value="yes">Oui</option></select></label></div><div class="hc-actions"><button type="submit">Adapter ma recommandation</button></div><p data-hc="saved" role="status"></p></form></details><p class="hc-note">Conseils indicatifs, pas de diagnostic ni de modification automatique du programme. Les mesures manquantes restent vides.</p></section><button class="overview-toggle" type="button" aria-controls="app" aria-expanded="false">Objectifs et statistiques</button><main id="app" class="content" aria-live="polite"></main>
   <footer class="footerline">FORGE · Plan personnalisé indicatif. Vérifier la récupération, la technique et les performances réelles.</footer>
  </div>
@@ -732,7 +969,7 @@ for(const p of stages){const week=JSON.parse(JSON.stringify(data.weeks[p.from-1]
 }
 data.end=iso(24,6);data.title='FORGE · programme configurable jusqu’à 24 semaines';
 })();</script>
-<script src="mobile-sheet.js?v=coach-audit1"></script><script src="/bilan.js?v=14"></script><script src="/training-tools.js?v=2"></script><script src="/carnet-review.js?v=1"></script><script src="/field.js?v=1"></script><script src="/insights.js?v=1"></script><script src="strength.js?v=weekly20"></script>
+<script src="mobile-sheet.js?v=coach-audit1"></script><script src="/bilan.js?v=14"></script><script src="/training-tools.js?v=2"></script><script src="/carnet-review.js?v=1"></script><script src="/field.js?v=1"></script><script src="/insights.js?v=1"></script><script src="strength.js?v=weekly22"></script>
 <script>/* FORGE PDF V2 — Fiches de séances détaillées et autonomes */
 (()=>{'use strict';
 const DATA=window.FORGE_DATA;if(!DATA)return;
@@ -1002,7 +1239,7 @@ document.addEventListener('click',function(ev){const quick=ev.target.closest('#q
 },true);
 })();
 </script>
-<script>if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}</script><script defer src="/session-chooser.js?v=focus3"></script><script defer src="/companion.js?v=20261123-1"></script><script src="/sillage/plan.js?v=11"></script><script defer src="/sync.js?v=14"></script><script defer src="/coach.js?v=14"></script><script defer src="/dashboard.js"></script><script defer src="/garmin-mobile.js"></script><link rel="stylesheet" href="/adaptive-coach-v3.css?v=20261123"><script defer src="/adaptive-coach-v3.js?v=14"></script><script type="module" src="/recovery/home-coach.js?v=12"></script><link rel="stylesheet" href="/premium-glass.css?v=20261124-1"><script defer src="/premium-glass.js?v=20261124-1"></script><link rel="stylesheet" href="/compact-home.css?v=20261124-2"><script defer src="/compact-home.js?v=20261124-2"></script><link rel="stylesheet" href="/atmosphere.css?v=field1"><script defer src="/atmosphere.js?v=17"></script><link rel="stylesheet" href="/styles17-3d49807c78c7.css"><script defer src="/daily-home.js?v=1"></script><link rel="stylesheet" href="/hybrid-ui.css?v=1"><script defer src="/hybrid-engine.js?v=1"></script><script defer src="/hybrid-ui.js?v=1"></script><link rel="stylesheet" href="/ultimate.css?v=1"><script defer src="/ultimate.js?v=1"></script><script defer src="/local-coach.js?v=forge26"></script><link rel="stylesheet" href="/clear-home.css?v=1"><script defer src="/clear-home.js?v=20261126multi11"></script><link rel="stylesheet" href="/carnet-duo.css?v=1"><script defer src="/carnet-duo.js?v=20261126e"></script><script defer src="/daily-extra-core.js?v=20261126d"></script><script defer src="/daily-extra-ui.js?v=20261126multi11"></script><script defer src="/duo-five-core.js?v=20261126e"></script><script defer src="/duo-five-ui.js?v=20261126e"></script><script defer src="/coach-lab-core.js?v=20261126f"></script><script defer src="/coach-lab-ui.js?v=20261126f"></script><script defer src="/nova-glass-core.js?v=20261126g"></script><script defer src="/nova-glass-ui.js?v=20261126h"></script><script type="module" src="/recovery/garmin-coach-ui.mjs?v=12"></script>
+<script>if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}</script><script defer src="/session-chooser.js?v=focus3"></script><script defer src="/companion.js?v=20261123-1"></script><script src="/sillage/plan.js?v=11"></script><script defer src="/sync.js?v=19"></script><script defer src="/coach.js?v=14"></script><script defer src="/dashboard.js"></script><script defer src="/garmin-mobile.js"></script><link rel="stylesheet" href="/adaptive-coach-v3.css?v=20261123"><script defer src="/adaptive-coach-v3.js?v=14"></script><script type="module" src="/recovery/home-coach.js?v=12"></script><link rel="stylesheet" href="/premium-glass.css?v=20261124-1"><script defer src="/premium-glass.js?v=20261124-1"></script><link rel="stylesheet" href="/compact-home.css?v=20261124-2"><script defer src="/compact-home.js?v=20261124-2"></script><link rel="stylesheet" href="/atmosphere.css?v=field1"><script defer src="/atmosphere.js?v=17"></script><link rel="stylesheet" href="/styles17-3d49807c78c7.css"><script defer src="/daily-home.js?v=1"></script><link rel="stylesheet" href="/hybrid-ui.css?v=1"><script defer src="/hybrid-engine.js?v=1"></script><script defer src="/hybrid-ui.js?v=1"></script><link rel="stylesheet" href="/ultimate.css?v=1"><script defer src="/ultimate.js?v=1"></script><script defer src="/local-coach.js?v=forge26"></script><link rel="stylesheet" href="/clear-home.css?v=1"><script defer src="/clear-home.js?v=20261126multi11"></script><link rel="stylesheet" href="/carnet-duo.css?v=1"><script defer src="/carnet-duo.js?v=20261126e"></script><script defer src="/daily-extra-core.js?v=20261126d"></script><script defer src="/daily-extra-ui.js?v=20261126multi11"></script><script defer src="/duo-five-core.js?v=20261126e"></script><script defer src="/duo-five-ui.js?v=20261126e"></script><script defer src="/coach-lab-core.js?v=20261126f"></script><script defer src="/coach-lab-ui.js?v=20261126f"></script><script defer src="/nova-glass-core.js?v=20261126g"></script><script defer src="/nova-glass-ui.js?v=20261126h"></script><script type="module" src="/recovery/garmin-coach-ui.mjs?v=12"></script>
 <link rel="stylesheet" href="/minimal14.css?v=1"><script defer src="/minimal14.js?v=1"></script>
 <script defer src="/portrait15.js?v=1"></script>
 <script type="module" src="/hybrid-foundation/hybrid-assessment.mjs?v=021"></script><script defer src="/centered16.js?v=27"></script><script type="module" src="/hybrid-foundation/hybrid-goals.mjs?v=020"></script><script type="module" src="/hybrid-foundation/performance18-ui.mjs?v=18"></script><script type="module" src="/hybrid-foundation/weekly20-ui.mjs?v=26"></script><script type="module" src="/hybrid-foundation/daily21-ui.mjs?v=21.1"></script><link rel="stylesheet" href="/duo-flow.css?v=1"><script defer src="/duo-flow.js?v=1"></script><link rel="stylesheet" href="/duo-weekly.css?v=1"><script type="module" src="/duo-weekly.mjs?v=2"></script><link rel="stylesheet" href="/duo-read.css?v=2"><script>(() => {
@@ -1499,5 +1736,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();</script><script type="module" src="/hybrid-foundation/duo-daily-tracker.mjs?v=2"></script><script defer src="./duo-clean.js?v=2"></script>
 <link rel="stylesheet" href="/duo-session-ui.css?v=3">
 <script defer src="/duo-session-ui.js?v=3"></script>
-</body>
+<script id="core-integrated-module-switch">(()=>{document.querySelectorAll('[data-core-open-module="sillage"]').forEach(link=>link.addEventListener('click',event=>{try{if(window.parent!==window&&document.referrer.startsWith(window.location.origin+"/")){event.preventDefault();window.parent.postMessage({type:"core-open-module",module:"sillage"},window.location.origin);}}catch(error){/* Keep standalone navigation when embedded cross-origin. */}}));})();</script></body>
 </html>
