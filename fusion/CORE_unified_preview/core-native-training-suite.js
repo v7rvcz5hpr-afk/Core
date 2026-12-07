@@ -130,7 +130,7 @@ function renderGoals(){
   if(Number.isFinite(set.kg)&&(row.maxKg===null||set.kg>row.maxKg)){row.maxKg=set.kg;row.loadDate=session.date}
   if(Number.isFinite(set.reps)&&(row.maxReps===null||set.reps>row.maxReps)){row.maxReps=set.reps;row.repsDate=session.date}
   best.set(name,row);
- }))));
+ })));
  if(!best.size)bestHost.append(el("p","native-empty","Les meilleures séries apparaîtront après l’enregistrement ou la copie de séances avec leurs séries."));
  [...best.values()].sort((a,b)=>a.name.localeCompare(b.name)).forEach(x=>{const card=el("article","native-record");card.append(el("strong","",x.name));const bits=[];if(x.maxKg!==null)bits.push("charge maximale saisie : "+x.maxKg+" kg ("+(x.loadDate||"date non renseignée")+")");if(x.maxReps!==null)bits.push("meilleure série en répétitions : "+x.maxReps+" ("+(x.repsDate||"date non renseignée")+")");card.append(el("p","native-record-meta",bits.join(" · ")||"Aucune mesure"));bestHost.append(card)});
  if(db.legacyImports.length){const card=el("article","native-record");card.append(el("strong","","Éléments d’objectifs legacy conservés"),el("p","native-record-meta",db.legacyImports.map(x=>x.sourceKey).join(" · ")));gh.append(card)}
