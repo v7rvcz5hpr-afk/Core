@@ -281,9 +281,10 @@ button,a,input,select,textarea{touch-action:manipulation}
       <div class="profile-data-actions">
         <button type="button" class="profile-row-action" id="scan-legacy-data" aria-label="Analyser les données locales">Analyser</button>
         <button type="button" class="profile-row-action" id="export-legacy-data" aria-label="Exporter une sauvegarde locale">Exporter</button>
+        <button type="button" class="profile-row-action" id="import-legacy-data" aria-label="Restaurer une sauvegarde locale">Restaurer</button>
       </div>
-    </div>
-    <p class="auth-status" id="legacy-data-status" role="status">Analyse non lancée.</p>
+      <input id="legacy-backup-file" type="file" accept="application/json,.json" hidden>
+      <p class="auth-status" id="legacy-data-status" role="status" aria-live="polite">Analyse non lancée.</p>
     <p class="note">Les anciens stockages FORGE et SILLAGE ne doivent pas être supprimés avant validation de la migration et de la sauvegarde.</p>
     <div class="profile-logout-row"><button type="button" class="action secondary" id="profile-logout">Se déconnecter</button></div>
   </article>
@@ -591,8 +592,8 @@ document.getElementById("checkin-form").addEventListener("submit",async e=>{
 });
 document.getElementById("logout").addEventListener("click",async()=>{await supabaseClient.auth.signOut();});
 // Legacy training-data audit/export: explicit user action, read-only, no Supabase auth tokens.
-const LEGACY_EXACT=["forge-v2-2026","forge-ui-v2-2026","sillage-v1","sillage-pins-v1","duo-coach-hub-v1","forge23-model","hybrid-chat-v1","hybrid-coach-context-v2","hybrid-coach-context-v3","duo-coach-lab-v1","duo-daily-extra-v1"];
-const LEGACY_PREFIXES=["duo-win-force-","duo-win-course-","duo-coach-line-v3-"];
+const LEGACY_EXACT=["forge-v2-2026","forge-ui-v2-2026","sillage-v1","sillage-pins-v1","duo-coach-hub-v1","forge23-model","hybrid-chat-v1","hybrid-coach-context-v2","hybrid-coach-context-v3","duo-coach-lab-v1","duo-daily-extra-v1","training-page-hybrid-goals-v1","training-page-weekly20-v1","core-theme","core_progression_goals"];
+const LEGACY_PREFIXES=["duo-win-force-","duo-win-course-","duo-coach-line-v3-","training-page-hybrid-checkin-"];
 function collectLegacyData(){
  const keys=new Set(LEGACY_EXACT.filter(k=>localStorage.getItem(k)!==null));
  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&LEGACY_PREFIXES.some(p=>k.startsWith(p)))keys.add(k);}
@@ -628,8 +629,43 @@ document.getElementById("export-legacy-data").addEventListener("click",()=>{
   status.textContent="Sauvegarde locale préparée · "+Object.keys(data.items).length+" clés exportées. Conserve ce fichier en lieu sûr.";
  }catch(error){status.textContent="Export impossible : "+(error&&error.message?error.message:"erreur locale");}
 });
-
-
+const backupInput=document.getElementById("legacy-backup-file"),restoreButton=document.getElementById("import-legacy-data");
+let pendingLegacyRestore=null;
+restoreButton.addEventListener("click",()=>{backupInput.value="";backupInput.click();});
+backupInput.addEventListener("change",async()=>{
+ const status=document.getElementById("legacy-data-status"),file=backupInput.files&&backupInput.files[0];
+ pendingLegacyRestore=null;
+ if(!file){status.textContent="Aucun fichier sélectionné.";return;}
+ if(file.size>10*1024*1024){status.textContent="Fichier trop volumineux (limite 10 Mo).";return;}
+ try{
+  const backup=JSON.parse(await file.text());
+  if(!backup||backup.schema!=="CORE-legacy-backup-v1"||!backup.items||typeof backup.items!=="object"||Array.isArray(backup.items)){status.textContent="Format de sauvegarde CORE non reconnu. Aucune donnée modifiée.";return;}
+  const allowedExact=new Set(LEGACY_EXACT),items={},rejected=[];
+  for(const [key,value] of Object.entries(backup.items)){
+   if(typeof key!=="string"||(!allowedExact.has(key)&&!LEGACY_PREFIXES.some(prefix=>key.startsWith(prefix)))||/supabase|auth-token|access_token|refresh_token/i.test(key)){rejected.push(key);continue;}
+   if(value===undefined){rejected.push(key);continue;}
+   items[key]=value;
+  }
+  const absent=[],conflicts=[],same=[];
+  for(const [key,value] of Object.entries(items)){
+   const existing=localStorage.getItem(key);
+   if(existing===null)absent.push(key);
+   else{let equal=false;try{equal=JSON.stringify(JSON.parse(existing))===JSON.stringify(value)}catch{equal=existing===String(value)}
+    (equal?same:conflicts).push(key);}
+  }
+  pendingLegacyRestore={items,absent,conflicts,same,rejected};
+  status.textContent="Fichier vérifié · "+Object.keys(items).length+" clés reconnues. "+absent.length+" clés absentes pourront être ajoutées, "+conflicts.length+" conflits seront laissés intacts, "+same.length+" déjà identiques. "+rejected.length+" clés hors liste ignorées. Appuie à nouveau sur « Restaurer » pour ajouter uniquement les clés absentes.";
+ }catch(error){status.textContent="Lecture du fichier impossible : "+(error&&error.message?error.message:"JSON invalide")+". Aucune donnée modifiée.";}
+});
+restoreButton.addEventListener("dblclick",()=>{
+ const status=document.getElementById("legacy-data-status");
+ if(!pendingLegacyRestore){status.textContent="Sélectionne d’abord une sauvegarde JSON à restaurer.";return;}
+ let written=0,failed=0;
+ for(const key of pendingLegacyRestore.absent){try{localStorage.setItem(key,JSON.stringify(pendingLegacyRestore.items[key]));written++;}catch{failed++;}}
+ const conflicts=pendingLegacyRestore.conflicts.length;
+ pendingLegacyRestore=null;
+ status.textContent="Restauration terminée · "+written+" clés ajoutées, "+conflicts+" conflits conservés sans écrasement, "+failed+" échecs. Les données sources et les autres clés restent intactes.";
+});
 </script>
 <script id="core-theme-controller">
 (()=>{const root=document.documentElement,toggles=[...document.querySelectorAll("#theme-toggle,#core-module-theme-toggle")];if(!toggles.length)return;function sync(){const light=root.dataset.coreTheme==="light",action=light?"Passer au mode nuit":"Passer au mode jour";toggles.forEach(button=>{button.setAttribute("aria-pressed",String(light));button.setAttribute("aria-label",action);button.title=action;const label=button.querySelector(".theme-toggle-label");if(label)label.textContent=light?"Nuit":"Jour"});document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute("content",light?"#f3f5f8":"#080b10"));window.dispatchEvent(new CustomEvent("core-theme-change",{detail:{theme:light?"light":"dark"}}));}function toggleTheme(){const light=root.dataset.coreTheme!=="light";if(light)root.dataset.coreTheme="light";else delete root.dataset.coreTheme;try{localStorage.setItem("core-theme",light?"light":"dark")}catch{}sync()}toggles.forEach(button=>button.addEventListener("click",toggleTheme));sync()})();
