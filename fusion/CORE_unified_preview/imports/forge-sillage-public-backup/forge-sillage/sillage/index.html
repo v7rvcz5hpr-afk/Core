@@ -536,6 +536,60 @@ body.nova-ui .momentum-atmosphere{opacity:.12!important}
 @media(max-width:390px){body.nova-ui :is(.mobile-link,.hybrid-mobile-link,.p15-dock button){font-size:9px!important}body.nova-ui .brand strong{font-size:14px!important}}
 @media(prefers-reduced-motion:reduce){body.nova-ui *{scroll-behavior:auto!important;transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
+<style id="core-forge-sillage-refinement">
+/* Unified training UI: legible states, shared controls, and a quiet motion language */
+body.nova-ui :is(.nav-item,.mobile-link,.hybrid-mobile-link,.sport-switch a,.momentum-toggle,.hc-actions button,.daily-location,.overview-toggle){
+ transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease,transform 160ms ease,box-shadow 160ms ease;
+}
+body.nova-ui :is(.nav-item,.mobile-link,.hybrid-mobile-link,.sport-switch a,.momentum-toggle,.hc-actions button,.daily-location,.overview-toggle):focus-visible{
+ outline:3px solid var(--core-accent,#c5a873)!important;outline-offset:3px!important;
+}
+body.nova-ui .hc-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+body.nova-ui .hc-top button,body.nova-ui [data-hc="refresh"]{min-height:44px;white-space:nowrap}
+body.nova-ui .hc-status{display:block;min-height:42px;line-height:1.55!important;overflow-wrap:anywhere}
+body.nova-ui .hc-grid{align-items:stretch}
+body.nova-ui .daily-home .hc-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+body.nova-ui .daily-home .hc-metric{display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:88px;padding:12px!important}
+body.nova-ui .daily-home .hc-metric strong{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+body.nova-ui .daily-home .hc-metric span{line-height:1.35!important}
+body.nova-ui .daily-plan{display:grid;gap:6px;padding:14px!important;border-radius:15px!important}
+body.nova-ui .daily-plan h3{margin:0!important}
+body.nova-ui .daily-plan p{line-height:1.6!important;margin:0!important}
+body.nova-ui #adaptive-coach-v3 :is(summary,button){min-height:44px;display:flex;align-items:center}
+body.nova-ui #adaptive-coach-v3 :is(input,select,textarea){min-height:44px}
+body.nova-ui[data-premium="forge"] .sidebar .desktop-nav{gap:4px}
+body.nova-ui[data-premium="forge"] .nav-item{min-height:48px!important}
+body.nova-ui[data-premium="forge"] .nav-item.active{font-weight:750!important}
+body.nova-ui[data-premium="forge"] #app :is(.section-title,h2){line-height:1.25;overflow-wrap:anywhere}
+body.nova-ui[data-premium="forge"] #app :is(button,.action,.open-app){min-height:44px}
+body.nova-ui[data-premium="forge"] #app :is(input,select,textarea){max-width:100%;font-size:16px}
+body.nova-ui[data-premium="sillage"] .sport-switch{padding:5px!important;border:1px solid var(--core-line,rgba(216,189,139,.18))!important;border-radius:16px!important;background:color-mix(in srgb,var(--core-surface,#141b25) 88%,transparent)!important}
+body.nova-ui[data-premium="sillage"] .sport-switch>div{display:flex;align-items:stretch;gap:5px}
+body.nova-ui[data-premium="sillage"] .sport-switch :is(a,[aria-current="page"]){display:flex;flex:1;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:46px;padding:8px 12px;border-radius:11px;text-decoration:none}
+body.nova-ui[data-premium="sillage"] .sport-switch a{color:var(--core-muted,#b5c0ce);border:1px solid transparent}
+body.nova-ui[data-premium="sillage"] .sport-switch a:hover{background:var(--core-surface-2,#18212d);color:var(--core-text,#f4f1e9)}
+body.nova-ui[data-premium="sillage"] .sport-switch [aria-current="page"]{background:var(--core-accent-soft,rgba(198,140,88,.14));border:1px solid color-mix(in srgb,var(--core-accent,#c68c58) 34%,transparent);color:var(--core-accent,#c68c58)}
+body.nova-ui[data-premium="sillage"] .sport-switch small{display:block;font-size:11px;line-height:1.3;opacity:.78}
+body.nova-ui[data-premium="sillage"] .momentum-toggle{min-height:44px;min-width:44px}
+body.nova-ui[data-premium="sillage"] main.wrap{display:flex;flex-direction:column;gap:14px}
+body.nova-ui[data-premium="sillage"] [data-daily-coach]{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+body.nova-ui[data-premium="sillage"] [data-daily-coach] p{line-height:1.55}
+@media(max-width:540px){
+ body.nova-ui .daily-home .hc-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.nova-ui .daily-home .hc-metric{min-height:82px;padding:10px!important}
+ body.nova-ui .hc-top{align-items:flex-start}
+ body.nova-ui .hc-top button{width:auto}
+ body.nova-ui[data-premium="sillage"] .sport-switch :is(a,[aria-current="page"]){padding:8px 6px;gap:5px}
+ body.nova-ui[data-premium="sillage"] .sport-switch b{font-size:12px}
+}
+@media(hover:hover) and (pointer:fine){
+ body.nova-ui[data-premium="forge"] .nav-item:hover{transform:translateX(2px)}
+ body.nova-ui[data-premium="sillage"] .sport-switch a:hover{transform:translateY(-1px)}
+}
+@media(prefers-reduced-motion:reduce){
+ body.nova-ui :is(.nav-item,.mobile-link,.hybrid-mobile-link,.sport-switch a,.momentum-toggle,.hc-actions button,.daily-location,.overview-toggle){transition:none!important}
+}
+</style>
 </head><body data-premium="sillage" data-atmosphere="momentum" data-daylight="day" class="nova-ui"><div class="momentum-atmosphere" aria-hidden="true"></div><div class="sport-switch" role="navigation" aria-label="Mes carnets d’entraînement"><div><a href="https://forge-musculation-dylan.vercel.app/" data-core-open-module="forge"><b>FORGE</b><small>Musculation</small></a><span aria-current="page"><b>Sillage</b><small>Course à pied</small></span></div></div><header><div class="wrap brand"><strong><i>≋</i> Sillage</strong><span>Carnet de Dylan</span><button type="button" class="momentum-toggle" aria-pressed="false" aria-label="Mettre en pause le fond animé"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg><span class="momentum-label">Fond animé</span></button></div></header><main class="wrap"><section data-daily-coach aria-label="Motivation du jour"><div><small>LE MOT DU COACH · CHAQUE JOUR</small><p data-quote>🎯 La qualité avant la quantité.</p></div><button type="button" data-run-weather aria-label="Planifier une sortie selon la météo">☀️ Sortie</button></section><section data-home-coach="sillage" class="" aria-labelledby="hc-title"><div class="hc-top"><div><small>GARMIN · BILAN DU JOUR</small><h2 id="hc-title">Ton coach aujourd’hui</h2></div><button type="button" class="secondary" data-hc="refresh" aria-label="Actualiser Garmin">↻ Actualiser</button></div><p class="hc-status" data-hc="status" role="status">Vérification de la connexion…</p><div class="hc-grid" data-hc="metrics" aria-label="Mesures Garmin"></div><div class="hc-recommend"><span class="hc-level" data-hc="verdict">Forme à confirmer</span><h3 data-hc="title">Séance conseillée</h3><p data-hc="duration"></p><ul data-hc="items"></ul><p data-hc="reason"></p><details><summary>Pourquoi cette recommandation ?</summary><ul data-hc="signals"></ul></details><div class="hc-actions"><button type="button" data-hc="planning">Mon programme</button><a class="hc-button secondary" data-hc="login" href="/recovery/">Connecter Garmin</a><a class="hc-button secondary" href="/coach-hub/">Coach commun</a></div></div><details><summary>Mon ressenti du jour</summary><form data-hc="check"><div class="hc-fields"><label>Fatigue /10<input data-hc="fatigue" type="number" min="0" max="10" required></label><label>Sommeil (h)<input data-hc="sleep" type="number" min="0" max="24" step=".1" required></label><label>Douleur inhabituelle<select data-hc="pain"><option value="unknown">Non renseignée</option><option value="no">Non</option><option value="yes">Oui</option></select></label></div><div class="hc-actions"><button type="submit">Adapter ma recommandation</button></div><p data-hc="saved" role="status"></p></form></details><p class="hc-note">Conseils indicatifs, pas de diagnostic ni de modification automatique du programme. Les mesures manquantes restent vides.</p></section><section class="hero"><canvas aria-hidden="true" id="relief"></canvas><div><small>TRAIL LONG &nbsp; / &nbsp; PRINTEMPS 2027</small><h1>EcoTrail Paris<span>En route avec Marine.</span></h1><p>20 mars 2027 &nbsp; · &nbsp; 81,8 km &nbsp; · &nbsp; 1 200 m D+</p></div></section><nav aria-label="Rubriques"><button data-tab="home"><span aria-hidden="true">⌂</span> Accueil</button><button data-tab="planning"><span aria-hidden="true">▤</span> Séances</button><button data-tab="journal"><span aria-hidden="true">⌁</span> Suivi</button><button data-tab="transfers"><span aria-hidden="true">⇄</span> Import</button><button data-tab="profile"><span aria-hidden="true">◎</span> Repères</button></nav><div id="screen"></div><p id="message" role="status"></p></main><dialog id="quick-log" aria-labelledby="quick-name"><form id="quick-form"><small>Bilan de séance</small><h2 id="quick-name"></h2><label>Fatigue après la séance (1 à 10)<input id="quick-fat" type="number" min="1" max="10" step="1"></label><label>Ma petite victoire<input id="quick-win" maxlength="200" placeholder="Ex. J’ai gardé une allure régulière."></label><div class="actions"><button id="quick-cancel" type="button">Fermer</button><button>Valider mon bilan</button></div></form></dialog><dialog id="editor" aria-labelledby="edit-heading"><form method="dialog" id="form"><h2 id="edit-heading">Adapter la séance</h2><p id="original"></p><button type="button" id="lighter">Remplacer par un footing de récupération</button><label>Intitulé<input id="title" required maxlength="150"></label><label>Consigne<textarea id="adaptnote" maxlength="3000"></textarea></label><label>Date<input type="date" id="date" required></label><label>Durée prévue (min)<input type="number" id="duration" min="0" max="1440" required></label><label>Distance prévue (km ou fourchette)<input id="distance" maxlength="40"></label><label>Statut<select id="status"><option>Prévue</option><option>Réalisée</option><option>Report à prévoir</option><option>Annulée</option></select></label><label>Fatigue après la séance (1 à 10)<input id="effort" type="number" min="1" max="10" step="1" placeholder="Facultatif"></label><label>Notes personnelles<textarea id="notes" maxlength="1500"></textarea></label><p id="conflict" role="status"></p><div class="actions"><button type="button" id="close">Fermer</button><button class="primary">Enregistrer</button></div></form></dialog><dialog id="mover" aria-labelledby="move-heading"><form id="move-form">
 <h2 id="move-heading">Déplacer la séance</h2><p id="move-name"></p>
 <label>Nouvelle date<input id="move-date" type="date" required></label>
