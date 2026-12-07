@@ -31,7 +31,7 @@ Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers });
   if (req.method !== "POST") return respond(405, { error: "method_not_allowed" });
   const auth = req.headers.get("Authorization");
-  if (!auth || !/^Bearer [^\\s]+$/i.test(auth)) return respond(401, { error: "authentication_required" });
+  if (!auth || !/^Bearer [^\s]+$/i.test(auth)) return respond(401, { error: "authentication_required" });
   if (!req.headers.get("apikey")) return respond(401, { error: "api_key_required" });
   try {
     const url = Deno.env.get("SUPABASE_URL");
