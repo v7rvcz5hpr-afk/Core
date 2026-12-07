@@ -99,7 +99,9 @@ function renderPlans(){
   const remove=el("button","secondary-button","Annuler le créneau");remove.type="button";remove.dataset.planCancel=p.id;actions.append(remove);card.append(actions);host.append(card);
  });
  if(filtered.length>shown.length)host.append(el("small","note",shown.length+" affichés sur "+filtered.length+" résultats. Affine le filtre pour consulter les autres."));
- host.querySelectorAll("[data-plan-unlink]").forEach(b=>b.addEventListener("click",()=>{const all=plans(),p=all.find(x=>x.id===b.dataset.planUnlink);if(!p)return;delete p.linkedActivity;write(PLAN_KEY,all);renderPlans()}));\n populatePlanLinkSelects();\n host.querySelectorAll("[data-plan-toggle]").forEach(b=>b.addEventListener("click",()=>{const all=plans(),p=all.find(x=>x.id===b.dataset.planToggle);if(!p)return;p.status=p.status==="Réalisée"?"Prévue":"Réalisée";p.completedAt=p.status==="Réalisée"?new Date().toISOString():null;write(PLAN_KEY,all);renderPlans()}));
+ host.querySelectorAll("[data-plan-unlink]").forEach(b=>b.addEventListener("click",()=>{const all=plans(),p=all.find(x=>x.id===b.dataset.planUnlink);if(!p)return;delete p.linkedActivity;write(PLAN_KEY,all);renderPlans()}));
+ populatePlanLinkSelects();
+ host.querySelectorAll("[data-plan-toggle]").forEach(b=>b.addEventListener("click",()=>{const all=plans(),p=all.find(x=>x.id===b.dataset.planToggle);if(!p)return;p.status=p.status==="Réalisée"?"Prévue":"Réalisée";p.completedAt=p.status==="Réalisée"?new Date().toISOString():null;write(PLAN_KEY,all);renderPlans()}));
  host.querySelectorAll("[data-plan-cancel]").forEach(b=>b.addEventListener("click",()=>{const all=plans(),p=all.find(x=>x.id===b.dataset.planCancel);if(!p)return;p.status="Annulée";write(PLAN_KEY,all);renderPlans()}));
 }
 function importRunPlan(){
