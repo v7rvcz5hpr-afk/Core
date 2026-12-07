@@ -138,6 +138,14 @@ function renderGoals(){
 }
 function addGoal(e){e.preventDefault();const d=new FormData(e.currentTarget),title=String(d.get("title")||"").trim(),target=n(d.get("target"),0.01,100000);if(!title||!target)return;const db=goalsDb();db.goals.push({id:id(),title,target,unit:String(d.get("unit")||"").trim(),date:validDate(String(d.get("date")||""))?String(d.get("date")):null,sport:String(d.get("sport")||"hybrid"),source:"native"});if(!write(GOAL_KEY,db)){alert("Stockage local indisponible.");return}e.currentTarget.reset();renderGoals()}
 function addRecord(e){e.preventDefault();const d=new FormData(e.currentTarget),title=String(d.get("title")||"").trim(),value=n(d.get("value"),0.01,100000),date=String(d.get("date")||"");if(!title||!value||!validDate(date)||date>today())return;const db=goalsDb();db.records.push({id:id(),title,value,unit:String(d.get("unit")||"").trim(),date,source:String(d.get("source")||"Déclaré")});if(!write(GOAL_KEY,db)){alert("Stockage local indisponible.");return}e.currentTarget.reset();e.currentTarget.elements.date.value=today();renderGoals()}
+function migrateLegacyCheckins(){
+ const rows=recoveries(),known=new Set(rows.map(x=>x.sourceId).filter(Boolean)),prefix="training-page-hybrid-checkin-";let added=0;
+ for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(!key||!key.startsWith(prefix))continue;const date=key.slice(prefix.length);if(!validDate(date))continue;const raw=read(key,null),check=raw?.checkin;if(!check||typeof check!=="object"||known.has("legacy-hybrid-checkin:"+date))continue;
+ const saved={id:id(),sourceId:"legacy-hybrid-checkin:"+date,source:"legacy",date,legacyCheckin:{at:check.at||null,energy:n(check.energy,0,10),fatigue:n(check.fatigue,0,10),soreness:n(check.soreness,0,10),mood:n(check.mood,0,10),sleep:n(check.sleep,0,10),workLoad:n(check.workLoad,0,10),pain:check.pain&&typeof check.pain==="object"?{present:!!check.pain.present,worsening:!!check.pain.worsening,alteredMovement:!!check.pain.alteredMovement,severe:!!check.pain.severe,swelling:!!check.pain.swelling,cannotBearWeight:!!check.pain.cannotBearWeight}:null,sick:typeof check.sick==="boolean"?check.sick:null,concerningSymptoms:typeof check.concerningSymptoms==="boolean"?check.concerningSymptoms:null}};
+ rows.push(saved);known.add(saved.sourceId);added++;
+ }
+ if(added&&!write(REC_KEY,rows))return 0;if(added)renderRecovery();return added;
+}
 function migrateGoals(){
  const db=goalsDb(),forge=read("forge-v2-2026",{}),hybrid=read("training-page-hybrid-goals-v1",null),sillage=read("sillage-v1",{});
  const addGoal=(sourceId,title,target,unit,date,sport)=>{if(!title||!Number.isFinite(Number(target))||Number(target)<=0||db.goals.some(x=>x.sourceId===sourceId))return;db.goals.push({id:id(),sourceId,title:String(title).slice(0,100),target:Number(target),unit:String(unit||"").slice(0,20),date:validDate(date)?date:null,sport:sport||"hybrid",source:"legacy"})};
@@ -155,7 +163,7 @@ function migrateGoals(){
  const sources=[["FORGE records",forge.flex?.records||{}],["FORGE objectifs flex",forge.flex?.goals||{}],["Objectifs hybrides",hybrid],["SILLAGE objectif",sillage.program?.goal||{}]];
  const known=new Set(db.legacyImports.map(x=>x.sourceKey));
  sources.forEach(([label,value])=>{if(value&&typeof value==="object"&&!known.has(label)){db.legacyImports.push({sourceKey:label,importedAt:new Date().toISOString(),dataKeys:Array.isArray(value)?String(value.length)+" éléments":Object.keys(value).slice(0,40)})}});
- if(!write(GOAL_KEY,db))return false;renderGoals();return true;
+ if(!write(GOAL_KEY,db))return false;const importedCheckins=migrateLegacyCheckins();renderGoals();if(importedCheckins)$("native-recovery-advice").textContent=importedCheckins+" check-in(s) legacy copiés. Les scores sommeil 0–10 sont conservés comme scores, pas convertis en heures.";return true;
 }
 function recoveries(){const x=read(REC_KEY,[]);return Array.isArray(x)?x:[]}
 function renderRecovery(){
