@@ -58,7 +58,7 @@ function saveStrength(e){
  });
  if(invalid){$("native-forge-program-summary").textContent="Format invalide. Chaque ligne doit contenir répétitions (ou charge, répétitions, RIR).";return}
  if(!items.length){$("native-forge-program-summary").textContent="Renseigne au moins une série réelle avant de valider.";return}
- const rec={id:id(),sourceId:"native-strength:"+id(),source:"native",sport:"forge",recordType:"strength_session",date,title:"S"+form.dataset.week+" · "+form.dataset.session+" · "+forgeData.weeks.find(x=>x.n===Number(form.dataset.week)).workouts.find(x=>x.key===form.dataset.session).title,durationMinutes:duration,fatigue,items,details:String(d.get("notes")||"").slice(0,1200),week:Number(form.dataset.week),session:form.dataset.session};
+ const rec={id:id(),sourceId:"native-strength:"+id(),source:"native",sport:"forge",recordType:"strength_session",exerciseCount:items.length,date,title:"S"+form.dataset.week+" · "+form.dataset.session+" · "+forgeData.weeks.find(x=>x.n===Number(form.dataset.week)).workouts.find(x=>x.key===form.dataset.session).title,durationMinutes:duration,fatigue,items,details:String(d.get("notes")||"").slice(0,1200),week:Number(form.dataset.week),session:form.dataset.session};
  const records=read(KEY,[]);records.push(rec);if(!write(KEY,records)){alert("Stockage local indisponible : la séance n’a pas été enregistrée.");return}
  form.reset();renderForgeProgram();alert("Séance de force enregistrée dans CORE.");
 }
@@ -68,7 +68,7 @@ function renderPlans(){
  if(!rows.length){host.append(el("p","native-empty","Aucun créneau. Tu peux importer le plan de base ou ajouter une séance."));return}
  rows.slice(0,100).forEach(p=>{
   const card=el("article","native-record"),top=el("div","native-record-top");top.append(el("strong","",p.title),el("time","",new Date(p.date+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"})));card.append(top);
-  card.append(el("p","native-record-meta",[(p.type||"run"),p.minutes? p.minutes+" min":"",p.distanceKm?p.distanceKm+" km":"",p.status||"Prévue"].filter(Boolean).join(" · ")));
+  card.append(el("p","native-record-meta",[(p.type||"run"),p.minutes? p.minutes+" min":"",p.distanceKm?p.distanceKm+" km":(p.distanceTarget?p.distanceTarget+" km cible":""),p.status||"Prévue"].filter(Boolean).join(" · ")));
   if(p.note)card.append(el("p","native-record-details",p.note));
   const actions=el("div","native-record-actions");
   const toggle=el("button","secondary-button",p.status==="Réalisée"?"Remettre à prévoir":"Marquer réalisée");toggle.type="button";toggle.dataset.planToggle=p.id;actions.append(toggle);
