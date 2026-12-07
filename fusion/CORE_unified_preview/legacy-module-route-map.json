@@ -225,14 +225,17 @@
       "hybrid-coach-context-v2",
       "hybrid-coach-context-v3",
       "duo-coach-lab-v1",
-      "duo-daily-extra-v1"
+      "duo-daily-extra-v1",
+      "training-page-hybrid-goals-v1",
+      "training-page-weekly20-v1"
     ],
     "legacyPrefixes": [
       "duo-win-force-",
       "duo-win-course-",
-      "duo-coach-line-v3-"
+      "duo-coach-line-v3-",
+      "training-page-hybrid-checkin-"
     ],
-    "rule": "Same-origin iframe shares CORE origin localStorage; namespaced keys remain distinct. Do not clear, rename, or migrate them until a verified backup and round-trip test."
+    "rule": "Same-origin iframe shares CORE origin localStorage; namespaced keys remain distinct. Do not clear, rename, or migrate them until a verified backup and round-trip test. CORE's existing scan/export whitelist currently does not include these additional hybrid foundation keys; the integration must extend the backup/import inventory before any migration."
   },
   "dataEndpoints": {
     "coreDashboard": "Supabase Edge Function coach-hub (snapshot and check-in); snapshot reports stored Garmin import, not live Garmin refresh.",
