@@ -215,14 +215,14 @@ button,a,input,select,textarea{touch-action:manipulation}
 </section>
 <section class="native-suite-panel" data-native-suite-panel="sillage-plan" hidden>
 <div class="native-panel-heading"><span class="native-mark sillage">↗</span><div><h4>Planning SILLAGE</h4><p>Planification modifiable, sans marquer une sortie comme activité GPS</p></div></div>
-<div class="native-migration-card"><strong>Plan de base SILLAGE</strong><p>67 créneaux du programme d’origine, du 23 novembre 2026 au cycle de reprise. Import manuel, sans remplacer ton planning existant.</p><button type="button" class="action secondary" id="native-import-sillage-plan">Importer le plan de base</button><p class="native-status" id="native-plan-import-status" role="status">Plan non importé dans le planning natif.</p></div>
+<div class="native-migration-card"><strong>Plan de base SILLAGE</strong><p>207 créneaux issus du plan SILLAGE : cycle de base et programmes objectifs 2027 (Copenhague, Trace des Bulots, Valence). Import manuel, sans remplacer ton planning existant.</p><button type="button" class="action secondary" id="native-import-sillage-plan">Importer le plan de base</button><p class="native-status" id="native-plan-import-status" role="status">Plan non importé dans le planning natif.</p></div>
 <form id="native-run-plan-form" class="native-entry-form">
 <label>Date<input name="date" type="date" required></label><label>Séance<input name="title" maxlength="100" required placeholder="Ex. Endurance facile"></label>
 <div class="native-form-grid"><label>Durée (min)<input name="duration" type="number" min="0" max="600"></label><label>Distance (km)<input name="distance" type="number" min="0" max="250" step="0.1"></label></div>
 <label>Type<select name="type"><option value="run">Course</option><option value="recovery">Repos / récupération</option><option value="walk">Marche</option><option value="quality">Séance qualitative</option><option value="long">Sortie longue</option></select></label>
 <label>Consignes<textarea name="note" rows="2" maxlength="1200"></textarea></label><button class="action" type="submit">Ajouter au planning</button>
 </form>
-<div class="native-list-heading"><h4>Créneaux planifiés</h4><span id="native-plan-count">0 créneau</span></div><div id="native-plan-list" class="native-record-list"></div>
+<label class="native-plan-filter">Filtrer le planning<input id="native-plan-filter" type="search" placeholder="Objectif, séance, date…"></label><div class="native-list-heading"><h4>Créneaux planifiés</h4><span id="native-plan-count">0 créneau</span></div><div id="native-plan-list" class="native-record-list"></div>
 </section>
 <section class="native-suite-panel" data-native-suite-panel="goals" hidden>
 <div class="native-panel-heading"><span class="native-mark">◎</span><div><h4>Objectifs & records</h4><p>Objectifs personnalisés et résultats datés</p></div></div>
