@@ -666,3 +666,7 @@ button:disabled, .action:disabled, [aria-disabled="true"] {
  .ai-actions #ai-send{grid-column:1/-1;width:100%;min-height:44px}
  .ai-actions .ai-clear{width:100%}
 }
+
+/* Backup restore: keep the confirmation action hidden until a valid file is previewed. */
+#apply-legacy-restore[hidden]{display:none!important}
+#legacy-backup-file{display:none!important}
