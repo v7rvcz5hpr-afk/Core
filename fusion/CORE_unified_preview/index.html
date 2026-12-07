@@ -104,7 +104,7 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 @media(max-width:520px){.tabs{padding-left:12px!important;padding-right:12px!important}.tabs button{font-size:10px!important;gap:4px}.tabs button span{font-size:14px}.hero:after{font-size:72px}}
 @media(prefers-reduced-motion:reduce){.view.active{animation:none}}
 </style>
-<link rel="stylesheet" href="./premium.css">
+<link rel="stylesheet" href="./premium.css?v=core-theme-20261207">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Aller au contenu</a>
@@ -255,6 +255,7 @@ function openModule(name,trigger){activeModule=name==="sillage"?"sillage":"forge
 function closeModule(){moduleOverlay.hidden=true;document.body.classList.remove("core-module-open");moduleFrame.src="about:blank";lastModuleTrigger?.focus?.()}
 document.getElementById("core-module-close").addEventListener("click",closeModule);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!moduleOverlay.hidden)closeModule()});moduleFrame.addEventListener("load",()=>{applyModuleTheme();try{moduleFrame.contentWindow.addEventListener("pageshow",applyModuleTheme)}catch(e){}});
 window.addEventListener("core-theme-change",applyModuleTheme);
+window.addEventListener("message",event=>{if(event.origin!==window.location.origin||event.source!==moduleFrame.contentWindow)return;const data=event.data;if(!data||data.type!=="core-open-module"||data.module!=="forge")return;openModule("forge",lastModuleTrigger);});
 document.querySelectorAll("[data-module]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();openModule(b.dataset.module,b)}));document.querySelectorAll("[data-open-module]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();openModule(b.dataset.openModule,b)}));
 });
 const SUPABASE_URL="https://fbdtqpmlnoqddnuxvppf.supabase.co";
