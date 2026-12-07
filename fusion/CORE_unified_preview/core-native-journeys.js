@@ -52,7 +52,7 @@ function migrate(){
   if(!row||row.completed!==true||!row.completedAt||!Array.isArray(row.items))return;
   const rawDate=typeof row.completedAt==="string"?row.completedAt.slice(0,10):"",date=parseDate(rawDate),sourceId="legacy:forge:"+key;
   if(!date){invalid++;return}if(known.has(sourceId))return;
-  records.push({id:makeId(),sourceId,source:"legacy",sport:"forge",recordType:"strength_session",date,title:String(row.title||"FORGE · Renforcement").slice(0,90),durationMinutes:num(row.duration,1,360),exerciseCount:row.items.length,fatigue:num(row.fatigue,1,10),recovery:num(row.recovery,1,10),rpe:num(row.rpe,1,10),items:row.items.map(item=>({id:item.id,name:item.name,sets:Array.isArray(item.sets)?item.sets.map(set=>({kg:num(set.kg,0,500),reps:num(set.reps,1,100),rir:num(set.rir,0,10)})):[]})),details:String(row.notes||row.victory||"Séance terminée copiée depuis l’archive FORGE locale.").slice(0,1600)});known.add(sourceId);added++;
+  records.push({id:makeId(),sourceId,source:"legacy",sport:"forge",recordType:"strength_session",date,title:String(row.title||"FORGE · Renforcement").slice(0,90),durationMinutes:num(row.duration,1,360),exerciseCount:row.items.length,fatigue:num(row.fatigue,1,10),recovery:num(row.recovery,1,10),rpe:num(row.rpe,1,10),items:row.items.map(item=>({id:item.id,name:item.name,sets:Array.isArray(item.sets)?item.sets.map(set=>({kg:set.kg==null?null:num(set.kg,0,500),reps:num(set.reps,1,100),rir:set.rir==null?null:num(set.rir,0,10)})):[]})),details:String(row.notes||row.victory||"Séance terminée copiée depuis l’archive FORGE locale.").slice(0,1600)});known.add(sourceId);added++;
  });
  (Array.isArray(sillage.logs)?sillage.logs:[]).forEach(row=>{
   if(!row||row.type!=="course"||row.id==null||String(row.id).trim()==="")return;
