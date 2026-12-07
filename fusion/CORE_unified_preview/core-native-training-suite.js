@@ -62,16 +62,16 @@ function saveStrength(e){
  const records=read(KEY,[]);records.push(rec);if(!write(KEY,records)){alert("Stockage local indisponible : la séance n’a pas été enregistrée.");return}
  form.reset();renderForgeProgram();alert("Séance de force enregistrée dans CORE.");
 }
-function plans(){const x=read(PLAN_KEY,[]);return Array.isArray(x)?x:[]}
+function nativeRecords(){const x=read(KEY,[]);return Array.isArray(x)?x:[]}\nfunction plans(){const x=read(PLAN_KEY,[]);return Array.isArray(x)?x:[]}
 const activityLinkChoices=new Map();
 function populatePlanLinkSelects(){
  const planSelect=$("native-plan-link-plan"),activitySelect=$("native-plan-link-activity");if(!planSelect||!activitySelect)return;
  const priorPlan=planSelect.value,priorActivity=activitySelect.value;planSelect.replaceChildren(el("option","","Choisir un créneau"));
  plans().filter(p=>p.status!=="Annulée").forEach(p=>{const o=el("option","",p.date+" · "+p.title+(p.goalName?" · "+p.goalName:""));o.value=p.id;planSelect.append(o)});
  activitySelect.replaceChildren(el("option","","Choisir une activité"));activityLinkChoices.clear();
- read(KEY,[]).filter(x=>x&&x.sport==="sillage"&&validDate(x.date)).forEach(x=>{const key="native:"+x.id,choice={key,kind:"native",id:x.id,sourceId:x.sourceId,title:x.title,date:x.date,distanceKm:x.distanceKm,durationMinutes:x.durationMinutes};activityLinkChoices.set(key,choice);const o=el("option","",x.date+" · "+x.title+(x.distanceKm?" · "+x.distanceKm+" km":""));o.value=key;activitySelect.append(o)});
+ nativeRecords().filter(x=>x&&x.sport==="sillage"&&validDate(x.date)).forEach(x=>{const key="native:"+x.id,choice={key,kind:"native",id:x.id,sourceId:x.sourceId,title:x.title,date:x.date,distanceKm:x.distanceKm,durationMinutes:x.durationMinutes};activityLinkChoices.set(key,choice);const o=el("option","",x.date+" · "+x.title+(x.distanceKm?" · "+x.distanceKm+" km":""));o.value=key;activitySelect.append(o)});
  const snapshot=window.CORETrainingSnapshot||{},model=window.CORETrainingModel;
- if(model){model.normalizeActivities(snapshot.activities||[]).filter(x=>/run|course|trail|foot|jog/i.test(String(x.sport||"")+" "+String(x.title||""))&&validDate(String(x.date||"").slice(0,10))).forEach(x=>{const sourceKey=x.sourceKey||x.id,key="core:"+sourceKey;if(activityLinkChoices.has(key))return;const date=String(x.date).slice(0,10),choice={key,kind:"core",id:x.id,sourceId:sourceKey,title:x.title,date,distanceKm:x.distanceKm,durationMinutes:x.durationMinutes,source:x.source};activityLinkChoices.set(key,choice);const o=el("option","",date+" · "+x.title+(x.distanceKm?" · "+x.distanceKm+" km":"")+" · CORE");o.value=key;activitySelect.append(o)})}
+ if(model){model.normalizeActivities(snapshot.activities||[]).filter(x=>(x.sourceKey||x.id)&&/run|course|trail|foot|jog/i.test(String(x.sport||"")+" "+String(x.title||""))&&validDate(String(x.date||"").slice(0,10))).forEach(x=>{const sourceKey=x.sourceKey||x.id,key="core:"+sourceKey;if(activityLinkChoices.has(key))return;const date=String(x.date).slice(0,10),choice={key,kind:"core",id:x.id,sourceId:sourceKey,title:x.title,date,distanceKm:x.distanceKm,durationMinutes:x.durationMinutes,source:x.source};activityLinkChoices.set(key,choice);const o=el("option","",date+" · "+x.title+(x.distanceKm?" · "+x.distanceKm+" km":"")+" · CORE");o.value=key;activitySelect.append(o)})}
  if([...planSelect.options].some(o=>o.value===priorPlan))planSelect.value=priorPlan;
  if([...activitySelect.options].some(o=>o.value===priorActivity))activitySelect.value=priorActivity;
 }
@@ -125,7 +125,7 @@ function renderGoals(){
  if(!db.goals.length)gh.append(el("p","native-empty","Aucun objectif natif. Les objectifs historiques seront importés depuis les archives détectées."));
  db.records.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,60).forEach(r=>{const card=el("article","native-record");card.append(el("strong","",r.title),el("p","native-record-meta",r.value+" "+r.unit+" · "+r.date+" · "+r.source));rh.append(card)});
  if(!db.records.length)rh.append(el("p","native-empty","Aucun résultat enregistré."));
- const best=new Map();read(KEY,[]).filter(x=>x&&x.sport==="forge"&&Array.isArray(x.items)).forEach(session=>(session.items||[]).forEach(item=>(item.sets||[]).forEach(set=>{
+ const best=new Map();nativeRecords().filter(x=>x&&x.sport==="forge"&&Array.isArray(x.items)).forEach(session=>(session.items||[]).forEach(item=>(item.sets||[]).forEach(set=>{
   const name=String(item.name||item.id||"Exercice"),row=best.get(name)||{name,maxKg:null,maxReps:null,date:session.date};
   if(Number.isFinite(set.kg)&&(row.maxKg===null||set.kg>row.maxKg)){row.maxKg=set.kg;row.loadDate=session.date}
   if(Number.isFinite(set.reps)&&(row.maxReps===null||set.reps>row.maxReps)){row.maxReps=set.reps;row.repsDate=session.date}
