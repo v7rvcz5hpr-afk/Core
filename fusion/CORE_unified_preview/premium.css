@@ -411,3 +411,23 @@ html[data-core-theme="light"] .auth-status{color:#526174!important}
 html[data-core-theme="light"] .dot{background:#785c2b!important}
 html[data-core-theme="light"] .tabs button:focus-visible{outline-color:#785c2b!important}
 @media(prefers-reduced-motion:reduce){.tabs button,.theme-toggle,.action{transition:none!important}}
+
+/* Theme control remains available while FORGE or SILLAGE is open */
+.module-theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:76px;margin:0;padding:8px 11px;border:1px solid rgba(216,189,139,.28);border-radius:999px;background:rgba(216,189,139,.08);color:var(--gold2);font:inherit;font-size:12px;font-weight:750;line-height:1;cursor:pointer;white-space:nowrap}
+.module-theme-toggle .theme-toggle-icon{display:grid;place-items:center;width:22px;height:22px;flex:0 0 22px}
+.module-theme-toggle .theme-toggle-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.module-theme-toggle .theme-icon-moon{display:none}
+.module-theme-toggle[aria-pressed="true"] .theme-icon-sun{display:none}
+.module-theme-toggle[aria-pressed="true"] .theme-icon-moon{display:block}
+.core-module-brand{flex:1}
+.core-module-close{min-height:44px}
+html[data-core-theme="light"] .core-module-overlay{background:rgba(20,29,42,.35)!important}
+html[data-core-theme="light"] .core-module-shell{background:#f3f5f8!important;border-color:#d6dee8!important}
+html[data-core-theme="light"] .core-module-bar{background:rgba(255,255,255,.96)!important;border-color:#d6dee8!important;color:#17202c!important}
+html[data-core-theme="light"] .core-module-brand strong{color:#17202c!important}
+html[data-core-theme="light"] .core-module-brand small{color:#526174!important}
+html[data-core-theme="light"] .core-module-mark{background:#f4ead5!important;color:#785c2b!important}
+html[data-core-theme="light"] .core-module-close{background:#f1f4f8!important;border-color:#d6dee8!important;color:#17202c!important}
+html[data-core-theme="light"] .module-theme-toggle{background:#f4ead5!important;border-color:#d9c49b!important;color:#785c2b!important}
+html[data-core-theme="light"] .core-module-shell iframe{background:#f3f5f8!important}
+@media(max-width:420px){.module-theme-toggle{min-width:44px;padding:8px}.module-theme-toggle .theme-toggle-label{display:none}.core-module-bar{gap:7px!important}}
