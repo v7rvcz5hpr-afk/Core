@@ -91,10 +91,18 @@ const scanTextFiles = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flat
 const clientTextFiles = scanTextFiles(appRoot);
 const secretPatterns = [
   /SUPABASE_SERVICE_ROLE_KEY/i,
+  /SUPABASE_SECRET_KEYS/i,
   /GROQ_API_KEY/i,
   /OPENAI_API_KEY/i,
   /ANTHROPIC_API_KEY/i,
   /sb_secret_[A-Za-z0-9_-]{16,}/i,
+  /gsk_[A-Za-z0-9_-]{20,}/i,
+  /sk-proj-[A-Za-z0-9_-]{20,}/i,
+  /sk-ant-api03-[A-Za-z0-9_-]{20,}/i,
+  /gh[pousr]_[A-Za-z0-9]{30,}/i,
+  /github_pat_[A-Za-z0-9_]{30,}/i,
+  /xox[baprs]-[A-Za-z0-9-]{20,}/i,
+  /AKIA[0-9A-Z]{16}/,
 ];
 for (const file of clientTextFiles) {
   const source = fs.readFileSync(file, "utf8");
