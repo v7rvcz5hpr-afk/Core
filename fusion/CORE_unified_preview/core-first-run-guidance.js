@@ -163,13 +163,13 @@
       id: "today-checkin-content",
       match: ["Ton dernier check-in", "Aucun check-in reçu", "Aucun point forme"],
       copy: "Ton point forme du jour n’est pas encore enregistré.",
-      action: ["Faire mon point forme", "coach"]
+      action: null
     },
     {
       id: "today-activity-content",
       match: ["Aucune activité connectée", "Aucune activité importée"],
       copy: "Connecte ton espace privé depuis Coach pour afficher les activités importées.",
-      action: ["Ouvrir Coach", "coach"]
+      action: null
     },
     {
       id: "training-schedule",
