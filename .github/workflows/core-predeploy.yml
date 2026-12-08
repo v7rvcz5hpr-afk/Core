@@ -7,6 +7,7 @@ on:
       - "supabase/functions/**"
       - "supabase/config.toml"
       - "scripts/check-core-predeploy.mjs"
+      - "docs/CORE_PREDEPLOY_GATES.md"
       - ".github/workflows/core-predeploy.yml"
   push:
     branches: [main]
