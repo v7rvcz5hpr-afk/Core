@@ -441,7 +441,7 @@ function weeklyLoadSVG(metric){
  const values=weeklyLoadSeries(metric),unit='kg';
  if(!values.length)return metric==='pullups'?'<div class="empty">Aucune charge ajoutée enregistrée pour les tractions. Les répétitions au poids du corps restent visibles dans la courbe de performance ci-dessous.</div>':'<div class="empty">Aucune charge réelle enregistrée pour cet exercice. Valide des séries dans Programme pour démarrer ce suivi hebdomadaire.</div>';
  const WIDTH=560,HEIGHT=230,PX=44,PY=20,PYB=190,ceil=Math.max(2,Math.ceil(Math.max(...values.map(x=>x.value))*1.12));
- const x=i=>PX+(values.length===1?(WIDTH-PX-24)/2:i*(WIDTH-PX-24)/(values.length-1)),y=v=>PYB-(v/ceil)*(PYB-PY);
+ const x=i=>PX+(values.length===1?(WIDTH-PX-24)/2:(values[i].week-values[0].week)*(WIDTH-PX-24)/(values[values.length-1].week-values[0].week)),y=v=>PYB-(v/ceil)*(PYB-PY);
  const ticks=Array.from({length:4},(_,i)=>ceil*i/3),segments=[];let current=[];
  values.forEach((d,i)=>{if(i&&d.week!==values[i-1].week+1){if(current.length)segments.push(current);current=[]}current.push({x:x(i),y:y(d.value)})});if(current.length)segments.push(current);
  const paths=segments.filter(s=>s.length>1).map(s=>'<path d="'+s.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')+'" fill="none" stroke="#83edc8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>').join('');
