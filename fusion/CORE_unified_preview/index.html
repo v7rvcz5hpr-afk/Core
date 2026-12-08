@@ -151,12 +151,16 @@ button,a,input,select,textarea{touch-action:manipulation}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="./coaching.css?v=20261208">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Aller au contenu</a>
 <header><div class="brand"><div class="mark" aria-hidden="true">C</div><div><h1>CORE</h1><p>FORGE × SILLAGE · ton espace sportif</p></div><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Passer au mode jour" aria-pressed="false" title="Passer au mode jour"><span class="theme-toggle-icon" aria-hidden="true"><svg class="theme-icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.7 8.7 0 1 0 20.2 15.3Z"/></svg></span><span class="theme-toggle-label" id="theme-toggle-label">Jour</span></button><button type="button" class="install-app" id="install-app" aria-label="Installer CORE">＋ Installer</button></div></header>
 <main id="main-content" tabindex="-1">
-<section class="hero"><div class="kicker">Espace sportif unifié</div><h2>Un cap.<br>Deux disciplines.</h2><p>Un point d’entrée pour la force et l’endurance. Les modules d’origine sont conservés pendant la consolidation, afin de préserver les programmes et les historiques existants.</p><div class="status"><span class="pill">FORGE · musculation</span><span class="pill">SILLAGE · endurance</span><span class="pill">Données sources préservées</span></div></section>
+<section class="hero"><img class="hero-photo" src="https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1600&auto=format&fit=crop" alt="Coureurs de trail en montagne, en pleine montée" fetchpriority="high"><div class="kicker">Force · Endurance · Un seul cap</div><h2>Un cap.<br>Deux disciplines.</h2><p>Ton programme, tes séances, ta progression. La force de FORGE, l’endurance de SILLAGE — et un objectif qui donne le tempo : l’EcoTrail Paris 80 km, le 20 mars 2027.</p><div class="status"><span class="pill">FORGE · musculation</span><span class="pill">SILLAGE · endurance</span><span class="pill">EcoTrail 80 km · 20 mars 2027</span></div></section>
 <nav class="tabs" role="tablist" aria-label="Navigation CORE" aria-orientation="horizontal">
 <button type="button" id="tab-today" role="tab" data-view="today" aria-controls="today" aria-selected="true" tabindex="0"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3.5 10 8.5-7 8.5 7M5.5 9v11h13V9M9.5 20v-6h5v6"/></svg></span><span class="tab-label">Aujourd’hui</span></button>
 <button type="button" id="tab-training" role="tab" data-view="training" aria-controls="training" aria-selected="false" tabindex="-1"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="tab-label">Séances</span></button>
@@ -172,7 +176,7 @@ button,a,input,select,textarea{touch-action:manipulation}
 <article class="card"><div class="card-head"><div class="symbol sillage">↗</div><div><h3>Dernière activité</h3><span class="state">Import sportif</span></div></div><div id="today-activity-content"><p class="note">Aucune activité connectée.</p></div><div class="actions"><button class="action secondary" data-view-link="coach">Voir mes données</button></div></article>
 </section>
 <section id="training" class="view" role="tabpanel" aria-labelledby="tab-training" tabindex="0" hidden>
-<h2 class="section-title" id="training-title">Entraînement</h2>
+<h2 class="section-title" id="training-title">Entraînement</h2><img class="view-banner" src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=1600&auto=format&fit=crop" alt="Athlète en soulevé de terre, barre chargée" loading="lazy">
 <div class="card"><h3>Agenda des séances</h3><p class="note" id="training-sync-state">Connexion aux données sportives…</p><div id="training-schedule"><p class="note">Les séances apparaîtront ici lorsqu’elles seront chargées depuis CORE.</p></div></div>
 <div class="module-launch-grid">
 <a class="module-launch" href="#" data-open-module="forge" aria-label="Afficher FORGE dans CORE"><strong>FORGE</strong><span>Musculation · Force · Préparation physique</span><em>Ouvrir FORGE ↗</em></a>

@@ -1,0 +1,240 @@
+/* CORE — couche coaching (2026-12-08)
+   Direction : vrai site de coaching sportif. Photographie réelle, typographie
+   condensée affirmée, palette charbon / blanc cassé, un seul accent orange brûlé.
+   Chargée en dernier : surcharge premium.css, profile.css et core-refinement.css
+   sans les réécrire. Aucun id ni aucune classe fonctionnelle n'est retiré. */
+
+:root{
+  --bg:#14161a;
+  --panel:#1c1f24;
+  --line:rgba(245,242,236,.12);
+  --ink:#f5f2ec;
+  --muted:#a8a49b;
+  --gold:#e4572e;          /* accent unique : orange brûlé */
+  --gold2:#f0764f;
+  --forge:#e4572e;
+  --sillage:#f0764f;
+  --shadow:0 14px 36px rgba(0,0,0,.28);
+  --surface-raised:#22262d;
+  --surface-soft:rgba(245,242,236,.04);
+  --focus-ring:rgba(228,87,46,.9);
+  --radius-card:14px;
+  --core-focus:#f0764f;
+  --core-selection:rgba(228,87,46,.3);
+  --core-radius:14px;
+}
+
+html[data-core-theme="light"]{
+  --bg:#f5f2ec;
+  --panel:#fffdf8;
+  --line:rgba(20,22,26,.14);
+  --ink:#14161a;
+  --muted:#5c594f;
+  --gold:#c2431f;          /* orange assombri pour le contraste sur fond clair */
+  --gold2:#a93a1a;
+  --forge:#c2431f;
+  --sillage:#c2431f;
+  --shadow:0 10px 28px rgba(20,22,26,.1);
+  --surface-raised:#ffffff;
+  --surface-soft:rgba(20,22,26,.04);
+  --focus-ring:rgba(194,67,31,.9);
+  --core-focus:#c2431f;
+  --core-selection:rgba(194,67,31,.2);
+}
+
+/* ---- Base : fond uni, texte lisible ---- */
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:0;
+}
+html[data-core-theme="light"] body{background:var(--bg);color:var(--ink)}
+
+/* ---- Titres : condensés, affirmés, en capitales ---- */
+h1,h2,h3,.section-title,.hero h2,.card h3,.module-launch strong,.brand h1{
+  font-family:"Barlow Condensed","Inter",system-ui,sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.02em;
+  font-weight:600;
+}
+.hero h2{font-size:clamp(40px,9vw,64px);line-height:.98;font-weight:700}
+.section-title{font-size:clamp(26px,6vw,34px);line-height:1.05}
+.card h3{font-size:21px;line-height:1.1}
+.kicker,.ai-kicker{
+  color:var(--gold);
+  font-family:"Barlow Condensed","Inter",sans-serif;
+  font-size:15px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+}
+
+/* ---- Chiffres : condensés et tabulaires ---- */
+.today-metric strong,.metric strong,.today-metrics strong{
+  font-family:"Barlow Condensed","Inter",sans-serif;
+  font-variant-numeric:tabular-nums;
+  font-size:30px;font-weight:600;line-height:1;
+}
+.today-date,.state,.note,small{font-variant-numeric:tabular-nums}
+
+/* ---- Héros : photo réelle pleine largeur, fond uni ---- */
+.hero{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow);
+}
+.hero:after{color:rgba(245,242,236,.04)}
+html[data-core-theme="light"] .hero{background:var(--panel);border-color:var(--line);box-shadow:var(--shadow)}
+html[data-core-theme="light"] .hero:after{color:rgba(20,22,26,.05)}
+.hero-photo{
+  display:block;width:100%;
+  height:clamp(180px,34vw,320px);
+  object-fit:cover;object-position:center 38%;
+  border-radius:12px;margin-bottom:18px;
+  background:#23262c;
+}
+.hero p{color:var(--muted);max-width:56ch}
+html[data-core-theme="light"] .hero p{color:var(--muted)}
+
+/* ---- Bandeaux photo des vues ---- */
+.view-banner{
+  display:block;width:100%;
+  height:clamp(120px,24vw,200px);
+  object-fit:cover;object-position:center 42%;
+  border-radius:14px;margin:14px 0 18px;
+  background:#23262c;
+}
+
+/* ---- Cartes : surfaces plates, bord net, hiérarchie franche ---- */
+.card,.today-main-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  box-shadow:0 6px 18px rgba(0,0,0,.14);
+}
+html[data-core-theme="light"] .card,
+html[data-core-theme="light"] .today-main-card{
+  background:var(--panel);border-color:var(--line);
+  box-shadow:0 4px 14px rgba(20,22,26,.06);
+}
+.today-main-card{border-top:3px solid var(--gold)}
+.card-head h3{margin-bottom:2px}
+.state{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:600}
+.today-metric,.metric{
+  background:var(--surface-soft);
+  border:1px solid var(--line);
+  border-radius:10px;
+}
+html[data-core-theme="light"] .today-metric,
+html[data-core-theme="light"] .metric{background:var(--surface-soft);border-color:var(--line)}
+.today-live-state{
+  color:var(--gold);background:transparent;
+  border:1px solid var(--gold);border-radius:999px;
+  text-transform:uppercase;letter-spacing:.08em;font-weight:600;
+}
+html[data-core-theme="light"] .today-live-state{color:var(--gold);background:transparent;border-color:var(--gold)}
+
+/* ---- Symboles : carrés nets, pas de dégradé ---- */
+.symbol{
+  background:transparent!important;
+  border:1px solid var(--gold)!important;
+  color:var(--gold)!important;
+  border-radius:8px;box-shadow:none;
+  font-family:"Barlow Condensed","Inter",sans-serif;font-weight:700;
+}
+html[data-core-theme="light"] .symbol.core,
+html[data-core-theme="light"] .symbol.forge,
+html[data-core-theme="light"] .symbol.sillage{
+  background:transparent!important;color:var(--gold)!important;border-color:var(--gold)!important;
+}
+
+/* ---- Pastilles : sobres, capitales ---- */
+.pill{
+  background:transparent;border:1px solid var(--line);color:var(--ink);
+  border-radius:999px;text-transform:uppercase;letter-spacing:.08em;
+  font-size:11px;font-weight:600;
+}
+html[data-core-theme="light"] .pill{background:transparent;border-color:var(--line);color:var(--ink)}
+
+/* ---- Boutons : plein orange pour l'action principale ---- */
+.action,.open-app{
+  background:var(--gold);border:1px solid var(--gold);color:#fff7f2;
+  border-radius:10px;font-weight:600;box-shadow:none;
+}
+.action:hover,.open-app:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.action.secondary{
+  background:transparent;border:1px solid var(--line);color:var(--ink);
+}
+html[data-core-theme="light"] .action.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+.action.secondary:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ---- Modules FORGE / SILLAGE ---- */
+.module-launch{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.14);
+}
+html[data-core-theme="light"] .module-launch{background:var(--panel);border-color:var(--line);box-shadow:0 4px 14px rgba(20,22,26,.06)}
+.module-launch strong{font-size:26px;line-height:1}
+.module-launch span{color:var(--muted)}
+.module-launch em{color:var(--gold);font-style:normal;font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.module-launch:hover{border-color:var(--gold)}
+
+/* ---- Navigation basse : fond solide, onglet actif orange plein ---- */
+.tabs{
+  background:var(--bg);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  border-top:1px solid var(--line);
+}
+html[data-core-theme="light"] .tabs{background:var(--bg)}
+.tabs button{
+  background:transparent;border:1px solid transparent;color:var(--muted);
+  border-radius:10px;box-shadow:none;
+  font-family:"Barlow Condensed","Inter",sans-serif;
+  text-transform:uppercase;letter-spacing:.06em;font-weight:600;
+}
+.tabs button:hover{transform:none;border-color:var(--line);color:var(--ink)}
+.tabs button[aria-selected="true"]{
+  background:var(--gold);color:#fff7f2;border-color:var(--gold);box-shadow:none;
+}
+html[data-core-theme="light"] .tabs button{background:transparent;color:var(--muted);border-color:transparent;box-shadow:none}
+html[data-core-theme="light"] .tabs button[aria-selected="true"]{background:var(--gold);color:#fff7f2;border-color:var(--gold)}
+.tabs button[aria-selected="true"] .tab-icon,
+html[data-core-theme="light"] .tabs button[aria-selected="true"] .tab-icon{color:#fff7f2;background:transparent}
+
+/* ---- En-tête et marque ---- */
+.mark{background:var(--gold);color:#fff7f2;border:none;box-shadow:none;
+  font-family:"Barlow Condensed","Inter",sans-serif;font-weight:700}
+.brand p{color:var(--muted)}
+.theme-toggle{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px}
+
+/* ---- Formulaires et champs ---- */
+.field input,.field textarea,.goal-form input,.goal-form select{
+  background:var(--surface-soft);border:1px solid var(--line);
+  border-radius:10px;color:var(--ink);
+}
+html[data-core-theme="light"] .field input,
+html[data-core-theme="light"] .field textarea,
+html[data-core-theme="light"] .goal-form input,
+html[data-core-theme="light"] .goal-form select{
+  background:#ffffff;color:var(--ink);border-color:var(--line);
+}
+.goal-form,.workout-block{background:var(--surface-soft);border:1px solid var(--line);border-radius:12px}
+html[data-core-theme="light"] .goal-form,
+html[data-core-theme="light"] .workout-block{background:var(--surface-soft);border-color:var(--line)}
+
+/* ---- Divers : liens, sélection, focus ---- */
+a{color:var(--gold)}
+::selection{background:var(--core-selection)}
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.integration-icon{background:transparent;border:1px solid var(--line);color:var(--gold);border-radius:8px}
+.integration-state{color:var(--gold);border-color:var(--line)}
+
+@media(max-width:520px){
+  .hero{border-radius:14px}
+  .hero-photo{height:clamp(150px,42vw,220px);margin-bottom:14px}
+  .tabs button{font-size:12px}
+  .today-metric strong{font-size:26px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .action:hover,.open-app:hover{transform:none}
+}
