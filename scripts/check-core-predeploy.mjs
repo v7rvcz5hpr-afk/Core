@@ -59,6 +59,10 @@ for (const slug of ["coach-ai", "coach-dashboard", "coach-hub", "diary"]) {
 }
 
 const previewHost = /^https:\/\/core-fusion-(?:git-[a-z0-9-]+|[a-z0-9]{9})-dylanb2012-4699\.vercel\.app$/;
+assert.ok(previewHost.test("https://core-fusion-git-main-dylanb2012-4699.vercel.app"), "Expected legitimate branch preview to match");
+assert.ok(previewHost.test("https://core-fusion-i5jvc6qpg-dylanb2012-4699.vercel.app"), "Expected short-hash preview to match");
+assert.ok(!previewHost.test("https://core-fusion-git-main-dylanb2012-4699.vercel.app.attacker.example"), "Preview allowlist must reject suffix spoofing");
+assert.ok(!previewHost.test("https://core-fusion-other-team.vercel.app"), "Preview allowlist must reject other teams");
 for (const host of [
   "https://core-fusion-git-main-dylanb2012-4699.vercel.app",
   "https://core-fusion-git-feat-core-today-dashboard-dylanb2012-4699.vercel.app",
@@ -71,14 +75,26 @@ for (const host of [
   "https://core-premium-prototype-git-main-dylanb2012-4699.vercel.app",
 ]) assert.doesNotMatch(host, previewHost, `Unexpected host accepted: ${host}`);
 
-const clientFiles = [
-  path.join(appRoot, "index.html"),
-  path.join(appRoot, "profile.js"),
+const scanTextFiles = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+  const full = path.join(dir, entry.name);
+  return entry.isDirectory() ? scanTextFiles(full) : /\\.(?:html|js|css|json|webmanifest|svg|mjs|txt)$/i.test(full) ? [full] : [];
+});
+const clientTextFiles = scanTextFiles(appRoot);
+const secretPatterns = [
+  /SUPABASE_SERVICE_ROLE_KEY/i,
+  /GROQ_API_KEY/i,
+  /OPENAI_API_KEY/i,
+  /ANTHROPIC_API_KEY/i,
+  /sb_secret_[A-Za-z0-9_-]{16,}/i,
 ];
-for (const file of clientFiles) {
+for (const file of clientTextFiles) {
   const source = fs.readFileSync(file, "utf8");
-  assert.doesNotMatch(source, /SUPABASE_SERVICE_ROLE_KEY|GROQ_API_KEY|sb_secret_/i, `Server secret reference found in client file: ${file}`);
+  for (const pattern of secretPatterns) {
+    assert.doesNotMatch(source, pattern, `Server secret reference found in browser asset: ${file}`);
+  }
 }
+assert.ok(clientTextFiles.includes(path.join(appRoot, "index.html")), "CORE shell must be included in secret scan");
+assert.ok(clientTextFiles.includes(path.join(appRoot, "profile.js")), "CORE profile must be included in secret scan");
 console.log("CORE predeploy static checks passed.");
 
 const { execFileSync } = await import("node:child_process");
