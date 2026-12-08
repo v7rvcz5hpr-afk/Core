@@ -86,7 +86,7 @@ for (const host of [
 
 const scanTextFiles = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
   const full = path.join(dir, entry.name);
-  return entry.isDirectory() ? scanTextFiles(full) : /\.(?:html|js|css|json|webmanifest|svg|mjs|txt)$/i.test(full) ? [full] : [];
+  return entry.isDirectory() ? scanTextFiles(full) : /\.(?:html|js|css|json|webmanifest|svg|mjs|txt|env|ya?ml|toml)$/i.test(full) ? [full] : [];
 });
 const clientTextFiles = scanTextFiles(appRoot);
 const secretPatterns = [
