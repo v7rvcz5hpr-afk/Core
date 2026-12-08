@@ -1,0 +1,263 @@
+{
+  "schema": "CORE-module-route-map-v1",
+  "generatedFrom": "fusion/CORE_unified_preview/imports/forge-sillage-public-backup/manifest.json and tracked static files on main",
+  "purpose": "Compatibility routing for the legacy FORGE × SILLAGE pages when they run in a nested same-origin frame inside CORE. This map does not migrate or alter user data.",
+  "modules": {
+    "forge": {
+      "label": "FORGE",
+      "entry": "/imports/forge-sillage-public-backup/forge-sillage/index.html",
+      "legacyOrigin": "https://forge-musculation-dylan.vercel.app/",
+      "legacyPaths": [
+        "/",
+        "/index.html"
+      ],
+      "localStorageKeys": [
+        "forge-v2-2026",
+        "forge-ui-v2-2026",
+        "forge23-model"
+      ],
+      "localStoragePrefixes": [
+        "duo-win-force-"
+      ]
+    },
+    "sillage": {
+      "label": "SILLAGE",
+      "entry": "/imports/forge-sillage-public-backup/forge-sillage/sillage/index.html",
+      "legacyOrigin": "https://forge-musculation-dylan.vercel.app/sillage/",
+      "legacyPaths": [
+        "/sillage/",
+        "/sillage/index.html"
+      ],
+      "localStorageKeys": [
+        "sillage-v1",
+        "sillage-pins-v1"
+      ],
+      "localStoragePrefixes": [
+        "duo-win-course-"
+      ]
+    },
+    "recovery": {
+      "label": "Récupération",
+      "entry": "/imports/forge-sillage-public-backup/forge-sillage/recovery/index.html",
+      "legacyPaths": [
+        "/recovery/",
+        "/recovery/index.html"
+      ]
+    },
+    "coachHub": {
+      "label": "Coach Hub",
+      "entry": "/imports/forge-sillage-public-backup/forge-sillage/coach-hub/index.html",
+      "legacyPaths": [
+        "/coach-hub/",
+        "/coach-hub/index.html"
+      ]
+    },
+    "hub": {
+      "label": "Hub externe",
+      "entry": null,
+      "legacyOrigin": "https://forge-sillage-hub.vercel.app/",
+      "status": "Non intégré dans cette phase : son code/données serveur ne font pas partie de la copie FORGE/SILLAGE"
+    }
+  },
+  "navigation": {
+    "/coach-hub/index.html": "/imports/forge-sillage-public-backup/forge-sillage/coach-hub/index.html",
+    "/coach-hub/": "/imports/forge-sillage-public-backup/forge-sillage/coach-hub/index.html",
+    "/index.html": "/imports/forge-sillage-public-backup/forge-sillage/index.html",
+    "/": "/imports/forge-sillage-public-backup/forge-sillage/index.html",
+    "/recovery/index.html": "/imports/forge-sillage-public-backup/forge-sillage/recovery/index.html",
+    "/recovery/": "/imports/forge-sillage-public-backup/forge-sillage/recovery/index.html",
+    "/sillage/fiches.html": "/imports/forge-sillage-public-backup/forge-sillage/sillage/fiches.html",
+    "/sillage/index.html": "/imports/forge-sillage-public-backup/forge-sillage/sillage/index.html",
+    "/sillage/": "/imports/forge-sillage-public-backup/forge-sillage/sillage/index.html",
+    "/sillage/superhalfs.html": "/imports/forge-sillage-public-backup/forge-sillage/sillage/superhalfs.html",
+    "/sillage": "/imports/forge-sillage-public-backup/forge-sillage/sillage/index.html",
+    "/recovery": "/imports/forge-sillage-public-backup/forge-sillage/recovery/index.html",
+    "/coach-hub": "/imports/forge-sillage-public-backup/forge-sillage/coach-hub/index.html"
+  },
+  "assets": {
+    "/adaptive-coach-v3.css": "/imports/forge-sillage-public-backup/forge-sillage/adaptive-coach-v3.css",
+    "/adaptive-coach-v3.js": "/imports/forge-sillage-public-backup/forge-sillage/adaptive-coach-v3.js",
+    "/atmosphere.css": "/imports/forge-sillage-public-backup/forge-sillage/atmosphere.css",
+    "/atmosphere.js": "/imports/forge-sillage-public-backup/forge-sillage/atmosphere.js",
+    "/bilan.js": "/imports/forge-sillage-public-backup/forge-sillage/bilan.js",
+    "/carnet-duo.css": "/imports/forge-sillage-public-backup/forge-sillage/carnet-duo.css",
+    "/carnet-duo.js": "/imports/forge-sillage-public-backup/forge-sillage/carnet-duo.js",
+    "/carnet-review.js": "/imports/forge-sillage-public-backup/forge-sillage/carnet-review.js",
+    "/centered16.css": "/imports/forge-sillage-public-backup/forge-sillage/centered16.css",
+    "/centered16.js": "/imports/forge-sillage-public-backup/forge-sillage/centered16.js",
+    "/clarity17.css": "/imports/forge-sillage-public-backup/forge-sillage/clarity17.css",
+    "/clear-home.css": "/imports/forge-sillage-public-backup/forge-sillage/clear-home.css",
+    "/clear-home.js": "/imports/forge-sillage-public-backup/forge-sillage/clear-home.js",
+    "/coach-hub/hub.css": "/imports/forge-sillage-public-backup/forge-sillage/coach-hub/hub.css",
+    "/coach-hub/hub.js": "/imports/forge-sillage-public-backup/forge-sillage/coach-hub/hub.js",
+    "/coach-hub/index.html": "/imports/forge-sillage-public-backup/forge-sillage/coach-hub/index.html",
+    "/coach-lab-core.js": "/imports/forge-sillage-public-backup/forge-sillage/coach-lab-core.js",
+    "/coach-lab-ui.js": "/imports/forge-sillage-public-backup/forge-sillage/coach-lab-ui.js",
+    "/coach.css": "/imports/forge-sillage-public-backup/forge-sillage/coach.css",
+    "/coach.js": "/imports/forge-sillage-public-backup/forge-sillage/coach.js",
+    "/compact-home.css": "/imports/forge-sillage-public-backup/forge-sillage/compact-home.css",
+    "/compact-home.js": "/imports/forge-sillage-public-backup/forge-sillage/compact-home.js",
+    "/companion.css": "/imports/forge-sillage-public-backup/forge-sillage/companion.css",
+    "/companion.js": "/imports/forge-sillage-public-backup/forge-sillage/companion.js",
+    "/core-icon.svg": "/imports/forge-sillage-public-backup/forge-sillage/core-icon.svg",
+    "/daily-extra-core.js": "/imports/forge-sillage-public-backup/forge-sillage/daily-extra-core.js",
+    "/daily-extra-ui.js": "/imports/forge-sillage-public-backup/forge-sillage/daily-extra-ui.js",
+    "/daily-home.css": "/imports/forge-sillage-public-backup/forge-sillage/daily-home.css",
+    "/daily-home.js": "/imports/forge-sillage-public-backup/forge-sillage/daily-home.js",
+    "/daily-quote.css": "/imports/forge-sillage-public-backup/forge-sillage/daily-quote.css",
+    "/daily-quote.js": "/imports/forge-sillage-public-backup/forge-sillage/daily-quote.js",
+    "/daily21.css": "/imports/forge-sillage-public-backup/forge-sillage/daily21.css",
+    "/dashboard.js": "/imports/forge-sillage-public-backup/forge-sillage/dashboard.js",
+    "/dialogue19.css": "/imports/forge-sillage-public-backup/forge-sillage/dialogue19.css",
+    "/duo-air.css": "/imports/forge-sillage-public-backup/forge-sillage/duo-air.css",
+    "/duo-clean.css": "/imports/forge-sillage-public-backup/forge-sillage/duo-clean.css",
+    "/duo-clean.js": "/imports/forge-sillage-public-backup/forge-sillage/duo-clean.js",
+    "/duo-five-core.js": "/imports/forge-sillage-public-backup/forge-sillage/duo-five-core.js",
+    "/duo-five-ui.js": "/imports/forge-sillage-public-backup/forge-sillage/duo-five-ui.js",
+    "/duo-flow.css": "/imports/forge-sillage-public-backup/forge-sillage/duo-flow.css",
+    "/duo-flow.js": "/imports/forge-sillage-public-backup/forge-sillage/duo-flow.js",
+    "/duo-read.css": "/imports/forge-sillage-public-backup/forge-sillage/duo-read.css",
+    "/duo-session-ui.css": "/imports/forge-sillage-public-backup/forge-sillage/duo-session-ui.css",
+    "/duo-session-ui.js": "/imports/forge-sillage-public-backup/forge-sillage/duo-session-ui.js",
+    "/duo-visual-assets/forge-home.webp": "/imports/forge-sillage-public-backup/forge-sillage/duo-visual-assets/forge-home.webp",
+    "/duo-visual-assets/forge-training.webp": "/imports/forge-sillage-public-backup/forge-sillage/duo-visual-assets/forge-training.webp",
+    "/duo-visual-assets/sillage-trail.webp": "/imports/forge-sillage-public-backup/forge-sillage/duo-visual-assets/sillage-trail.webp",
+    "/duo-weekly-core.mjs": "/imports/forge-sillage-public-backup/forge-sillage/duo-weekly-core.mjs",
+    "/duo-weekly.css": "/imports/forge-sillage-public-backup/forge-sillage/duo-weekly.css",
+    "/duo-weekly.mjs": "/imports/forge-sillage-public-backup/forge-sillage/duo-weekly.mjs",
+    "/duo-weeks.js": "/imports/forge-sillage-public-backup/forge-sillage/duo-weeks.js",
+    "/field.js": "/imports/forge-sillage-public-backup/forge-sillage/field.js",
+    "/garmin-fit.mjs": "/imports/forge-sillage-public-backup/forge-sillage/garmin-fit.mjs",
+    "/garmin-mobile.js": "/imports/forge-sillage-public-backup/forge-sillage/garmin-mobile.js",
+    "/glass-luminous-v1.css": "/imports/forge-sillage-public-backup/forge-sillage/glass-luminous-v1.css",
+    "/glass-nav-v2.css": "/imports/forge-sillage-public-backup/forge-sillage/glass-nav-v2.css",
+    "/glass-nav-v2.js": "/imports/forge-sillage-public-backup/forge-sillage/glass-nav-v2.js",
+    "/hybrid-engine.js": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-engine.js",
+    "/hybrid-foundation/daily21-ui.mjs": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-foundation/daily21-ui.mjs",
+    "/hybrid-foundation/daily21.mjs": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-foundation/daily21.mjs",
+    "/hybrid-foundation/duo-daily-tracker.mjs": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-foundation/duo-daily-tracker.mjs",
+    "/hybrid-foundation/hybrid-assessment.mjs": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-foundation/hybrid-assessment.mjs",
+    "/hybrid-foundation/hybrid-bridge.mjs": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-foundation/hybrid-bridge.mjs",
+    "/hybrid-foundation/hybrid-foundation.mjs": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-foundation/hybrid-foundation.mjs",
+    "/hybrid-foundation/hybrid-goals.mjs": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-foundation/hybrid-goals.mjs",
+    "/hybrid-foundation/performance18-ui.mjs": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-foundation/performance18-ui.mjs",
+    "/hybrid-foundation/performance18.mjs": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-foundation/performance18.mjs",
+    "/hybrid-foundation/weekly20-ui.mjs": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-foundation/weekly20-ui.mjs",
+    "/hybrid-foundation/weekly20.mjs": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-foundation/weekly20.mjs",
+    "/hybrid-llm-worker.mjs": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-llm-worker.mjs",
+    "/hybrid-ui.css": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-ui.css",
+    "/hybrid-ui.js": "/imports/forge-sillage-public-backup/forge-sillage/hybrid-ui.js",
+    "/icon.svg": "/imports/forge-sillage-public-backup/forge-sillage/icon.svg",
+    "/index.html": "/imports/forge-sillage-public-backup/forge-sillage/index.html",
+    "/insights.js": "/imports/forge-sillage-public-backup/forge-sillage/insights.js",
+    "/lecture-3e479b5c6c.css": "/imports/forge-sillage-public-backup/forge-sillage/lecture-3e479b5c6c.css",
+    "/local-coach.js": "/imports/forge-sillage-public-backup/forge-sillage/local-coach.js",
+    "/manifest.webmanifest": "/imports/forge-sillage-public-backup/forge-sillage/manifest.webmanifest",
+    "/minimal14.css": "/imports/forge-sillage-public-backup/forge-sillage/minimal14.css",
+    "/minimal14.js": "/imports/forge-sillage-public-backup/forge-sillage/minimal14.js",
+    "/mobile-sheet.js": "/imports/forge-sillage-public-backup/forge-sillage/mobile-sheet.js",
+    "/nova-glass-core.js": "/imports/forge-sillage-public-backup/forge-sillage/nova-glass-core.js",
+    "/nova-glass-ui.js": "/imports/forge-sillage-public-backup/forge-sillage/nova-glass-ui.js",
+    "/nova-glass.css": "/imports/forge-sillage-public-backup/forge-sillage/nova-glass.css",
+    "/portrait15.css": "/imports/forge-sillage-public-backup/forge-sillage/portrait15.css",
+    "/portrait15.js": "/imports/forge-sillage-public-backup/forge-sillage/portrait15.js",
+    "/premium-glass.css": "/imports/forge-sillage-public-backup/forge-sillage/premium-glass.css",
+    "/premium-glass.js": "/imports/forge-sillage-public-backup/forge-sillage/premium-glass.js",
+    "/readability.css": "/imports/forge-sillage-public-backup/forge-sillage/readability.css",
+    "/recovery/garmin-analysis.mjs": "/imports/forge-sillage-public-backup/forge-sillage/recovery/garmin-analysis.mjs",
+    "/recovery/garmin-coach-ui.mjs": "/imports/forge-sillage-public-backup/forge-sillage/recovery/garmin-coach-ui.mjs",
+    "/recovery/home-coach.css": "/imports/forge-sillage-public-backup/forge-sillage/recovery/home-coach.css",
+    "/recovery/home-coach.js": "/imports/forge-sillage-public-backup/forge-sillage/recovery/home-coach.js",
+    "/recovery/home-model.js": "/imports/forge-sillage-public-backup/forge-sillage/recovery/home-model.js",
+    "/recovery/index.html": "/imports/forge-sillage-public-backup/forge-sillage/recovery/index.html",
+    "/recovery/passkey.js": "/imports/forge-sillage-public-backup/forge-sillage/recovery/passkey.js",
+    "/recovery/recovery-core.js": "/imports/forge-sillage-public-backup/forge-sillage/recovery/recovery-core.js",
+    "/recovery/recovery.css": "/imports/forge-sillage-public-backup/forge-sillage/recovery/recovery.css",
+    "/recovery/recovery.js": "/imports/forge-sillage-public-backup/forge-sillage/recovery/recovery.js",
+    "/session-chooser.js": "/imports/forge-sillage-public-backup/forge-sillage/session-chooser.js",
+    "/session-readability.css": "/imports/forge-sillage-public-backup/forge-sillage/session-readability.css",
+    "/sheet-vendor/pdf-lib.min.js": "/imports/forge-sillage-public-backup/forge-sillage/sheet-vendor/pdf-lib.min.js",
+    "/sillage-tabs-v3.css": "/imports/forge-sillage-public-backup/forge-sillage/sillage-tabs-v3.css",
+    "/sillage/app.js": "/imports/forge-sillage-public-backup/forge-sillage/sillage/app.js",
+    "/sillage/bilan.js": "/imports/forge-sillage-public-backup/forge-sillage/sillage/bilan.js",
+    "/sillage/duo-clean.css": "/imports/forge-sillage-public-backup/forge-sillage/sillage/duo-clean.css",
+    "/sillage/duo-clean.js": "/imports/forge-sillage-public-backup/forge-sillage/sillage/duo-clean.js",
+    "/sillage/fiches.html": "/imports/forge-sillage-public-backup/forge-sillage/sillage/fiches.html",
+    "/sillage/garmin-activities.mjs": "/imports/forge-sillage-public-backup/forge-sillage/sillage/garmin-activities.mjs",
+    "/sillage/garmin-activity-core.mjs": "/imports/forge-sillage-public-backup/forge-sillage/sillage/garmin-activity-core.mjs",
+    "/sillage/imports.js": "/imports/forge-sillage-public-backup/forge-sillage/sillage/imports.js",
+    "/sillage/index.html": "/imports/forge-sillage-public-backup/forge-sillage/sillage/index.html",
+    "/sillage/mobile-sheet.js": "/imports/forge-sillage-public-backup/forge-sillage/sillage/mobile-sheet.js",
+    "/sillage/plan.js": "/imports/forge-sillage-public-backup/forge-sillage/sillage/plan.js",
+    "/sillage/style.css": "/imports/forge-sillage-public-backup/forge-sillage/sillage/style.css",
+    "/sillage/superhalfs.html": "/imports/forge-sillage-public-backup/forge-sillage/sillage/superhalfs.html",
+    "/strength.js": "/imports/forge-sillage-public-backup/forge-sillage/strength.js",
+    "/styles17-19231cb69b97.css": "/imports/forge-sillage-public-backup/forge-sillage/styles17-19231cb69b97.css",
+    "/styles17-230cd0ebc72a.css": "/imports/forge-sillage-public-backup/forge-sillage/styles17-230cd0ebc72a.css",
+    "/styles17-2e3b3c74607e.css": "/imports/forge-sillage-public-backup/forge-sillage/styles17-2e3b3c74607e.css",
+    "/styles17-3d49807c78c7.css": "/imports/forge-sillage-public-backup/forge-sillage/styles17-3d49807c78c7.css",
+    "/styles17-867d71bedb9e.css": "/imports/forge-sillage-public-backup/forge-sillage/styles17-867d71bedb9e.css",
+    "/styles17-da92ba94cea3.css": "/imports/forge-sillage-public-backup/forge-sillage/styles17-da92ba94cea3.css",
+    "/styles17-e7ec511a444a.css": "/imports/forge-sillage-public-backup/forge-sillage/styles17-e7ec511a444a.css",
+    "/sync.js": "/imports/forge-sillage-public-backup/forge-sillage/sync.js",
+    "/training-tools.js": "/imports/forge-sillage-public-backup/forge-sillage/training-tools.js",
+    "/ui-polish-v4.css": "/imports/forge-sillage-public-backup/forge-sillage/ui-polish-v4.css",
+    "/ultimate.css": "/imports/forge-sillage-public-backup/forge-sillage/ultimate.css",
+    "/ultimate.js": "/imports/forge-sillage-public-backup/forge-sillage/ultimate.js"
+  },
+  "reserved": {
+    "/sw.js": "CORE service worker — must remain the top-level controller; legacy worker is not installed from the backup.",
+    "/": "Only routed to FORGE when the requesting client is a nested frame; top-level navigation remains CORE."
+  },
+  "storage": {
+    "CORE": [
+      "core-theme",
+      "core_progression_goals",
+      "core-native-journeys-v1",
+      "core-native-sillage-plan-v1",
+      "core-native-goals-v1",
+      "core-native-recovery-v1"
+    ],
+    "legacyExact": [
+      "forge-v2-2026",
+      "forge-ui-v2-2026",
+      "sillage-v1",
+      "sillage-pins-v1",
+      "duo-coach-hub-v1",
+      "forge23-model",
+      "hybrid-chat-v1",
+      "hybrid-coach-context-v2",
+      "hybrid-coach-context-v3",
+      "duo-coach-lab-v1",
+      "duo-daily-extra-v1",
+      "training-page-hybrid-goals-v1",
+      "training-page-weekly20-v1"
+    ],
+    "legacyPrefixes": [
+      "duo-win-force-",
+      "duo-win-course-",
+      "duo-coach-line-v3-",
+      "training-page-hybrid-checkin-"
+    ],
+    "rule": "Same-origin iframe shares CORE origin localStorage; namespaced keys remain distinct. Do not clear, rename, or migrate them until a verified backup and round-trip test. CORE's existing scan/export whitelist currently does not include these additional hybrid foundation keys; the integration must extend the backup/import inventory before any migration.",
+    "restore": {
+      "availableInCoreProfile": true,
+      "schema": "CORE-legacy-backup-v1",
+      "maxFileSizeBytes": 10485760,
+      "behavior": "File preview then explicit apply button. Adds only keys absent from the current origin; identical keys are skipped; conflicting existing keys are preserved. Exact raw localStorage payloads are exported and restored. Source data is not deleted.",
+      "excludedKeyPatterns": [
+        "supabase",
+        "auth-token",
+        "access_token",
+        "refresh_token"
+      ],
+      "limits": "Only whitelisted exact keys and prefixes are eligible. This is a localStorage backup/restore, not a cross-account/server history migration."
+    }
+  },
+  "dataEndpoints": {
+    "coreDashboard": "Supabase Edge Function coach-hub (snapshot and check-in); snapshot reports stored Garmin import, not live Garmin refresh.",
+    "coreCoach": "Supabase Edge Function coach-ai, invoked from CORE Coach tab.",
+    "coachDashboard": "Edge Function exists in repo but not invoked by the current CORE index.",
+    "diarySync": "Edge Function diary and SQL RPC coach_diary_sync exist; current CORE index does not invoke this endpoint. Legacy sync.js in the static backup is not the CORE diary bridge."
+  }
+}

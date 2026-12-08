@@ -5,7 +5,7 @@ Dernier audit : 8 décembre 2026. **Aucune mise en production autorisée par ce 
 ## État Supabase vérifié
 
 - Projet `forge-sillage` (`fbdtqpmlnoqddnuxvppf`) : `ACTIVE_HEALTHY`, région `eu-west-3`, PostgreSQL 17.12.
-- Edge Functions déployées : `coach-ai` v6, `coach-dashboard` v6, `coach-hub` v6, `diary` v4. Toutes sont `ACTIVE` avec `verify_jwt=true`.
+- Edge Functions déployées (dernier contrôle du 8 décembre 2026) : `coach-ai` v7, `coach-dashboard` v6, `coach-hub` v6, `diary` v4. Toutes sont `ACTIVE` avec `verify_jwt=true`.
 - Les données privées restent dans `coach_private`; `anon` et `authenticated` n'ont pas accès au schéma. Les tables privées ont RLS activé et aucune policy, conformément au modèle d'accès serveur via service role. Cette configuration est à conserver.
 - `coach_diary_sync` est `SECURITY INVOKER`, `search_path` vide et EXECUTE réservé à `service_role`.
 - Les tables publiques `planned_workouts`, `training_adjustments` et `core_device_backups` ont RLS et des politiques d'accès par `auth.uid()`.
@@ -36,10 +36,10 @@ Correctif appliqué dans la branche de pré-déploiement :
 
 1. **Tests fonctionnels authentifiés** : besoin d'une session de test autorisée pour Coach IA, dashboard, check-in et diary sync. Pas de JWT de test disponible dans cet audit.
 2. **Tests navigateur réels** : les réponses HTTP 200 précédemment vérifiées ne remplacent pas un test interaction, iPhone/VoiceOver, sauvegarde/restauration et parcours FORGE/SILLAGE.
-3. **Vercel Hobby** : le quota de builds a empêché certains previews. Les checks de build et tests E2E doivent être relancés quand le quota le permet.
-4. **Auth leaked password protection** : Supabase signale le réglage désactivé. À activer si le plan le permet; sinon documenter la limitation et garder des règles de mot de passe robustes.
-5. **Migration du journal** : l'Edge Function diary existe, mais la synchronisation client complète et le round-trip doivent être testés avant d'affirmer que la migration des données locales est terminée.
-6. **PR conflictuelle** : la PR #20 doit être mise à jour par rapport à `main`, puis CI et mergeability recontrôlées.
+3. **Vercel / Preview** : le déploiement production actuel de `core-fusion` est `READY` sur `main` (`df902abc`). Le preview de la PR #19 reste à valider après sa mise à jour. Les projets legacy `forge-sillage-hub` et `forge-sillage-programmes-2027` annulent volontairement leur build via leur étape « skip legacy project deployment » ; ne pas réactiver ces cibles pour cette fusion.
+4. **Auth leaked password protection** : le contrôle Supabase est désactivé. La documentation Supabase indique que cette protection exige le plan Pro ou supérieur. La décision de plan/facturation reste à prendre avant de présenter cette protection comme active.
+5. **Round-trip de la synchronisation** : une synchronisation manuelle avec consentement explicite est préparée dans la PR #19 et appelle l'Edge Function `diary`. Aucun essai authentifié multi-appareils n'a encore été réalisé. Vérifier en test les insertions, mises à jour, tombstones, conflits simultanés, réponse après écriture et changement de compte. Le RPC fusionne par timestamp sans compare-and-swap atomique ; garder la fonction derrière le preview tant que ce risque n'a pas été validé ou corrigé côté serveur.
+6. **PR #19 en brouillon** : après l'intégration de `main`, la CI, la Preview et la mergeabilité doivent toutes réussir. Garder la PR en brouillon jusqu'à la validation réelle des parcours authentifiés et mobiles.
 
 ## Logs observés (fenêtre récente)
 

@@ -1,3 +1,4 @@
+import { validateMessages } from "./message-validation.js";
 const allowedOrigins = new Set([
  "https://core-fusion-rose.vercel.app",
  "https://core-fusion-dylanb2012-4699.vercel.app",
@@ -12,6 +13,25 @@ const isAllowedOrigin = (origin: string) => allowedOrigins.has(origin) || /^http
 
 const localDate=()=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 const json=(status:number,body:unknown,headers:Record<string,string>)=>new Response(JSON.stringify(body),{status,headers});
+async function readBodyLimited(req:Request,maxBytes:number):Promise<string>{
+ const declared=Number(req.headers.get("content-length")||0);
+ if(Number.isFinite(declared)&&declared>maxBytes)throw new Error("request_too_large");
+ const reader=req.body?.getReader();
+ if(!reader)return "";
+ const chunks:Uint8Array[]=[];let total=0;
+ try{
+  while(true){
+   const {done,value}=await reader.read();
+   if(done)break;
+   total+=value.byteLength;
+   if(total>maxBytes){await reader.cancel();throw new Error("request_too_large");}
+   chunks.push(value);
+  }
+ }finally{try{reader.releaseLock();}catch{}}
+ const bytes=new Uint8Array(total);let offset=0;
+ for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength;}
+ try{return new TextDecoder("utf-8",{fatal:true}).decode(bytes);}catch{throw new SyntaxError("invalid_json");}
+}
 Deno.serve(async req=>{
  const origin=req.headers.get("origin");
  const headers:Record<string,string>={"Content-Type":"application/json","Cache-Control":"no-store, private","Vary":"Origin","X-Content-Type-Options":"nosniff"};
@@ -22,16 +42,13 @@ Deno.serve(async req=>{
  const auth=req.headers.get("Authorization");
  if(!auth||!/^Bearer [^\s]+$/i.test(auth))return json(401,{error:"authentication_required"},headers);
  try{
-  const raw=await req.text();
-  if(raw.length>9000)return json(413,{error:"request_too_large"},headers);
+  const contentType=req.headers.get("content-type")||"";
+  if(!contentType.toLowerCase().includes("application/json"))return json(415,{error:"unsupported_media_type"},headers);
+  const raw=await readBodyLimited(req,9000);
   const body=JSON.parse(raw);
-  if(!Array.isArray(body?.messages)||body.messages.length<1||body.messages.length>8)return json(400,{error:"invalid_messages"},headers);
-  const messages=body.messages.map((m:unknown)=>{
-   const item=m as Record<string,unknown>;
-   if(!["user","assistant"].includes(String(item?.role))||typeof item?.content!=="string"||item.content.length>1400)throw new Error("invalid_messages");
-   return {role:String(item.role),content:item.content.trim()};
-  });
-  if(messages[messages.length-1]?.role!=="user"||messages.reduce((n: number,m: {content: string})=>n+m.content.length,0)>6500)return json(400,{error:"invalid_messages"},headers);
+  const validation=validateMessages(body?.messages);
+  if(!validation.ok)return json(400,{error:"invalid_messages"},headers);
+  const messages=validation.messages;
 
   const supabaseUrl=Deno.env.get("SUPABASE_URL");
   const publish=Deno.env.get("SUPABASE_ANON_KEY")||JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS")||"{}").default;
@@ -97,6 +114,7 @@ Deno.serve(async req=>{
   return json(200,{answer:answer.trim().slice(0,7000),model:"Groq · openai/gpt-oss-120b",context_date:localDate()},headers);
  }catch(error){
   if(error instanceof SyntaxError)return json(400,{error:"invalid_json"},headers);
+  if(error instanceof Error&&error.message==="request_too_large")return json(413,{error:"request_too_large"},headers);
   if(error instanceof Error&&error.message==="invalid_messages")return json(400,{error:"invalid_messages"},headers);
   return json(503,{error:"service_unavailable"},headers);
  }
