@@ -1,0 +1,52 @@
+# CORE — audit et gates pré-déploiement
+
+Dernier audit : 8 décembre 2026. **Aucune mise en production autorisée par ce document.**
+
+## État Supabase vérifié
+
+- Projet `forge-sillage` (`fbdtqpmlnoqddnuxvppf`) : `ACTIVE_HEALTHY`, région `eu-west-3`, PostgreSQL 17.12.
+- Edge Functions déployées : `coach-ai` v6, `coach-dashboard` v6, `coach-hub` v6, `diary` v4. Toutes sont `ACTIVE` avec `verify_jwt=true`.
+- Les données privées restent dans `coach_private`; `anon` et `authenticated` n'ont pas accès au schéma. Les tables privées ont RLS activé et aucune policy, conformément au modèle d'accès serveur via service role. Cette configuration est à conserver.
+- `coach_diary_sync` est `SECURITY INVOKER`, `search_path` vide et EXECUTE réservé à `service_role`.
+- Les tables publiques `planned_workouts`, `training_adjustments` et `core_device_backups` ont RLS et des politiques d'accès par `auth.uid()`.
+- L'audit Supabase a signalé : la protection contre les mots de passe divulgués désactivée (warning), sept tables privées RLS sans policy (information, attendu), deux index de `training_adjustments` jamais utilisés (information, à réévaluer après usage réel). Aucun advisor de santé n'a été retourné.
+
+## Correction migration — verrou de sécurité
+
+La base distante conserve 10 versions dans `supabase_migrations.schema_migrations`. Les sources SQL originales complètes ne sont pas présentes dans le dépôt et les timestamps des SQL précédemment ajoutés ne correspondent pas aux versions distantes.
+
+Correctif appliqué dans la branche de pré-déploiement :
+- Les SQL reconstruits ont été déplacés vers `supabase/schema-snapshots/`.
+- Le dossier `supabase/migrations/` ne contient volontairement aucun fichier SQL déployable.
+- `supabase/migrations/README.md` décrit la procédure de récupération et de vérification.
+- Le contrôle CI échoue si un SQL réapparaît dans le dossier des migrations avant réconciliation.
+
+**Ne pas lancer `supabase db push`, `migration repair`, ni `apply_migration` en production avant d'avoir récupéré les 10 scripts sources exacts, vérifié l'historique local/remote, reconstruit une base locale propre et validé les invariants.** Les snapshots sont des reconstructions d'observation, pas des migrations de production.
+
+## Correctifs code ajoutés dans la branche
+
+- CORS explicite, restrictions d'origine, JWT obligatoire et en-têtes SDK de retry/trace sur les quatre Edge Functions.
+- Corrections de validation Bearer, typage et vérifications statiques.
+- Scan des assets frontend contre des références de clés serveur.
+- Tests anti-usurpation de domaine Preview.
+- `coach-hub` prend désormais en charge les variables Supabase modernes `SUPABASE_PUBLISHABLE_KEYS` et `SUPABASE_SECRET_KEYS`, en plus des variables legacy.
+- CI syntaxe JavaScript, scripts inline, `deno check`, sécurité de migration et existence des assets.
+
+## Vérifications non réalisées / bloqueurs
+
+1. **Tests fonctionnels authentifiés** : besoin d'une session de test autorisée pour Coach IA, dashboard, check-in et diary sync. Pas de JWT de test disponible dans cet audit.
+2. **Tests navigateur réels** : les réponses HTTP 200 précédemment vérifiées ne remplacent pas un test interaction, iPhone/VoiceOver, sauvegarde/restauration et parcours FORGE/SILLAGE.
+3. **Vercel Hobby** : le quota de builds a empêché certains previews. Les checks de build et tests E2E doivent être relancés quand le quota le permet.
+4. **Auth leaked password protection** : Supabase signale le réglage désactivé. À activer si le plan le permet; sinon documenter la limitation et garder des règles de mot de passe robustes.
+5. **Migration du journal** : l'Edge Function diary existe, mais la synchronisation client complète et le round-trip doivent être testés avant d'affirmer que la migration des données locales est terminée.
+6. **PR conflictuelle** : la PR #20 doit être mise à jour par rapport à `main`, puis CI et mergeability recontrôlées.
+
+## Logs observés (fenêtre récente)
+
+- Les logs Edge Functions agrégés montrent deux requêtes avec réponse HTTP 405 (méthode non autorisée), cohérentes avec des appels de vérification GET/HEAD sur des endpoints POST-only. Aucun test authentifié réussi ne peut être déduit de ces logs.
+- Les sources `function_logs` et `function_edge_logs` ne montrent pas d'événement ERROR dans la fenêtre consultée.
+- Les erreurs SQL de diagnostic relevées pendant l'audit provenaient de requêtes exploratoires de vérification, pas d'un test fonctionnel CORE; elles ne sont pas interprétées comme une panne utilisateur.
+
+## Règle de déploiement
+
+La branche est une préparation, pas un déploiement. Ne pas fusionner ni déployer en production tant que les tests authentifiés, les tests navigateur, les migrations et les previews nécessaires ne sont pas validés.

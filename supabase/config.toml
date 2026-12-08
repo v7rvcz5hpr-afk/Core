@@ -1,3 +1,4 @@
+# CORE Edge Functions (JWT required)
 [functions.coach-dashboard]
 verify_jwt = true
 

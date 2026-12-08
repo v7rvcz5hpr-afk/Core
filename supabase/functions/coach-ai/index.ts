@@ -8,13 +8,15 @@ const allowedOrigins = new Set([
  "https://sillage-ecotrail-dylan.vercel.app",
  "https://forge-sillage-hub.vercel.app"
 ]);
+const isAllowedOrigin = (origin: string) => allowedOrigins.has(origin) || /^https:\/\/core-fusion-(?:git-[a-z0-9-]+|[a-z0-9]{9})-dylanb2012-4699\.vercel\.app$/.test(origin);
+
 const localDate=()=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 const json=(status:number,body:unknown,headers:Record<string,string>)=>new Response(JSON.stringify(body),{status,headers});
 Deno.serve(async req=>{
  const origin=req.headers.get("origin");
  const headers:Record<string,string>={"Content-Type":"application/json","Cache-Control":"no-store, private","Vary":"Origin","X-Content-Type-Options":"nosniff"};
- if(origin&&allowedOrigins.has(origin)){headers["Access-Control-Allow-Origin"]=origin;headers["Access-Control-Allow-Headers"]="authorization, apikey, content-type, x-client-info";headers["Access-Control-Allow-Methods"]="POST, OPTIONS";}
- if(origin&&!allowedOrigins.has(origin))return json(403,{error:"origin_not_allowed"},headers);
+ if(origin&&isAllowedOrigin(origin)){headers["Access-Control-Allow-Origin"]=origin;headers["Access-Control-Allow-Headers"]="authorization, apikey, content-type, x-client-info, x-retry-count, traceparent, tracestate, baggage";headers["Access-Control-Allow-Methods"]="POST, OPTIONS";}
+ if(origin&&!isAllowedOrigin(origin))return json(403,{error:"origin_not_allowed"},headers);
  if(req.method==="OPTIONS")return new Response(null,{status:204,headers});
  if(req.method!=="POST")return json(405,{error:"method_not_allowed"},headers);
  const auth=req.headers.get("Authorization");
@@ -29,7 +31,7 @@ Deno.serve(async req=>{
    if(!["user","assistant"].includes(String(item?.role))||typeof item?.content!=="string"||item.content.length>1400)throw new Error("invalid_messages");
    return {role:String(item.role),content:item.content.trim()};
   });
-  if(messages[messages.length-1]?.role!=="user"||messages.reduce((n,m)=>n+m.content.length,0)>6500)return json(400,{error:"invalid_messages"},headers);
+  if(messages[messages.length-1]?.role!=="user"||messages.reduce((n: number,m: {content: string})=>n+m.content.length,0)>6500)return json(400,{error:"invalid_messages"},headers);
 
   const supabaseUrl=Deno.env.get("SUPABASE_URL");
   const publish=Deno.env.get("SUPABASE_ANON_KEY")||JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS")||"{}").default;

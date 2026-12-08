@@ -8,6 +8,8 @@ const allowedOrigins = new Set([
   "https://forge-sillage-hub.vercel.app",
   "https://forge-sillage-programmes-2027.vercel.app"
 ]);
+const isAllowedOrigin = (origin: string) => allowedOrigins.has(origin) || /^https:\/\/core-fusion-(?:git-[a-z0-9-]+|[a-z0-9]{9})-dylanb2012-4699\.vercel\.app$/.test(origin);
+
 const jsonHeaders = {
   "Content-Type": "application/json",
   "Cache-Control": "no-store, private",
@@ -16,20 +18,20 @@ const jsonHeaders = {
 };
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin");
-  const headers = { ...jsonHeaders };
-  if (origin && allowedOrigins.has(origin)) {
+  const headers: Record<string, string> = { ...jsonHeaders };
+  if (origin && isAllowedOrigin(origin)) {
     headers["Access-Control-Allow-Origin"] = origin;
-    headers["Access-Control-Allow-Headers"] = "authorization, apikey, content-type, x-client-info";
+    headers["Access-Control-Allow-Headers"] = "authorization, apikey, content-type, x-client-info, x-retry-count, traceparent, tracestate, baggage";
     headers["Access-Control-Allow-Methods"] = "POST, OPTIONS";
     headers["Access-Control-Max-Age"] = "600";
   }
   const respond = (status: number, body: unknown) =>
     new Response(JSON.stringify(body), { status, headers });
-  if (origin && !allowedOrigins.has(origin)) return respond(403, { error: "origin_not_allowed" });
+  if (origin && !isAllowedOrigin(origin)) return respond(403, { error: "origin_not_allowed" });
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers });
   if (req.method !== "POST") return respond(405, { error: "method_not_allowed" });
   const auth = req.headers.get("Authorization");
-  if (!auth || !/^Bearer [^\\s]+$/i.test(auth)) return respond(401, { error: "authentication_required" });
+  if (!auth || !/^Bearer [^\s]+$/i.test(auth)) return respond(401, { error: "authentication_required" });
   if (!req.headers.get("apikey")) return respond(401, { error: "api_key_required" });
   try {
     const url = Deno.env.get("SUPABASE_URL");
