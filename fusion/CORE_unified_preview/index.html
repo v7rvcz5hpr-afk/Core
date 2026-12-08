@@ -80,6 +80,13 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 @media(max-width:360px){.tabs{gap:2px;padding-inline:5px}.tabs button{border-radius:13px}.tabs .tab-label{font-size:9px}}
 @media(min-width:800px){.tabs{height:auto;align-items:center;gap:8px;padding:8px 10px 12px;border:1px solid rgba(216,189,139,.12);border-radius:20px;background:rgba(13,17,24,.82);box-shadow:0 10px 28px rgba(0,0,0,.16)}.tabs button{flex-direction:row;gap:9px;min-height:48px;padding:8px 16px;border-radius:14px;font-size:12px}.tabs .tab-icon{width:28px;height:28px}.tabs .tab-label{font-size:12px}.tabs button[aria-selected="true"]::before{top:-9px}}
 @media(prefers-reduced-motion:reduce){.tabs button,.tabs .tab-icon{transition:none!important}.tabs button:active{transform:none}}
+
+/* Coach IA — saisie mobile et clavier virtuel */
+.ai-messages{scroll-padding-bottom:18px;-webkit-overflow-scrolling:touch}
+.ai-composer{scroll-margin-bottom:calc(88px + env(safe-area-inset-bottom))}
+.ai-actions button{min-height:44px;touch-action:manipulation}
+@media(max-width:520px){.ai-messages{min-height:clamp(220px,38vh,360px);max-height:48vh;padding-bottom:16px}.ai-form textarea{font-size:16px;line-height:1.5}.ai-composer{bottom:calc(64px + env(safe-area-inset-bottom))}}
+@supports(height:100dvh){@media(max-width:520px){.ai-messages{max-height:48dvh;min-height:min(38dvh,360px)}}}
 </style>
 <style>
 /* Simplification CORE — navigation compacte, onglets stables et accès direct au Coach IA */
@@ -104,9 +111,10 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 @media(max-width:520px){.tabs{padding-left:12px!important;padding-right:12px!important}.tabs button{font-size:10px!important;gap:4px}.tabs button span{font-size:14px}.hero:after{font-size:72px}}
 @media(prefers-reduced-motion:reduce){.view.active{animation:none}}
 </style>
+<link rel="stylesheet" href="./core-assets/core-native-journeys.css?v=2">
 <link rel="stylesheet" href="./premium.css?v=core-theme-20261207">
-<link rel="stylesheet" href="./profile.css?v=core-profile-readable-20261207">
-<link rel="stylesheet" href="./core-refinement.css?v=20261207">
+<link rel="stylesheet" href="./core-assets/profile.css?v=core-profile-readable-20261207">
+<link rel="stylesheet" href="./core-assets/core-refinement.css?v=core-readable-20261208">
 <style id="core-readable-mobile">
 /* CORE — lisibilité et cohérence mobile */
 :root{--core-readable-size:16px}
@@ -174,11 +182,101 @@ button,a,input,select,textarea{touch-action:manipulation}
 <section id="training" class="view" role="tabpanel" aria-labelledby="tab-training" tabindex="0" hidden>
 <h2 class="section-title" id="training-title">Entraînement</h2>
 <div class="card"><h3>Agenda des séances</h3><p class="note" id="training-sync-state">Connexion aux données sportives…</p><div id="training-schedule"><p class="note">Les séances apparaîtront ici lorsqu’elles seront chargées depuis CORE.</p></div></div>
-<div class="module-launch-grid">
-<a class="module-launch" href="#" data-open-module="forge" aria-label="Afficher FORGE dans CORE"><strong>FORGE</strong><span>Musculation · Force · Préparation physique</span><em>Ouvrir FORGE ↗</em></a>
-<a class="module-launch" href="#" data-open-module="sillage" aria-label="Afficher SILLAGE dans CORE"><strong>SILLAGE</strong><span>Course à pied · Endurance · Objectifs</span><em>Ouvrir SILLAGE ↗</em></a>
+<section class="native-journeys" aria-labelledby="native-journeys-title">
+<h3 id="native-journeys-title">Parcours natifs CORE</h3>
+<p class="note">FORGE et SILLAGE s’ouvrent ici, sans iframe. Les saisies natives sont enregistrées localement sur cet appareil.</p>
+<div class="native-journey-nav" role="group" aria-label="Choisir un parcours">
+<button type="button" data-native-journey="overview" aria-pressed="true">Vue d’ensemble</button>
+<button type="button" data-native-journey="forge" aria-pressed="false">FORGE · Force</button>
+<button type="button" data-native-journey="sillage" aria-pressed="false">SILLAGE · Course</button>
 </div>
+<section class="native-journey-panel" data-native-panel="overview">
+<div class="native-journey-grid">
+<button type="button" class="native-journey-card forge" data-native-journey="forge"><strong>FORGE</strong><span>Enregistrer une séance de force et consulter les séances migrées.</span><em>Ouvrir le parcours →</em></button>
+<button type="button" class="native-journey-card sillage" data-native-journey="sillage"><strong>SILLAGE</strong><span>Enregistrer une course et consulter les sorties migrées.</span><em>Ouvrir le parcours →</em></button>
+</div>
+<div class="native-migration-card">
+<strong>Migration locale des archives</strong>
+<p>Copie les séances terminées FORGE et les courses / séances réalisées SILLAGE présentes sur cette origine. Les archives source restent intactes.</p>
+<button type="button" class="action secondary" id="native-migrate-legacy">Copier les archives locales dans CORE</button>
+<p class="native-status" id="native-migration-status" role="status">Aucune copie lancée.</p>
+</div>
+<div class="native-suite-menu" role="group" aria-label="Autres parcours natifs">
+<button type="button" data-native-suite="forge-program">FORGE · Programme</button>
+<button type="button" data-native-suite="sillage-plan">SILLAGE · Planning</button>
+<button type="button" data-native-suite="goals">Objectifs & records</button>
+<button type="button" data-native-suite="recovery">Récupération</button>
+</div>
+<section class="native-suite-panel" data-native-suite-panel="forge-program" hidden>
+<div class="native-panel-heading"><span class="native-mark forge">F</span><div><h4>Programme de force</h4><p>Cycle, bibliothèque d’exercices et journal de séries</p></div></div>
+<div class="native-program-controls"><label>Semaine<select id="native-forge-week"></select></label><label>Séance<select id="native-forge-session"></select></label></div>
+<div id="native-forge-program-summary" class="native-program-summary"></div>
+<form id="native-strength-session-form" class="native-entry-form">
+<label>Date<input name="date" type="date" required></label>
+<div class="native-form-grid"><label>Durée réelle (min)<input name="duration" type="number" min="1" max="240" required></label><label>Fatigue après séance (1–10)<input name="fatigue" type="number" min="1" max="10"></label></div>
+<div id="native-forge-exercise-entry" class="native-exercise-entry"></div>
+<label>Notes<textarea name="notes" rows="2" maxlength="1200" placeholder="Ressenti, adaptations, douleur…"></textarea></label>
+<button class="action" type="submit">Valider la séance de force</button>
+<p class="note">Saisis uniquement les séries réellement effectuées. Une ligne par série : charge kg, répétitions, RIR (ex. 40,8,2). Pour le poids du corps, indique 0 comme charge.</p>
+</form>
+</section>
+<section class="native-suite-panel" data-native-suite-panel="sillage-plan" hidden>
+<div class="native-panel-heading"><span class="native-mark sillage">↗</span><div><h4>Planning SILLAGE</h4><p>Planification modifiable, sans marquer une sortie comme activité GPS</p></div></div>
+<div class="native-migration-card"><strong>Plan de base SILLAGE</strong><p>207 créneaux issus du plan SILLAGE : cycle de base et programmes objectifs 2027 (Copenhague, Trace des Bulots, Valence). Import manuel, sans remplacer ton planning existant.</p><button type="button" class="action secondary" id="native-import-sillage-plan">Importer le plan de base</button><p class="native-status" id="native-plan-import-status" role="status">Plan non importé dans le planning natif.</p></div>
+<form id="native-plan-link-form" class="native-entry-form"><h4>Associer une activité réalisée</h4><label>Créneau planifié<select name="planId" id="native-plan-link-plan" required><option value="">Choisir un créneau</option></select></label><label>Activité enregistrée<select name="activityId" id="native-plan-link-activity" required><option value="">Choisir une activité</option></select></label><button class="action secondary" type="submit">Associer le prévu au réalisé</button><p class="native-status" id="native-plan-link-status" role="status">Association manuelle, sans dédoublonnage.</p></form>
+<form id="native-run-plan-form" class="native-entry-form">
+<label>Date<input name="date" type="date" required></label><label>Séance<input name="title" maxlength="100" required placeholder="Ex. Endurance facile"></label>
+<div class="native-form-grid"><label>Durée (min)<input name="duration" type="number" min="0" max="600"></label><label>Distance (km)<input name="distance" type="number" min="0" max="250" step="0.1"></label></div>
+<label>Type<select name="type"><option value="run">Course</option><option value="recovery">Repos / récupération</option><option value="walk">Marche</option><option value="quality">Séance qualitative</option><option value="long">Sortie longue</option></select></label>
+<label>Consignes<textarea name="note" rows="2" maxlength="1200"></textarea></label><button class="action" type="submit">Ajouter au planning</button>
+</form>
+<label class="native-plan-filter">Filtrer le planning<input id="native-plan-filter" type="search" placeholder="Objectif, séance, date…"></label><div class="native-list-heading"><h4>Créneaux planifiés</h4><span id="native-plan-count">0 créneau</span></div><div id="native-plan-list" class="native-record-list"></div>
+</section>
+<section class="native-suite-panel" data-native-suite-panel="goals" hidden>
+<div class="native-panel-heading"><span class="native-mark">◎</span><div><h4>Objectifs & records</h4><p>Objectifs personnalisés et résultats datés</p></div></div>
+<form id="native-goal-form" class="native-entry-form"><label>Objectif<input name="title" maxlength="100" required placeholder="Ex. 30 tractions strictes"></label><div class="native-form-grid"><label>Cible numérique<input name="target" type="number" min="0.01" step="0.01" required></label><label>Unité<input name="unit" maxlength="20" required placeholder="rép., kg, km, min"></label></div><label>Échéance<input name="date" type="date"></label><label>Discipline<select name="sport"><option value="forge">FORGE · Force</option><option value="sillage">SILLAGE · Endurance</option><option value="hybrid">Hybride / autre</option></select></label><button class="action" type="submit">Ajouter l’objectif</button></form>
+<div id="native-goals-list" class="native-record-list"></div><div class="native-list-heading"><h4>Meilleures séries enregistrées</h4></div><div id="native-strength-best" class="native-record-list"></div>
+<div class="native-divider"></div>
+<form id="native-record-form" class="native-entry-form"><h4>Enregistrer un résultat</h4><label>Record / mesure<input name="title" maxlength="100" required></label><div class="native-form-grid"><label>Valeur<input name="value" type="number" min="0.01" step="0.01" required></label><label>Unité<input name="unit" maxlength="20" required></label></div><label>Date<input name="date" type="date" required></label><label>Source<select name="source"><option>Déclaré</option><option>Entraînement</option><option>Garmin / GPS</option><option>Officiel</option><option>Estimation</option></select></label><button class="action" type="submit">Enregistrer le résultat</button></form>
+<div class="native-list-heading"><h4>Historique des résultats</h4></div><div id="native-records-list" class="native-record-list"></div>
+</section>
+<section class="native-suite-panel" data-native-suite-panel="recovery" hidden>
+<div class="native-panel-heading"><span class="native-mark">♡</span><div><h4>Récupération & check-in</h4><p>Suivi quotidien local et repères prudents</p></div></div>
+<form id="native-recovery-form" class="native-entry-form"><label>Date<input name="date" type="date" required></label><div class="native-form-grid"><label>Sommeil (h)<input name="sleep" type="number" min="0" max="24" step="0.1"></label><label>Énergie (1–10)<input name="energy" type="number" min="1" max="10"></label><label>Fatigue (1–10)<input name="fatigue" type="number" min="1" max="10"></label><label>Courbatures (0–10)<input name="soreness" type="number" min="0" max="10"></label></div><label>Douleur inhabituelle<select name="pain"><option value="">Non renseignée</option><option value="no">Non</option><option value="yes">Oui</option></select></label><label>Notes<textarea name="notes" rows="2" maxlength="800"></textarea></label><button class="action" type="submit">Enregistrer mon check-in</button></form>
+<div id="native-recovery-advice" class="native-program-summary" role="status">Renseigne ton check-in pour afficher les repères.</div><div class="native-list-heading"><h4>Check-ins récents</h4></div><div id="native-recovery-list" class="native-record-list"></div>
+<p class="note">Ce module ne remplace pas l’analyse Garmin existante et ne prétend pas lire la montre en direct. Les conseils sont des repères simples, non médicaux.</p>
+</section>
+</section>
+<section class="native-journey-panel" data-native-panel="forge" hidden>
+<div class="native-panel-heading"><span class="native-mark forge">F</span><div><h4>FORGE · Force</h4><p>Journal de musculation natif</p></div></div>
+<form id="native-forge-form" class="native-entry-form">
+<label>Date<input name="date" type="date" required></label>
+<label>Séance<input name="title" maxlength="90" required placeholder="Ex. Haut du corps"></label>
+<label>Durée (min)<input name="duration" type="number" min="1" max="360" step="1" required></label>
+<label>Exercices / séries / répétitions<textarea name="details" rows="3" maxlength="1600" placeholder="Tractions : 4 × 8&#10;Développé couché : 4 × 6"></textarea></label>
+<button class="action" type="submit">Enregistrer la séance</button>
+</form>
+<div class="native-list-heading"><h4>Historique FORGE dans CORE</h4><span id="native-forge-count">0 séance</span></div>
+<div id="native-forge-records" class="native-record-list" aria-live="polite"></div>
+</section>
+<section class="native-journey-panel" data-native-panel="sillage" hidden>
+<div class="native-panel-heading"><span class="native-mark sillage">↗</span><div><h4>SILLAGE · Course</h4><p>Journal d’endurance natif</p></div></div>
+<form id="native-sillage-form" class="native-entry-form">
+<label>Date<input name="date" type="date" required></label>
+<label>Sortie<input name="title" maxlength="90" required placeholder="Ex. Endurance facile"></label>
+<div class="native-form-grid"><label>Distance (km)<input name="distance" type="number" min="0.01" max="500" step="0.01" required></label><label>Durée (min)<input name="duration" type="number" min="1" max="1440" step="1" required></label></div>
+<label>RPE (1–10)<select name="rpe"><option value="">Non renseigné</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+<label>Notes<textarea name="details" rows="2" maxlength="800" placeholder="Sensations, terrain, météo…"></textarea></label>
+<button class="action" type="submit">Enregistrer la course</button>
+</form>
+<div class="native-list-heading"><h4>Historique SILLAGE dans CORE</h4><span id="native-sillage-count">0 sortie</span></div>
+<div id="native-sillage-records" class="native-record-list" aria-live="polite"></div>
+</section>
+<p class="note">Les parcours historiques FORGE/SILLAGE restent disponibles en parallèle tant que les fonctions avancées n’ont pas toutes été réécrites nativement.</p>
+</section>
 <div class="card"><h3>Activités récentes</h3><div id="training-activities"><p class="note">Aucune activité chargée.</p></div></div>
+<div class="card" id="core-source-audit-card"><h3>Traçabilité des données</h3><p class="note" id="core-source-audit-summary">Inventaire des données reçues…</p><div id="core-source-audit-details"></div><small class="note">Cet inventaire décrit ce que CORE reçoit. Il ne fusionne ni ne supprime de lignes et ne prouve pas qu’un identifiant répété est un doublon.</small></div>
+<div class="card" id="legacy-archive-card"><h3>Archives locales FORGE × SILLAGE</h3><p class="note" id="legacy-archive-summary">Lecture des historiques locaux…</p><div id="legacy-archive-details"></div><button type="button" class="secondary-button" id="preview-legacy-unification">Préparer l’aperçu des archives</button><div id="legacy-unification-preview" aria-live="polite"></div><div class="unified-preview-actions"><button type="button" class="secondary-button" id="preview-unified-timeline">Prévisualiser la chronologie unifiée</button></div><div id="unified-training-timeline" aria-live="polite"></div><small class="note">Chronologie combinée en lecture seule : les données CORE reçues et les archives locales sont rapprochées visuellement, sans dédoublonnage ni écriture. Les historiques d’origine restent intacts.</small></div>
 <small class="note">Les séances et activités sont affichées depuis les données reçues par CORE. Les sources historiques FORGE/SILLAGE restent conservées.</small></section>
 <section id="progression" class="view" role="tabpanel" aria-labelledby="tab-progression" tabindex="0" hidden>
 <h2 class="section-title" id="progression-title">Progression</h2>
@@ -196,7 +294,7 @@ button,a,input,select,textarea{touch-action:manipulation}
  <div class="ai-privacy">Pour répondre, tes métriques sportives utiles, séances et check-in sont transmis à Groq. Aucun GPS, e-mail ni identifiant Garmin. <a href="https://console.groq.com/docs/your-data" target="_blank" rel="noopener">Confidentialité Groq</a>.</div>
  <label class="ai-consent"><input id="ai-consent" type="checkbox"> J’autorise l’envoi de mon contexte sportif à Groq pour cette conversation.</label>
  <div class="ai-starts" id="ai-starts"><button type="button" data-prompt="Analyse ma récupération actuelle et explique les indicateurs importants.">Analyser ma récupération</button><button type="button" data-prompt="Aide-moi à adapter ma prochaine séance FORGE ou SILLAGE selon mon état du jour.">Adapter ma prochaine séance</button><button type="button" data-prompt="Fais le point sur ma progression et mes objectifs sportifs.">Faire le point sur mes objectifs</button></div>
- <div id="ai-messages" class="ai-messages" aria-live="polite" aria-label="Conversation avec le coach"><div class="ai-empty">Salut ! Je suis ton coach FORGE × SILLAGE. Pose-moi une question sur ton entraînement, ta récupération ou tes objectifs. La conversation reste ouverte tant que tu ne l’effaces pas ou ne te déconnectes pas.</div></div>
+ <div id="ai-messages" class="ai-messages" role="log" aria-live="polite" aria-relevant="additions text" aria-atomic="false" aria-label="Conversation avec le coach"><div class="ai-empty">Salut ! Je suis ton coach FORGE × SILLAGE. Pose-moi une question sur ton entraînement, ta récupération ou tes objectifs. La conversation reste ouverte tant que tu ne l’effaces pas ou ne te déconnectes pas.</div></div>
  <form id="ai-chat-form" class="ai-form ai-composer"><label class="sr-only" for="ai-question">Message au coach IA</label><textarea id="ai-question" rows="2" maxlength="1400" placeholder="Écris à ton coach…" required></textarea><div class="ai-composer-meta"><span id="ai-char-count">0 / 1400</span><span>Entrée · envoyer&nbsp;&nbsp; Shift + Entrée · retour à la ligne</span></div><div class="ai-actions"><button type="button" class="ai-clear" id="ai-clear">＋ Nouveau fil</button><button type="button" class="ai-clear" id="ai-retry" hidden>↻ Réessayer</button><button type="submit" class="action" id="ai-send" disabled>Envoyer ↗</button></div></form>
  <p id="ai-status" class="auth-status ai-status" role="status">Coche ton consentement pour commencer la conversation.</p>
  <p class="ai-footnote">La conversation n’est pas enregistrée sur un serveur pour le moment et disparaît à la déconnexion ou à l’effacement. Le coach conseille, mais ne modifie jamais tes séances ni tes données.</p>
@@ -275,15 +373,28 @@ button,a,input,select,textarea{touch-action:manipulation}
       <span class="profile-row-icon" aria-hidden="true">ⓘ</span>
       <div class="profile-row-copy"><strong>CORE · FORGE × SILLAGE</strong><small>Version unifiée · données Garmin importées · historiques sources préservés</small></div>
     </div>
+    <section class="core-cloud-sync" aria-labelledby="core-cloud-sync-title">
+      <h4 id="core-cloud-sync-title">Synchronisation multi-appareils</h4>
+      <p>Envoi manuel vers l’espace privé du compte connecté. Rien ne part avant ton accord et le clic sur « Synchroniser maintenant ».</p>
+      <p id="core-cloud-sync-account" class="core-cloud-sync-account" aria-live="polite">Vérification du compte…</p>
+      <label class="core-cloud-sync-consent">
+        <input type="checkbox" id="core-cloud-sync-consent">
+        <span>J’autorise l’envoi de mes séances CORE, de mon planning, de mes objectifs et résultats, et de mes journaux de récupération (données de santé) vers ce compte. Les sauvegardes locales et les payloads bruts Garmin restent exclus.</span>
+      </label>
+      <button type="button" class="action secondary-button" id="core-cloud-sync-now" disabled>Synchroniser maintenant</button>
+      <p id="core-cloud-sync-status" class="core-cloud-sync-status" role="status" aria-live="polite">Aucune synchronisation lancée.</p>
+    </section>
     <div class="profile-row profile-data-tools">
       <span class="profile-row-icon" aria-hidden="true">▣</span>
       <div class="profile-row-copy"><strong>Historiques locaux</strong><small>Analyse en lecture seule ou export local, sans envoi au serveur</small></div>
       <div class="profile-data-actions">
         <button type="button" class="profile-row-action" id="scan-legacy-data" aria-label="Analyser les données locales">Analyser</button>
         <button type="button" class="profile-row-action" id="export-legacy-data" aria-label="Exporter une sauvegarde locale">Exporter</button>
+        <button type="button" class="profile-row-action" id="import-legacy-data" aria-label="Choisir une sauvegarde locale">Choisir</button>
+        <button type="button" class="profile-row-action" id="apply-legacy-restore" hidden>Ajouter les clés absentes</button>
       </div>
-    </div>
-    <p class="auth-status" id="legacy-data-status" role="status">Analyse non lancée.</p>
+      <input id="legacy-backup-file" type="file" accept="application/json,.json" hidden>
+      <p class="auth-status" id="legacy-data-status" role="status" aria-live="polite">Analyse non lancée.</p>
     <p class="note">Les anciens stockages FORGE et SILLAGE ne doivent pas être supprimés avant validation de la migration et de la sauvegarde.</p>
     <div class="profile-logout-row"><button type="button" class="action secondary" id="profile-logout">Se déconnecter</button></div>
   </article>
@@ -292,6 +403,9 @@ button,a,input,select,textarea{touch-action:manipulation}
 <footer>CORE · espace sportif en consolidation · les fonctions non raccordées sont indiquées explicitement</footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./core-assets/core-training-model.js?v=core-training-record-v1"></script>
+<script src="./core-assets/core-native-journeys.js?v=1"></script>
+<script src="./core-assets/core-native-training-suite.js?v=1"></script>
 <script>
 const buttons=[...document.querySelectorAll('[role="tab"][data-view]')],views=[...document.querySelectorAll('[role="tabpanel"].view')];
 function showView(id,moveFocus=false){
@@ -405,11 +519,13 @@ body.nova-ui :is(button,input[type=submit]):disabled,[aria-disabled=true]{opacit
 }
 `;
 }catch(e){console.warn("CORE module theme could not be applied",e)}}
-function openModule(name,trigger){activeModule=name==="sillage"?"sillage":"forge";lastModuleTrigger=trigger||document.activeElement;moduleTitle.textContent=activeModule==="forge"?"FORGE · Force":"SILLAGE · Endurance";moduleOverlay.hidden=false;document.body.classList.add("core-module-open");moduleFrame.src=activeModule==="forge"?forgePath:sillagePath;document.getElementById("core-module-close").focus()}
-function closeModule(){moduleOverlay.hidden=true;document.body.classList.remove("core-module-open");moduleFrame.src="about:blank";lastModuleTrigger?.focus?.()}
-document.getElementById("core-module-close").addEventListener("click",closeModule);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!moduleOverlay.hidden)closeModule()});moduleFrame.addEventListener("load",()=>{applyModuleTheme();try{moduleFrame.contentWindow.addEventListener("pageshow",applyModuleTheme)}catch(e){}});
+function syncModuleFromFrame(){try{const path=moduleFrame.contentWindow.location.pathname;if(path==="/"||path==="/index.html"||path.startsWith("/imports/forge-sillage-public-backup/forge-sillage/")&&!path.includes("/sillage/"))activeModule="forge";else if(path==="/sillage"||path.startsWith("/sillage/")||path.includes("/forge-sillage/sillage/"))activeModule="sillage";moduleTitle.textContent=activeModule==="forge"?"FORGE · Force":"SILLAGE · Endurance";}catch(e){}}
+function bindLegacyLinks(){try{const doc=moduleFrame.contentDocument;if(!doc||doc.__coreLegacyLinksBound)return;doc.__coreLegacyLinksBound=true;doc.addEventListener("click",event=>{const target=event.target,anchor=target&&target.closest?target.closest("a[href]"):null;if(!anchor)return;let url;try{url=new URL(anchor.href,doc.location.href)}catch{return}if(url.hostname!=="forge-musculation-dylan.vercel.app")return;const path=url.pathname||"/";if(path==="/"||path==="/index.html"||path==="/sillage"||path.startsWith("/sillage/")||path==="/recovery"||path.startsWith("/recovery/")||path==="/coach-hub"||path.startsWith("/coach-hub/")){event.preventDefault();const module=path==="/sillage/"||path==="/sillage"?"sillage":"forge";moduleFrame.contentWindow.postMessage({type:"core-open-module",module,path:path+url.search+url.hash},window.location.origin);}},true);}catch(e){}}
+function openModule(name,trigger,route){activeModule=name==="sillage"?"sillage":"forge";lastModuleTrigger=trigger||document.activeElement;moduleTitle.textContent=activeModule==="forge"?"FORGE · Force":"SILLAGE · Endurance";moduleFrame.title=activeModule==="forge"?"Module FORGE · Force dans CORE":"Module SILLAGE · Endurance dans CORE";moduleOverlay.hidden=false;document.body.classList.add("core-module-open");document.querySelector("header")?.setAttribute("inert","");document.querySelector("main")?.setAttribute("inert","");const safeRoute=typeof route==="string"&&route.startsWith("/")&&!route.startsWith("//")&&!route.includes("..")?route:null;moduleFrame.src=safeRoute|| (activeModule==="forge"?forgePath:sillagePath);document.getElementById("core-module-close").focus()}
+function closeModule(){moduleOverlay.hidden=true;document.body.classList.remove("core-module-open");document.querySelector("header")?.removeAttribute("inert");document.querySelector("main")?.removeAttribute("inert");moduleFrame.src="about:blank";lastModuleTrigger?.focus?.()}
+document.getElementById("core-module-close").addEventListener("click",closeModule);moduleOverlay.addEventListener("click",event=>{if(event.target===moduleOverlay)closeModule()});document.addEventListener("keydown",event=>{if(moduleOverlay.hidden)return;if(event.key==="Escape"){closeModule();return}if(event.key!=="Tab")return;const focusable=[...moduleOverlay.querySelectorAll("button:not([disabled]),a[href],iframe,[tabindex]:not([tabindex=\"-1\"])")].filter(el=>el.offsetWidth||el.offsetHeight||el===document.activeElement);if(!focusable.length){event.preventDefault();document.getElementById("core-module-close").focus();return}const first=focusable[0],last=focusable[focusable.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}});moduleFrame.addEventListener("load",()=>{syncModuleFromFrame();bindLegacyLinks();applyModuleTheme();try{moduleFrame.contentWindow.addEventListener("pageshow",()=>{syncModuleFromFrame();bindLegacyLinks();applyModuleTheme()})}catch(e){}});
 window.addEventListener("core-theme-change",applyModuleTheme);
-window.addEventListener("message",event=>{if(event.origin!==window.location.origin||event.source!==moduleFrame.contentWindow)return;const data=event.data;if(!data||data.type!=="core-open-module"||!["forge","sillage"].includes(data.module))return;openModule(data.module,lastModuleTrigger);});
+window.addEventListener("message",event=>{if(event.origin!==window.location.origin||event.source!==moduleFrame.contentWindow)return;const data=event.data;if(!data||data.type!=="core-open-module"||!["forge","sillage"].includes(data.module))return;const path=typeof data.path==="string"&&data.path.startsWith("/")&&!data.path.startsWith("//")&&!data.path.includes("..")?data.path:null;openModule(data.module,lastModuleTrigger,path);});
 document.querySelectorAll("[data-module]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();openModule(b.dataset.module,b)}));document.querySelectorAll("[data-open-module]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();openModule(b.dataset.openModule,b)}));
 });
 const SUPABASE_URL="https://fbdtqpmlnoqddnuxvppf.supabase.co";
@@ -431,27 +547,41 @@ function appendAiMessage(role,content){
  const node=document.createElement("div");node.className="ai-message "+(role==="user"?"user":"assistant");node.textContent=content;node.setAttribute("dir","auto");aiMessages.append(node);aiMessages.scrollTop=aiMessages.scrollHeight;
 }
 function setAiBusy(busy){aiRequestPending=busy;aiSend.textContent=busy?"Analyse…":"Envoyer ↗";aiRetry.hidden=busy||!aiConversation.length||aiConversation[aiConversation.length-1]?.role!=="user";updateAiConsent();}
+function buildAiRequestMessages(){
+ const selected=[];let total=0;
+ for(let i=aiConversation.length-1;i>=0&&selected.length<8;i--){
+  const item=aiConversation[i];
+  if(!item||!["user","assistant"].includes(item.role)||typeof item.content!=="string")continue;
+  const max=item.role==="user"?1400:2200;
+  let content=item.content.trim();
+  if(content.length>max){const suffix=item.role==="assistant"?"\n[réponse précédente abrégée]":"";content=content.slice(0,max-suffix.length)+suffix;}
+  if(!content||total+content.length>6500)break;
+  selected.push({role:item.role,content});total+=content.length;
+ }
+ selected.reverse();
+ return selected;
+}
 async function requestAiAnswer(){
  if(!currentSession||!aiConsent.checked||aiRequestPending)return;
  const last=aiConversation[aiConversation.length-1];if(!last||last.role!=="user")return;
  setAiBusy(true);aiStatus.textContent="Le coach consulte tes données sportives et prépare sa réponse…";
  try{
-  const {data,error}=await supabaseClient.functions.invoke("coach-ai",{body:{messages:aiConversation.slice(-8)}});
+  const {data,error}=await supabaseClient.functions.invoke("coach-ai",{body:{messages:buildAiRequestMessages()}});
   if(error){
    let code=data?.error||"";
    if(!code&&error.context&&typeof error.context.json==="function"){try{const detail=await error.context.json();code=detail?.error||"";}catch{}}
-   const labels={ai_not_configured:"Le service IA n’est pas configuré.",rate_limit:"Le quota IA est temporairement atteint. Réessaie plus tard.",provider_authentication_failed:"La clé du fournisseur IA est invalide.",private_context_unavailable:"Les données privées du coach sont momentanément indisponibles.",account_not_authorized:"Ce compte n’est pas autorisé à accéder au coach.",verified_account_required:"Un compte e-mail vérifié est requis."};
+   const labels={ai_not_configured:"Le service IA n’est pas configuré.",configuration_unavailable:"La configuration sécurisée du coach est indisponible.",rate_limit:"Le quota IA est temporairement atteint. Réessaie plus tard.",provider_authentication_failed:"Le fournisseur IA refuse la configuration. Réessaie plus tard.",private_context_unavailable:"Les données privées du coach sont momentanément indisponibles.",account_not_authorized:"Ce compte n’est pas autorisé à accéder au coach.",verified_account_required:"Un compte e-mail vérifié est requis.",invalid_session:"Ta session a expiré. Reconnecte-toi.",invalid_messages:"Le fil est trop long ou invalide. Efface-le puis réessaie.",request_too_large:"Le message est trop volumineux. Raccourcis-le puis réessaie.",unsupported_media_type:"Format de requête non pris en charge.",origin_not_allowed:"Cette origine n’est pas autorisée.",provider_unavailable:"Le fournisseur IA est momentanément indisponible.",empty_provider_response:"Le coach n’a pas généré de réponse. Réessaie.",service_unavailable:"Le coach est momentanément indisponible. Réessaie dans un instant."};
    throw new Error(labels[code]||"Le service IA n’a pas répondu. Tu peux réessayer.");
   }
   if(!data||typeof data.answer!=="string"||!data.answer.trim())throw new Error("La réponse du coach est vide. Tu peux réessayer.");
-  aiConversation.push({role:"assistant",content:data.answer});appendAiMessage("assistant",data.answer);
+  aiConversation.push({role:"assistant",content:data.answer});if(aiConversation.length>12)aiConversation.splice(0,aiConversation.length-12);appendAiMessage("assistant",data.answer);
   aiStatus.textContent="Réponse générée par "+(data.model||"Coach IA")+" · contexte sportif daté.";
   aiRetry.hidden=true;
  }catch(error){
   const message=String(error?.message||"Erreur inconnue");
   aiStatus.textContent=message.includes("FunctionsHttpError")?"Le service IA est indisponible. Réessaie dans un instant.":message;
   aiRetry.hidden=false;
- }finally{setAiBusy(false);aiQuestion.focus();}
+ }finally{setAiBusy(false);}
 }
 document.getElementById("ai-chat-form").addEventListener("submit",async e=>{
  e.preventDefault();if(!currentSession||!aiConsent.checked||aiRequestPending)return;
@@ -484,16 +614,120 @@ function renderToday(body){
  const acts=Array.isArray(d.activities)?d.activities:[],ah=document.getElementById('today-activity-content');ah.replaceChildren();if(!acts.length){let e=document.createElement('p');e.className='today-empty';e.textContent='Aucune activité importée disponible.';ah.append(e)}else{const dated=acts.map((a,index)=>{const x=a.payload||{},raw=a.activity_date||x.activity_date||x.start_time||x.date||'';const stamp=raw?Date.parse(raw):NaN;return{a,x,index,raw,stamp}}).filter(v=>Number.isFinite(v.stamp)).sort((a,b)=>b.stamp-a.stamp);const latest=dated[0]||{a:acts[0],x:acts[0].payload||{},raw:acts[0].activity_date||acts[0].payload?.date||'date inconnue'};const a=latest.a,x=latest.x,box=document.createElement('div'),b=document.createElement('strong'),c=document.createElement('span');box.className='today-data-item';b.textContent=x.activity_name||x.name||x.discipline||x.activity_type||'Activité importée';const stamp=Number.isFinite(latest.stamp)?new Date(latest.stamp).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'}):latest.raw;c.textContent=stamp+' · '+(x.distance_km!=null&&Number.isFinite(Number(x.distance_km))?Number(x.distance_km).toLocaleString('fr-FR',{maximumFractionDigits:2})+' km':'distance non renseignée');box.append(b,c);ah.append(box)}
 }
 
+function renderLegacyArchiveSummary(){
+ const summary=document.getElementById("legacy-archive-summary"),details=document.getElementById("legacy-archive-details");
+ if(!summary||!details)return;
+ details.replaceChildren();
+ const read=(key,fallback={})=>{try{return JSON.parse(localStorage.getItem(key)||"null")||fallback}catch{return fallback}};
+ const forge=read("forge-v2-2026"),sillage=read("sillage-v1"),goals=read("core_progression_goals",[]);
+ const forgeSessions=Object.values(forge.sessions||{}).filter(x=>x&&x.completed&&x.completedAt);
+ const sillageLogs=Array.isArray(sillage.logs)?sillage.logs:[];
+ const sillageEdits=Object.values(sillage.edits||{}).filter(x=>x&&x.status==="Réalisée");
+ const localKeys=LEGACY_EXACT.filter(k=>localStorage.getItem(k)!==null).length;
+ let prefixKeys=0;for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key&&LEGACY_PREFIXES.some(p=>key.startsWith(p)))prefixKeys++;}
+ if(!localKeys&&!prefixKeys){summary.textContent="Aucune archive locale FORGE/SILLAGE détectée sur cette origine. Les données de l’ancien domaine ne sont pas accessibles automatiquement.";return;}
+ summary.textContent="Données locales détectées · "+(localKeys+prefixKeys)+" clés reconnues.";
+ const rows=[
+  ["FORGE",forgeSessions.length+" séances de renforcement terminées"],
+  ["SILLAGE",sillageLogs.length+" activités importées · "+sillageEdits.length+" séances marquées réalisées"],
+  ["CORE",String(Array.isArray(goals)?goals.length:0)+" objectifs locaux"]
+ ];
+ rows.forEach(([label,value])=>{const row=document.createElement("div");row.className="activity";const strong=document.createElement("strong"),meta=document.createElement("span");strong.textContent=label;meta.textContent=String(value);row.append(strong,meta);details.append(row)});
+}
+function previewLegacyUnification(){
+ const host=document.getElementById("legacy-unification-preview");if(!host)return;host.replaceChildren();const model=window.CORETrainingModel;if(!model){host.textContent="Le modèle commun CORE est indisponible.";return;}
+ const read=(key,fallback={})=>{try{return JSON.parse(localStorage.getItem(key)||"null")||fallback}catch{return fallback}};
+ const forge=read("forge-v2-2026"),sillage=read("sillage-v1"),candidates=[];
+ const validDate=value=>{
+  if(typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value)){
+   const [y,m,d]=value.split("-").map(Number),check=new Date(Date.UTC(y,m-1,d));
+   if(check.getUTCFullYear()!==y||check.getUTCMonth()!==m-1||check.getUTCDate()!==d)return null;
+  }
+  const parsed=new Date(value||"");return Number.isFinite(parsed.getTime())?parsed.toISOString():null;
+ };
+ const finitePositive=value=>value!==null&&value!==undefined&&value!==""&&Number.isFinite(Number(value))&&Number(value)>0?Number(value):null;
+ const add=record=>candidates.push(record);
+ Object.entries(forge.sessions||{}).forEach(([key,row])=>{
+  if(!row||row.completed!==true||!row.completedAt||!Array.isArray(row.items))return;
+  add({type:"strength_session",source:"forge-v2-2026.sessions",sourceKey:key,date:validDate(row.completedAt),status:"completed",title:"FORGE · Renforcement",durationMinutes:finitePositive(row.duration),exerciseCount:row.items.length,raw:row});
+ });
+ (Array.isArray(sillage.logs)?sillage.logs:[]).forEach(row=>{
+  if(!row||row.type!=="course"||row.id===null||row.id===undefined||String(row.id).trim()===""||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(String(row.date||"")))return;
+  add({type:"running_activity",source:"sillage-v1.logs",sourceKey:String(row.id),date:validDate(row.date),status:"recorded",title:String(row.title||"SILLAGE · Course"),distanceKm:finitePositive(row.km),durationMinutes:finitePositive(row.minutes),raw:row});
+ });
+ Object.entries(sillage.edits||{}).forEach(([key,row])=>{
+  if(!row||row.status!=="Réalisée"||!row.completedAt)return;
+  add({type:"planned_session_completed",source:"sillage-v1.edits",sourceKey:key,date:validDate(row.completedAt),status:"completed",title:String(row.title||"SILLAGE · Séance réalisée"),durationMinutes:finitePositive(row.minutes),raw:row});
+ });
+ const normalized=candidates.map(model.normalizeLegacyCandidate).filter(Boolean),valid=normalized.filter(x=>x.date),withoutDate=normalized.length-valid.length,bySource={};window.CORELegacyPreviewRecords=valid;valid.forEach(x=>bySource[x.source]=(bySource[x.source]||0)+1);
+ const repeated=new Set(),seen=new Set();valid.forEach(x=>{const key=x.source+"::"+x.sourceKey;if(seen.has(key))repeated.add(key);seen.add(key)});
+ const fingerprint=x=>[x.recordType,x.date.slice(0,10),x.distanceKm??"",x.durationMinutes??""].join("|");
+ const fingerprints=new Map();valid.forEach(x=>{const key=fingerprint(x);if(!fingerprints.has(key))fingerprints.set(key,[]);fingerprints.get(key).push(x)});
+ const similar=[...fingerprints.values()].filter(group=>group.length>1);
+ const summary=document.createElement("p");summary.className="note";summary.textContent="Aperçu local · "+valid.length+" candidat(s) typé(s) · "+Object.entries(bySource).map(([k,v])=>k+": "+v).join(" · ")+" · "+repeated.size+" clé(s) source répétée(s) · "+withoutDate+" date(s) invalide(s)/absente(s). Aucun transfert ni changement effectué.";host.append(summary);
+ const note=document.createElement("small");note.className="note";note.textContent="Les courses enregistrées et les séances marquées réalisées restent des types distincts. Les lignes sans date exploitable sont exclues de l’export normalisé, mais restent dans les archives brutes. Les groupes similaires sont seulement des alertes de rapprochement, jamais des doublons confirmés.";host.append(note);
+ if(similar.length){const warning=document.createElement("p");warning.className="note";warning.textContent="Rapprochements possibles à examiner : "+similar.length+" groupe(s) avec type, jour, distance et durée identiques (les champs absents peuvent créer des faux rapprochements).";host.append(warning)}
+ const list=document.createElement("div");list.className="activity";
+ valid.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8).forEach(item=>{const row=document.createElement("div");row.className="activity";const title=document.createElement("strong"),meta=document.createElement("span");title.textContent=item.title;meta.textContent=item.date.slice(0,10)+" · "+item.recordType+" · "+item.source+" · "+item.sourceKey+(item.distanceKm?" · "+item.distanceKm+" km":"")+(item.durationMinutes?" · "+Math.round(item.durationMinutes)+" min":"")+(item.missingFields.length?" · champs absents : "+item.missingFields.join(", "):"");row.append(title,meta);list.append(row)});host.append(list);
+ const exportButton=document.createElement("button");exportButton.type="button";exportButton.className="secondary-button";exportButton.textContent="Exporter les candidats normalisés (JSON)";
+ exportButton.addEventListener("click",()=>{
+  const records=valid;
+  const payload={schema:"core-training-record-v1",generatedAt:new Date().toISOString(),mode:"preview-only",recordCount:records.length,excludedWithoutValidDate:withoutDate,possibleMatchGroups:similar.length,records};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json;charset=utf-8"}),url=URL.createObjectURL(blob),link=document.createElement("a");
+  link.href=url;link.download="core-forge-sillage-preview.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ });
+ host.append(exportButton);
+}
+let coreLastTrainingData=null;
+function validTimelineDate(value){if(typeof value!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const a=value.split("-").map(Number),d=new Date(Date.UTC(a[0],a[1]-1,a[2]));return d.getUTCFullYear()===a[0]&&d.getUTCMonth()===a[1]-1&&d.getUTCDate()===a[2];}
+function renderUnifiedTrainingTimeline(){
+ const host=document.getElementById("unified-training-timeline");if(!host)return;host.replaceChildren();
+ const model=window.CORETrainingModel;if(!model){host.textContent="Le modèle commun CORE est indisponible.";return;}
+ previewLegacyUnification();
+ const data=coreLastTrainingData||{},serverActivities=model.normalizeActivities(data.activities||[]),serverPlans=model.normalizeWorkouts(data.all_workouts||data.workouts||[]),legacy=Array.isArray(window.CORELegacyPreviewRecords)?window.CORELegacyPreviewRecords:[];
+ const nativeRaw=(()=>{try{const value=JSON.parse(localStorage.getItem("core-native-journeys-v1")||"[]");return Array.isArray(value)?value:[]}catch{return []}})();
+ const native=nativeRaw.map(row=>model.normalizeLegacyCandidate({type:row.sport==="forge"?"strength_session":"running_activity",source:"core-native-"+(row.sport==="forge"?"forge":"sillage"),sourceKey:row.sourceId||row.id,date:row.date,status:row.sport==="forge"?"completed":"recorded",title:row.title,distanceKm:row.distanceKm,durationMinutes:row.durationMinutes,exerciseCount:row.exerciseCount})).filter(Boolean);
+ const nativePlanRaw=(()=>{try{const value=JSON.parse(localStorage.getItem("core-native-sillage-plan-v1")||"[]");return Array.isArray(value)?value:[]}catch{return []}})();
+ const nativePlans=nativePlanRaw.filter(x=>x&&validTimelineDate(x.date)).map(x=>({...model.normalizeWorkout({id:x.sourceId||x.id,source:"core.native.sillage-plan",date:x.date,title:x.title,sport:"sillage",duration_minutes:x.minutes,status:x.status||"Prévue"}),distanceKm:x.distanceKm,sourceGroup:"CORE · planning natif"})).filter(x=>x&&x.date);
+ const records=[...serverActivities.map(x=>({...x,sourceGroup:"CORE · données reçues"})),...serverPlans.map(x=>({...x,sourceGroup:"CORE · planning"})),...nativePlans,...native.map(x=>({...x,sourceGroup:"CORE · parcours natifs"})),...legacy.map(x=>({...x,sourceGroup:"Archive locale"}))].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+ const note=document.createElement("p");note.className="note";note.textContent=records.length+" entrée(s) affichée(s) · aperçu non synchronisé. Les activités serveur et archives locales peuvent se recouper : aucune suppression ou déduplication n’est effectuée.";host.append(note);
+ if(!records.length){const empty=document.createElement("p");empty.className="note";empty.textContent="Aucune entrée disponible. Connecte-toi pour charger les données CORE ou ouvre les archives locales sur cette origine.";host.append(empty);return;}
+ const list=document.createElement("div");list.className="unified-training-list";records.slice(0,40).forEach(item=>{const row=document.createElement("div");row.className="activity unified-training-item";const title=document.createElement("strong"),meta=document.createElement("span");title.textContent=item.title||"Séance sans titre";const date=item.date?item.date.slice(0,10):"Date non renseignée";meta.textContent=date+" · "+item.recordType+" · "+item.sourceGroup+" · "+item.source+(item.status?" · "+item.status:"")+(item.distanceKm!=null?" · "+item.distanceKm+" km":item.distanceTarget?" · "+item.distanceTarget+" km cible":"")+(item.durationMinutes!=null?" · "+Math.round(item.durationMinutes)+" min":"")+(item.goalName?" · "+item.goalName:"");row.append(title,meta);list.append(row)});host.append(list);
+ if(records.length>40){const tail=document.createElement("small");tail.className="note";tail.textContent="40 premières entrées affichées sur "+records.length+".";host.append(tail)}
+}
+function renderCoreSourceAudit(data,body){
+ const summary=document.getElementById("core-source-audit-summary"),host=document.getElementById("core-source-audit-details");
+ if(!summary||!host)return;host.replaceChildren();
+ const garmin=Array.isArray(data.garmin)?data.garmin:[],activities=Array.isArray(data.activities)?data.activities:[],workouts=Array.isArray(data.all_workouts)?data.all_workouts:Array.isArray(data.workouts)?data.workouts:[],checkin=data.checkin||null;
+ const ids=new Map();let missingIds=0;
+ activities.forEach(row=>{const p=row&&row.payload||{},id=(row&&(row.id??row.activity_id??row.garmin_activity_id))??p.id??p.activity_id??p.garmin_activity_id;if(id===null||id===undefined||String(id).trim()===""){missingIds++;return;}const key=String(id);ids.set(key,(ids.get(key)||0)+1);});
+ const repeated=[...ids.values()].filter(n=>n>1).reduce((sum,n)=>sum+n-1,0);
+ const latest=garmin.map(row=>row&& (row.imported_at||row.date||row.metric_date)).filter(Boolean).sort().slice(-1)[0]||null;
+ summary.textContent="Données reçues · "+activities.length+" activités · "+workouts.length+" séances/plannings · "+garmin.length+" relevés Garmin"+(repeated?" · "+repeated+" occurrence(s) d’identifiant répétée(s) à vérifier":"")+".";
+ const rows=[
+  ["Activités",activities.length+" reçues par le tableau CORE"],
+  ["Identifiants",repeated+" répétition(s) d’ID détectée(s) · "+missingIds+" activité(s) sans ID stable exploitable"],
+  ["Séances/plannings",workouts.length+" entrées reçues · statuts conservés tels que fournis"],
+  ["Garmin",garmin.length+" relevé(s) · dernier repère daté "+(latest||"non disponible")],
+  ["Check-in",checkin?"présent dans la réponse":"aucun check-in dans la réponse"],
+  ["Récupération",body&&body.fetched_at?"réponse reçue le "+new Date(body.fetched_at).toLocaleString("fr-FR"):"horodatage de réponse absent"]
+ ];
+ rows.forEach(([label,value])=>{const row=document.createElement("div");row.className="activity";const strong=document.createElement("strong"),meta=document.createElement("span");strong.textContent=label;meta.textContent=value;row.append(strong,meta);host.append(row);});
+}
 function renderTrainingProgress(data,body){
+ coreLastTrainingData=data||{};window.CORETrainingSnapshot=coreLastTrainingData;
+ renderCoreSourceAudit(data,body);
+ renderLegacyArchiveSummary();
  const garmin=Array.isArray(data.garmin)?data.garmin:[],latest=garmin[0]||{},p=latest.payload||{};
  const sync=document.getElementById("training-sync-state");
  sync.textContent=latest.imported_at?"Dernier import Garmin · "+new Date(latest.imported_at).toLocaleString("fr-FR")+" · les données ne sont pas en direct":"Aucun import Garmin daté dans les données reçues.";
  const schedule=document.getElementById("training-schedule");schedule.replaceChildren();
  const todayKey=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
- const workouts=(data.all_workouts||data.workouts||[]).filter(w=>{const q=w.payload||{},date=String(w.training_date||w.date||"");return date&&!["cancelled","deleted","superseded"].includes(String(q.status||"").toLowerCase());}).sort((a,b)=>String(a.training_date||a.date||"").localeCompare(String(b.training_date||b.date||""))).slice(0,24);
+ const model=window.CORETrainingModel;
+ const workouts=(model?model.normalizeWorkouts(data.all_workouts||data.workouts||[]):[]).slice(0,24);
  if(!workouts.length){const empty=document.createElement("p");empty.className="note";empty.textContent="Aucune séance planifiée reçue. Aucune séance fictive n’est créée.";schedule.append(empty)}
- workouts.forEach(w=>{const q=w.payload||{},row=document.createElement("div");row.className="workout-item";const top=document.createElement("div");top.className="workout-top";const title=document.createElement("strong");title.textContent=q.title||q.name||String(w.sport||"Séance").toUpperCase();const status=document.createElement("span");status.className="workout-status";status.textContent=String(q.status||"Enregistrée");top.append(title,status);row.append(top);const meta=document.createElement("span");meta.textContent=String(w.training_date||w.date||"Date non renseignée")+" · "+String(w.sport||"").toUpperCase()+(q.duration_minutes!=null?" · "+q.duration_minutes+" min":q.duration_min!=null?" · "+q.duration_min+" min":"");row.append(meta);schedule.append(row)});
- const acts=(Array.isArray(data.activities)?data.activities:[]).map(a=>{const q=a.payload||{},date=a.activity_date||q.activity_date||q.start_time||q.date||"",dist=Number(q.distance_km??q.distanceKm??q.distance),dur=Number(q.duration_min??q.duration_minutes??(q.duration_s!=null?Number(q.duration_s)/60:q.elapsed_time_s!=null?Number(q.elapsed_time_s)/60:NaN));return{raw:a,q,date:date?new Date(date):null,dist:Number.isFinite(dist)&&dist>0?dist:null,dur:Number.isFinite(dur)&&dur>0?dur:null,sport:String(a.sport||q.sport||q.discipline||q.activity_type||q.type||"").toLowerCase(),name:q.activity_name||q.name||q.title||q.discipline||q.activity_type||"Activité"};}).filter(a=>a.date&&!isNaN(a.date.getTime())).sort((a,b)=>b.date-a.date);
+ workouts.forEach(w=>{const row=document.createElement("div");row.className="workout-item";const top=document.createElement("div");top.className="workout-top";const title=document.createElement("strong");title.textContent=w.title;const status=document.createElement("span");status.className="workout-status";status.textContent=w.status;top.append(title,status);row.append(top);const meta=document.createElement("span");meta.textContent=(w.date?w.date.slice(0,10):"Date non renseignée")+" · "+w.sport.toUpperCase()+(w.durationMinutes!=null?" · "+Math.round(w.durationMinutes)+" min":"");row.append(meta);schedule.append(row)});
+ const acts=(model?model.normalizeActivities(data.activities):[]).map(a=>({date:a.date?new Date(a.date):null,dist:a.distanceKm,dur:a.durationMinutes,sport:a.sport,name:a.title,recordType:a.recordType,source:a.source,sourceKey:a.sourceKey})).filter(a=>a.date&&!isNaN(a.date.getTime()));
  const running=a=>/run|course|trail|running|foot|jog/i.test(a.sport+" "+a.name);
  const runActs=acts.filter(a=>running(a)&&a.dist!=null);
  const activityHost=document.getElementById("training-activities");activityHost.replaceChildren();
@@ -589,13 +823,13 @@ document.getElementById("checkin-form").addEventListener("submit",async e=>{
 });
 document.getElementById("logout").addEventListener("click",async()=>{await supabaseClient.auth.signOut();});
 // Legacy training-data audit/export: explicit user action, read-only, no Supabase auth tokens.
-const LEGACY_EXACT=["forge-v2-2026","forge-ui-v2-2026","sillage-v1","sillage-pins-v1","duo-coach-hub-v1","forge23-model","hybrid-chat-v1","hybrid-coach-context-v2","hybrid-coach-context-v3","duo-coach-lab-v1","duo-daily-extra-v1"];
-const LEGACY_PREFIXES=["duo-win-force-","duo-win-course-","duo-coach-line-v3-"];
+const LEGACY_EXACT=["forge-v2-2026","forge-ui-v2-2026","sillage-v1","sillage-pins-v1","duo-coach-hub-v1","forge23-model","hybrid-chat-v1","hybrid-coach-context-v2","hybrid-coach-context-v3","duo-coach-lab-v1","duo-daily-extra-v1","training-page-hybrid-goals-v1","training-page-weekly20-v1","core-theme","core_progression_goals","core-native-journeys-v1","core-native-sillage-plan-v1","core-native-goals-v1","core-native-recovery-v1"];
+const LEGACY_PREFIXES=["duo-win-force-","duo-win-course-","duo-coach-line-v3-","training-page-hybrid-checkin-"];
 function collectLegacyData(){
  const keys=new Set(LEGACY_EXACT.filter(k=>localStorage.getItem(k)!==null));
  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&LEGACY_PREFIXES.some(p=>k.startsWith(p)))keys.add(k);}
- const items={};for(const key of [...keys].sort()){if(/supabase|auth-token/i.test(key))continue;const raw=localStorage.getItem(key);if(raw===null)continue;try{items[key]=JSON.parse(raw)}catch{items[key]=raw}}
- return {schema:"CORE-legacy-backup-v1",exportedAt:new Date().toISOString(),note:"Legacy local training data and preferences only. Supabase authentication tokens are excluded.",items};
+ const items={},rawItems={};for(const key of [...keys].sort()){if(/supabase|auth-token|access_token|refresh_token/i.test(key))continue;const raw=localStorage.getItem(key);if(raw===null)continue;rawItems[key]=raw;try{items[key]=JSON.parse(raw)}catch{items[key]=raw}}
+ return {schema:"CORE-legacy-backup-v1",exportedAt:new Date().toISOString(),note:"Legacy local training data and preferences only. Supabase authentication tokens are excluded.",items,rawItems};
 }
 function scanLegacyData(){
  const status=document.getElementById("legacy-data-status");
@@ -606,6 +840,8 @@ function scanLegacyData(){
  }catch(error){status.textContent="Lecture locale indisponible : "+(error&&error.message?error.message:"accès refusé");}
 }
 document.getElementById("scan-legacy-data").addEventListener("click",scanLegacyData);
+document.getElementById("preview-legacy-unification").addEventListener("click",previewLegacyUnification);
+document.getElementById("preview-unified-timeline").addEventListener("click",renderUnifiedTrainingTimeline);
 let deferredInstallPrompt=null;
 const installButton=document.getElementById("install-app");
 window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;installButton.hidden=false;});
@@ -626,11 +862,48 @@ document.getElementById("export-legacy-data").addEventListener("click",()=>{
   status.textContent="Sauvegarde locale préparée · "+Object.keys(data.items).length+" clés exportées. Conserve ce fichier en lieu sûr.";
  }catch(error){status.textContent="Export impossible : "+(error&&error.message?error.message:"erreur locale");}
 });
-
-
+const backupInput=document.getElementById("legacy-backup-file"),restoreButton=document.getElementById("import-legacy-data"),applyRestoreButton=document.getElementById("apply-legacy-restore");
+let pendingLegacyRestore=null;
+restoreButton.addEventListener("click",()=>{backupInput.value="";backupInput.click();});
+backupInput.addEventListener("change",async()=>{
+ const status=document.getElementById("legacy-data-status"),file=backupInput.files&&backupInput.files[0];
+ pendingLegacyRestore=null;applyRestoreButton.hidden=true;
+ if(!file){status.textContent="Aucun fichier sélectionné.";return;}
+ if(file.size>10*1024*1024){status.textContent="Fichier trop volumineux (limite 10 Mo).";return;}
+ try{
+  const backup=JSON.parse(await file.text());
+  if(!backup||backup.schema!=="CORE-legacy-backup-v1"||!backup.items||typeof backup.items!=="object"||Array.isArray(backup.items)){status.textContent="Format de sauvegarde CORE non reconnu. Aucune donnée modifiée.";return;}
+  const allowedExact=new Set(LEGACY_EXACT),rawItems={},rejected=[];
+  for(const [key,value] of Object.entries(backup.items)){
+   if(typeof key!=="string"||(!allowedExact.has(key)&&!LEGACY_PREFIXES.some(prefix=>key.startsWith(prefix)))||/supabase|auth-token|access_token|refresh_token/i.test(key)){rejected.push(key);continue;}
+   const raw=backup.rawItems&&typeof backup.rawItems[key]==="string"?backup.rawItems[key]:JSON.stringify(value);
+   if(typeof raw!=="string"||raw.length>2*1024*1024){rejected.push(key);continue;}
+   rawItems[key]=raw;
+  }
+  const absent=[],conflicts=[],same=[];
+  for(const [key,raw] of Object.entries(rawItems)){
+   const existing=localStorage.getItem(key);
+   if(existing===null)absent.push(key);
+   else (existing===raw?same:conflicts).push(key);
+  }
+  pendingLegacyRestore={rawItems,absent,conflicts,same,rejected};
+  status.textContent="Fichier vérifié · "+Object.keys(rawItems).length+" clés reconnues. "+absent.length+" clés absentes peuvent être ajoutées, "+conflicts.length+" conflits seront laissés intacts, "+same.length+" déjà identiques. "+rejected.length+" clés hors liste ignorées. Aucune donnée n’a encore été modifiée.";
+  applyRestoreButton.hidden=absent.length===0;
+ }catch(error){status.textContent="Lecture du fichier impossible : "+(error&&error.message?error.message:"JSON invalide")+". Aucune donnée modifiée.";}
+});
+applyRestoreButton.addEventListener("click",()=>{
+ const status=document.getElementById("legacy-data-status");
+ if(!pendingLegacyRestore){status.textContent="Sélectionne d’abord une sauvegarde JSON à restaurer.";return;}
+ let written=0,failed=0;
+ for(const key of pendingLegacyRestore.absent){try{localStorage.setItem(key,pendingLegacyRestore.rawItems[key]);written++;}catch{failed++;}}
+ const conflicts=pendingLegacyRestore.conflicts.length;
+ pendingLegacyRestore=null;applyRestoreButton.hidden=true;
+ status.textContent="Restauration terminée · "+written+" clés ajoutées, "+conflicts+" conflits conservés sans écrasement, "+failed+" échecs. Les données sources et les autres clés restent intactes.";
+});
 </script>
 <script id="core-theme-controller">
 (()=>{const root=document.documentElement,toggles=[...document.querySelectorAll("#theme-toggle,#core-module-theme-toggle")];if(!toggles.length)return;function sync(){const light=root.dataset.coreTheme==="light",action=light?"Passer au mode nuit":"Passer au mode jour";toggles.forEach(button=>{button.setAttribute("aria-pressed",String(light));button.setAttribute("aria-label",action);button.title=action;const label=button.querySelector(".theme-toggle-label");if(label)label.textContent=light?"Nuit":"Jour"});document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute("content",light?"#f3f5f8":"#080b10"));window.dispatchEvent(new CustomEvent("core-theme-change",{detail:{theme:light?"light":"dark"}}));}function toggleTheme(){const light=root.dataset.coreTheme!=="light";if(light)root.dataset.coreTheme="light";else delete root.dataset.coreTheme;try{localStorage.setItem("core-theme",light?"light":"dark")}catch{}sync()}toggles.forEach(button=>button.addEventListener("click",toggleTheme));sync()})();
 </script>
-<div id="core-module-overlay" class="core-module-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="core-module-title"><div class="core-module-shell"><header class="core-module-bar"><div class="core-module-brand"><span class="core-module-mark">C.</span><div><strong id="core-module-title">FORGE · Force</strong><small>Dans CORE · tes données restent dans le module</small></div></div><button type="button" class="module-theme-toggle" id="core-module-theme-toggle" aria-label="Passer au mode jour" aria-pressed="false" title="Passer au mode jour"><span class="theme-toggle-icon" aria-hidden="true"><svg class="theme-icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.7 8.7 0 1 0 20.2 15.3Z"/></svg></span><span class="theme-toggle-label">Jour</span></button><button id="core-module-close" class="core-module-close" type="button" aria-label="Fermer le module et revenir à CORE">Retour à CORE <span aria-hidden="true">×</span></button></header><iframe id="core-module-frame" title="Module sportif CORE" src="about:blank" loading="eager" allow="clipboard-read; clipboard-write"></iframe></div></div><script src="./profile.js?v=core-profile-20261207"></script>
+<div id="core-module-overlay" class="core-module-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="core-module-title"><div class="core-module-shell"><header class="core-module-bar"><div class="core-module-brand"><span class="core-module-mark">C.</span><div><strong id="core-module-title">FORGE · Force</strong><small>Dans CORE · tes données restent dans le module</small></div></div><button type="button" class="module-theme-toggle" id="core-module-theme-toggle" aria-label="Passer au mode jour" aria-pressed="false" title="Passer au mode jour"><span class="theme-toggle-icon" aria-hidden="true"><svg class="theme-icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.7 8.7 0 1 0 20.2 15.3Z"/></svg></span><span class="theme-toggle-label">Jour</span></button><button id="core-module-close" class="core-module-close" type="button" aria-label="Fermer le module et revenir à CORE">Retour à CORE <span aria-hidden="true">×</span></button></header><iframe id="core-module-frame" title="Module sportif CORE" src="about:blank" loading="eager" allow="clipboard-read; clipboard-write"></iframe></div></div><script src="./core-assets/profile.js?v=core-profile-20261207"></script>
+<script src="./core-assets/core-cloud-sync.js?v=1"></script>
 </body></html>

@@ -10,6 +10,16 @@ const required = [
   "profile.js",
   "profile.css",
   "core-refinement.css",
+  "core-assets/core-native-journeys.css",
+  "core-assets/core-refinement.css",
+  "core-assets/profile.css",
+  "core-assets/core-cloud-sync.js",
+  "core-assets/core-training-model.js",
+  "core-assets/core-native-journeys.js",
+  "core-assets/core-native-training-suite.js",
+  "core-assets/profile.js",
+  "core-assets/core-native-forge-program.json",
+  "core-assets/core-native-sillage-plan.json",
   "manifest.webmanifest",
   "icon.svg",
   "imports/forge-sillage-public-backup/forge-sillage/index.html",
@@ -22,6 +32,16 @@ for (const file of required) {
 }
 
 const shell = fs.readFileSync(path.join(appRoot, "index.html"), "utf8");
+const coreShellAssetPattern = /<(?:script|link|img|iframe|source|video|audio)[^>]+(?:src|href)=["']([^"']+)["'][^>]*>/gi;
+for (const [, raw] of shell.matchAll(coreShellAssetPattern)) {
+  if (/^(?:https?:)?\/\//i.test(raw) || /^(?:#|data:|blob:|javascript:|about:blank)/i.test(raw)) continue;
+  const clean = raw.split(/[?#]/, 1)[0];
+  const resolved = clean.startsWith("/")
+    ? path.join(appRoot, clean.slice(1))
+    : path.resolve(appRoot, clean);
+  assert.ok(fs.existsSync(resolved), `Missing CORE shell asset ${raw}`);
+}
+
 assert.match(shell, /const forgePath=["']\/imports\/forge-sillage-public-backup\/forge-sillage\/index\.html["']/);
 assert.match(shell, /const sillagePath=["']\/imports\/forge-sillage-public-backup\/forge-sillage\/sillage\/index\.html["']/);
 
@@ -45,6 +65,21 @@ for (const page of activePages) {
     assert.ok(fs.existsSync(resolved), `Missing module asset ${raw} referenced by ${page}`);
   }
 }
+
+const serviceWorker = fs.readFileSync(path.join(appRoot, "sw.js"), "utf8");
+const appShellMatch = serviceWorker.match(/const APP_SHELL=\[([\s\S]*?)\];/);
+assert.ok(appShellMatch, "Service worker must declare its precache shell");
+for (const [, asset] of appShellMatch[1].matchAll(/["']([^"']+)["']/g)) {
+  const pathname = asset.split(/[?#]/, 1)[0];
+  const relative = pathname === "/" ? "index.html" : pathname.replace(/^\//, "");
+  assert.ok(fs.existsSync(path.join(appRoot, relative)), `Missing service-worker precache asset: ${asset}`);
+}
+const activeSync = fs.readFileSync(path.join(appRoot, "core-assets/core-cloud-sync.js"), "utf8");
+const syncMirror = fs.readFileSync(path.join(appRoot, "core-cloud-sync.js"), "utf8");
+assert.equal(activeSync, syncMirror, "Cloud sync source and compatibility mirror must remain identical");
+assert.match(activeSync, /localSnapshotHash/, "Cloud sync must detect concurrent local edits before applying remote data");
+assert.match(activeSync, /sync_local_changed/, "Concurrent local edit must abort local overwrite");
+assert.match(activeSync, /preserved\[scopeName\]/, "Cloud sync must preserve local records without stable IDs");
 
 const migrationFiles = fs.readdirSync("supabase/migrations").filter((file) => file.endsWith(".sql")).sort();
 assert.equal(migrationFiles.length, 0, "No deployable migrations are authorized until the 10 remote versions are reconciled with their exact source SQL. Keep reconstructions under supabase/schema-snapshots, never supabase/migrations.");
