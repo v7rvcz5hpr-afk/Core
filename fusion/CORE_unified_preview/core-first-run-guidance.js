@@ -172,19 +172,19 @@
     },
     {
       id: "training-activities",
-      match: ["Aucune activité chargée"],
+      match: ["Aucune activité chargée", "Aucune activité importée disponible."],
       copy: "Connecte ton espace privé depuis Coach pour afficher tes activités importées.",
       action: ["Ouvrir Coach", "coach"]
     },
     {
       id: "progression-volume",
-      match: ["Données d’activités en attente"],
+      match: ["Données d’activités en attente", "Le volume des quatre dernières semaines"],
       copy: "Le volume des quatre dernières semaines s’affichera quand des activités auront été importées.",
       action: ["Voir mes données", "coach"]
     },
     {
       id: "progression-records",
-      match: ["Aucun record structuré reçu"],
+      match: ["Aucun record structuré reçu", "Les records seront calculés"],
       copy: "Aucun record n’est disponible dans CORE pour l’instant. Consulte FORGE ou SILLAGE pour tes historiques.",
       action: ["Voir mes séances", "training"]
     },
@@ -258,11 +258,19 @@
     const note = doc.getElementById("progression-garmin-note");
     if (!metricGrid || !trends || !note) return;
     const card = metricGrid.closest(".card");
-    const empty = metricGrid.children.length === 0 && trends.children.length === 0;
+    const metricValues = Array.from(metricGrid.querySelectorAll(".metric strong"));
+    const hasImportedValue = metricValues.some(function (value) {
+      return value.textContent.trim() !== "—";
+    });
+    const empty = !hasImportedValue;
     note.textContent = empty
-      ? "Aucun import Garmin reçu. Consulte Coach pour voir les données disponibles; l’actualisation en direct n’est pas activée."
+      ? "Aucun import Garmin reçu. Consulte Coach para ver las conexiones disponibles; l’actualisation en direct n’est pas activée."
       : "Données issues des imports Garmin reçus. L’actualisation en direct n’est pas activée.";
     if (empty) {
+      const trendNote = trends.querySelector("p.note");
+      if (trendNote) {
+        trendNote.textContent = "Les tendances s’afficheront après réception de mesures Garmin datées.";
+      }
       addAction(card, "Ouvrir Coach", "coach");
     } else {
       card.querySelector(".core-empty-actions")?.remove();
