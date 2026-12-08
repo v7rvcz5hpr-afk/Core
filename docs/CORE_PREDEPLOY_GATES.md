@@ -41,6 +41,12 @@ Correctif appliqué dans la branche de pré-déploiement :
 5. **Migration du journal** : l'Edge Function diary existe, mais la synchronisation client complète et le round-trip doivent être testés avant d'affirmer que la migration des données locales est terminée.
 6. **PR conflictuelle** : la PR #20 doit être mise à jour par rapport à `main`, puis CI et mergeability recontrôlées.
 
+## Logs observés (fenêtre récente)
+
+- Les logs Edge Functions agrégés montrent deux requêtes avec réponse HTTP 405 (méthode non autorisée), cohérentes avec des appels de vérification GET/HEAD sur des endpoints POST-only. Aucun test authentifié réussi ne peut être déduit de ces logs.
+- Les sources `function_logs` et `function_edge_logs` ne montrent pas d'événement ERROR dans la fenêtre consultée.
+- Les erreurs SQL de diagnostic relevées pendant l'audit provenaient de requêtes exploratoires de vérification, pas d'un test fonctionnel CORE; elles ne sont pas interprétées comme une panne utilisateur.
+
 ## Règle de déploiement
 
 La branche est une préparation, pas un déploiement. Ne pas fusionner ni déployer en production tant que les tests authentifiés, les tests navigateur, les migrations et les previews nécessaires ne sont pas validés.
