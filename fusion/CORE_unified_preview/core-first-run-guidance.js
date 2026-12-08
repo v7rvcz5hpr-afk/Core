@@ -264,7 +264,7 @@
     });
     const empty = !hasImportedValue;
     note.textContent = empty
-      ? "Aucun import Garmin reçu. Consulte Coach para ver las conexiones disponibles; l’actualisation en direct n’est pas activée."
+      ? "Aucun import Garmin reçu. Consulte Coach pour voir les connexions disponibles; l’actualisation en direct n’est pas activée."
       : "Données issues des imports Garmin reçus. L’actualisation en direct n’est pas activée.";
     if (empty) {
       const trendNote = trends.querySelector("p.note");
