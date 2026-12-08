@@ -238,3 +238,88 @@ a{color:var(--gold)}
 @media(prefers-reduced-motion:reduce){
   .action:hover,.open-app:hover{transform:none}
 }
+
+/* ============================================================
+   Correctifs audit UX 2026-12-08 (P1–P12)
+   Contrastes vérifiés par calcul : #ffffff sur #c2431f = 5,1:1 ;
+   #a8a49b sur #14161a = 7,3:1 ; #5c594f sur #f5f2ec = 6,3:1.
+   ============================================================ */
+:root{--accent-strong:#c2431f;--gold-text:#f0764f}
+html[data-core-theme="light"]{--accent-strong:#c2431f;--gold-text:#a93a1a}
+
+/* P10/P1 : primaire unique et lisible dans les deux thèmes */
+.action,.open-app{background:var(--accent-strong);border-color:var(--accent-strong);color:#ffffff;min-height:44px}
+.action.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+html[data-core-theme="light"] .action.secondary{background:transparent;color:var(--ink)}
+
+/* P1 : onglet actif — fond plein contrasté, indicateur À L'INTÉRIEUR */
+.tabs button[aria-selected="true"]{background:var(--accent-strong);color:#ffffff;border-color:var(--accent-strong);box-shadow:inset 0 -3px 0 rgba(255,255,255,.85)}
+.tabs button[aria-selected="true"]::before{display:none!important}
+.tabs button[aria-selected="true"] .tab-icon{color:#ffffff;background:transparent}
+html[data-core-theme="light"] .tabs button[aria-selected="true"]{background:var(--accent-strong);color:#ffffff;border-color:var(--accent-strong)}
+html[data-core-theme="light"] .tabs button[aria-selected="true"] .tab-icon{color:#ffffff;background:transparent}
+
+/* P12 : focus clavier visible 2 px partout */
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;border-radius:6px}
+.tabs button:focus-visible,.module-launch:focus-visible,.profile-row-action:focus-visible,.action:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+
+/* P12 : zones tactiles ≥ 44 px */
+button{min-height:44px}
+.tabs button{min-height:58px}
+.profile-row-action{min-width:44px;min-height:44px;padding:10px 12px;font-size:13px;white-space:nowrap}
+.profile-theme-toggle{min-height:44px;padding:10px 14px}
+.module-launch{min-height:44px}
+.ai-clear,.ai-starts button{min-height:44px}
+.field input,.goal-form input,.goal-form select,.ai-form textarea{min-height:44px}
+.core-module-close{min-height:44px}
+
+/* P5 : en-tête compact — bascule icône seule 44 px, sous-titre une ligne */
+.brand{padding-right:0!important}
+.theme-toggle{width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;margin-left:auto}
+.theme-toggle-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.module-theme-toggle{width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center}
+.module-theme-toggle .theme-toggle-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.brand p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
+
+/* P4 : en-têtes de vue compacts */
+.view-heading{margin:6px 0 14px}
+.view-heading .section-title{margin:4px 0 0}
+.view-date{margin:4px 0 0;color:var(--muted);font-size:12px;text-transform:none}
+.today-date{text-transform:none}
+
+/* P6 : aucune forme décorative derrière du texte ; pied de page lisible */
+.hero::after,.hero:after{display:none!important;content:none!important}
+.module-launch::before,.module-launch:before{display:none!important;content:none!important}
+.card::before,.card::after{content:none!important;background:none!important}
+footer{color:var(--muted);font-size:12px;line-height:1.5}
+
+/* P8 : petits textes d'accent en contraste renforcé */
+.kicker,.ai-kicker{color:var(--gold-text)}
+.today-live-state{color:var(--gold-text);border-color:var(--gold-text)}
+.state{color:var(--muted)}
+
+/* P9 : un seul état vide par vue, grilles repliées sans données */
+.empty-state{display:none}
+body.core-disconnected .empty-state{display:flex;flex-direction:column;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent-strong);border-radius:14px;padding:18px;margin:0 0 16px}
+.empty-state p{margin:0;color:var(--ink);line-height:1.55}
+.empty-state .action{min-height:44px}
+body.core-disconnected .today-metrics{display:none}
+body.core-disconnected .today-secondary{display:none}
+body.core-disconnected .prog-data-card{display:none}
+body.core-disconnected .training-data-card{display:none}
+body.core-disconnected .coach-connected-only{display:none}
+.metric-grid:empty,.garmin-trends:empty{display:none}
+.card{min-height:0}
+
+/* P10 : unité du champ Cible */
+.goal-unit{color:var(--gold-text);font-weight:600;text-transform:none;letter-spacing:0}
+
+/* Icônes Profil dessinées */
+.profile-row-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+.profile-row-icon{color:var(--gold-text);display:grid;place-items:center}
+.profile-data-actions .profile-row-action{white-space:nowrap}
+
+.profile-row .install-app{position:static!important;margin-left:0;white-space:nowrap}
+
+/* P7 : fil CORE › module lisible */
+.core-module-brand strong{font-family:"Barlow Condensed","Inter",sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:16px}
