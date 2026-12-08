@@ -6,6 +6,8 @@ on:
       - "fusion/CORE_unified_preview/**"
       - "supabase/functions/**"
       - "supabase/config.toml"
+      - "supabase/migrations/**"
+      - "supabase/schema-snapshots/**"
       - "scripts/check-core-predeploy.mjs"
       - "docs/CORE_PREDEPLOY_GATES.md"
       - ".github/workflows/core-predeploy.yml"
