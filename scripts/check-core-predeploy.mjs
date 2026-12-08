@@ -10,6 +10,16 @@ const required = [
   "profile.js",
   "profile.css",
   "core-refinement.css",
+  "core-assets/core-native-journeys.css",
+  "core-assets/core-refinement.css",
+  "core-assets/profile.css",
+  "core-assets/core-cloud-sync.js",
+  "core-assets/core-training-model.js",
+  "core-assets/core-native-journeys.js",
+  "core-assets/core-native-training-suite.js",
+  "core-assets/profile.js",
+  "core-assets/core-native-forge-program.json",
+  "core-assets/core-native-sillage-plan.json",
   "manifest.webmanifest",
   "icon.svg",
   "imports/forge-sillage-public-backup/forge-sillage/index.html",
@@ -22,6 +32,16 @@ for (const file of required) {
 }
 
 const shell = fs.readFileSync(path.join(appRoot, "index.html"), "utf8");
+const coreShellAssetPattern = /<(?:script|link|img|iframe|source|video|audio)[^>]+(?:src|href)=["']([^"']+)["'][^>]*>/gi;
+for (const [, raw] of shell.matchAll(coreShellAssetPattern)) {
+  if (/^(?:https?:)?\/\//i.test(raw) || /^(?:#|data:|blob:|javascript:|about:blank)/i.test(raw)) continue;
+  const clean = raw.split(/[?#]/, 1)[0];
+  const resolved = clean.startsWith("/")
+    ? path.join(appRoot, clean.slice(1))
+    : path.resolve(appRoot, clean);
+  assert.ok(fs.existsSync(resolved), `Missing CORE shell asset ${raw}`);
+}
+
 assert.match(shell, /const forgePath=["']\/imports\/forge-sillage-public-backup\/forge-sillage\/index\.html["']/);
 assert.match(shell, /const sillagePath=["']\/imports\/forge-sillage-public-backup\/forge-sillage\/sillage\/index\.html["']/);
 

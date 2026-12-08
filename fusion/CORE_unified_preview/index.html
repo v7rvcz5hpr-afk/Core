@@ -111,10 +111,10 @@ main{padding-bottom:calc(94px + env(safe-area-inset-bottom));max-width:920px}
 @media(max-width:520px){.tabs{padding-left:12px!important;padding-right:12px!important}.tabs button{font-size:10px!important;gap:4px}.tabs button span{font-size:14px}.hero:after{font-size:72px}}
 @media(prefers-reduced-motion:reduce){.view.active{animation:none}}
 </style>
-<link rel="stylesheet" href="./core-native-journeys.css?v=2">
+<link rel="stylesheet" href="./core-assets/core-native-journeys.css?v=2">
 <link rel="stylesheet" href="./premium.css?v=core-theme-20261207">
-<link rel="stylesheet" href="./profile.css?v=core-profile-readable-20261207">
-<link rel="stylesheet" href="./core-refinement.css?v=core-readable-20261208">
+<link rel="stylesheet" href="./core-assets/profile.css?v=core-profile-readable-20261207">
+<link rel="stylesheet" href="./core-assets/core-refinement.css?v=core-readable-20261208">
 <style id="core-readable-mobile">
 /* CORE — lisibilité et cohérence mobile */
 :root{--core-readable-size:16px}
@@ -403,9 +403,9 @@ button,a,input,select,textarea{touch-action:manipulation}
 <footer>CORE · espace sportif en consolidation · les fonctions non raccordées sont indiquées explicitement</footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./core-training-model.js?v=core-training-record-v1"></script>
-<script src="./core-native-journeys.js?v=1"></script>
-<script src="./core-native-training-suite.js?v=1"></script>
+<script src="./core-assets/core-training-model.js?v=core-training-record-v1"></script>
+<script src="./core-assets/core-native-journeys.js?v=1"></script>
+<script src="./core-assets/core-native-training-suite.js?v=1"></script>
 <script>
 const buttons=[...document.querySelectorAll('[role="tab"][data-view]')],views=[...document.querySelectorAll('[role="tabpanel"].view')];
 function showView(id,moveFocus=false){
@@ -904,6 +904,6 @@ applyRestoreButton.addEventListener("click",()=>{
 <script id="core-theme-controller">
 (()=>{const root=document.documentElement,toggles=[...document.querySelectorAll("#theme-toggle,#core-module-theme-toggle")];if(!toggles.length)return;function sync(){const light=root.dataset.coreTheme==="light",action=light?"Passer au mode nuit":"Passer au mode jour";toggles.forEach(button=>{button.setAttribute("aria-pressed",String(light));button.setAttribute("aria-label",action);button.title=action;const label=button.querySelector(".theme-toggle-label");if(label)label.textContent=light?"Nuit":"Jour"});document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute("content",light?"#f3f5f8":"#080b10"));window.dispatchEvent(new CustomEvent("core-theme-change",{detail:{theme:light?"light":"dark"}}));}function toggleTheme(){const light=root.dataset.coreTheme!=="light";if(light)root.dataset.coreTheme="light";else delete root.dataset.coreTheme;try{localStorage.setItem("core-theme",light?"light":"dark")}catch{}sync()}toggles.forEach(button=>button.addEventListener("click",toggleTheme));sync()})();
 </script>
-<div id="core-module-overlay" class="core-module-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="core-module-title"><div class="core-module-shell"><header class="core-module-bar"><div class="core-module-brand"><span class="core-module-mark">C.</span><div><strong id="core-module-title">FORGE · Force</strong><small>Dans CORE · tes données restent dans le module</small></div></div><button type="button" class="module-theme-toggle" id="core-module-theme-toggle" aria-label="Passer au mode jour" aria-pressed="false" title="Passer au mode jour"><span class="theme-toggle-icon" aria-hidden="true"><svg class="theme-icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.7 8.7 0 1 0 20.2 15.3Z"/></svg></span><span class="theme-toggle-label">Jour</span></button><button id="core-module-close" class="core-module-close" type="button" aria-label="Fermer le module et revenir à CORE">Retour à CORE <span aria-hidden="true">×</span></button></header><iframe id="core-module-frame" title="Module sportif CORE" src="about:blank" loading="eager" allow="clipboard-read; clipboard-write"></iframe></div></div><script src="./profile.js?v=core-profile-20261207"></script>
-<script src="./core-cloud-sync.js?v=1"></script>
+<div id="core-module-overlay" class="core-module-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="core-module-title"><div class="core-module-shell"><header class="core-module-bar"><div class="core-module-brand"><span class="core-module-mark">C.</span><div><strong id="core-module-title">FORGE · Force</strong><small>Dans CORE · tes données restent dans le module</small></div></div><button type="button" class="module-theme-toggle" id="core-module-theme-toggle" aria-label="Passer au mode jour" aria-pressed="false" title="Passer au mode jour"><span class="theme-toggle-icon" aria-hidden="true"><svg class="theme-icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.7 8.7 0 1 0 20.2 15.3Z"/></svg></span><span class="theme-toggle-label">Jour</span></button><button id="core-module-close" class="core-module-close" type="button" aria-label="Fermer le module et revenir à CORE">Retour à CORE <span aria-hidden="true">×</span></button></header><iframe id="core-module-frame" title="Module sportif CORE" src="about:blank" loading="eager" allow="clipboard-read; clipboard-write"></iframe></div></div><script src="./core-assets/profile.js?v=core-profile-20261207"></script>
+<script src="./core-assets/core-cloud-sync.js?v=1"></script>
 </body></html>

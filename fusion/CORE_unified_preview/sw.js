@@ -1,5 +1,5 @@
 const CACHE_NAME="core-pwa-v6-cloud-sync";
-const APP_SHELL=["/","/manifest.webmanifest","/icon.svg","/premium.css","/profile.css?v=core-profile-readable-20261207","/profile.js?v=core-profile-20261207","/core-refinement.css?v=core-readable-20261208","/core-cloud-sync.js?v=1","/legacy-module-route-map.json","/core-training-model.js","/core-native-journeys.js?v=1","/core-native-training-suite.js?v=1","/core-native-journeys.css?v=2","/core-native-forge-program.json","/core-native-sillage-plan.json"];
+const APP_SHELL=["/","/manifest.webmanifest","/icon.svg","/premium.css","/core-assets/profile.css?v=core-profile-readable-20261207","/core-assets/profile.js?v=core-profile-20261207","/core-assets/core-refinement.css?v=core-readable-20261208","/core-assets/core-cloud-sync.js?v=1","/legacy-module-route-map.json","/core-assets/core-training-model.js","/core-assets/core-native-journeys.js?v=1","/core-assets/core-native-training-suite.js?v=1","/core-assets/core-native-journeys.css?v=2","/core-assets/core-native-forge-program.json","/core-assets/core-native-sillage-plan.json"];
 const APP_SHELL_PATHS=new Set(APP_SHELL.map(asset=>new URL(asset,self.location.origin).pathname));
 const LEGACY_MAP_URL="/legacy-module-route-map.json";
 
