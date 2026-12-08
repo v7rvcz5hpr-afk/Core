@@ -46,6 +46,11 @@ for (const page of activePages) {
   }
 }
 
+const migrationFiles = fs.readdirSync("supabase/migrations").filter((file) => file.endsWith(".sql")).sort();
+assert.ok(migrationFiles.includes("20261208060000_core_schema_baseline.sql"), "CORE baseline snapshot must remain checked in");
+assert.ok(migrationFiles.includes("20261206195900_core_diary_sync.sql"), "Diary sync migration must remain checked in");
+assert.equal(migrationFiles.length, 2, "Unexpected migration file count: reconcile original remote history before changing this gate");
+
 const config = fs.readFileSync("supabase/config.toml", "utf8");
 for (const slug of ["coach-ai", "coach-dashboard", "coach-hub", "diary"]) {
   assert.match(config, new RegExp(`\\[functions\\.${slug}\\]\\s*\\nverify_jwt\\s*=\\s*true`), `JWT verification must remain enabled for ${slug}`);
