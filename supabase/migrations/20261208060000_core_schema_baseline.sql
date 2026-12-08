@@ -1,12 +1,11 @@
--- CORE remote schema baseline captured from project fbdtqpmlnoqddnuxvppf.
--- This migration reconstructs the known CORE schema for fresh local databases.
--- It is intentionally not an incremental production migration: all objects use
--- IF NOT EXISTS / CREATE OR REPLACE where safe. Review before db reset/push.
---
--- Note: remote migration history is recorded separately and was not repaired
--- by this file. The 10 remote versions must be reconciled with source history.
+-- This is a local/bootstrap baseline snapshot only.
+-- It is intentionally excluded from the production migration path until the
+-- original seven missing migration sources and the historical versions are
+-- recovered and reconciled. A fresh local database can apply it after the
+-- config switch in the same commit, then apply later incremental migrations.
 
 create schema if not exists coach_private;
+comment on schema coach_private is 'Private CORE coaching data; no access for anon/authenticated clients.';
 revoke all on schema coach_private from public, anon, authenticated;
 grant usage on schema coach_private to service_role;
 
