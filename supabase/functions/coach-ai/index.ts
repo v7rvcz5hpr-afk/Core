@@ -48,7 +48,7 @@ Deno.serve(async req=>{
   const body=JSON.parse(raw);
   const validation=validateMessages(body?.messages);
   if(!validation.ok)return json(400,{error:"invalid_messages"},headers);
-  const messages=validation.messages;
+  const messages=validation.messages || [];
 
   const supabaseUrl=Deno.env.get("SUPABASE_URL");
   const publish=Deno.env.get("SUPABASE_ANON_KEY")||JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS")||"{}").default;
