@@ -1,52 +1,46 @@
-# CORE — gates avant mise en production
+# CORE — audit et gates pré-déploiement
 
-État vérifié le 8 décembre 2026. Ce document est une liste de blocages à lever, pas une autorisation de déploiement.
+Dernier audit : 8 décembre 2026. **Aucune mise en production autorisée par ce document.**
 
-## Contrôles confirmés
+## État Supabase vérifié
 
-- Les quatre Edge Functions `coach-ai`, `coach-dashboard`, `coach-hub` et `diary` sont `ACTIVE` avec `verify_jwt=true`.
-- `coach_private` n'accorde pas `USAGE` à `anon` ni à `authenticated`; seul `service_role` a cet accès. Les tables privées ont RLS activé et aucune policy, ce qui correspond à leur usage serveur privé.
-- La fonction `public.coach_diary_sync` est `SECURITY INVOKER`, a un `search_path` vide et son exécution est accordée uniquement à `service_role`.
-- Le contrôle GitHub Actions de la PR #20 était vert avant les derniers renforcements du script. Le nouveau commit doit repasser la CI.
-- Aucun déploiement Vercel de production et aucune migration SQL n'ont été effectués pendant cette vérification.
+- Projet `forge-sillage` (`fbdtqpmlnoqddnuxvppf`) : `ACTIVE_HEALTHY`, région `eu-west-3`, PostgreSQL 17.12.
+- Edge Functions déployées : `coach-ai` v6, `coach-dashboard` v6, `coach-hub` v6, `diary` v4. Toutes sont `ACTIVE` avec `verify_jwt=true`.
+- Les données privées restent dans `coach_private`; `anon` et `authenticated` n'ont pas accès au schéma. Les tables privées ont RLS activé et aucune policy, conformément au modèle d'accès serveur via service role. Cette configuration est à conserver.
+- `coach_diary_sync` est `SECURITY INVOKER`, `search_path` vide et EXECUTE réservé à `service_role`.
+- Les tables publiques `planned_workouts`, `training_adjustments` et `core_device_backups` ont RLS et des politiques d'accès par `auth.uid()`.
+- L'audit Supabase a signalé : la protection contre les mots de passe divulgués désactivée (warning), sept tables privées RLS sans policy (information, attendu), deux index de `training_adjustments` jamais utilisés (information, à réévaluer après usage réel). Aucun advisor de santé n'a été retourné.
 
-## Blocages à lever
+## Correction migration — verrou de sécurité
 
-### 1. Historique des migrations non reproductible
+La base distante conserve 10 versions dans `supabase_migrations.schema_migrations`. Les sources SQL originales complètes ne sont pas présentes dans le dépôt et les timestamps des SQL précédemment ajoutés ne correspondent pas aux versions distantes.
 
-La base distante enregistre les migrations suivantes :
+Correctif appliqué dans la branche de pré-déploiement :
+- Les SQL reconstruits ont été déplacés vers `supabase/schema-snapshots/`.
+- Le dossier `supabase/migrations/` ne contient volontairement aucun fichier SQL déployable.
+- `supabase/migrations/README.md` décrit la procédure de récupération et de vérification.
+- Le contrôle CI échoue si un SQL réapparaît dans le dossier des migrations avant réconciliation.
 
-- `20261201200019_initial_private_training_schema`
-- `20261201200247_private_coach_import_queue`
-- `20261201201125_coach_dashboard_read_gateway`
-- `20261201201923_hybrid_hub_authenticated_access`
-- `20261202205117_hub_unified_available_training_history`
-- `20261202205309_hub_restore_private_activity_read`
-- `20261204175521_core_v11_device_backups`
-- `20261206195833_add_private_diary_sync_store`
-- `20261206195928_fix_diary_sync_json_coalesce`
-- `20261206202707_add_training_adjustments_workout_id_index`
+**Ne pas lancer `supabase db push`, `migration repair`, ni `apply_migration` en production avant d'avoir récupéré les 10 scripts sources exacts, vérifié l'historique local/remote, reconstruit une base locale propre et validé les invariants.** Les snapshots sont des reconstructions d'observation, pas des migrations de production.
 
-Le dépôt contient actuellement un seul fichier dans `supabase/migrations` : `20261206195900_core_diary_sync.sql`. Ce fichier ne correspond pas exactement à un timestamp de l'historique distant.
+## Correctifs code ajoutés dans la branche
 
-**À faire avant toute future migration ou tout déploiement de schéma :** récupérer les migrations manquantes si leurs sources sont disponibles; sinon capturer l'état actuel via la procédure Supabase `db pull --remote`, examiner le diff, vérifier sur une base locale propre et comparer les historiques. Ne pas exécuter `migration repair` à l'aveugle et ne pas pousser de migration tant que la différence n'est pas comprise.
+- CORS explicite, restrictions d'origine, JWT obligatoire et en-têtes SDK de retry/trace sur les quatre Edge Functions.
+- Corrections de validation Bearer, typage et vérifications statiques.
+- Scan des assets frontend contre des références de clés serveur.
+- Tests anti-usurpation de domaine Preview.
+- `coach-hub` prend désormais en charge les variables Supabase modernes `SUPABASE_PUBLISHABLE_KEYS` et `SUPABASE_SECRET_KEYS`, en plus des variables legacy.
+- CI syntaxe JavaScript, scripts inline, `deno check`, sécurité de migration et existence des assets.
 
-Référence officielle : https://supabase.com/docs/guides/deployment/database-migrations
+## Vérifications non réalisées / bloqueurs
 
-### 2. Test fonctionnel authentifié
+1. **Tests fonctionnels authentifiés** : besoin d'une session de test autorisée pour Coach IA, dashboard, check-in et diary sync. Pas de JWT de test disponible dans cet audit.
+2. **Tests navigateur réels** : les réponses HTTP 200 précédemment vérifiées ne remplacent pas un test interaction, iPhone/VoiceOver, sauvegarde/restauration et parcours FORGE/SILLAGE.
+3. **Vercel Hobby** : le quota de builds a empêché certains previews. Les checks de build et tests E2E doivent être relancés quand le quota le permet.
+4. **Auth leaked password protection** : Supabase signale le réglage désactivé. À activer si le plan le permet; sinon documenter la limitation et garder des règles de mot de passe robustes.
+5. **Migration du journal** : l'Edge Function diary existe, mais la synchronisation client complète et le round-trip doivent être testés avant d'affirmer que la migration des données locales est terminée.
+6. **PR conflictuelle** : la PR #20 doit être mise à jour par rapport à `main`, puis CI et mergeability recontrôlées.
 
-Les appels authentifiés au Coach IA, dashboard, check-in et diary sync restent à effectuer avec une session de test autorisée. Aucun JWT de test n'était disponible pendant cet audit. Vérifier également les réponses attendues pour utilisateur non connecté, compte non confirmé et origine non autorisée, sans utiliser de données Garmin fictives.
+## Règle de déploiement
 
-### 3. Preview Vercel
-
-Les vérifications Vercel ont été bloquées par la limite de builds du plan Hobby. Refaire le test complet de la preview après rétablissement du quota; ce blocage n'est pas corrigé par un changement de code.
-
-### 4. Auth — protection des mots de passe compromis
-
-L'advisor Supabase signale que la protection contre les mots de passe divulgués est désactivée. Supabase indique que cette option est disponible sur Pro et supérieur. Si le projet reste sur un plan qui ne la propose pas, noter cette limitation et conserver une politique de mot de passe solide; ne pas prétendre que le réglage est activé.
-
-Référence officielle : https://supabase.com/docs/guides/auth/password-security
-
-## Décision de déploiement
-
-Ne pas déployer tant que les tests fonctionnels authentifiés et la preview ne sont pas validés. La divergence de migrations doit être résolue avant tout changement de schéma; elle ne doit pas être « réparée » par une migration inventée.
+La branche est une préparation, pas un déploiement. Ne pas fusionner ni déployer en production tant que les tests authentifiés, les tests navigateur, les migrations et les previews nécessaires ne sont pas validés.
