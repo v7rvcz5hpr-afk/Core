@@ -84,3 +84,10 @@ Cette branche est un correctif de pré-déploiement. Aucun merge vers `main`, d�
 - La validation des check-ins est extraite dans un module testable ; tests ajoutés pour les limites, l'UTF-8, les types et les bornes.
 - L'interface de plan natif vérifie désormais les échecs de stockage pour dissocier, changer le statut ou annuler un créneau, et ne rafraîchit pas l'UI comme si l'opération avait réussi. Le parseur de base d'objectifs récupère proprement les valeurs localStorage mal formées/non-object.
 - Le premier CI sur cette correction a échoué sur un problème de narrowing TypeScript (validation.value potentiellement undefined). Le correctif non-null est appliqué ; un nouveau run doit confirmer la correction avant validation finale.
+
+
+### Diary sync request hardening — 8 décembre 2026
+
+- La fonction diary lisait auparavant le corps complet avec req.text() avant de vérifier la limite de 1,8 Mo. Elle utilise maintenant le même lecteur streaming borné que Coach Hub, avec rejet précoce des corps trop grands.
+- Les requêtes POST diary exigent application/json ; les corps trop grands renvoient 413 et les corps mal formés/UTF-8 invalides 400, le type non supporté 415.
+- Le contrôle profond du schéma records et les garanties transactionnelles du RPC SQL coach_diary_sync restent à vérifier à partir du SQL source et d'un test authentifié ; aucun RPC réel n'a été exécuté pendant cet audit.
