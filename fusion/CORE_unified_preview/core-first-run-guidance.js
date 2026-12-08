@@ -31,38 +31,9 @@
   doc.head.append(style);
 
   const today = doc.getElementById("today");
-  if (!today) return;
-  const heading = today.querySelector(".today-heading");
-  const overview = doc.createElement("div");
-  overview.id = "today-data-overview";
-
-  const firstRun = doc.createElement("article");
-  firstRun.id = "today-first-run";
-  firstRun.className = "card first-run-card";
-  firstRun.innerHTML =
-    '<div class="first-run-kicker">Première étape</div>' +
-    "<h3>Choisis ta discipline pour démarrer</h3>" +
-    "<p>Commence par une séance de force ou de course. Tu pourras ensuite retrouver tes séances, ton point forme et tes données importées dans CORE.</p>" +
-    '<div class="first-run-modules">' +
-      "<div><strong>FORGE</strong><span>Musculation, force et préparation physique.</span></div>" +
-      "<div><strong>SILLAGE</strong><span>Course à pied, endurance et objectifs.</span></div>" +
-    "</div>" +
-    '<div class="actions">' +
-      '<button class="action" type="button" data-view-link="training">Choisir ma discipline</button>' +
-      '<button class="action secondary" type="button" data-view-link="coach">Me connecter</button>' +
-    "</div>" +
-    '<details class="term-help"><summary>Comprendre les indicateurs sportifs</summary>' +
-      "<dl><dt>HRV</dt><dd>Variabilité de la fréquence cardiaque.</dd>" +
-      "<dt>FC au repos</dt><dd>Fréquence cardiaque mesurée au repos.</dd>" +
-      "<dt>Body Battery</dt><dd>Estimation Garmin de ta réserve d’énergie.</dd>" +
-      "<dt>Check-in</dt><dd>Ton point forme du jour : énergie, fatigue, courbatures et douleurs.</dd></dl>" +
-    "</details>";
-
-  Array.from(today.children).forEach(function (child) {
-    if (child !== heading) overview.append(child);
-  });
-  if (heading) today.insertBefore(firstRun, heading.nextSibling);
-  today.append(overview);
+  const firstRun = doc.getElementById("today-first-run");
+  const overview = doc.getElementById("today-data-overview");
+  if (!today || !firstRun || !overview) return;
 
   const dashboardData = doc.getElementById("dashboard-data");
   function syncHomeMode() {
@@ -84,7 +55,6 @@
       if (tab) tab.click();
     });
   }
-  firstRun.querySelectorAll("[data-view-link]").forEach(connectView);
 
   const authCard = doc.getElementById("auth-card");
   const loginForm = doc.getElementById("magic-link-form");
