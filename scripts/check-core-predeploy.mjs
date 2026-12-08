@@ -48,6 +48,12 @@ for (const page of activePages) {
 
 const migrationFiles = fs.readdirSync("supabase/migrations").filter((file) => file.endsWith(".sql")).sort();
 assert.equal(migrationFiles.length, 0, "No deployable migrations are authorized until the 10 remote versions are reconciled with their exact source SQL. Keep reconstructions under supabase/schema-snapshots, never supabase/migrations.");
+assert.ok(fs.existsSync("supabase/migrations/README.md"), "Migration safety lock documentation must be present");
+assert.ok(fs.existsSync("supabase/schema-snapshots/core_schema_baseline.sql"), "Reconstructed schema snapshot must be archived outside migration path");
+assert.ok(fs.existsSync("supabase/schema-snapshots/diary_sync_reconstruction.sql"), "Diary reconstruction must be archived outside migration path");
+const hubSource = fs.readFileSync("supabase/functions/coach-hub/index.ts", "utf8");
+assert.match(hubSource, /SUPABASE_PUBLISHABLE_KEYS/, "coach-hub must support Supabase publishable key environment");
+assert.match(hubSource, /SUPABASE_SECRET_KEYS/, "coach-hub must support Supabase secret key environment");
 
 const config = fs.readFileSync("supabase/config.toml", "utf8");
 for (const slug of ["coach-ai", "coach-dashboard", "coach-hub", "diary"]) {
