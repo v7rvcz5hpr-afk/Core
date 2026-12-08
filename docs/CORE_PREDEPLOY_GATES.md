@@ -68,7 +68,7 @@ La branche est une préparation, pas un déploiement. Ne pas fusionner ni déplo
 
 ### Vérifications encore nécessaires
 
-- Les nouveaux tests CI doivent réussir sur cette branche ; aucun résultat n'est présumé avant le retour de GitHub Actions.
+- GitHub Actions run `48126606076` (commit `f52520e`) : succès. `deno check`, les deux suites de tests Node et le contrôle statique pré-déploiement sont passés.
 - Le test d'intégration cloud réel, authentifié et multi-appareils reste à réaliser : la protection locale réduit le risque de perte mais ne remplace pas un test de concurrence du RPC serveur.
 - Aucun test iPhone/VoiceOver, aucun test de restauration avec une sauvegarde réelle, et aucun test de compte authentifié ne sont revendiqués.
 - Les 10 migrations distantes restent à réconcilier avec les SQL originaux. Les snapshots ne doivent pas être appliqués.
