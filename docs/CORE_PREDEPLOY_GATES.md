@@ -75,3 +75,12 @@ La branche est une préparation, pas un déploiement. Ne pas fusionner ni déplo
 - La Preview doit être créée et contrôlée quand le quota Vercel le permettra ; vérifier les assets CORE sous `core-assets/`, les routes legacy et les parcours authentifiés avant de sortir la PR #19 du brouillon.
 
 Cette branche est un correctif de pré-déploiement. Aucun merge vers `main`, déploiement de production, déploiement d'Edge Function ni changement de données Supabase n'a été effectué par cette passe.
+
+
+### Coach Hub request hardening — 8 décembre 2026
+
+- coach-hub lisait auparavant le corps complet avec req.text() avant de vérifier la limite de 4 Ko. Il utilise maintenant un lecteur streaming avec limite d'octets, rejette les corps trop grands avant traitement et refuse les JSON mal encodés ou mal formés.
+- Les POST doivent déclarer application/json ; les erreurs de taille renvoient 413 et les erreurs de format 400/415, sans être transformées en erreur serveur générique.
+- La validation des check-ins est extraite dans un module testable ; tests ajoutés pour les limites, l'UTF-8, les types et les bornes.
+- L'interface de plan natif vérifie désormais les échecs de stockage pour dissocier, changer le statut ou annuler un créneau, et ne rafraîchit pas l'UI comme si l'opération avait réussi. Le parseur de base d'objectifs récupère proprement les valeurs localStorage mal formées/non-object.
+- Le premier CI sur cette correction a échoué sur un problème de narrowing TypeScript (validation.value potentiellement undefined). Le correctif non-null est appliqué ; un nouveau run doit confirmer la correction avant validation finale.
