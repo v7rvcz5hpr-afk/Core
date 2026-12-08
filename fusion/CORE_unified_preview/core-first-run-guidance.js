@@ -90,9 +90,32 @@
     );
   }
   const aiStatus = doc.getElementById("ai-status");
-  if (aiStatus) {
-    aiStatus.textContent =
-      "Le Coach IA reste désactivé tant que tu ne donnes pas ton accord explicite.";
+  if (aiStatus && consent) {
+    function syncConsentStatus() {
+      aiStatus.textContent = consent.checked
+        ? "Accord actif pour cette conversation. Tu peux le retirer pour les prochains messages."
+        : "Le Coach IA reste désactivé tant que tu ne donnes pas ton accord explicite.";
+    }
+    syncConsentStatus();
+    consent.addEventListener("change", syncConsentStatus);
+  }
+  const aiFootnote = doc.querySelector("#ai-panel .ai-footnote");
+  if (aiFootnote) {
+    aiFootnote.textContent =
+      "La conversation n’est pas enregistrée sur un serveur par CORE pour le moment et disparaît à la déconnexion ou à l’effacement. Tu peux retirer ton accord pour les prochains messages; cela n’annule pas les envois déjà effectués. Le coach conseille, mais ne modifie jamais tes séances ni tes données.";
+  }
+
+  const recoveryCard = today.querySelector(".today-main-card");
+  if (recoveryCard && !recoveryCard.querySelector(".term-help")) {
+    const termHelp = doc.createElement("details");
+    termHelp.className = "term-help";
+    termHelp.innerHTML =
+      "<summary>Comprendre les indicateurs sportifs</summary>" +
+      "<dl><dt>HRV</dt><dd>Variabilité de la fréquence cardiaque.</dd>" +
+      "<dt>FC au repos</dt><dd>Fréquence cardiaque mesurée au repos.</dd>" +
+      "<dt>Body Battery</dt><dd>Estimation Garmin de ta réserve d’énergie.</dd>" +
+      "<dt>Check-in</dt><dd>Ton point forme du jour : énergie, fatigue, courbatures et douleurs.</dd></dl>";
+    recoveryCard.append(termHelp);
   }
 
   const checkinTitle = Array.from(today.querySelectorAll("h3")).find(function (node) {
@@ -227,5 +250,30 @@
       subtree: true,
       characterData: true
     });
+  }
+
+  function syncProgressionGarmin() {
+    const metricGrid = doc.getElementById("progression-garmin");
+    const trends = doc.getElementById("progression-garmin-trends");
+    const note = doc.getElementById("progression-garmin-note");
+    if (!metricGrid || !trends || !note) return;
+    const card = metricGrid.closest(".card");
+    const empty = metricGrid.children.length === 0 && trends.children.length === 0;
+    note.textContent = empty
+      ? "Aucun import Garmin reçu. Consulte Coach pour voir les données disponibles; l’actualisation en direct n’est pas activée."
+      : "Données issues des imports Garmin reçus. L’actualisation en direct n’est pas activée.";
+    if (empty) {
+      addAction(card, "Ouvrir Coach", "coach");
+    } else {
+      card.querySelector(".core-empty-actions")?.remove();
+    }
+  }
+  const garminGrid = doc.getElementById("progression-garmin");
+  const garminTrends = doc.getElementById("progression-garmin-trends");
+  if (garminGrid && garminTrends) {
+    syncProgressionGarmin();
+    const observer = new MutationObserver(syncProgressionGarmin);
+    observer.observe(garminGrid, { childList: true, subtree: true });
+    observer.observe(garminTrends, { childList: true, subtree: true });
   }
 })();
