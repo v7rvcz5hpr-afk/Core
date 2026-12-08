@@ -10,7 +10,7 @@ on:
       - "docs/CORE_PREDEPLOY_GATES.md"
       - ".github/workflows/core-predeploy.yml"
   push:
-    branches: [main]
+    branches: [main, "fix/**"]
     paths:
       - "fusion/CORE_unified_preview/**"
       - "supabase/functions/**"
