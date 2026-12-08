@@ -37,7 +37,7 @@ Deno.serve(async req=>{
  try{parsed=JSON.parse(body);}catch{return out(400,{error:"invalid_json"});}
  const validation=validateCheckin(parsed);
  if(!validation.ok)return out(400,{error:validation.error});
- const b=validation.value;
+ const b=validation.value!;
  fn="coach_hub_save_checkin";Object.assign(args,{p_energy:b.energy,p_fatigue:b.fatigue,p_soreness:b.soreness,p_pain:b.pain,p_available_minutes:b.available_minutes,p_notes:b.notes});
  }
  const r=await fetch(url+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:service,Authorization:"Bearer "+service,"Content-Type":"application/json"},body:JSON.stringify(args),signal:AbortSignal.timeout(8000)});
