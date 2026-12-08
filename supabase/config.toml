@@ -10,9 +10,3 @@ verify_jwt = true
 
 [functions.diary]
 verify_jwt = true
-
-# Local schema bootstrap snapshot. This is intentionally local-only and must
-# not be used by production "supabase db push" while remote migration history
-# remains unreconciled. Recover original historical migrations first.
-[db.migrations]
-schema_paths = []
