@@ -894,3 +894,242 @@ html[data-core-theme="light"] .ai-composer-meta,html[data-core-theme="light"] .a
 @media(prefers-reduced-motion:reduce){
   .tabs button,.theme-toggle,.action,.module-launch,.view.active{transition:none!important;animation:none!important;transform:none!important}
 }
+
+
+/* CORE Sports UI · inspiration from Strava activity clarity, Garmin modularity,
+   and WHOOP's at-a-glance recovery hierarchy. Original CORE visual language. */
+:root{
+  --core-ink-strong:#f7f5ef;
+  --core-glow:rgba(216,189,139,.12);
+  --core-card-radius:22px;
+  --core-card-shadow:0 16px 42px rgba(0,0,0,.18);
+  --core-card-shadow-hover:0 20px 50px rgba(0,0,0,.25);
+  --core-motion:180ms cubic-bezier(.2,.7,.2,1);
+}
+body{
+  background:
+    radial-gradient(ellipse at 12% 4%,rgba(198,140,88,.075),transparent 30%),
+    radial-gradient(ellipse at 92% 18%,rgba(143,201,193,.065),transparent 28%),
+    var(--bg);
+}
+.brand .mark{
+  position:relative;
+  box-shadow:0 8px 26px rgba(216,189,139,.15),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.hero{
+  isolation:isolate;
+  border-radius:28px!important;
+  border-color:rgba(216,189,139,.26)!important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(216,189,139,.14),transparent 42%),
+    linear-gradient(145deg,#1d2734 0%,#111821 72%)!important;
+  box-shadow:0 24px 70px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:220px;height:220px;
+  right:-88px;top:-112px;
+  border:1px solid rgba(216,189,139,.12);
+  border-radius:50%;
+  box-shadow:0 0 0 24px rgba(216,189,139,.025),0 0 0 52px rgba(216,189,139,.018);
+  pointer-events:none;
+}
+.hero .status{gap:8px}
+.hero .pill{
+  border-color:rgba(216,189,139,.19);
+  background:rgba(255,255,255,.035);
+  color:#d5dbe2;
+  padding:7px 11px;
+  letter-spacing:.01em;
+}
+.section-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.card,.today-main-card,.module-launch,.ai-panel{
+  border-radius:var(--core-card-radius)!important;
+  box-shadow:var(--core-card-shadow)!important;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.card{
+  position:relative;
+  overflow:hidden;
+  transition:transform var(--core-motion),border-color var(--core-motion),box-shadow var(--core-motion);
+}
+.card:before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);
+  pointer-events:none;
+}
+.card-head{align-items:center}
+.card-head .symbol{
+  border:1px solid rgba(255,255,255,.07);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.today-main-card{
+  border-color:rgba(216,189,139,.22)!important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(216,189,139,.085),transparent 44%),
+    var(--core-card-bg)!important;
+}
+.today-main-card .card-head h3{font-size:18px!important}
+.today-metrics{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px!important;
+  margin:16px 0 12px;
+}
+.today-metric{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:7px;
+  padding:14px 12px!important;
+  border:1px solid var(--core-card-border)!important;
+  border-radius:16px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015))!important;
+}
+.today-metric strong{
+  font-size:clamp(20px,3vw,29px)!important;
+  font-weight:760;
+  letter-spacing:-.045em;
+  line-height:1.08!important;
+}
+.today-metric span{
+  font-size:12px!important;
+  line-height:1.35!important;
+  color:var(--core-muted-strong)!important;
+}
+.today-note{
+  padding:10px 12px;
+  border-left:2px solid rgba(216,189,139,.4);
+  background:rgba(216,189,139,.045);
+  border-radius:0 10px 10px 0;
+}
+.today-grid>.card{
+  display:flex;
+  flex-direction:column;
+  min-height:100%;
+}
+.today-grid>.card .actions{margin-top:auto;padding-top:12px}
+.today-grid>.card .actions .action{width:100%}
+.metric-grid{grid-auto-rows:1fr}
+.metric{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:6px;
+  border-radius:16px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015))!important;
+}
+.metric strong{letter-spacing:-.045em}
+.module-launch{
+  position:relative;
+  overflow:hidden;
+  border-radius:20px!important;
+  transition:transform var(--core-motion),border-color var(--core-motion),box-shadow var(--core-motion);
+}
+.module-launch:after{
+  content:"";
+  position:absolute;
+  width:120px;height:120px;
+  right:-56px;bottom:-68px;
+  border-radius:50%;
+  border:1px solid rgba(216,189,139,.1);
+  box-shadow:0 0 0 18px rgba(216,189,139,.025);
+  pointer-events:none;
+}
+.module-launch em{letter-spacing:.015em}
+.activity,.workout-item,.goal-item,.today-data-item{
+  padding-block:14px!important;
+  border-bottom-color:var(--core-card-border)!important;
+}
+.activity strong,.workout-item strong,.today-data-item strong{
+  font-size:15px!important;
+  font-weight:730;
+}
+.activity span,.workout-item span,.today-data-item span{
+  line-height:1.55!important;
+}
+.workout-status,.status,.pill{
+  border-radius:999px;
+}
+.tabs{
+  border:1px solid rgba(216,189,139,.13);
+  border-radius:22px;
+}
+.tabs button{
+  position:relative;
+  border:1px solid transparent!important;
+  transition:background var(--core-motion),color var(--core-motion),transform var(--core-motion);
+}
+.tabs button[aria-selected="true"]{
+  box-shadow:0 8px 22px rgba(199,166,107,.14),inset 0 1px 0 rgba(255,255,255,.3)!important;
+}
+.action,.module-switch button,.ai-starts button{
+  transition:transform var(--core-motion),filter var(--core-motion),background var(--core-motion),border-color var(--core-motion);
+}
+.action:not(:disabled):active,.tabs button:active,.module-launch:active{transform:scale(.985)}
+@media(hover:hover) and (pointer:fine){
+  .card:hover{border-color:rgba(216,189,139,.18)!important;box-shadow:var(--core-card-shadow-hover)!important}
+  .module-launch:hover{transform:translateY(-2px);border-color:rgba(216,189,139,.34)!important;box-shadow:var(--core-card-shadow-hover)!important}
+  .action:not(:disabled):hover{filter:brightness(1.045)}
+}
+@media(min-width:800px){
+  .today-grid{align-items:stretch}
+  .today-main-card{margin-bottom:18px!important}
+  .module-launch-grid{gap:16px}
+}
+@media(max-width:700px){
+  .today-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .today-metric{min-height:84px;padding:13px!important}
+  .today-metric strong{font-size:25px!important}
+  .today-metric span{font-size:12px!important}
+  .today-note{font-size:12.5px!important}
+  .tabs{
+    border-radius:20px 20px 0 0!important;
+    border-bottom:0!important;
+    background:rgba(8,11,16,.91)!important;
+    box-shadow:0 -10px 34px rgba(0,0,0,.18)!important;
+    backdrop-filter:blur(24px) saturate(140%)!important;
+    -webkit-backdrop-filter:blur(24px) saturate(140%)!important;
+  }
+  .tabs button[aria-selected="true"]{transform:translateY(-1px)}
+}
+@media(max-width:360px){
+  .today-metric{min-height:78px;padding:11px!important}
+  .today-metric strong{font-size:22px!important}
+}
+html[data-core-theme="light"] body{
+  background:
+    radial-gradient(ellipse at 10% 0%,rgba(198,140,88,.07),transparent 32%),
+    radial-gradient(ellipse at 92% 14%,rgba(143,201,193,.08),transparent 28%),
+    #f5f7fa!important;
+}
+html[data-core-theme="light"] .hero{
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(216,189,139,.2),transparent 42%),
+    linear-gradient(145deg,#fffdf8,#f1f4f8)!important;
+  box-shadow:0 16px 44px rgba(31,43,58,.07),inset 0 1px 0 #fff!important;
+}
+html[data-core-theme="light"] .hero .pill{color:#526174;background:rgba(255,255,255,.62);border-color:#e2e7ee}
+html[data-core-theme="light"] .today-metric,html[data-core-theme="light"] .metric{
+  background:linear-gradient(145deg,#fff,#f7f9fc)!important;
+}
+html[data-core-theme="light"] .today-metric span{color:#526174!important}
+html[data-core-theme="light"] .today-note{background:#f8f2e7;border-left-color:#c5a873}
+html[data-core-theme="light"] .tabs{
+  box-shadow:0 -8px 28px rgba(31,43,58,.07)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .card,.module-launch,.tabs button,.action,.module-switch button,.ai-starts button{transition:none!important}
+  .action:not(:disabled):active,.tabs button:active,.module-launch:active{transform:none}
+}
