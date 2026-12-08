@@ -100,10 +100,10 @@ function renderPlans(){
   const remove=el("button","secondary-button","Annuler le créneau");remove.type="button";remove.dataset.planCancel=p.id;actions.append(remove);card.append(actions);host.append(card);
  });
  if(filtered.length>shown.length)host.append(el("small","note",shown.length+" affichés sur "+filtered.length+" résultats. Affine le filtre pour consulter les autres."));
- host.querySelectorAll("[data-plan-unlink]").forEach(b=>b.addEventListener("click",()=>{const all=plans(),p=all.find(x=>x.id===b.dataset.planUnlink);if(!p)return;delete p.linkedActivity;write(PLAN_KEY,all);renderPlans()}));
+ host.querySelectorAll("[data-plan-unlink]").forEach(b=>b.addEventListener("click",()=>{const all=plans(),p=all.find(x=>x.id===b.dataset.planUnlink);if(!p)return;delete p.linkedActivity;if(!write(PLAN_KEY,all)){$("native-plan-link-status").textContent="Stockage local indisponible : la dissociation n’a pas été enregistrée.";return}renderPlans()}));
  populatePlanLinkSelects();
- host.querySelectorAll("[data-plan-toggle]").forEach(b=>b.addEventListener("click",()=>{const all=plans(),p=all.find(x=>x.id===b.dataset.planToggle);if(!p)return;if(p.status==="Réalisée"){p.status="Prévue";p.completedAt=null;delete p.linkedActivity}else{p.status="Réalisée";p.completedAt=new Date().toISOString()}write(PLAN_KEY,all);renderPlans()}));
- host.querySelectorAll("[data-plan-cancel]").forEach(b=>b.addEventListener("click",()=>{const all=plans(),p=all.find(x=>x.id===b.dataset.planCancel);if(!p)return;p.status="Annulée";write(PLAN_KEY,all);renderPlans()}));
+ host.querySelectorAll("[data-plan-toggle]").forEach(b=>b.addEventListener("click",()=>{const all=plans(),p=all.find(x=>x.id===b.dataset.planToggle);if(!p)return;if(p.status==="Réalisée"){p.status="Prévue";p.completedAt=null;delete p.linkedActivity}else{p.status="Réalisée";p.completedAt=new Date().toISOString()}if(!write(PLAN_KEY,all)){$("native-plan-link-status").textContent="Stockage local indisponible : le statut n’a pas été modifié.";return}renderPlans()}));
+ host.querySelectorAll("[data-plan-cancel]").forEach(b=>b.addEventListener("click",()=>{const all=plans(),p=all.find(x=>x.id===b.dataset.planCancel);if(!p)return;p.status="Annulée";if(!write(PLAN_KEY,all)){$("native-plan-link-status").textContent="Stockage local indisponible : l’annulation n’a pas été enregistrée.";return}renderPlans()}));
 }
 function importRunPlan(){
  if(!sillageData?.sessions){$("native-plan-import-status").textContent="Le plan source n’a pas pu être chargé.";return}
@@ -119,7 +119,7 @@ function addPlan(e){e.preventDefault();const f=e.currentTarget,d=new FormData(f)
  const all=plans();all.push({id:id(),sourceId:"native-plan:"+id(),source:"native",date,title,type:String(d.get("type")||"run"),minutes,distanceKm:distance,note:String(d.get("note")||"").slice(0,1200),status:"Prévue"});
  if(!write(PLAN_KEY,all)){alert("Stockage local indisponible.");return}f.reset();f.elements.date.value=today();renderPlans();
 }
-function goalsDb(){const x=read(GOAL_KEY,{goals:[],records:[],legacyImports:[]});x.goals=Array.isArray(x.goals)?x.goals:[];x.records=Array.isArray(x.records)?x.records:[];x.legacyImports=Array.isArray(x.legacyImports)?x.legacyImports:[];return x}
+function goalsDb(){const raw=read(GOAL_KEY,{goals:[],records:[],legacyImports:[]});const x=raw&&typeof raw==="object"&&!Array.isArray(raw)?raw:{goals:[],records:[],legacyImports:[]};x.goals=Array.isArray(x.goals)?x.goals:[];x.records=Array.isArray(x.records)?x.records:[];x.legacyImports=Array.isArray(x.legacyImports)?x.legacyImports:[];return x}
 function renderGoals(){
  const db=goalsDb(),gh=$("native-goals-list"),rh=$("native-records-list"),bestHost=$("native-strength-best");gh.replaceChildren();rh.replaceChildren();bestHost.replaceChildren();
  db.goals.forEach(g=>{const card=el("article","native-record");card.append(el("strong","",g.title),el("p","native-record-meta","Cible "+g.target+" "+g.unit+(g.date?" · échéance "+g.date:"")));gh.append(card)});

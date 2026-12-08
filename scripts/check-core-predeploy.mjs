@@ -66,6 +66,21 @@ for (const page of activePages) {
   }
 }
 
+const serviceWorker = fs.readFileSync(path.join(appRoot, "sw.js"), "utf8");
+const appShellMatch = serviceWorker.match(/const APP_SHELL=\[([\s\S]*?)\];/);
+assert.ok(appShellMatch, "Service worker must declare its precache shell");
+for (const [, asset] of appShellMatch[1].matchAll(/["']([^"']+)["']/g)) {
+  const pathname = asset.split(/[?#]/, 1)[0];
+  const relative = pathname === "/" ? "index.html" : pathname.replace(/^\//, "");
+  assert.ok(fs.existsSync(path.join(appRoot, relative)), `Missing service-worker precache asset: ${asset}`);
+}
+const activeSync = fs.readFileSync(path.join(appRoot, "core-assets/core-cloud-sync.js"), "utf8");
+const syncMirror = fs.readFileSync(path.join(appRoot, "core-cloud-sync.js"), "utf8");
+assert.equal(activeSync, syncMirror, "Cloud sync source and compatibility mirror must remain identical");
+assert.match(activeSync, /localSnapshotHash/, "Cloud sync must detect concurrent local edits before applying remote data");
+assert.match(activeSync, /sync_local_changed/, "Concurrent local edit must abort local overwrite");
+assert.match(activeSync, /preserved\[scopeName\]/, "Cloud sync must preserve local records without stable IDs");
+
 const migrationFiles = fs.readdirSync("supabase/migrations").filter((file) => file.endsWith(".sql")).sort();
 assert.equal(migrationFiles.length, 0, "No deployable migrations are authorized until the 10 remote versions are reconciled with their exact source SQL. Keep reconstructions under supabase/schema-snapshots, never supabase/migrations.");
 assert.ok(fs.existsSync("supabase/migrations/README.md"), "Migration safety lock documentation must be present");

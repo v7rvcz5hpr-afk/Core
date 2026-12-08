@@ -50,3 +50,44 @@ Correctif appliqué dans la branche de pré-déploiement :
 ## Règle de déploiement
 
 La branche est une préparation, pas un déploiement. Ne pas fusionner ni déployer en production tant que les tests authentifiés, les tests navigateur, les migrations et les previews nécessaires ne sont pas validés.
+
+## Audit complémentaire — 8 décembre 2026 (branche de correctifs)
+
+### Corrections de code apportées
+
+- Synchronisation multi-appareils : les entrées locales sans identifiant stable ou non normalisables étaient exclues du modèle de fusion, puis le carnet reconstruit pouvait les effacer malgré le message indiquant qu'elles restaient sur l'appareil. Elles sont maintenant conservées dans leurs collections locales pendant la fusion.
+- Synchronisation multi-appareils : une modification locale pendant l'aller-retour réseau pouvait être écrasée par l'état calculé au début de la synchronisation. Le client calcule désormais une empreinte de l'ensemble des collections locales et abandonne avant l'écriture si elles ont changé. Le compte actif et le consentement sont toujours revérifiés.
+- Les deux copies du script cloud sync (racine et `core-assets/`) sont mises à jour ensemble et le contrôle pré-déploiement vérifie qu'elles restent identiques.
+- Le contrôle statique vérifie maintenant que chaque ressource du précache du service worker existe dans l'arbre de déploiement.
+
+### CI renforcée
+
+- Le workflow exécute explicitement les tests Node du modèle d'entraînement et de la validation des messages du Coach IA, au lieu de seulement vérifier la syntaxe des fichiers.
+- Les changements de migrations et de snapshots Supabase déclenchent également le workflow sur les pushes.
+- Ajout d'un déclenchement manuel du workflow.
+
+### Vérifications encore nécessaires
+
+- GitHub Actions run `48126606076` (commit `f52520e`) : succès. `deno check`, les deux suites de tests Node et le contrôle statique pré-déploiement sont passés.
+- Le test d'intégration cloud réel, authentifié et multi-appareils reste à réaliser : la protection locale réduit le risque de perte mais ne remplace pas un test de concurrence du RPC serveur.
+- Aucun test iPhone/VoiceOver, aucun test de restauration avec une sauvegarde réelle, et aucun test de compte authentifié ne sont revendiqués.
+- Les 10 migrations distantes restent à réconcilier avec les SQL originaux. Les snapshots ne doivent pas être appliqués.
+- La Preview doit être créée et contrôlée quand le quota Vercel le permettra ; vérifier les assets CORE sous `core-assets/`, les routes legacy et les parcours authentifiés avant de sortir la PR #19 du brouillon.
+
+Cette branche est un correctif de pré-déploiement. Aucun merge vers `main`, déploiement de production, déploiement d'Edge Function ni changement de données Supabase n'a été effectué par cette passe.
+
+
+### Coach Hub request hardening — 8 décembre 2026
+
+- coach-hub lisait auparavant le corps complet avec req.text() avant de vérifier la limite de 4 Ko. Il utilise maintenant un lecteur streaming avec limite d'octets, rejette les corps trop grands avant traitement et refuse les JSON mal encodés ou mal formés.
+- Les POST doivent déclarer application/json ; les erreurs de taille renvoient 413 et les erreurs de format 400/415, sans être transformées en erreur serveur générique.
+- La validation des check-ins est extraite dans un module testable ; tests ajoutés pour les limites, l'UTF-8, les types et les bornes.
+- L'interface de plan natif vérifie désormais les échecs de stockage pour dissocier, changer le statut ou annuler un créneau, et ne rafraîchit pas l'UI comme si l'opération avait réussi. Le parseur de base d'objectifs récupère proprement les valeurs localStorage mal formées/non-object.
+- Le premier CI sur cette correction a échoué sur un problème de narrowing TypeScript (validation.value potentiellement undefined). Le correctif non-null est appliqué ; un nouveau run doit confirmer la correction avant validation finale.
+
+
+### Diary sync request hardening — 8 décembre 2026
+
+- La fonction diary lisait auparavant le corps complet avec req.text() avant de vérifier la limite de 1,8 Mo. Elle utilise maintenant le même lecteur streaming borné que Coach Hub, avec rejet précoce des corps trop grands.
+- Les requêtes POST diary exigent application/json ; les corps trop grands renvoient 413 et les corps mal formés/UTF-8 invalides 400, le type non supporté 415.
+- Le contrôle profond du schéma records et les garanties transactionnelles du RPC SQL coach_diary_sync restent à vérifier à partir du SQL source et d'un test authentifié ; aucun RPC réel n'a été exécuté pendant cet audit.

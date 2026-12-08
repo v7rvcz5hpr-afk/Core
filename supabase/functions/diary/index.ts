@@ -1,3 +1,4 @@
+import { readBodyLimited } from "../coach-hub/request-validation.js";
 const allowedOrigins = new Set([
   "https://core-fusion-rose.vercel.app",
   "https://core-fusion-dylanb2012-4699.vercel.app",
@@ -40,8 +41,14 @@ Deno.serve(async (req: Request) => {
     const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")
       || JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}").default;
     if (!url || !publish || !service) return respond(503, { error: "configuration_unavailable" });
-    const raw = await req.text();
-    if (new TextEncoder().encode(raw).byteLength > 1800000) return respond(413, { error: "payload_too_large" });
+    const contentType = req.headers.get("content-type") || "";
+    if (!contentType.toLowerCase().includes("application/json")) return respond(415, { error: "unsupported_media_type" });
+    let raw: string;
+    try { raw = await readBodyLimited(req, 1800000); }
+    catch (error) {
+      if (error instanceof Error && error.message === "request_too_large") return respond(413, { error: "payload_too_large" });
+      return respond(400, { error: "invalid_json" });
+    }
     let body: any;
     try { body = JSON.parse(raw); } catch { return respond(400, { error: "invalid_json" }); }
     if (!body || typeof body.records !== "object" || body.records === null || Array.isArray(body.records)) {

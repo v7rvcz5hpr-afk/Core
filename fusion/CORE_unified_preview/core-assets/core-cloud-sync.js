@@ -119,21 +119,34 @@
   }
   function localEntries() {
     const entries = new Map();
+    const values = {};
+    const preserved = {};
     let skipped = 0;
     for (const [scopeName, scope] of Object.entries(scopes)) {
-      for (const item of scope.collect(localValue(scopeName))) {
+      const raw = localValue(scopeName);
+      values[scope.key] = raw;
+      preserved[scopeName] = [];
+      for (const item of scope.collect(raw)) {
         const record = item.record;
         const identity = record && String(record.id || record.sourceId || "").trim();
-        if (!identity || identity.length > 300 || !isPlainObject(record)) { skipped++; continue; }
+        if (!identity || identity.length > 300 || !isPlainObject(record)) {
+          preserved[scopeName].push(item);
+          skipped++;
+          continue;
+        }
         const key = keyFor(item.type, identity);
-        if (key.length > 512) { skipped++; continue; }
+        if (key.length > 512) {
+          preserved[scopeName].push(item);
+          skipped++;
+          continue;
+        }
         const value = { type: item.type, identity, record };
         const prior = entries.get(key);
         if (prior && JSON.stringify(canonical(prior.value)) !== JSON.stringify(canonical(value))) throw new Error("local_duplicate_id");
         entries.set(key, { scopeName, value });
       }
     }
-    return { entries, skipped };
+    return { entries, skipped, values, preserved };
   }
   function remoteEntries(records) {
     if (!isPlainObject(records)) throw new Error("cloud_data_invalid");
@@ -179,6 +192,7 @@
     if (error && error.message === "local_duplicate_id") return "Deux entrées locales partagent le même identifiant. Aucune donnée n’a été modifiée.";
     if (error && error.message === "secure_hash_unavailable") return "La vérification sécurisée n’est pas disponible dans ce navigateur. Utilise CORE sur une connexion HTTPS à jour.";
     if (error && error.message === "sync_account_changed") return "Le compte a changé pendant l’opération. Aucune donnée cloud reçue n’a été écrite sur cet appareil.";
+    if (error && error.message === "sync_local_changed") return "Le carnet local a été modifié pendant la synchronisation. Rien n’a été écrasé sur cet appareil ; relance après avoir vérifié tes données.";
     if (error && error.message === "cloud_data_invalid") return "Le format reçu du cloud est invalide. Les données locales sont restées intactes.";
     if (error && error.message === "cloud_data_too_large") return "Le carnet cloud dépasse la limite sûre de cette synchronisation. Aucune donnée locale n’a été modifiée.";
     if (error && error.message === "cloud_record_too_large") return "Une entrée dépasse la taille maximale autorisée. Réduis ses notes puis réessaie.";
@@ -204,13 +218,14 @@
     }
     return { key, value };
   }
-  function makeOutput(entriesByKey) {
+  function makeOutput(entriesByKey, preserved = {}) {
     const output = {};
     for (const [scopeName, scope] of Object.entries(scopes)) {
       const rows = [];
       for (const [, entry] of entriesByKey) {
         if (entry.scopeName === scopeName && !entry.deleted) rows.push(entry.value);
       }
+      for (const item of preserved[scopeName] || []) rows.push({ type: item.type, record: item.record });
       if (scopeName === "goals") output[scope.key] = {
         goals: rows.filter(entry => entry.type === "goal").map(entry => entry.record),
         records: rows.filter(entry => entry.type === "result").map(entry => entry.record)
@@ -237,6 +252,7 @@
       const accessToken = session.access_token;
       setStatus("Lecture du carnet privé…");
       const local = localEntries();
+      const localSnapshotHash = await fingerprint(local.values);
       const metaState = readMeta(session.user.id);
       const metadata = metaState.value;
       const pulled = await callDiary({}, accessToken);
@@ -370,7 +386,7 @@
         if (row.deleted) finalEntries.set(key, { deleted: true, scopeName, t: row.t });
         else finalEntries.set(key, { deleted: false, scopeName, value: row.value, t: row.t });
       }
-      const localOutput = makeOutput(finalEntries);
+      const localOutput = makeOutput(finalEntries, local.preserved);
       for (const [scopeName, scope] of Object.entries(scopes)) {
         const collection = localOutput[scope.key];
         const count = scopeName === "goals" ? collection.goals.length + collection.records.length : collection.length;
@@ -391,6 +407,8 @@
       const currentUserId = currentSessionResult && currentSessionResult.data && currentSessionResult.data.session &&
         currentSessionResult.data.session.user && currentSessionResult.data.session.user.id;
       if (currentUserId !== syncUserId || !consent.checked) throw new Error("sync_account_changed");
+      const latestLocal = localEntries();
+      if (await fingerprint(latestLocal.values) !== localSnapshotHash) throw new Error("sync_local_changed");
 
       const previous = {};
       for (const scope of Object.values(scopes)) previous[scope.key] = localStorage.getItem(scope.key);

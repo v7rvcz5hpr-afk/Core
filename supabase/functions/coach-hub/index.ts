@@ -1,3 +1,4 @@
+import { readBodyLimited, validateCheckin } from "./request-validation.js";
 const allowedOrigins = new Set(["https://core-fusion-rose.vercel.app","https://core-fusion-dylanb2012-4699.vercel.app",
  "https://core-fusion-git-feat-core-today-dashboard-dylanb2012-4699.vercel.app","https://core-fusion-git-main-dylanb2012-4699.vercel.app","https://core-fusion-git-feat-core-unified-navigation-dylanb2012-4699.vercel.app","https://core-fusion-pgmz5uhzc-dylanb2012-4699.vercel.app","https://forge-musculation-dylan.vercel.app","https://sillage-ecotrail-dylan.vercel.app","https://forge-sillage-hub.vercel.app","https://forge-sillage-programmes-2027.vercel.app"]);
 const isAllowedOrigin = (origin: string) => allowedOrigins.has(origin) || /^https:\/\/core-fusion-(?:git-[a-z0-9-]+|[a-z0-9]{9})-dylanb2012-4699\.vercel\.app$/.test(origin);
@@ -28,10 +29,15 @@ Deno.serve(async req=>{
  const day=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
  let fn="coach_hub_snapshot",args:Record<string,unknown>={p_day:day,p_verified_email:u.email};
  if(req.method==="POST"){
- const raw=await req.text();if(raw.length>4096)return out(413,{error:"too_large"});
- const b=JSON.parse(raw); if(!b||b.action!=="checkin")return out(400,{error:"invalid_action"});
- for(const k of ["energy","fatigue","soreness","pain"])if(!Number.isInteger(b[k])||b[k]<0||b[k]>10)return out(400,{error:"invalid_checkin"});
- if(!Number.isInteger(b.available_minutes)||b.available_minutes<0||b.available_minutes>180||typeof b.notes!=="string"||b.notes.length>600)return out(400,{error:"invalid_checkin"});
+ const contentType=req.headers.get("content-type")||"";
+ if(!contentType.toLowerCase().includes("application/json"))return out(415,{error:"unsupported_media_type"});
+ let body;
+ try{body=await readBodyLimited(req,4096); }catch(error){if(error instanceof Error&&error.message==="request_too_large")return out(413,{error:"too_large"});return out(400,{error:"invalid_json"});}
+ let parsed;
+ try{parsed=JSON.parse(body);}catch{return out(400,{error:"invalid_json"});}
+ const validation=validateCheckin(parsed);
+ if(!validation.ok)return out(400,{error:validation.error});
+ const b=validation.value!;
  fn="coach_hub_save_checkin";Object.assign(args,{p_energy:b.energy,p_fatigue:b.fatigue,p_soreness:b.soreness,p_pain:b.pain,p_available_minutes:b.available_minutes,p_notes:b.notes});
  }
  const r=await fetch(url+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:service,Authorization:"Bearer "+service,"Content-Type":"application/json"},body:JSON.stringify(args),signal:AbortSignal.timeout(8000)});
