@@ -1436,6 +1436,14 @@ html[data-core-theme="light"] textarea:focus-visible{
 }
 </style>
 
+<style id="core-today-connect">
+#today-connect{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;margin:0 0 16px!important;border-color:rgba(216,189,139,.24)!important;background:linear-gradient(145deg,rgba(216,189,139,.075),rgba(17,24,33,.98))!important}
+#today-connect h3{margin:5px 0 4px;font-size:17px}
+#today-connect p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+#today-connect .action{white-space:nowrap}
+@media(max-width:600px){#today-connect{grid-template-columns:minmax(0,1fr);gap:10px}#today-connect .action{width:100%}}
+html[data-core-theme="light"] #today-connect{background:linear-gradient(145deg,#fffdf8,#f4f6f9)!important;border-color:#dce3eb!important}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Aller au contenu</a>
@@ -1451,6 +1459,7 @@ html[data-core-theme="light"] textarea:focus-visible{
 </nav>
 <section id="today" class="view active" role="tabpanel" aria-labelledby="tab-today" tabindex="0">
 <div class="today-heading"><div><h2 class="section-title">Aujourd’hui</h2><p id="today-date" class="today-date"></p></div><span id="today-data-state" class="today-live-state" role="status">Privé non connecté</span></div>
+<article class="card today-connect" id="today-connect" aria-labelledby="today-connect-title"><div><span class="kicker">Ton espace CORE</span><h3 id="today-connect-title">Tout ton suivi du jour, au même endroit</h3><p>Connecte-toi pour afficher ici ta récupération, ta séance et ton dernier check-in.</p></div><button class="action secondary" type="button" data-view-link="coach" data-focus-coach>Accéder à la connexion <span aria-hidden="true">↗</span></button></article>
 <article class="card today-main-card"><div class="card-head"><div class="symbol core">✦</div><div><h3>Récupération · Garmin</h3><span class="state" id="today-data-date">Données affichées après connexion</span></div></div><div class="today-metrics" id="today-metrics"><div class="today-metric"><strong>—</strong><span>Sommeil</span></div><div class="today-metric"><strong>—</strong><span>HRV</span></div><div class="today-metric"><strong>—</strong><span>FC repos</span></div><div class="today-metric"><strong>—</strong><span>Body Battery</span></div></div><p class="today-note" id="today-data-note">Les données manquantes restent vides, sans estimation.</p></article>
 <div class="today-grid"><article class="card"><div class="card-head"><div class="symbol forge">F</div><div><h3>Séance du jour</h3><span class="state">Planification CORE</span></div></div><div id="today-workout-content"><p class="note">Aucune séance affichée avant connexion.</p></div><div class="actions"><button class="action secondary" data-view-link="training">Voir Entraînement</button></div></article>
 <article class="card"><div class="card-head"><div class="symbol core">✓</div><div><h3>Check-in</h3><span class="state" id="today-checkin-state">Non connecté</span></div></div><div id="today-checkin-content"><p class="note">Ton dernier check-in apparaîtra ici.</p></div><div class="actions"><button class="action secondary" data-view-link="coach">Faire mon check-in</button></div></article></div>
@@ -1861,10 +1870,10 @@ async function loadPrivateData(session){
  const response=await fetch(SUPABASE_URL+"/functions/v1/coach-hub",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+session.access_token}});
  const body=await response.json().catch(()=>({error:"invalid_response"}));
  if(!response.ok){authStatus.textContent=body.error==="account_not_authorized"?"Cette adresse n’est pas autorisée pour le tableau de bord sportif.":body.error==="verified_account_required"?"Compte e-mail vérifié requis.":"Connexion impossible : "+(body.error||response.status);return;}
- currentSession=session;authCard.hidden=true;dashboard.hidden=false;renderDashboard(body);
+ currentSession=session;authCard.hidden=true;dashboard.hidden=false;document.getElementById("today-connect").hidden=true;renderDashboard(body);
  }catch(error){authStatus.textContent="Impossible de charger les données : "+(error&&error.message?error.message:"erreur réseau");}
 }
-supabaseClient.auth.onAuthStateChange((event,session)=>{if(session){currentSession=session;setTimeout(()=>loadPrivateData(session),0);}else{currentSession=null;aiConversation=[];aiMessages.replaceChildren();const empty=document.createElement("div");empty.className="ai-empty";empty.textContent="Ton coach est prêt. Connecte-toi pour commencer.";aiMessages.append(empty);aiConsent.checked=false;updateAiConsent();authCard.hidden=false;dashboard.hidden=true;authStatus.textContent=event==="SIGNED_OUT"?"Déconnecté.":"Aucune session ouverte.";}}); 
+supabaseClient.auth.onAuthStateChange((event,session)=>{if(session){currentSession=session;setTimeout(()=>loadPrivateData(session),0);}else{currentSession=null;document.getElementById("today-connect").hidden=false;aiConversation=[];aiMessages.replaceChildren();const empty=document.createElement("div");empty.className="ai-empty";empty.textContent="Ton coach est prêt. Connecte-toi pour commencer.";aiMessages.append(empty);aiConsent.checked=false;updateAiConsent();authCard.hidden=false;dashboard.hidden=true;authStatus.textContent=event==="SIGNED_OUT"?"Déconnecté.":"Aucune session ouverte.";}}); 
 document.getElementById("checkin-form").addEventListener("submit",async e=>{
  e.preventDefault();if(!currentSession)return;const status=document.getElementById("checkin-status");status.textContent="Enregistrement…";
  const payload={action:"checkin",energy:Number(document.getElementById("energy").value),fatigue:Number(document.getElementById("fatigue").value),soreness:Number(document.getElementById("soreness").value),pain:Number(document.getElementById("pain").value),available_minutes:Number(document.getElementById("available-minutes").value),notes:document.getElementById("checkin-notes").value};
