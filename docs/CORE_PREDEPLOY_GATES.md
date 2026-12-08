@@ -50,3 +50,28 @@ Correctif appliqué dans la branche de pré-déploiement :
 ## Règle de déploiement
 
 La branche est une préparation, pas un déploiement. Ne pas fusionner ni déployer en production tant que les tests authentifiés, les tests navigateur, les migrations et les previews nécessaires ne sont pas validés.
+
+## Audit complémentaire — 8 décembre 2026 (branche de correctifs)
+
+### Corrections de code apportées
+
+- Synchronisation multi-appareils : les entrées locales sans identifiant stable ou non normalisables étaient exclues du modèle de fusion, puis le carnet reconstruit pouvait les effacer malgré le message indiquant qu'elles restaient sur l'appareil. Elles sont maintenant conservées dans leurs collections locales pendant la fusion.
+- Synchronisation multi-appareils : une modification locale pendant l'aller-retour réseau pouvait être écrasée par l'état calculé au début de la synchronisation. Le client calcule désormais une empreinte de l'ensemble des collections locales et abandonne avant l'écriture si elles ont changé. Le compte actif et le consentement sont toujours revérifiés.
+- Les deux copies du script cloud sync (racine et `core-assets/`) sont mises à jour ensemble et le contrôle pré-déploiement vérifie qu'elles restent identiques.
+- Le contrôle statique vérifie maintenant que chaque ressource du précache du service worker existe dans l'arbre de déploiement.
+
+### CI renforcée
+
+- Le workflow exécute explicitement les tests Node du modèle d'entraînement et de la validation des messages du Coach IA, au lieu de seulement vérifier la syntaxe des fichiers.
+- Les changements de migrations et de snapshots Supabase déclenchent également le workflow sur les pushes.
+- Ajout d'un déclenchement manuel du workflow.
+
+### Vérifications encore nécessaires
+
+- Les nouveaux tests CI doivent réussir sur cette branche ; aucun résultat n'est présumé avant le retour de GitHub Actions.
+- Le test d'intégration cloud réel, authentifié et multi-appareils reste à réaliser : la protection locale réduit le risque de perte mais ne remplace pas un test de concurrence du RPC serveur.
+- Aucun test iPhone/VoiceOver, aucun test de restauration avec une sauvegarde réelle, et aucun test de compte authentifié ne sont revendiqués.
+- Les 10 migrations distantes restent à réconcilier avec les SQL originaux. Les snapshots ne doivent pas être appliqués.
+- La Preview doit être créée et contrôlée quand le quota Vercel le permettra ; vérifier les assets CORE sous `core-assets/`, les routes legacy et les parcours authentifiés avant de sortir la PR #19 du brouillon.
+
+Cette branche est un correctif de pré-déploiement. Aucun merge vers `main`, déploiement de production, déploiement d'Edge Function ni changement de données Supabase n'a été effectué par cette passe.
