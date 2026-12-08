@@ -13,7 +13,13 @@ Deno.serve(async req=>{
  const auth=req.headers.get("Authorization");
  if(!auth||!/^Bearer [^\s]+$/i.test(auth))return out(401,{error:"authentication_required"});
  try{
- const url=Deno.env.get("SUPABASE_URL"),anon=Deno.env.get("SUPABASE_ANON_KEY"),service=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+ const url=Deno.env.get("SUPABASE_URL");
+ const readKey=(legacyName:string,jsonName:string):string|undefined=>{
+  const legacy=Deno.env.get(legacyName);if(legacy)return legacy;
+  try{const parsed=JSON.parse(Deno.env.get(jsonName)||"{}");return typeof parsed?.default==="string"?parsed.default:undefined;}catch{return undefined;}
+ };
+ const anon=readKey("SUPABASE_ANON_KEY","SUPABASE_PUBLISHABLE_KEYS");
+ const service=readKey("SUPABASE_SERVICE_ROLE_KEY","SUPABASE_SECRET_KEYS");
  if(!url||!anon||!service)return out(503,{error:"configuration_unavailable"});
  const user=await fetch(url+"/auth/v1/user",{headers:{apikey:anon,Authorization:auth},signal:AbortSignal.timeout(8000)});
  if(!user.ok)return out(401,{error:"invalid_session"});
