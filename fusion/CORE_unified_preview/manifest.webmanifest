@@ -2,21 +2,41 @@
   "id": "/",
   "name": "CORE — FORGE × SILLAGE",
   "short_name": "CORE",
-  "description": "Ton espace sportif personnel : force, endurance et coaching.",
+  "description": "Ton espace sportif personnel : force, endurance, récupération Garmin et coaching.",
   "lang": "fr",
   "start_url": "/?view=today",
   "scope": "/",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
-  "background_color": "#080b10",
-  "theme_color": "#080b10",
-  "categories": ["health", "fitness", "sports"],
+  "background_color": "#14161a",
+  "theme_color": "#14161a",
+  "categories": [
+    "health",
+    "fitness",
+    "sports"
+  ],
   "icons": [
-    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "Coach IA", "short_name": "Coach", "url": "/?view=coach" },
-    { "name": "Entraînement", "short_name": "Séances", "url": "/?view=training" }
+    {
+      "name": "Coach IA",
+      "short_name": "Coach",
+      "url": "/?view=coach"
+    },
+    {
+      "name": "Entraînement",
+      "short_name": "Séances",
+      "url": "/?view=training"
+    }
   ]
 }
