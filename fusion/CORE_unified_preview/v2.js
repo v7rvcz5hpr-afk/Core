@@ -37,6 +37,18 @@
         meta.appendChild(chip);
       });
     }
+    /* Carte historique « Séance du jour » plus bas : même séance, pas de
+       contradiction « connecte-toi » quand la séance est déjà affichée.
+       On ne remplit que le texte par défaut ; le rendu connecté du script
+       principal reste maître dès qu'il écrit autre chose. */
+    var legacy = $("#today-workout-content");
+    if (legacy && /Connecte-toi pour voir ta séance du jour/.test(legacy.textContent || "")) {
+      legacy.innerHTML = "";
+      var lp = document.createElement("p");
+      lp.className = "note";
+      lp.textContent = s.title + " · " + s.meta.join(" · ") + ". Connecte ton compte pour le détail et les charges.";
+      legacy.appendChild(lp);
+    }
     var week = $("#v2-week");
     if (week) {
       week.innerHTML = "";
