@@ -1,0 +1,15 @@
+/* CORE — Import Garmin local */
+.garmin-import-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.garmin-import-actions .action{min-height:44px}
+#garmin-import-status{margin-top:10px}
+.garmin-week{display:grid;grid-template-columns:110px 1fr 74px;align-items:center;gap:10px;margin:8px 0;font-size:13px}
+.garmin-week span{color:var(--muted,#8b93a1)}
+.garmin-week strong{text-align:right;font-variant-numeric:tabular-nums}
+.garmin-bar{height:12px;border-radius:6px;background:rgba(127,140,160,.18);overflow:hidden}
+.garmin-bar i{display:block;height:100%;background:#c2431f;border-radius:6px;min-width:2px}
+.garmin-act{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(127,140,160,.16)}
+.garmin-act:last-child{border-bottom:0}
+.garmin-act strong{display:block;font-size:14px}
+.garmin-act span{display:block;font-size:12px;color:var(--muted,#8b93a1);margin-top:2px}
+.garmin-act-nums{font-variant-numeric:tabular-nums;font-weight:700;font-size:13px;white-space:nowrap}
+@media(max-width:420px){.garmin-week{grid-template-columns:92px 1fr 64px}}
