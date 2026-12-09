@@ -156,6 +156,7 @@ button,a,input,select,textarea{touch-action:manipulation}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="./coaching.css?v=20261209-mobile">
 <link rel="stylesheet" href="./v2.css?v=20261209">
+<link rel="stylesheet" href="./garmin.css?v=20261209">
 </head>
 <body class="core-disconnected">
 <a class="skip-link" href="#main-content">Aller au contenu</a>
@@ -170,7 +171,7 @@ button,a,input,select,textarea{touch-action:manipulation}
 </nav>
 <section id="today" class="view active" role="tabpanel" aria-labelledby="tab-today" tabindex="0">
 <div class="today-heading"><div><h2 class="section-title">Aujourd’hui</h2><p id="today-date" class="today-date"></p></div><span id="today-data-state" class="today-live-state" role="status">Non connecté</span></div>
-<div class="empty-state" id="today-empty-state"><p><strong>Tes données sportives ne sont pas encore connectées.</strong> Connecte ton compte pour voir ta récupération, ta séance du jour et ton check-in.</p><button type="button" class="action" data-view-link="coach">Connecter Garmin</button></div>
+<div class="empty-state" id="today-empty-state"><p><strong>Tes données sportives ne sont pas encore importées.</strong> Importe un export Garmin Connect pour voir ta récupération et ta dernière activité, ou connecte ton compte pour le check-in complet.</p><button type="button" class="action" data-v2-garmin>Importer mes données Garmin</button></div>
 
 <article class="v2-card v2-session" aria-labelledby="v2-session-title">
 <p class="v2-kicker">Séance du jour</p>
@@ -214,13 +215,13 @@ button,a,input,select,textarea{touch-action:manipulation}
 <h3 id="v2-ecotrail-title">EcoTrail Paris 80 km</h3>
 <div class="v2-countdown"><span class="v2-days v2-num" id="v2-countdown-days">J−…</span><span class="v2-note">20 mars 2027 · à terminer avec Marine, sans douleur excessive ni blessure. Affûtage du 6 au 20 mars.</span></div>
 <p class="v2-note" style="margin-top:10px"><strong>Mot du coach.</strong> La régularité bat l’intensité : trois séances propres par semaine, la course calée autour, et la récupération traitée comme une séance à part entière.</p>
-<div class="v2-actions"><button type="button" class="action secondary" data-v2-garmin>Connecter Garmin</button></div>
+<div class="v2-actions"><button type="button" class="action secondary" data-v2-garmin>Importer mes données Garmin</button></div>
 </article>
 <section class="hero"><img class="hero-photo" src="https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1200&h=675&auto=format&fit=crop" width="1200" height="675" alt="Coureurs de trail en montagne, en pleine montée" fetchpriority="high"><div class="kicker">Force · Endurance · Un seul cap</div><h2>Un cap.<br>Deux disciplines.</h2><p>Ton programme, tes séances, ta progression. La force de FORGE, l’endurance de SILLAGE — et un objectif qui donne le tempo : l’EcoTrail Paris 80 km, le 20 mars 2027.</p><div class="status"><span class="pill">FORGE · musculation</span><span class="pill">SILLAGE · endurance</span><span class="pill">EcoTrail 80 km · 20 mars 2027</span></div></section>
 <article class="card today-main-card"><div class="card-head"><div class="symbol core">C</div><div><h3>Récupération · Garmin</h3><span class="state" id="today-data-date">Données affichées après connexion</span></div></div><div class="today-metrics" id="today-metrics"><div class="today-metric"><strong>—</strong><span>Sommeil (h)</span></div><div class="today-metric"><strong>—</strong><span>Variabilité cardiaque (ms)</span></div><div class="today-metric"><strong>—</strong><span>FC au repos (bpm)</span></div><div class="today-metric"><strong>—</strong><span>Énergie Garmin</span></div></div><p class="today-note" id="today-data-note">Les données manquantes restent vides, sans estimation.</p></article>
 <div class="today-grid today-secondary"><article class="card"><div class="card-head"><div class="symbol forge">F</div><div><h3>Séance du jour</h3><span class="state">Ton planning</span></div></div><div id="today-workout-content"><p class="note">Connecte-toi pour voir ta séance du jour.</p></div><div class="actions"><button class="action secondary" data-view-link="training">Voir Entraînement</button></div></article>
 <article class="card"><div class="card-head"><div class="symbol core">✓</div><div><h3>Check-in</h3><span class="state" id="today-checkin-state">Non connecté</span></div></div><div id="today-checkin-content"><p class="note">Connecte-toi pour faire ton check-in du jour.</p></div><div class="actions"><button class="action secondary" id="today-checkin-action" data-view-link="coach">Faire mon check-in</button></div></article></div>
-<article class="card today-secondary"><div class="card-head"><div class="symbol sillage">S</div><div><h3>Dernière activité</h3><span class="state">Garmin</span></div></div><div id="today-activity-content"><p class="note">Connecte Garmin pour voir ta dernière activité.</p></div><div class="actions"><button class="action secondary" id="today-data-action" data-view-link="coach">Voir mes données</button></div></article>
+<article class="card today-secondary"><div class="card-head"><div class="symbol sillage">S</div><div><h3>Dernière activité</h3><span class="state">Garmin</span></div></div><div id="today-activity-content"><p class="note">Importe un export Garmin pour voir ta dernière activité.</p></div><div class="actions"><button class="action secondary" id="today-data-action" data-view-link="coach">Voir mes données</button></div></article>
 </section>
 <section id="training" class="view" role="tabpanel" aria-labelledby="tab-training" tabindex="0" hidden>
 <div class="view-heading"><h2 class="section-title" id="training-title">Entraînement</h2><p class="view-date" data-date-line></p></div><p class="v2-breadcrumb">CORE › <strong>Entraînement</strong></p>
@@ -250,7 +251,7 @@ button,a,input,select,textarea{touch-action:manipulation}
 <small class="note">Tes séances et activités viennent de tes données importées. Tes historiques FORGE et SILLAGE sont conservés.</small></section>
 <section id="progression" class="view" role="tabpanel" aria-labelledby="tab-progression" tabindex="0" hidden>
 <div class="view-heading"><h2 class="section-title" id="progression-title">Progression</h2><p class="view-date" data-date-line></p></div>
-<div class="empty-state" id="progression-empty-state"><p><strong>Connecte Garmin pour suivre ta progression.</strong> Volume de course, repères et records apparaîtront ici.</p><button type="button" class="action" data-view-link="coach">Connecter Garmin</button></div>
+<div class="empty-state" id="progression-empty-state"><p><strong>Importe tes données Garmin pour suivre ta progression.</strong> Volume de course et activités récentes apparaîtront ici, calculés depuis tes fichiers.</p><button type="button" class="action" data-v2-garmin>Importer mes données Garmin</button></div>
 
 <article class="v2-card" aria-labelledby="v2-force-title">
 <p class="v2-kicker">Force · données réelles</p>
@@ -283,8 +284,9 @@ button,a,input,select,textarea{touch-action:manipulation}
 <li><div>Semi de Valence<small>Objectif 1 h 20</small></div><time>24 oct.</time></li>
 </ul>
 </article>
-<div class="card prog-data-card"><h3>Volume de course · 4 semaines</h3><p class="note">À partir de tes activités importées, sans estimation.</p><div id="progression-volume" class="progression-bars"><p class="note">Connecte Garmin pour voir ton volume de course.</p></div></div>
-<div class="card prog-data-card"><h3>Repères Garmin</h3><div id="progression-garmin" class="metric-grid"></div><div id="progression-garmin-trends" class="garmin-trends"></div><p class="note" id="progression-garmin-note">Connecte Garmin pour voir tes repères.</p></div>
+<div class="card prog-data-card"><h3>Volume de course · 4 semaines</h3><p class="note">À partir de tes activités importées, sans estimation.</p><div id="progression-volume" class="progression-bars"><p class="note">Importe un export Garmin pour voir ton volume de course.</p></div></div>
+<div class="card prog-data-card"><h3>Activités Garmin importées</h3><p class="note">Lues dans tes exports Garmin Connect, sur cet appareil uniquement.</p><div id="garmin-import-activities"><p class="note">Importe un export Garmin pour voir tes activités ici.</p></div><div class="garmin-import-actions"><label class="action" for="garmin-import-input">Importer un fichier Garmin</label></div></div>
+<div class="card prog-data-card"><h3>Repères Garmin</h3><div id="progression-garmin" class="metric-grid"></div><div id="progression-garmin-trends" class="garmin-trends"></div><p class="note" id="progression-garmin-note">Importe un export Garmin pour voir tes repères.</p></div>
 <div class="card prog-data-card"><h3>Records personnels</h3><div id="progression-records"><p class="note">Aucun record pour l’instant.</p></div></div>
 <div class="card"><h3>Objectifs</h3><div id="progression-goals"><p class="note">Aucun objectif défini.</p></div><form id="progression-goal-form" class="goal-form"><label for="goal-name">Nom de l’objectif</label><input id="goal-name" maxlength="70" required placeholder="Ex. Volume hebdomadaire"><label for="goal-metric">Mesure suivie</label><select id="goal-metric"><option value="weekly_km">Kilomètres de course cette semaine</option><option value="weekly_runs">Nombre de sorties cette semaine</option><option value="long_run">Plus longue sortie sur 28 jours (km)</option><option value="vo2max">VO₂ max</option></select><label for="goal-target">Cible <span class="goal-unit" id="goal-target-unit">km</span></label><input id="goal-target" type="number" min="0.1" step="0.1" required placeholder="Ex. 35"><button type="submit" class="action">Ajouter l’objectif</button><small class="note">Objectifs stockés localement sur cet appareil. Tu peux les retirer à tout moment.</small></form></div>
 </section>
@@ -371,16 +373,21 @@ button,a,input,select,textarea{touch-action:manipulation}
 
   
 <article class="v2-card" id="v2-garmin-card" aria-labelledby="v2-garmin-title">
-<p class="v2-kicker">Connexion</p>
-<h3 id="v2-garmin-title">Connecter Garmin</h3>
-<p class="v2-note">Trois étapes, une seule fois. Ensuite, sommeil, variabilité cardiaque et fréquence au repos arrivent dans Aujourd’hui — sans estimation quand une journée manque.</p>
+<p class="v2-kicker">Données</p>
+<h3 id="v2-garmin-title">Importer mes données Garmin</h3>
+<p class="v2-note">Garmin ne propose pas de connexion directe sans approbation développeur : CORE lit donc tes exports Garmin Connect, directement sur ton appareil. Aucun fichier n'est envoyé à un serveur.</p>
 <div class="v2-steps">
-<div class="v2-step"><i>1</i><p><strong>Ouvre Garmin Connect</strong>Sur ton téléphone, avec le compte de ta fēnix 7X.</p></div>
-<div class="v2-step"><i>2</i><p><strong>Autorise le partage</strong>Accepte le partage des activités et des données de santé vers CORE.</p></div>
-<div class="v2-step"><i>3</i><p><strong>Tes données arrivent ici</strong>Retrouve récupération, activités et volume dans Aujourd’hui et Progression.</p></div>
+<div class="v2-step"><i>1</i><p><strong>Exporte depuis Garmin Connect</strong>Sur le site Garmin Connect : Activités → choisis une activité → Exporter en TCX, ou exporte ta liste d'activités en CSV. Les exports santé JSON/CSV (sommeil, FC au repos) sont aussi acceptés.</p></div>
+<div class="v2-step"><i>2</i><p><strong>Importe ici</strong>Formats acceptés : TCX, GPX, FIT, CSV, JSON. Plusieurs fichiers à la fois, les doublons sont ignorés.</p></div>
+<div class="v2-step"><i>3</i><p><strong>Tes données arrivent ici</strong>Récupération dans Aujourd'hui, volume et activités dans Progression — uniquement les chiffres de tes fichiers, jamais d'estimation.</p></div>
 </div>
-<div class="v2-actions"><button type="button" class="action" data-view-link="coach">Commencer la connexion</button></div>
-<p class="v2-note" style="margin-top:8px">La connexion passe par ton compte CORE : on te demandera ton e-mail pour le lien sécurisé.</p>
+<div class="garmin-import-actions">
+<label class="action" for="garmin-import-input">Importer mes données Garmin</label>
+<button type="button" class="action secondary" id="garmin-import-clear" hidden>Effacer mes données importées</button>
+</div>
+<p class="v2-note" id="garmin-import-summary">Aucune donnée importée pour l'instant. Tes chiffres n'apparaîtront qu'à partir de tes fichiers Garmin.</p>
+<p class="auth-status" id="garmin-import-status" role="status"></p>
+<p class="v2-note" style="margin-top:8px">Ton compte CORE reste utile pour la conversation Coach et le check-in connecté : bouton « Coach » en bas de l'écran.</p>
 </article>
 <article class="card profile-section" aria-labelledby="profile-preferences-title">
     <h3 id="profile-preferences-title">Mes préférences</h3>
@@ -491,6 +498,7 @@ button,a,input,select,textarea{touch-action:manipulation}
 </section>
 <footer>CORE · FORGE × SILLAGE — tes données sportives restent les tiennes.</footer>
 </main>
+<input type="file" id="garmin-import-input" accept=".tcx,.gpx,.fit,.csv,.json" multiple hidden>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const buttons=[...document.querySelectorAll('[role="tab"][data-view]')],views=[...document.querySelectorAll('[role="tabpanel"].view')];
@@ -922,4 +930,5 @@ document.getElementById("export-legacy-data").addEventListener("click",()=>{
 </script>
 <script src="./profile.js?v=core-profile-20261207"></script>
 <script src="./v2.js?v=20261209" defer></script>
+<script src="./garmin-import.js?v=20261209" defer></script>
 </body></html>
