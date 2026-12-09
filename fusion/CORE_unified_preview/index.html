@@ -155,6 +155,7 @@ button,a,input,select,textarea{touch-action:manipulation}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="./coaching.css?v=20261209-mobile">
+<link rel="stylesheet" href="./v2.css?v=20261209">
 </head>
 <body class="core-disconnected">
 <a class="skip-link" href="#main-content">Aller au contenu</a>
@@ -170,6 +171,51 @@ button,a,input,select,textarea{touch-action:manipulation}
 <section id="today" class="view active" role="tabpanel" aria-labelledby="tab-today" tabindex="0">
 <div class="today-heading"><div><h2 class="section-title">Aujourd’hui</h2><p id="today-date" class="today-date"></p></div><span id="today-data-state" class="today-live-state" role="status">Non connecté</span></div>
 <div class="empty-state" id="today-empty-state"><p><strong>Tes données sportives ne sont pas encore connectées.</strong> Connecte ton compte pour voir ta récupération, ta séance du jour et ton check-in.</p><button type="button" class="action" data-view-link="coach">Connecter Garmin</button></div>
+
+<article class="v2-card v2-session" aria-labelledby="v2-session-title">
+<p class="v2-kicker">Séance du jour</p>
+<h3 class="v2-session-title" id="v2-session-title">Séance A — Pecs, épaules, triceps</h3>
+<p class="v2-note">Ta séance du programme, calée sur ton jour de semaine. Les charges vivent dans ton carnet FORGE.</p>
+<div class="v2-session-meta" id="v2-session-meta"><span class="v2-chip">1 h 30</span><span class="v2-chip">Développé couché en série principale</span><span class="v2-chip">Finisher gainage 10 min</span></div>
+<div class="v2-actions"><button type="button" class="action" data-view-link="training">Voir la séance</button><button type="button" class="action secondary" data-v2-view="methode">Découvrir la méthode</button></div>
+</article>
+<article class="v2-card" aria-labelledby="v2-checkin-title">
+<p class="v2-kicker">20 secondes</p>
+<h3 id="v2-checkin-title">Check-in du matin</h3>
+<p class="v2-note">Trois réponses, un retour du coach. Le check-in reste sur ton appareil ; ton check-in connecté détaillé vit dans l’onglet Coach.</p>
+<form class="v2-checkin" id="v2-checkin-form" novalidate>
+<fieldset><legend>Sommeil</legend><div class="v2-choices">
+<button type="button" class="v2-choice" data-group="sommeil" data-value="Mauvais" aria-pressed="false">Mauvais</button>
+<button type="button" class="v2-choice" data-group="sommeil" data-value="Correct" aria-pressed="false">Correct</button>
+<button type="button" class="v2-choice" data-group="sommeil" data-value="Bon" aria-pressed="false">Bon</button>
+</div></fieldset>
+<fieldset><legend>Douleur</legend><div class="v2-choices">
+<button type="button" class="v2-choice" data-group="douleur" data-value="Aucune" aria-pressed="false">Aucune</button>
+<button type="button" class="v2-choice" data-group="douleur" data-value="Gêne" aria-pressed="false">Gêne</button>
+<button type="button" class="v2-choice" data-group="douleur" data-value="Douleur" aria-pressed="false">Douleur</button>
+</div></fieldset>
+<fieldset><legend>Énergie</legend><div class="v2-choices">
+<button type="button" class="v2-choice" data-group="energie" data-value="Basse" aria-pressed="false">Basse</button>
+<button type="button" class="v2-choice" data-group="energie" data-value="Normale" aria-pressed="false">Normale</button>
+<button type="button" class="v2-choice" data-group="energie" data-value="Haute" aria-pressed="false">Haute</button>
+</div></fieldset>
+<div class="v2-actions"><button type="submit" class="action" id="v2-checkin-submit" disabled>Valider mon check-in</button><span class="v2-note" id="v2-checkin-state" role="status">À faire</span></div>
+<div class="v2-checkin-feedback" id="v2-checkin-feedback" aria-live="polite"></div>
+</form>
+</article>
+<article class="v2-card" aria-labelledby="v2-week-title">
+<p class="v2-kicker">Programme</p>
+<h3 id="v2-week-title">Ta semaine</h3>
+<div class="v2-week" id="v2-week" aria-label="Semaine type"></div>
+<p class="v2-note">Qualité course le mardi pour protéger les jambes lourdes du mercredi ; sortie longue le dimanche. En cas de fatigue, l’endurance facile saute avant le sommeil.</p>
+</article>
+<article class="v2-card" aria-labelledby="v2-ecotrail-title">
+<p class="v2-kicker">Objectif saison</p>
+<h3 id="v2-ecotrail-title">EcoTrail Paris 80 km</h3>
+<div class="v2-countdown"><span class="v2-days v2-num" id="v2-countdown-days">J−…</span><span class="v2-note">20 mars 2027 · à terminer avec Marine, sans douleur excessive ni blessure. Affûtage du 6 au 20 mars.</span></div>
+<p class="v2-note" style="margin-top:10px"><strong>Mot du coach.</strong> La régularité bat l’intensité : trois séances propres par semaine, la course calée autour, et la récupération traitée comme une séance à part entière.</p>
+<div class="v2-actions"><button type="button" class="action secondary" data-v2-garmin>Connecter Garmin</button></div>
+</article>
 <section class="hero"><img class="hero-photo" src="https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1200&h=675&auto=format&fit=crop" width="1200" height="675" alt="Coureurs de trail en montagne, en pleine montée" fetchpriority="high"><div class="kicker">Force · Endurance · Un seul cap</div><h2>Un cap.<br>Deux disciplines.</h2><p>Ton programme, tes séances, ta progression. La force de FORGE, l’endurance de SILLAGE — et un objectif qui donne le tempo : l’EcoTrail Paris 80 km, le 20 mars 2027.</p><div class="status"><span class="pill">FORGE · musculation</span><span class="pill">SILLAGE · endurance</span><span class="pill">EcoTrail 80 km · 20 mars 2027</span></div></section>
 <article class="card today-main-card"><div class="card-head"><div class="symbol core">C</div><div><h3>Récupération · Garmin</h3><span class="state" id="today-data-date">Données affichées après connexion</span></div></div><div class="today-metrics" id="today-metrics"><div class="today-metric"><strong>—</strong><span>Sommeil (h)</span></div><div class="today-metric"><strong>—</strong><span>Variabilité cardiaque (ms)</span></div><div class="today-metric"><strong>—</strong><span>FC au repos (bpm)</span></div><div class="today-metric"><strong>—</strong><span>Énergie Garmin</span></div></div><p class="today-note" id="today-data-note">Les données manquantes restent vides, sans estimation.</p></article>
 <div class="today-grid today-secondary"><article class="card"><div class="card-head"><div class="symbol forge">F</div><div><h3>Séance du jour</h3><span class="state">Ton planning</span></div></div><div id="today-workout-content"><p class="note">Connecte-toi pour voir ta séance du jour.</p></div><div class="actions"><button class="action secondary" data-view-link="training">Voir Entraînement</button></div></article>
@@ -177,8 +223,25 @@ button,a,input,select,textarea{touch-action:manipulation}
 <article class="card today-secondary"><div class="card-head"><div class="symbol sillage">S</div><div><h3>Dernière activité</h3><span class="state">Garmin</span></div></div><div id="today-activity-content"><p class="note">Connecte Garmin pour voir ta dernière activité.</p></div><div class="actions"><button class="action secondary" id="today-data-action" data-view-link="coach">Voir mes données</button></div></article>
 </section>
 <section id="training" class="view" role="tabpanel" aria-labelledby="tab-training" tabindex="0" hidden>
-<div class="view-heading"><h2 class="section-title" id="training-title">Entraînement</h2><p class="view-date" data-date-line></p></div><img class="view-banner" src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=1200&h=514&auto=format&fit=crop" width="1200" height="514" alt="Athlète en soulevé de terre, barre chargée" loading="lazy">
+<div class="view-heading"><h2 class="section-title" id="training-title">Entraînement</h2><p class="view-date" data-date-line></p></div><p class="v2-breadcrumb">CORE › <strong>Entraînement</strong></p>
+<img class="view-banner" src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=1200&h=514&auto=format&fit=crop" width="1200" height="514" alt="Athlète en soulevé de terre, barre chargée" loading="lazy">
 <div class="card" id="training-agenda-card" aria-busy="true"><h3>Agenda des séances</h3><p class="note" id="training-sync-state">Connexion aux données sportives…</p><div id="training-schedule"><p class="note">Tes séances apparaîtront ici après connexion.</p></div></div>
+
+<article class="v2-card v2-workout" aria-labelledby="v2-seance-a">
+<p class="v2-kicker">Lundi · 1 h 30</p><h3 id="v2-seance-a">Séance A — Pecs, épaules, triceps</h3>
+<ul><li>Développé couché — série principale et retours</li><li>Développé incliné haltères</li><li>Développé militaire</li><li>Superset écartés + élévations latérales</li><li>Dips lestés</li><li>Triceps corde et barre au front</li></ul>
+<p class="v2-finisher"><strong>Finisher 10 min :</strong> planche, gainage latéral, dead bug ; mobilité épaules et pecs.</p>
+</article>
+<article class="v2-card v2-workout" aria-labelledby="v2-seance-b">
+<p class="v2-kicker">Mercredi · 1 h 30</p><h3 id="v2-seance-b">Séance B — Jambes + dos lourd</h3>
+<ul><li>Squat — série principale et retours</li><li>Soulevé de terre roumain ou classique, une semaine sur deux</li><li>Tractions lestées</li><li>Rowing barre</li><li>Presse ou fentes bulgares</li><li>Superset leg curl + mollets debout, mollets assis</li></ul>
+<p class="v2-finisher"><strong>Finisher 10 min :</strong> Pallof press, dead bug, planche ; mobilité hanches et chevilles (90/90, squat profond tenu).</p>
+</article>
+<article class="v2-card v2-workout" aria-labelledby="v2-seance-c">
+<p class="v2-kicker">Vendredi · 1 h 30</p><h3 id="v2-seance-c">Séance C — Dos volume + bras</h3>
+<ul><li>Tirage neutre</li><li>Rowing unilatéral</li><li>Développé machine — rappel pecs</li><li>Superset face pull + élévations latérales poulie</li><li>Curl incliné, superset marteau + triceps overhead, finisher bras</li><li>Rappel quadriceps en leg extension</li></ul>
+<p class="v2-finisher"><strong>Finisher 10 min :</strong> planche avec touche d’épaule, hollow hold, gainage latéral ; mobilité dos et épaules.</p>
+</article>
 <div class="module-launch-grid">
 <a class="module-launch" href="#" data-open-module="forge"><strong>FORGE</strong><span>Musculation · Force · Préparation physique</span><em>Ouvrir FORGE ↗</em></a>
 <a class="module-launch" href="#" data-open-module="sillage"><strong>SILLAGE</strong><span>Course à pied · Endurance · Objectifs</span><em>Ouvrir SILLAGE ↗</em></a>
@@ -188,6 +251,38 @@ button,a,input,select,textarea{touch-action:manipulation}
 <section id="progression" class="view" role="tabpanel" aria-labelledby="tab-progression" tabindex="0" hidden>
 <div class="view-heading"><h2 class="section-title" id="progression-title">Progression</h2><p class="view-date" data-date-line></p></div>
 <div class="empty-state" id="progression-empty-state"><p><strong>Connecte Garmin pour suivre ta progression.</strong> Volume de course, repères et records apparaîtront ici.</p><button type="button" class="action" data-view-link="coach">Connecter Garmin</button></div>
+
+<article class="v2-card" aria-labelledby="v2-force-title">
+<p class="v2-kicker">Force · données réelles</p>
+<h3 id="v2-force-title">Vers tes cibles</h3>
+<div class="v2-progress-row"><div class="v2-progress-head"><strong>Développé couché</strong><span class="v2-num">110 kg actuel → 120 kg cible</span></div><div class="v2-bar" role="img" aria-label="Développé couché : 110 sur 120 kg"><i style="width:92%"></i></div><div class="v2-paliers"><span class="is-done">105</span><span class="is-done">110</span><span>120</span></div></div>
+<div class="v2-progress-row"><div class="v2-progress-head"><strong>Squat</strong><span class="v2-num">100 kg actuel → 115–120 kg cible</span></div><div class="v2-bar" role="img" aria-label="Squat : 100 sur 120 kg"><i style="width:83%"></i></div></div>
+<div class="v2-progress-row"><div class="v2-progress-head"><strong>Tractions lestées</strong><span class="v2-num">Cible +20 kg × 6–8</span></div><div class="v2-bar" role="img" aria-label="Tractions lestées : cible plus 20 kg"><i style="width:50%"></i></div><p class="v2-note">Barre indicative : les charges validées vivent dans ton carnet FORGE.</p></div>
+<div class="v2-progress-row"><div class="v2-progress-head"><strong>Dips lestés</strong><span class="v2-num">Cible +20 kg × 10</span></div><div class="v2-bar" role="img" aria-label="Dips lestés : cible plus 20 kg"><i style="width:50%"></i></div></div>
+<div class="v2-progress-row"><div class="v2-progress-head"><strong>Poids de corps</strong><span class="v2-num">80 kg → 85 kg visés</span></div>
+<svg viewBox="0 0 320 90" width="100%" height="90" role="img" aria-label="Trajectoire de poids visée de 80 à 85 kg, ce ne sont pas des pesées">
+<line x1="10" y1="75" x2="310" y2="75" stroke="var(--line)"/>
+<polyline points="10,68 90,52 170,38 250,24 310,14" fill="none" stroke="var(--accent-strong)" stroke-width="3" stroke-dasharray="6 4"/>
+<circle cx="10" cy="68" r="4" fill="var(--accent-strong)"/><circle cx="310" cy="14" r="4" fill="var(--accent-strong)"/>
+<text x="10" y="88" font-size="11" fill="var(--muted)">80 kg — départ</text>
+<text x="252" y="88" font-size="11" fill="var(--muted)">85 kg — visé</text>
+</svg>
+<p class="v2-note">Trajectoire <strong>visée</strong>, pas des pesées : +0,15 à +0,30 kg par semaine, environ 3 300 kcal et 180 g de protéines par jour, ajustés selon ta moyenne hebdomadaire.</p></div>
+</article>
+<article class="v2-card" aria-labelledby="v2-season-title">
+<p class="v2-kicker">SILLAGE · 2027</p>
+<h3 id="v2-season-title">Ta saison 2027</h3>
+<ul class="v2-season">
+<li><div>50 km St-Valentin « À la Folie »<small>Saint-Germain-en-Laye · UTMB Index 50K</small></div><div style="text-align:right"><time>13 fév.</time><br><span class="v2-tag">Inscrit</span></div></li>
+<li><div>5 km du Parc Paysager<small>Saint-Nazaire · objectif moins de 19 min</small></div><time>20 fév.</time></li>
+<li><div>EcoTrail Paris 80 km<small>Avec Marine · affûtage 6 → 20 mars</small></div><time>20 mars</time></li>
+<li><div>Semi de Berlin<small>Course plaisir, récupération post-EcoTrail prioritaire</small></div><time>4 avr.</time></li>
+<li><div>Semi de Copenhague<small>Objectif 1 h 22</small></div><time>19 sept.</time></li>
+<li><div>Semi de Cardiff<small>Effort contrôlé avant les Bulots</small></div><time>3 oct.</time></li>
+<li><div>La Trace des Bulots 20K<small>Objectif 2 h 05 · UTMB World Series</small></div><time>16 oct.</time></li>
+<li><div>Semi de Valence<small>Objectif 1 h 20</small></div><time>24 oct.</time></li>
+</ul>
+</article>
 <div class="card prog-data-card"><h3>Volume de course · 4 semaines</h3><p class="note">À partir de tes activités importées, sans estimation.</p><div id="progression-volume" class="progression-bars"><p class="note">Connecte Garmin pour voir ton volume de course.</p></div></div>
 <div class="card prog-data-card"><h3>Repères Garmin</h3><div id="progression-garmin" class="metric-grid"></div><div id="progression-garmin-trends" class="garmin-trends"></div><p class="note" id="progression-garmin-note">Connecte Garmin pour voir tes repères.</p></div>
 <div class="card prog-data-card"><h3>Records personnels</h3><div id="progression-records"><p class="note">Aucun record pour l’instant.</p></div></div>
@@ -196,6 +291,23 @@ button,a,input,select,textarea{touch-action:manipulation}
 <section id="coach" class="view" role="tabpanel" aria-labelledby="tab-coach" tabindex="0" hidden>
 <div class="view-heading"><h2 class="section-title" id="coach-title">Coach</h2><p class="view-date" data-date-line></p></div>
 <div class="card"><div class="card-head"><div class="symbol core">C</div><div><h3>Coach FORGE × SILLAGE</h3><span class="state"><span class="dot"></span>Ton espace de conversation</span></div></div><p>Une conversation continue avec ton coach sportif. Pose tes questions, approfondis ses réponses et repars du contexte réel de tes données FORGE, SILLAGE et Garmin.</p></div>
+
+<article class="v2-card" aria-labelledby="v2-coach-title">
+<p class="v2-kicker">Ton coach</p>
+<h3 id="v2-coach-title">Dylan — sportif hybride</h3>
+<div class="v2-coach-photo" role="img" aria-label="Emplacement réservé à la photo de Dylan">Ta photo ici<br><span style="font-weight:600;font-size:12px">En trail ou à la barre, au choix</span></div>
+<p class="v2-note">Gendarme mobile à Satory, traileur d’ultra et pratiquant de force. CORE réunit ses deux disciplines : FORGE pour la musculation, SILLAGE pour la course — un seul programme, calé sur la récupération et les contraintes de service.</p>
+<div class="v2-proofs">
+<div class="v2-proof"><strong>75 km · 7 h 48</strong><span>Épopée Royale, Chenonceau → Blois, 21 novembre 2026</span></div>
+<div class="v2-proof"><strong>≈ 3 h</strong><span>Marathon de Washington, 25 octobre 2026</span></div>
+<div class="v2-proof"><strong>39 min 19 s</strong><span>Record personnel sur 10 km</span></div>
+<div class="v2-proof"><strong>1 h 24</strong><span>Record personnel sur semi-marathon</span></div>
+<div class="v2-proof"><strong>110 kg</strong><span>Développé couché actuel — cible 120 kg</span></div>
+<div class="v2-proof"><strong>36</strong><span>Tractions strictes d’affilée</span></div>
+</div>
+<div class="v2-actions"><button type="button" class="action" data-focus-coach>Connecte-toi pour écrire à ton coach</button><button type="button" class="action secondary" data-v2-view="methode">Lire la méthode</button></div>
+<p class="v2-note" style="margin-top:8px">La conversation s’ouvre après connexion ; tu reviendras automatiquement ici.</p>
+</article>
 <article class="card" id="auth-card"><h3>Connecter ton espace privé</h3><p>Utilise l’adresse e-mail de ton compte CORE : on t’envoie un lien de connexion sécurisé.</p><form id="magic-link-form"><div class="field"><label for="auth-email">Adresse e-mail</label><input id="auth-email" type="email" autocomplete="email" required placeholder="nom@exemple.fr"></div><button class="action" type="submit">Recevoir mon lien de connexion</button></form><p class="auth-status" id="auth-status" role="status">Aucune session ouverte.</p></article>
 <div class="card" id="dashboard-data" hidden><section class="ai-panel" id="ai-panel" aria-labelledby="ai-title">
  <div class="ai-head"><div><span class="ai-kicker">TON ASSISTANT SPORTIF</span><h3 id="ai-title">Ton coach</h3><p>Une conversation, un fil continu, ton contexte sportif.</p></div><span class="ai-model">Propulsé par Groq</span></div>
@@ -257,7 +369,20 @@ button,a,input,select,textarea{touch-action:manipulation}
     <p class="note">Les connexions sont indiquées selon les fonctions présentes dans CORE. Elles ne signifient pas que Garmin se synchronise en direct.</p>
   </article>
 
-  <article class="card profile-section" aria-labelledby="profile-preferences-title">
+  
+<article class="v2-card" id="v2-garmin-card" aria-labelledby="v2-garmin-title">
+<p class="v2-kicker">Connexion</p>
+<h3 id="v2-garmin-title">Connecter Garmin</h3>
+<p class="v2-note">Trois étapes, une seule fois. Ensuite, sommeil, variabilité cardiaque et fréquence au repos arrivent dans Aujourd’hui — sans estimation quand une journée manque.</p>
+<div class="v2-steps">
+<div class="v2-step"><i>1</i><p><strong>Ouvre Garmin Connect</strong>Sur ton téléphone, avec le compte de ta fēnix 7X.</p></div>
+<div class="v2-step"><i>2</i><p><strong>Autorise le partage</strong>Accepte le partage des activités et des données de santé vers CORE.</p></div>
+<div class="v2-step"><i>3</i><p><strong>Tes données arrivent ici</strong>Retrouve récupération, activités et volume dans Aujourd’hui et Progression.</p></div>
+</div>
+<div class="v2-actions"><button type="button" class="action" data-view-link="coach">Commencer la connexion</button></div>
+<p class="v2-note" style="margin-top:8px">La connexion passe par ton compte CORE : on te demandera ton e-mail pour le lien sécurisé.</p>
+</article>
+<article class="card profile-section" aria-labelledby="profile-preferences-title">
     <h3 id="profile-preferences-title">Mes préférences</h3>
     <div class="profile-row">
       <span class="profile-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span>
@@ -277,7 +402,14 @@ button,a,input,select,textarea{touch-action:manipulation}
       <span class="profile-row-icon" id="profile-theme-icon" aria-hidden="true">☾</span>
       <div class="profile-row-copy"><strong>Mode d’affichage</strong><small id="profile-theme-label">Sombre</small></div>
       <button type="button" class="profile-theme-toggle" id="profile-theme-toggle" aria-pressed="false">Passer au clair</button>
+    </div>Passer au clair</button>
     </div>
+    <div class="v2-segmented" role="group" aria-label="Mode d’affichage">
+      <button type="button" data-theme-mode="light" aria-pressed="false">Jour</button>
+      <button type="button" data-theme-mode="dark" aria-pressed="false">Nuit</button>
+      <button type="button" data-theme-mode="auto" aria-pressed="true">Auto</button>
+    </div>
+    <p class="note">Auto suit le réglage de ton téléphone. Le choix s’applique partout, modules FORGE et SILLAGE compris.</p>
   </article>
 
   <article class="card profile-section" aria-labelledby="profile-about-title">
@@ -296,9 +428,66 @@ button,a,input,select,textarea{touch-action:manipulation}
     </div>
     <p class="auth-status" id="legacy-data-status" role="status">Analyse non lancée.</p>
     <p class="note">Tes anciens historiques FORGE et SILLAGE sont conservés tels quels : rien n’est effacé sans ton accord.</p>
-    <div class="profile-logout-row" hidden><button type="button" class="action secondary" id="profile-logout">Se déconnecter</button></div>
+    
+    <div class="profile-row">
+      <span class="profile-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-4 3 2 5-7"/></svg></span>
+      <div class="profile-row-copy"><strong>La méthode CORE</strong><small>Philosophie, démarrage et preuves</small></div>
+      <button type="button" class="profile-row-action" data-v2-view="methode">Lire ›</button>
+    </div>
+<div class="profile-logout-row" hidden><button type="button" class="action secondary" id="profile-logout">Se déconnecter</button></div>
   </article>
 </div>
+</section>
+
+<section id="methode" class="view" role="tabpanel" aria-labelledby="v2-methode-title" tabindex="0" hidden>
+<div class="view-heading"><h2 class="section-title" id="v2-methode-title">La méthode</h2><p class="view-date" data-date-line></p></div>
+<p class="v2-breadcrumb">CORE › <strong>Méthode</strong></p>
+<article class="v2-card v2-method-hero">
+<p class="v2-kicker">Force · Endurance · Récupération</p>
+<h3 class="v2-session-title">Récupérer d’abord,<br>performer ensuite.</h3>
+<p class="v2-note">CORE est construit sur une conviction simple : on progresse en récupérant, pas en s’épuisant. La force de FORGE et l’endurance de SILLAGE partagent un seul programme, arbitré chaque matin par ton état réel.</p>
+</article>
+<article class="v2-card">
+<h3>Les trois principes</h3>
+<div class="v2-principles">
+<div class="v2-principle"><strong>Récupération avant performance</strong><p>Le sommeil et les jambes passent avant la séance. En cas de fatigue, l’endurance facile saute — jamais le sommeil.</p></div>
+<div class="v2-principle"><strong>Données réelles, jamais estimées</strong><p>Ce qui n’est pas mesuré reste vide. Aucune activité, aucune métrique n’est inventée : tu sais toujours sur quoi repose un conseil.</p></div>
+<div class="v2-principle"><strong>Ambitieux, mais tenable</strong><p>Des objectifs datés et chiffrés, un rythme qui respecte ton service et ta vie — l’EcoTrail se termine avec Marine, sans blessure.</p></div>
+</div>
+</article>
+<article class="v2-card">
+<h3>Comment on démarre</h3>
+<div class="v2-steps">
+<div class="v2-step"><i>1</i><p><strong>Check-in du matin</strong>Vingt secondes : sommeil, douleur, énergie. C’est lui qui arbitre la journée.</p></div>
+<div class="v2-step"><i>2</i><p><strong>Séance proposée</strong>Le programme propose la séance du jour, adaptée à ton état et à ta semaine.</p></div>
+<div class="v2-step"><i>3</i><p><strong>Tu valides, puis tu t’entraînes</strong>Rien n’est imposé : tu gardes la main, le coach explique ses choix.</p></div>
+</div>
+<div class="v2-actions"><button type="button" class="action" data-view-link="today">Faire mon check-in</button></div>
+</article>
+<article class="v2-card">
+<h3>Les preuves</h3>
+<div class="v2-proofs">
+<div class="v2-proof"><strong>75 km · 7 h 48</strong><span>Épopée Royale — 21 novembre 2026</span></div>
+<div class="v2-proof"><strong>≈ 3 h</strong><span>Marathon de Washington — 25 octobre 2026</span></div>
+<div class="v2-proof"><strong>39 min 19 s</strong><span>10 km — record personnel</span></div>
+<div class="v2-proof"><strong>1 h 24</strong><span>Semi-marathon — record personnel</span></div>
+<div class="v2-proof"><strong>110 kg</strong><span>Développé couché — cible 120 kg</span></div>
+<div class="v2-proof"><strong>36</strong><span>Tractions strictes</span></div>
+</div>
+<p class="v2-note">Saison 2027 : 50 km St-Valentin, EcoTrail 80 km, Copenhague, Bulots, Valence — le détail vit dans Progression.</p>
+</article>
+<article class="v2-card">
+<h3>Les chiffres, en clair</h3>
+<table class="v2-metrics">
+<tr><th>Mesure</th><th>Ce que ça dit</th></tr>
+<tr><td>Sommeil (h)</td><td>Durée de sommeil de la nuit, mesurée par ta montre.</td></tr>
+<tr><td>Variabilité cardiaque (ms)</td><td>Écart entre battements : plus elle est stable et haute, meilleure est la récupération.</td></tr>
+<tr><td>FC au repos (bpm)</td><td>Fréquence cardiaque au repos, en battements par minute : elle monte quand la fatigue s’installe.</td></tr>
+<tr><td>Énergie Garmin</td><td>Score d’énergie corporelle estimé par Garmin à partir de tes mesures réelles.</td></tr>
+</table>
+<p class="v2-note" style="margin-top:8px">Quand une donnée manque, elle reste vide. CORE préfère un tiret honnête à un chiffre inventé.</p>
+<div class="v2-actions"><button type="button" class="action secondary v2-back" id="v2-methode-back">Retour à Aujourd’hui</button></div>
+</article>
 </section>
 <footer>CORE · FORGE × SILLAGE — tes données sportives restent les tiennes.</footer>
 </main>
@@ -732,4 +921,5 @@ document.getElementById("export-legacy-data").addEventListener("click",()=>{
 })();
 </script>
 <script src="./profile.js?v=core-profile-20261207"></script>
+<script src="./v2.js?v=20261209" defer></script>
 </body></html>
