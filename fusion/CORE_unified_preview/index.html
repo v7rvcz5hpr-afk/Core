@@ -157,11 +157,13 @@ button,a,input,select,textarea{touch-action:manipulation}
 <link rel="stylesheet" href="./coaching.css?v=20261209-mobile">
 <link rel="stylesheet" href="./v2.css?v=20261209">
 <link rel="stylesheet" href="./garmin.css?v=20261209">
+<link rel="stylesheet" href="./v3.css?v=20261209-v3">
 </head>
 <body class="core-disconnected">
 <a class="skip-link" href="#main-content">Aller au contenu</a>
 <header><div class="brand"><div class="mark" aria-hidden="true">C</div><div><h1>CORE</h1><p>FORGE × SILLAGE · ton espace sportif</p></div><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Passer au mode jour" aria-pressed="false" title="Passer au mode jour"><span class="theme-toggle-icon" aria-hidden="true"><svg class="theme-icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.7 8.7 0 1 0 20.2 15.3Z"/></svg></span><span class="theme-toggle-label" id="theme-toggle-label">Jour</span></button></div></header>
 <main id="main-content" tabindex="-1">
+<p class="v3-offline-banner" id="v3-offline-banner" role="status" hidden>Hors ligne — tes dernières données synchronisées restent affichées. La synchro reprendra dès le retour du réseau.</p>
 <nav class="tabs" role="tablist" aria-label="Navigation CORE" aria-orientation="horizontal">
 <button type="button" id="tab-today" role="tab" data-view="today" aria-controls="today" aria-selected="true" tabindex="0"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3.5 10 8.5-7 8.5 7M5.5 9v11h13V9M9.5 20v-6h5v6"/></svg></span><span class="tab-label">Aujourd’hui</span></button>
 <button type="button" id="tab-training" role="tab" data-view="training" aria-controls="training" aria-selected="false" tabindex="-1"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="tab-label">Entraînement</span></button>
@@ -388,6 +390,23 @@ button,a,input,select,textarea{touch-action:manipulation}
 <p class="v2-note" id="garmin-import-summary">Aucune donnée importée pour l'instant. Tes chiffres n'apparaîtront qu'à partir de tes fichiers Garmin.</p>
 <p class="auth-status" id="garmin-import-status" role="status"></p>
 <p class="v2-note" style="margin-top:8px">Ton compte CORE reste utile pour la conversation Coach et le check-in connecté : bouton « Coach » en bas de l'écran.</p>
+</article>
+<article class="v2-card" id="freddy-sync-card" aria-labelledby="freddy-sync-title">
+<p class="v2-kicker">Synchronisation automatique</p>
+<h3 id="freddy-sync-title">Synchronisation Garmin via freddy</h3>
+<p class="v2-note">freddy lit ta Garmin Connect et CORE récupère tes chiffres automatiquement : récupération dans Aujourd'hui, activités et volume dans Progression, et ton Coach IA s'appuie sur ces données réelles. Ton adresse et ta clé restent sur cet appareil, jamais envoyées ailleurs.</p>
+<div class="freddy-sync-fields">
+<label>Adresse directe freddy<input type="url" id="freddy-sync-url" inputmode="url" autocomplete="off" placeholder="https://freddy.coach/mcp/ton-identifiant"></label>
+<label>Clé MCP freddy<input type="password" id="freddy-sync-key" autocomplete="off" placeholder="Ta clé MCP (reste sur cet appareil)"></label>
+</div>
+<div class="freddy-sync-actions">
+<button type="button" class="action" id="freddy-sync-save">Enregistrer et synchroniser</button>
+<button type="button" class="action secondary" id="freddy-sync-now">Synchroniser maintenant</button>
+<button type="button" class="action secondary" id="freddy-sync-disconnect" hidden>Déconnecter</button>
+</div>
+<p class="v2-note" id="freddy-sync-summary">Colle ton adresse directe freddy et ta clé MCP (freddy → Connections → Connect your AI → Direct URL). Ils restent sur cet appareil, jamais envoyés ailleurs.</p>
+<p class="auth-status" id="freddy-sync-status" role="status"></p>
+<p class="freddy-sync-privacy">Plan freddy gratuit : 7 jours d'historique lu. Si la synchro est bloquée par le navigateur, l'import manuel ci-dessus reste disponible. Traite ta clé comme un mot de passe : en cas de doute, régénère-la dans freddy.</p>
 </article>
 <article class="card profile-section" aria-labelledby="profile-preferences-title">
     <h3 id="profile-preferences-title">Mes préférences</h3>
@@ -644,7 +663,9 @@ async function requestAiAnswer(){
  const last=aiConversation[aiConversation.length-1];if(!last||last.role!=="user")return;
  setAiBusy(true);aiStatus.textContent="Le coach consulte tes données sportives et prépare sa réponse…";
  try{
-  const {data,error}=await supabaseClient.functions.invoke("coach-ai",{body:{messages:aiConversation.slice(-8)}});
+  const coachContext=(window.CoreFreddySync&&typeof window.CoreFreddySync.buildCoachContext==="function")?window.CoreFreddySync.buildCoachContext():"";
+  const requestMessages=[{role:"user",content:"[Contexte sportif du jour — données réelles de Dylan, à utiliser pour personnaliser ta réponse sans inventer de chiffres]\n"+coachContext}].concat(aiConversation.slice(-8));
+  const {data,error}=await supabaseClient.functions.invoke("coach-ai",{body:{messages:requestMessages,context:{sport:coachContext,source:"core-v3"}}});
   if(error){
    let code=data?.error||"";
    if(!code&&error.context&&typeof error.context.json==="function"){try{const detail=await error.context.json();code=detail?.error||"";}catch{}}
@@ -931,4 +952,5 @@ document.getElementById("export-legacy-data").addEventListener("click",()=>{
 <script src="./profile.js?v=core-profile-20261207"></script>
 <script src="./v2.js?v=20261209" defer></script>
 <script src="./garmin-import.js?v=20261209" defer></script>
+<script src="./freddy-sync.js?v=20261209-v3" defer></script>
 </body></html>

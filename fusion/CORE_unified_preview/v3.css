@@ -1,0 +1,83 @@
+/* CORE v3 — synchro freddy, hors ligne, rendu « vraie sportive ».
+   Direction validée : charbon / blanc cassé / orange brûlé, chiffres
+   tabulaires en très grand, aucun dégradé violet, aucun verre dépoli. */
+
+:root{
+  --v3-accent:#c2431f;
+  --v3-accent-strong:#e4572e;
+  --v3-ink:#14161a;
+  --v3-paper:#f5f2ec;
+}
+
+/* Chiffres de performance en très grand */
+.v3-metric strong,
+.today-metric.v3-metric strong{
+  font-family:"Barlow Condensed","Arial Narrow",sans-serif;
+  font-size:clamp(30px,9vw,44px);
+  font-weight:700;
+  letter-spacing:.01em;
+  font-variant-numeric:tabular-nums;
+  line-height:1;
+}
+.today-metric.v3-metric span{
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  font-size:10px;
+  font-weight:700;
+}
+#v2-countdown-days{
+  font-family:"Barlow Condensed","Arial Narrow",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+
+/* Séance du jour dominante */
+.v2-session{border-top:4px solid var(--v3-accent)}
+.v2-session-title{
+  font-family:"Barlow Condensed","Arial Narrow",sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.02em;
+}
+
+/* Bloc synchro freddy (Profil) */
+.freddy-sync-fields{display:grid;gap:10px;margin-top:12px}
+.freddy-sync-fields label{display:grid;gap:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.freddy-sync-fields input{
+  min-height:48px;
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid rgba(127,127,127,.45);
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  font-size:15px;
+  text-transform:none;
+  letter-spacing:0;
+}
+.freddy-sync-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.freddy-sync-actions .action{min-height:48px}
+.freddy-sync-privacy{font-size:12px;line-height:1.55;opacity:.85;margin-top:10px}
+
+/* Bandeau hors ligne */
+.v3-offline-banner{
+  position:sticky;
+  top:0;
+  z-index:60;
+  margin:0 0 12px;
+  padding:10px 14px;
+  border-radius:12px;
+  background:var(--v3-ink);
+  color:var(--v3-paper);
+  border-left:4px solid var(--v3-accent-strong);
+  font-size:13px;
+  font-weight:600;
+  line-height:1.45;
+}
+html[data-core-theme="light"] .v3-offline-banner{background:#fff;color:var(--v3-ink);border:1px solid rgba(20,22,26,.18);border-left:4px solid var(--v3-accent)}
+
+/* Micro-interactions sobres */
+.v2-card,.card{transition:border-color .18s ease,transform .18s ease}
+.v2-card:active,.card:active{transform:scale(.997)}
+.garmin-bar i{transition:width .5s ease}
+@media (prefers-reduced-motion:reduce){
+  .v2-card,.card,.garmin-bar i{transition:none}
+}

@@ -230,7 +230,7 @@
      libellés visibles des boutons de navigation (data-nav / data-hybrid),
      jamais les attributs ni les id : la navigation interne est préservée. */
   var MODULE_LABELS = {
-    forge: { dashboard: "Carnet", programme: "Charges", journal: "Records", agenda: "Planning", coach: "Conseils", conseils: "Conseils" },
+    forge: { dashboard: "Carnet", programme: "Charges", journal: "Records", agenda: "Planning", coach: "Conseils" },
     sillage: { dashboard: "Sorties", programme: "Saison", agenda: "Saison", journal: "Objectifs", coach: "Conseils", conseils: "Conseils" }
   };
 
