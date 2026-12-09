@@ -1,0 +1,464 @@
+/* CORE — couche coaching (2026-12-08)
+   Direction : vrai site de coaching sportif. Photographie réelle, typographie
+   condensée affirmée, palette charbon / blanc cassé, un seul accent orange brûlé.
+   Chargée en dernier : surcharge premium.css, profile.css et core-refinement.css
+   sans les réécrire. Aucun id ni aucune classe fonctionnelle n'est retiré. */
+
+:root{
+  --bg:#14161a;
+  --panel:#1c1f24;
+  --line:rgba(245,242,236,.12);
+  --ink:#f5f2ec;
+  --muted:#a8a49b;
+  --gold:#e4572e;          /* accent unique : orange brûlé */
+  --gold2:#f0764f;
+  --forge:#e4572e;
+  --sillage:#f0764f;
+  --shadow:0 14px 36px rgba(0,0,0,.28);
+  --surface-raised:#22262d;
+  --surface-soft:rgba(245,242,236,.04);
+  --focus-ring:rgba(228,87,46,.9);
+  --radius-card:14px;
+  --core-focus:#f0764f;
+  --core-selection:rgba(228,87,46,.3);
+  --core-radius:14px;
+}
+
+html[data-core-theme="light"]{
+  --bg:#f5f2ec;
+  --panel:#fffdf8;
+  --line:rgba(20,22,26,.14);
+  --ink:#14161a;
+  --muted:#5c594f;
+  --gold:#c2431f;          /* orange assombri pour le contraste sur fond clair */
+  --gold2:#a93a1a;
+  --forge:#c2431f;
+  --sillage:#c2431f;
+  --shadow:0 10px 28px rgba(20,22,26,.1);
+  --surface-raised:#ffffff;
+  --surface-soft:rgba(20,22,26,.04);
+  --focus-ring:rgba(194,67,31,.9);
+  --core-focus:#c2431f;
+  --core-selection:rgba(194,67,31,.2);
+}
+
+/* ---- Base : fond uni, texte lisible ---- */
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:0;
+}
+html[data-core-theme="light"] body{background:var(--bg);color:var(--ink)}
+
+/* ---- Titres : condensés, affirmés, en capitales ---- */
+h1,h2,h3,.section-title,.hero h2,.card h3,.module-launch strong,.brand h1{
+  font-family:"Barlow Condensed","Inter",system-ui,sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.02em;
+  font-weight:600;
+}
+.hero h2{font-size:clamp(40px,9vw,64px);line-height:.98;font-weight:700}
+.section-title{font-size:clamp(26px,6vw,34px);line-height:1.05}
+.card h3{font-size:21px;line-height:1.1}
+.kicker,.ai-kicker{
+  color:var(--gold);
+  font-family:"Barlow Condensed","Inter",sans-serif;
+  font-size:15px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+}
+
+/* ---- Chiffres : condensés et tabulaires ---- */
+.today-metric strong,.metric strong,.today-metrics strong{
+  font-family:"Barlow Condensed","Inter",sans-serif;
+  font-variant-numeric:tabular-nums;
+  font-size:30px;font-weight:600;line-height:1;
+}
+.today-date,.state,.note,small{font-variant-numeric:tabular-nums}
+
+/* ---- Héros : photo réelle pleine largeur, fond uni ---- */
+.hero{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow);
+}
+.hero:after{color:rgba(245,242,236,.04)}
+html[data-core-theme="light"] .hero{background:var(--panel);border-color:var(--line);box-shadow:var(--shadow)}
+html[data-core-theme="light"] .hero:after{color:rgba(20,22,26,.05)}
+.hero-photo{
+  display:block;width:100%;
+  height:clamp(180px,34vw,320px);
+  object-fit:cover;object-position:center 38%;
+  border-radius:12px;margin-bottom:18px;
+  background:#23262c;
+}
+.hero p{color:var(--muted);max-width:56ch}
+html[data-core-theme="light"] .hero p{color:var(--muted)}
+
+/* ---- Bandeaux photo des vues ---- */
+.view-banner{
+  display:block;width:100%;
+  height:clamp(120px,24vw,200px);
+  object-fit:cover;object-position:center 42%;
+  border-radius:14px;margin:14px 0 18px;
+  background:#23262c;
+}
+
+/* ---- Cartes : surfaces plates, bord net, hiérarchie franche ---- */
+.card,.today-main-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  box-shadow:0 6px 18px rgba(0,0,0,.14);
+}
+html[data-core-theme="light"] .card,
+html[data-core-theme="light"] .today-main-card{
+  background:var(--panel);border-color:var(--line);
+  box-shadow:0 4px 14px rgba(20,22,26,.06);
+}
+.today-main-card{border-top:3px solid var(--gold)}
+.card-head h3{margin-bottom:2px}
+.state{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:600}
+.today-metric,.metric{
+  background:var(--surface-soft);
+  border:1px solid var(--line);
+  border-radius:10px;
+}
+html[data-core-theme="light"] .today-metric,
+html[data-core-theme="light"] .metric{background:var(--surface-soft);border-color:var(--line)}
+.today-live-state{
+  color:var(--gold);background:transparent;
+  border:1px solid var(--gold);border-radius:999px;
+  text-transform:uppercase;letter-spacing:.08em;font-weight:600;
+}
+html[data-core-theme="light"] .today-live-state{color:var(--gold);background:transparent;border-color:var(--gold)}
+
+/* ---- Symboles : carrés nets, pas de dégradé ---- */
+.symbol{
+  background:transparent!important;
+  border:1px solid var(--gold)!important;
+  color:var(--gold)!important;
+  border-radius:8px;box-shadow:none;
+  font-family:"Barlow Condensed","Inter",sans-serif;font-weight:700;
+}
+html[data-core-theme="light"] .symbol.core,
+html[data-core-theme="light"] .symbol.forge,
+html[data-core-theme="light"] .symbol.sillage{
+  background:transparent!important;color:var(--gold)!important;border-color:var(--gold)!important;
+}
+
+/* ---- Pastilles : sobres, capitales ---- */
+.pill{
+  background:transparent;border:1px solid var(--line);color:var(--ink);
+  border-radius:999px;text-transform:uppercase;letter-spacing:.08em;
+  font-size:11px;font-weight:600;
+}
+html[data-core-theme="light"] .pill{background:transparent;border-color:var(--line);color:var(--ink)}
+
+/* ---- Boutons : plein orange pour l'action principale ---- */
+.action,.open-app{
+  background:var(--gold);border:1px solid var(--gold);color:#fff7f2;
+  border-radius:10px;font-weight:600;box-shadow:none;
+}
+.action:hover,.open-app:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.action.secondary{
+  background:transparent;border:1px solid var(--line);color:var(--ink);
+}
+html[data-core-theme="light"] .action.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+.action.secondary:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ---- Modules FORGE / SILLAGE ---- */
+.module-launch{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.14);
+}
+html[data-core-theme="light"] .module-launch{background:var(--panel);border-color:var(--line);box-shadow:0 4px 14px rgba(20,22,26,.06)}
+.module-launch strong{font-size:26px;line-height:1}
+.module-launch span{color:var(--muted)}
+.module-launch em{color:var(--gold);font-style:normal;font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.module-launch:hover{border-color:var(--gold)}
+
+/* ---- Navigation basse : fond solide, onglet actif orange plein ---- */
+.tabs{
+  background:var(--bg);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  border-top:1px solid var(--line);
+}
+html[data-core-theme="light"] .tabs{background:var(--bg)}
+.tabs button{
+  background:transparent;border:1px solid transparent;color:var(--muted);
+  border-radius:10px;box-shadow:none;
+  font-family:"Barlow Condensed","Inter",sans-serif;
+  text-transform:uppercase;letter-spacing:.06em;font-weight:600;
+}
+.tabs button:hover{transform:none;border-color:var(--line);color:var(--ink)}
+.tabs button[aria-selected="true"]{
+  background:var(--gold);color:#fff7f2;border-color:var(--gold);box-shadow:none;
+}
+html[data-core-theme="light"] .tabs button{background:transparent;color:var(--muted);border-color:transparent;box-shadow:none}
+html[data-core-theme="light"] .tabs button[aria-selected="true"]{background:var(--gold);color:#fff7f2;border-color:var(--gold)}
+.tabs button[aria-selected="true"] .tab-icon,
+html[data-core-theme="light"] .tabs button[aria-selected="true"] .tab-icon{color:#fff7f2;background:transparent}
+
+/* ---- En-tête et marque ---- */
+.mark{background:var(--gold);color:#fff7f2;border:none;box-shadow:none;
+  font-family:"Barlow Condensed","Inter",sans-serif;font-weight:700}
+.brand p{color:var(--muted)}
+.theme-toggle{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px}
+
+/* ---- Formulaires et champs ---- */
+.field input,.field textarea,.goal-form input,.goal-form select{
+  background:var(--surface-soft);border:1px solid var(--line);
+  border-radius:10px;color:var(--ink);
+}
+html[data-core-theme="light"] .field input,
+html[data-core-theme="light"] .field textarea,
+html[data-core-theme="light"] .goal-form input,
+html[data-core-theme="light"] .goal-form select{
+  background:#ffffff;color:var(--ink);border-color:var(--line);
+}
+.goal-form,.workout-block{background:var(--surface-soft);border:1px solid var(--line);border-radius:12px}
+html[data-core-theme="light"] .goal-form,
+html[data-core-theme="light"] .workout-block{background:var(--surface-soft);border-color:var(--line)}
+
+/* ---- Divers : liens, sélection, focus ---- */
+a{color:var(--gold)}
+::selection{background:var(--core-selection)}
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.integration-icon{background:transparent;border:1px solid var(--line);color:var(--gold);border-radius:8px}
+.integration-state{color:var(--gold);border-color:var(--line)}
+
+@media(max-width:520px){
+  .hero{border-radius:14px}
+  .hero-photo{height:clamp(150px,42vw,220px);margin-bottom:14px}
+  .tabs button{font-size:12px}
+  .today-metric strong{font-size:26px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .action:hover,.open-app:hover{transform:none}
+}
+
+/* ============================================================
+   Correctifs audit UX 2026-12-08 (P1–P12)
+   Contrastes vérifiés par calcul : #ffffff sur #c2431f = 5,1:1 ;
+   #a8a49b sur #14161a = 7,3:1 ; #5c594f sur #f5f2ec = 6,3:1.
+   ============================================================ */
+:root{--accent-strong:#c2431f;--gold-text:#f0764f}
+html[data-core-theme="light"]{--accent-strong:#c2431f;--gold-text:#a93a1a}
+
+/* P10/P1 : primaire unique et lisible dans les deux thèmes */
+.action,.open-app{background:var(--accent-strong);border-color:var(--accent-strong);color:#ffffff;min-height:44px}
+.action.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+html[data-core-theme="light"] .action.secondary{background:transparent;color:var(--ink)}
+
+/* P1 : onglet actif — fond plein contrasté, indicateur À L'INTÉRIEUR */
+.tabs button[aria-selected="true"]{background:var(--accent-strong);color:#ffffff;border-color:var(--accent-strong);box-shadow:inset 0 -3px 0 rgba(255,255,255,.85)}
+.tabs button[aria-selected="true"]::before{display:none!important}
+.tabs button[aria-selected="true"] .tab-icon{color:#ffffff;background:transparent}
+html[data-core-theme="light"] .tabs button[aria-selected="true"]{background:var(--accent-strong);color:#ffffff;border-color:var(--accent-strong)}
+html[data-core-theme="light"] .tabs button[aria-selected="true"] .tab-icon{color:#ffffff;background:transparent}
+
+/* P12 : focus clavier visible 2 px partout */
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;border-radius:6px}
+.tabs button:focus-visible,.module-launch:focus-visible,.profile-row-action:focus-visible,.action:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+
+/* P12 : zones tactiles ≥ 44 px */
+button{min-height:44px}
+.tabs button{min-height:58px}
+.profile-row-action{min-width:44px;min-height:44px;padding:10px 12px;font-size:13px;white-space:nowrap}
+.profile-theme-toggle{min-height:44px;padding:10px 14px}
+.module-launch{min-height:44px}
+.ai-clear,.ai-starts button{min-height:44px}
+.field input,.goal-form input,.goal-form select,.ai-form textarea{min-height:44px}
+.core-module-close{min-height:44px}
+
+/* P5 : en-tête compact — bascule icône seule 44 px, sous-titre une ligne */
+.brand{padding-right:0!important}
+.theme-toggle{width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;margin-left:auto}
+.theme-toggle-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.module-theme-toggle{width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center}
+.module-theme-toggle .theme-toggle-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.brand p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
+
+/* P4 : en-têtes de vue compacts */
+.view-heading{margin:6px 0 14px}
+.view-heading .section-title{margin:4px 0 0}
+.view-date{margin:4px 0 0;color:var(--muted);font-size:12px;text-transform:none}
+.today-date{text-transform:none}
+
+/* P6 : aucune forme décorative derrière du texte ; pied de page lisible */
+.hero::after,.hero:after{display:none!important;content:none!important}
+.module-launch::before,.module-launch:before{display:none!important;content:none!important}
+.card::before,.card::after{content:none!important;background:none!important}
+footer{color:var(--muted);font-size:12px;line-height:1.5}
+
+/* P8 : petits textes d'accent en contraste renforcé */
+.kicker,.ai-kicker{color:var(--gold-text)}
+.today-live-state{color:var(--gold-text);border-color:var(--gold-text)}
+.state{color:var(--muted)}
+
+/* P9 : un seul état vide par vue, grilles repliées sans données */
+.empty-state{display:none}
+body.core-disconnected .empty-state{display:flex;flex-direction:column;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent-strong);border-radius:14px;padding:18px;margin:0 0 16px}
+.empty-state p{margin:0;color:var(--ink);line-height:1.55}
+.empty-state .action{min-height:44px}
+body.core-disconnected .today-metrics{display:none}
+body.core-disconnected .today-secondary{display:none}
+body.core-disconnected .prog-data-card{display:none}
+body.core-disconnected .training-data-card{display:none}
+body.core-disconnected .coach-connected-only{display:none}
+.metric-grid:empty,.garmin-trends:empty{display:none}
+.card{min-height:0}
+
+/* P10 : unité du champ Cible */
+.goal-unit{color:var(--gold-text);font-weight:600;text-transform:none;letter-spacing:0}
+
+/* Icônes Profil dessinées */
+.profile-row-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+.profile-row-icon{color:var(--gold-text);display:grid;place-items:center}
+.profile-data-actions .profile-row-action{white-space:nowrap}
+
+.profile-row .install-app{position:static!important;margin-left:0;white-space:nowrap}
+
+/* P7 : fil CORE › module lisible */
+.core-module-brand strong{font-family:"Barlow Condensed","Inter",sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:16px}
+
+/* ============================================================
+   Correctifs rendu mobile — retour Dylan du 9 décembre 2026
+   Causes corrigées :
+   1. Photo bandeau/héros non bornée sur Safari iOS : l'image
+      intrinsèque (1600 px, portrait) pouvait déborder sa colonne
+      de grille et faire dézoomer la page. Ratios forcés,
+      max-width:100% et débordement horizontal coupé.
+   2. Colonne de contenu écrasée : les grilles 2 colonnes de
+      premium.css (@media min-width:800px) s'appliquaient dès
+      800 px de viewport de mise en page (mode bureau Safari,
+      zoom arrière). Colonne unique pleine largeur jusqu'à
+      1024 px.
+   3. Onglet actif beige : premium.css impose son fond doré en
+      !important (lignes .tabs button[aria-selected] et variante
+      thème clair) ; coaching.css ne répondait pas en !important.
+      Les !important ci-dessous sont limités à la navigation,
+      là où premium.css les utilise déjà.
+   ============================================================ */
+
+/* --- Garde-fous anti-débordement (toutes largeurs) --- */
+html,body{overflow-x:clip}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
+img{max-width:100%}
+main,header{width:100%;max-width:1120px;margin-inline:auto}
+#today>*,#training>*,#progression>*,#coach>*,#profile>*{min-width:0}
+.card,.module-launch,.today-main-card,.ai-panel{min-width:0;max-width:100%}
+
+/* --- Images : ratio forcé, hauteur bornée, jamais intrinsèque --- */
+section.hero>img.hero-photo{
+  display:block;width:100%;max-width:100%;
+  height:auto;aspect-ratio:16/9;max-height:300px;
+  object-fit:cover;object-position:center 38%;
+  border-radius:12px;margin:0 0 18px;background:#23262c;
+}
+#training>img.view-banner,img.view-banner{
+  display:block;width:100%;max-width:100%;
+  height:auto;aspect-ratio:21/9;max-height:200px;
+  object-fit:cover;object-position:center 42%;
+  border-radius:14px;margin:14px 0 18px;background:#23262c;
+  grid-column:1/-1;
+}
+#training>.view-heading,#progression>.view-heading,#profile>.view-heading,#coach>.view-heading{grid-column:1/-1}
+
+/* --- Navigation basse : l'accent orange gagne dans les 2 thèmes --- */
+.tabs button[aria-selected="true"]{
+  background:#c2431f!important;color:#ffffff!important;
+  border-color:#c2431f!important;
+  box-shadow:inset 0 -3px 0 rgba(255,255,255,.85)!important;
+}
+.tabs button[aria-selected="true"] .tab-icon{color:#ffffff!important;background:transparent!important;box-shadow:none!important}
+.tabs button[aria-selected="true"] .tab-label{color:#ffffff!important}
+html[data-core-theme="light"] .tabs button[aria-selected="true"]{
+  background:#c2431f!important;color:#ffffff!important;border-color:#c2431f!important;
+}
+html[data-core-theme="light"] .tabs button[aria-selected="true"] .tab-icon{color:#ffffff!important;background:transparent!important}
+html[data-core-theme="light"] .tabs button[aria-selected="true"] .tab-label{color:#ffffff!important}
+.tabs button[aria-selected="true"]::before{display:none!important}
+
+/* --- Mobile et tablette portrait : colonne unique, nav pleine largeur --- */
+@media(max-width:1024px){
+  main{max-width:760px;padding-inline:16px}
+  header{max-width:760px;padding-inline:16px}
+  #training,#progression,#profile{grid-template-columns:minmax(0,1fr)}
+  #training>.card,#progression>.card,#profile>.card,
+  #training>.module-launch-grid,#training>small.note{grid-column:1/-1}
+  .module-launch-grid{grid-template-columns:minmax(0,1fr)}
+  .today-grid{grid-template-columns:minmax(0,1fr)}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .profile-layout{grid-template-columns:minmax(0,1fr)}
+  .profile-identity,.profile-layout .profile-section:last-child{grid-column:1/-1}
+  .card,.module-launch{width:100%}
+  section.hero>img.hero-photo{aspect-ratio:16/10;max-height:240px;margin-bottom:14px}
+  #training>img.view-banner,img.view-banner{aspect-ratio:16/9;max-height:190px}
+  .hero{padding:18px}
+  /* Navigation basse fixe, pleine largeur, 5 zones égales ≥ 44 px */
+  .tabs{
+    position:fixed!important;top:auto!important;bottom:0!important;
+    left:0!important;right:0!important;
+    width:100%!important;max-width:none!important;margin:0!important;
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:4px!important;
+    padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important;
+    overflow:visible!important;
+    background:var(--bg)!important;
+    border-top:1px solid var(--line)!important;
+    border-radius:0!important;box-shadow:0 -10px 30px rgba(0,0,0,.22)!important;
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+    z-index:50;
+  }
+  .tabs button{
+    flex:none!important;width:100%;min-width:0!important;min-height:56px!important;
+    padding:6px 2px!important;border-radius:12px!important;
+    display:flex!important;flex-direction:column!important;
+    align-items:center!important;justify-content:center!important;gap:3px!important;
+    background:transparent!important;color:var(--muted)!important;
+    border:1px solid transparent!important;box-shadow:none!important;
+    font-size:11px!important;line-height:1.2!important;white-space:normal!important;
+  }
+  .tabs button .tab-icon{display:grid!important;place-items:center;width:24px;height:24px;margin:0!important;background:transparent!important}
+  .tabs button .tab-label{display:block!important;font-size:11px!important;line-height:1.2!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .tabs button[aria-selected="true"]{background:#c2431f!important;color:#ffffff!important;border-color:#c2431f!important}
+  html[data-core-theme="light"] .tabs{background:var(--bg)!important}
+  html[data-core-theme="light"] .tabs button{background:transparent!important;color:var(--muted)!important;border-color:transparent!important}
+  html[data-core-theme="light"] .tabs button[aria-selected="true"]{background:#c2431f!important;color:#ffffff!important;border-color:#c2431f!important}
+  .ai-composer{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+
+@media(max-width:380px){
+  main,header{padding-inline:12px}
+  .tabs button .tab-label{font-size:9.5px!important}
+  section.hero>img.hero-photo{max-height:210px}
+  #training>img.view-banner,img.view-banner{max-height:170px}
+}
+
+/* --- Finitions (constatées sur captures 390–1280 px) --- */
+/* Libellés d'onglets jamais tronqués : condensé resserré */
+.tabs button .tab-label{letter-spacing:.02em!important}
+/* Cartes modules : titre en pleine largeur, pas en colonne de 44 px
+   (core-refinement.css les mettait en grille 44px/1fr/auto, lettres empilées) */
+.module-launch{display:flex!important;flex-direction:column;align-items:flex-start;gap:6px;min-height:0}
+.module-launch strong{display:block;font-size:26px;line-height:1}
+.module-launch span{display:block}
+.module-launch em{margin-top:auto}
+/* Bascule thème : icône seule 44 px à toutes les largeurs */
+.theme-toggle{min-width:44px!important}
+@media(max-width:1024px){
+  .tabs{padding-left:4px!important;padding-right:4px!important;gap:2px!important}
+  .tabs button{padding-left:0!important;padding-right:0!important}
+  .tabs button .tab-label{font-size:clamp(8.5px,2.4vw,11px)!important;letter-spacing:0!important}
+  .tabs button .tab-icon{width:22px;height:22px}
+  /* En-tête : bascule thème dans le flux, sous-titre jamais masqué */
+  .brand{padding-right:0!important}
+  .theme-toggle{position:static!important;margin-left:auto;flex:0 0 44px}
+  .brand p{max-width:calc(100vw - 158px)}
+  .hero h2{font-size:clamp(30px,8.5vw,44px)}
+  .today-live-state{background:transparent}
+}
+@media(max-width:400px){.tabs button .tab-label{font-size:8.5px!important}}
