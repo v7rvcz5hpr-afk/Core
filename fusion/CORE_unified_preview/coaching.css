@@ -323,3 +323,142 @@ body.core-disconnected .coach-connected-only{display:none}
 
 /* P7 : fil CORE › module lisible */
 .core-module-brand strong{font-family:"Barlow Condensed","Inter",sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:16px}
+
+/* ============================================================
+   Correctifs rendu mobile — retour Dylan du 9 décembre 2026
+   Causes corrigées :
+   1. Photo bandeau/héros non bornée sur Safari iOS : l'image
+      intrinsèque (1600 px, portrait) pouvait déborder sa colonne
+      de grille et faire dézoomer la page. Ratios forcés,
+      max-width:100% et débordement horizontal coupé.
+   2. Colonne de contenu écrasée : les grilles 2 colonnes de
+      premium.css (@media min-width:800px) s'appliquaient dès
+      800 px de viewport de mise en page (mode bureau Safari,
+      zoom arrière). Colonne unique pleine largeur jusqu'à
+      1024 px.
+   3. Onglet actif beige : premium.css impose son fond doré en
+      !important (lignes .tabs button[aria-selected] et variante
+      thème clair) ; coaching.css ne répondait pas en !important.
+      Les !important ci-dessous sont limités à la navigation,
+      là où premium.css les utilise déjà.
+   ============================================================ */
+
+/* --- Garde-fous anti-débordement (toutes largeurs) --- */
+html,body{overflow-x:clip}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
+img{max-width:100%}
+main,header{width:100%;max-width:1120px;margin-inline:auto}
+#today>*,#training>*,#progression>*,#coach>*,#profile>*{min-width:0}
+.card,.module-launch,.today-main-card,.ai-panel{min-width:0;max-width:100%}
+
+/* --- Images : ratio forcé, hauteur bornée, jamais intrinsèque --- */
+section.hero>img.hero-photo{
+  display:block;width:100%;max-width:100%;
+  height:auto;aspect-ratio:16/9;max-height:300px;
+  object-fit:cover;object-position:center 38%;
+  border-radius:12px;margin:0 0 18px;background:#23262c;
+}
+#training>img.view-banner,img.view-banner{
+  display:block;width:100%;max-width:100%;
+  height:auto;aspect-ratio:21/9;max-height:200px;
+  object-fit:cover;object-position:center 42%;
+  border-radius:14px;margin:14px 0 18px;background:#23262c;
+  grid-column:1/-1;
+}
+#training>.view-heading,#progression>.view-heading,#profile>.view-heading,#coach>.view-heading{grid-column:1/-1}
+
+/* --- Navigation basse : l'accent orange gagne dans les 2 thèmes --- */
+.tabs button[aria-selected="true"]{
+  background:#c2431f!important;color:#ffffff!important;
+  border-color:#c2431f!important;
+  box-shadow:inset 0 -3px 0 rgba(255,255,255,.85)!important;
+}
+.tabs button[aria-selected="true"] .tab-icon{color:#ffffff!important;background:transparent!important;box-shadow:none!important}
+.tabs button[aria-selected="true"] .tab-label{color:#ffffff!important}
+html[data-core-theme="light"] .tabs button[aria-selected="true"]{
+  background:#c2431f!important;color:#ffffff!important;border-color:#c2431f!important;
+}
+html[data-core-theme="light"] .tabs button[aria-selected="true"] .tab-icon{color:#ffffff!important;background:transparent!important}
+html[data-core-theme="light"] .tabs button[aria-selected="true"] .tab-label{color:#ffffff!important}
+.tabs button[aria-selected="true"]::before{display:none!important}
+
+/* --- Mobile et tablette portrait : colonne unique, nav pleine largeur --- */
+@media(max-width:1024px){
+  main{max-width:760px;padding-inline:16px}
+  header{max-width:760px;padding-inline:16px}
+  #training,#progression,#profile{grid-template-columns:minmax(0,1fr)}
+  #training>.card,#progression>.card,#profile>.card,
+  #training>.module-launch-grid,#training>small.note{grid-column:1/-1}
+  .module-launch-grid{grid-template-columns:minmax(0,1fr)}
+  .today-grid{grid-template-columns:minmax(0,1fr)}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .profile-layout{grid-template-columns:minmax(0,1fr)}
+  .profile-identity,.profile-layout .profile-section:last-child{grid-column:1/-1}
+  .card,.module-launch{width:100%}
+  section.hero>img.hero-photo{aspect-ratio:16/10;max-height:240px;margin-bottom:14px}
+  #training>img.view-banner,img.view-banner{aspect-ratio:16/9;max-height:190px}
+  .hero{padding:18px}
+  /* Navigation basse fixe, pleine largeur, 5 zones égales ≥ 44 px */
+  .tabs{
+    position:fixed!important;top:auto!important;bottom:0!important;
+    left:0!important;right:0!important;
+    width:100%!important;max-width:none!important;margin:0!important;
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:4px!important;
+    padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important;
+    overflow:visible!important;
+    background:var(--bg)!important;
+    border-top:1px solid var(--line)!important;
+    border-radius:0!important;box-shadow:0 -10px 30px rgba(0,0,0,.22)!important;
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+    z-index:50;
+  }
+  .tabs button{
+    flex:none!important;width:100%;min-width:0!important;min-height:56px!important;
+    padding:6px 2px!important;border-radius:12px!important;
+    display:flex!important;flex-direction:column!important;
+    align-items:center!important;justify-content:center!important;gap:3px!important;
+    background:transparent!important;color:var(--muted)!important;
+    border:1px solid transparent!important;box-shadow:none!important;
+    font-size:11px!important;line-height:1.2!important;white-space:normal!important;
+  }
+  .tabs button .tab-icon{display:grid!important;place-items:center;width:24px;height:24px;margin:0!important;background:transparent!important}
+  .tabs button .tab-label{display:block!important;font-size:11px!important;line-height:1.2!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .tabs button[aria-selected="true"]{background:#c2431f!important;color:#ffffff!important;border-color:#c2431f!important}
+  html[data-core-theme="light"] .tabs{background:var(--bg)!important}
+  html[data-core-theme="light"] .tabs button{background:transparent!important;color:var(--muted)!important;border-color:transparent!important}
+  html[data-core-theme="light"] .tabs button[aria-selected="true"]{background:#c2431f!important;color:#ffffff!important;border-color:#c2431f!important}
+  .ai-composer{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+
+@media(max-width:380px){
+  main,header{padding-inline:12px}
+  .tabs button .tab-label{font-size:9.5px!important}
+  section.hero>img.hero-photo{max-height:210px}
+  #training>img.view-banner,img.view-banner{max-height:170px}
+}
+
+/* --- Finitions (constatées sur captures 390–1280 px) --- */
+/* Libellés d'onglets jamais tronqués : condensé resserré */
+.tabs button .tab-label{letter-spacing:.02em!important}
+/* Cartes modules : titre en pleine largeur, pas en colonne de 44 px
+   (core-refinement.css les mettait en grille 44px/1fr/auto, lettres empilées) */
+.module-launch{display:flex!important;flex-direction:column;align-items:flex-start;gap:6px;min-height:0}
+.module-launch strong{display:block;font-size:26px;line-height:1}
+.module-launch span{display:block}
+.module-launch em{margin-top:auto}
+/* Bascule thème : icône seule 44 px à toutes les largeurs */
+.theme-toggle{min-width:44px!important}
+@media(max-width:1024px){
+  .tabs{padding-left:4px!important;padding-right:4px!important;gap:2px!important}
+  .tabs button{padding-left:0!important;padding-right:0!important}
+  .tabs button .tab-label{font-size:clamp(8.5px,2.4vw,11px)!important;letter-spacing:0!important}
+  .tabs button .tab-icon{width:22px;height:22px}
+  /* En-tête : bascule thème dans le flux, sous-titre jamais masqué */
+  .brand{padding-right:0!important}
+  .theme-toggle{position:static!important;margin-left:auto;flex:0 0 44px}
+  .brand p{max-width:calc(100vw - 158px)}
+  .hero h2{font-size:clamp(30px,8.5vw,44px)}
+  .today-live-state{background:transparent}
+}
+@media(max-width:400px){.tabs button .tab-label{font-size:8.5px!important}}
