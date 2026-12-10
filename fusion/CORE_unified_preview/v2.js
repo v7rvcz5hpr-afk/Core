@@ -42,7 +42,9 @@
        On ne remplit que le texte par défaut ; le rendu connecté du script
        principal reste maître dès qu'il écrit autre chose. */
     var legacy = $("#today-workout-content");
-    if (legacy && /Connecte-toi pour voir ta séance du jour/.test(legacy.textContent || "")) {
+    var legacyText = legacy ? (legacy.textContent || "") : "";
+    var legacyNamesOtherSession = /Séance [ABC]|Course — séance qualité|Sortie longue/.test(legacyText) && legacyText.indexOf(s.title) === -1;
+    if (legacy && (/Connecte-toi pour voir ta séance du jour/.test(legacyText) || legacyNamesOtherSession)) {
       legacy.innerHTML = "";
       var lp = document.createElement("p");
       lp.className = "note";
