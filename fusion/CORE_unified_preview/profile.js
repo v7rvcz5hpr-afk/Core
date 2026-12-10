@@ -23,8 +23,21 @@
   window.addEventListener("core-theme-change",syncTheme);
   syncTheme();
 
+  const loginActions=document.getElementById("profile-login-actions");
+  const connectButton=document.getElementById("profile-connect-button");
+  function goToLogin(){
+    setTimeout(()=>{
+      document.getElementById("auth-card")?.scrollIntoView({behavior:"smooth",block:"center"});
+      document.getElementById("auth-email")?.focus({preventScroll:true});
+    },120);
+  }
+  document.getElementById("profile-login-button")?.addEventListener("click",goToLogin);
+  connectButton?.addEventListener("click",goToLogin);
+
   function syncProfile(session){
     const user=session&&session.user;
+    if(loginActions)loginActions.hidden=!!user;
+    if(connectButton)connectButton.hidden=!!user;
     if(!user){
       if(profileName)profileName.textContent="Compte CORE";
       if(profileEmail)profileEmail.textContent="Connecte-toi pour afficher ton compte";
