@@ -221,7 +221,7 @@ button,a,input,select,textarea{touch-action:manipulation}
 <div class="v2-actions"><button type="button" class="action secondary" data-v2-garmin>Importer mes données Garmin</button></div>
 </article>
 <section class="hero"><img class="hero-photo" src="https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1200&h=675&auto=format&fit=crop" width="1200" height="675" alt="Coureurs de trail en montagne, en pleine montée" fetchpriority="high"><div class="kicker">Force · Endurance · Un seul cap</div><h2>Un cap.<br>Deux disciplines.</h2><p>Ton programme, tes séances, ta progression. La force de FORGE, l’endurance de SILLAGE — et un objectif qui donne le tempo : l’EcoTrail Paris 80 km, le 20 mars 2027.</p><div class="status"><span class="pill">FORGE · musculation</span><span class="pill">SILLAGE · endurance</span><span class="pill">EcoTrail 80 km · 20 mars 2027</span></div></section>
-<article class="card today-main-card"><div class="card-head"><div class="symbol core">C</div><div><h3>Récupération · Garmin</h3><span class="state" id="today-data-date">Données affichées après connexion</span></div></div><div class="today-metrics" id="today-metrics"><div class="today-metric"><strong>—</strong><span>Sommeil (h)</span></div><div class="today-metric"><strong>—</strong><span>Variabilité cardiaque (ms)</span></div><div class="today-metric"><strong>—</strong><span>FC au repos (bpm)</span></div><div class="today-metric"><strong>—</strong><span>Énergie Garmin</span></div></div><p class="today-note" id="today-data-note">Les données manquantes restent vides, sans estimation.</p></article>
+<article class="card today-main-card"><div class="card-head"><div class="symbol core">C</div><div><h3>Récupération · Garmin</h3><span class="state" id="today-data-date">Données affichées après connexion</span></div></div><div class="today-metrics" id="today-metrics"><div class="today-metric"><strong>—</strong><span>Sommeil (h)</span></div><div class="today-metric"><strong>—</strong><span>Variabilité cardiaque (ms)</span></div><div class="today-metric"><strong>—</strong><span>FC au repos (bpm)</span></div><div class="today-metric"><strong>—</strong><span>Énergie Garmin</span></div></div><p class="today-note" id="today-data-note">Les données manquantes restent vides, sans estimation.</p><div class="actions"><button type="button" class="action secondary" id="today-refresh-data">Actualiser l’affichage</button></div><p class="today-note">Tes données Garmin sont actualisées automatiquement chaque matin (accès direct). Ce bouton recharge l’affichage avec les dernières données reçues.</p></article>
 <div class="today-grid today-secondary"><article class="card"><div class="card-head"><div class="symbol forge">F</div><div><h3>Séance du jour</h3><span class="state">Ton planning</span></div></div><div id="today-workout-content"><p class="note">Connecte-toi pour voir ta séance du jour.</p></div><div class="actions"><button class="action secondary" data-view-link="training">Voir Entraînement</button></div></article>
 <article class="card"><div class="card-head"><div class="symbol core">✓</div><div><h3>Check-in</h3><span class="state" id="today-checkin-state">Non connecté</span></div></div><div id="today-checkin-content"><p class="note">Connecte-toi pour faire ton check-in du jour.</p></div><div class="actions"><button class="action secondary" id="today-checkin-action" data-view-link="coach">Faire mon check-in</button></div></article></div>
 <article class="card today-secondary"><div class="card-head"><div class="symbol sillage">S</div><div><h3>Dernière activité</h3><span class="state">Garmin</span></div></div><div id="today-activity-content"><p class="note">Importe un export Garmin pour voir ta dernière activité.</p></div><div class="actions"><button class="action secondary" id="today-data-action" data-view-link="coach">Voir mes données</button></div></article>
@@ -359,8 +359,8 @@ button,a,input,select,textarea{touch-action:manipulation}
     <h3 id="profile-connections-title">Mes connexions</h3>
     <div class="profile-row">
       <span class="profile-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 15a4 4 0 0 0 6 0l3-3a4 4 0 1 0-6-6l-1.5 1.5"/><path d="M15 9a4 4 0 0 0-6 0l-3 3a4 4 0 1 0 6 6l1.5-1.5"/></svg></span>
-      <div class="profile-row-copy"><strong>Garmin</strong><small>Import des données · pas de synchronisation en direct</small></div>
-      <span class="profile-status">Import</span>
+      <div class="profile-row-copy"><strong>Garmin</strong><small>Accès direct Garmin Connect · actualisation quotidienne automatique</small></div>
+      <span class="profile-status">Direct</span>
     </div>
     <div class="profile-row">
       <span class="profile-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
@@ -380,7 +380,7 @@ button,a,input,select,textarea{touch-action:manipulation}
 <article class="v2-card" id="v2-garmin-card" aria-labelledby="v2-garmin-title">
 <p class="v2-kicker">Données</p>
 <h3 id="v2-garmin-title">Importer mes données Garmin</h3>
-<p class="v2-note">Garmin ne propose pas de connexion directe sans approbation développeur : CORE lit donc tes exports Garmin Connect, directement sur ton appareil. Aucun fichier n'est envoyé à un serveur.</p>
+<p class="v2-note">Tes données Garmin arrivent désormais par accès direct à Garmin Connect, actualisées chaque matin et affichées avec leur source et leur date. L’import manuel ci-dessous reste disponible en complément : CORE lit tes exports directement sur ton appareil, aucun fichier n’est envoyé à un serveur.</p>
 <div class="v2-steps">
 <div class="v2-step"><i>1</i><p><strong>Exporte depuis Garmin Connect</strong>Sur le site Garmin Connect : Activités → choisis une activité → Exporter en TCX, ou exporte ta liste d'activités en CSV. Les exports santé JSON/CSV (sommeil, FC au repos) sont aussi acceptés.</p></div>
 <div class="v2-step"><i>2</i><p><strong>Importe ici</strong>Formats acceptés : TCX, GPX, FIT, CSV, JSON. Plusieurs fichiers à la fois, les doublons sont ignorés.</p></div>
@@ -721,13 +721,15 @@ document.getElementById("magic-link-form").addEventListener("submit",async e=>{
  submit.disabled=false;submit.textContent="Recevoir mon lien de connexion";
 });
 function metric(label,value,unit){if(value===null||value===undefined||value==="")return;const el=document.createElement("div");el.className="metric";const strong=document.createElement("strong");strong.textContent=String(value)+(unit?" "+unit:"");const span=document.createElement("span");span.textContent=label;el.append(strong,span);document.getElementById("metric-grid").append(el);}
+function garminSourceLabel(r){const s=String((r&&r.source)||"");if(/accès direct/i.test(s))return "Garmin — accès direct";if(/freddy/i.test(s))return "Garmin via freddy";return s||"Garmin importé";}
+function garminTrendText(p){const t=p&&p.trends;if(!t)return "";const parts=[];const fmt=(v,u)=>v==null?"":String(v).replace(".",",")+u;const line=(label,k,u)=>{const x=t[k];if(!x)return;const a=fmt(x.avg_28d,u),b=fmt(x.avg_prev_28d,u);if(a)parts.push(label+" 28 j : "+a+(b?" (avant "+b+")":""));};line("VFC","hrv_ms"," ms");line("Sommeil","sleep_hours"," h");line("FC repos","resting_hr_bpm"," bpm");return parts.length?"Tendances — "+parts.join(" · ")+".":"";}
 function renderToday(body){
  const d=body.data||{},g=d.garmin||[],r=g[0]||{},p=r.payload||{};
  document.getElementById('today-date').textContent=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Paris'}).format(new Date());
- document.getElementById('today-data-state').textContent=g.length?'Garmin importé':'Compte connecté';
- document.getElementById('today-data-date').textContent=(r.date||r.metric_date)?'Dernier import · '+(r.date||r.metric_date):'Aucune mesure Garmin datée';
+ document.getElementById('today-data-state').textContent=g.length?garminSourceLabel(r):'Compte connecté';
+ document.getElementById('today-data-date').textContent=r.imported_at?'Actualisé le '+new Date(r.imported_at).toLocaleString('fr-FR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):(r.date||r.metric_date)?'Dernier import · '+(r.date||r.metric_date):'Aucune mesure Garmin datée';
  const h=document.getElementById('today-metrics');h.replaceChildren();[['Sommeil',p.sleep_hours,' h',1],['Variabilité cardiaque',p.hrv_ms,' ms',0],['FC au repos',p.resting_hr_bpm,' bpm',0],['Énergie Garmin',p.body_battery_max,'/100',0]].forEach(([n,v,u,k])=>{let a=document.createElement('div'),b=document.createElement('strong'),c=document.createElement('span');a.className='today-metric';b.textContent=v==null||v===''?'—':(typeof v==='number'?v.toFixed(k):String(v))+u;c.textContent=n;a.append(b,c);h.append(a)});
- document.getElementById('today-data-note').textContent=r.imported_at?'Import reçu le '+new Date(r.imported_at).toLocaleString('fr-FR')+' · Garmin n’est pas actualisé en direct.':'Valeurs manquantes affichées « — », sans estimation.';
+ document.getElementById('today-data-note').textContent=(r.imported_at?garminSourceLabel(r)+' · actualisation quotidienne automatique. ':'')+(garminTrendText(p)||'Valeurs manquantes affichées « — », sans estimation.');
  const key=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),ws=(d.all_workouts||d.workouts||[]).filter(w=>{let x=w.payload||{};return(w.training_date||w.date||'')===key&&!['cancelled','deleted','superseded'].includes(String(x.status||'').toLowerCase())});
  const wh=document.getElementById('today-workout-content');wh.replaceChildren();if(!ws.length){let e=document.createElement('p');e.className='today-empty';e.textContent='Aucune séance planifiée pour aujourd’hui dans CORE.';wh.append(e)}else ws.forEach(w=>{let x=w.payload||{},a=document.createElement('div'),b=document.createElement('strong'),c=document.createElement('span'),dur=x.duration_minutes??x.duration_min;a.className='today-data-item';b.textContent=x.title||x.name||String(w.sport||'Séance').toUpperCase()+' · séance';c.textContent=String(w.sport||'').toUpperCase()+(dur!=null?' · '+dur+' min':'');a.append(b,c);wh.append(a)});
  const ci=d.checkin,ch=document.getElementById('today-checkin-content');ch.replaceChildren();document.getElementById('today-checkin-state').textContent=ci?'Check-in enregistré':'À renseigner';if(!ci){let e=document.createElement('p');e.className='today-empty';e.textContent='Aucun check-in reçu. Tu peux le saisir dans Coach.';ch.append(e)}else{let a=document.createElement('div'),b=document.createElement('strong'),c=document.createElement('span');a.className='today-data-item';b.textContent='Énergie '+(ci.energy??'—')+'/10 · fatigue '+(ci.fatigue??'—')+'/10';c.textContent='Courbatures '+(ci.soreness??'—')+'/10 · douleur '+(ci.pain??'—')+'/10';a.append(b,c);ch.append(a)}
@@ -737,7 +739,7 @@ function renderToday(body){
 function renderTrainingProgress(data,body){
  const garmin=Array.isArray(data.garmin)?data.garmin:[],latest=garmin[0]||{},p=latest.payload||{};
  const sync=document.getElementById("training-sync-state");
- sync.textContent=latest.imported_at?"Dernier import Garmin · "+new Date(latest.imported_at).toLocaleString("fr-FR")+" · les données ne sont pas en direct":"Aucun import Garmin daté pour l’instant.";
+ sync.textContent=latest.imported_at?garminSourceLabel(latest)+" · actualisé le "+new Date(latest.imported_at).toLocaleString("fr-FR"):"Aucune donnée Garmin datée pour l’instant.";
  const schedule=document.getElementById("training-schedule");schedule.replaceChildren();
  const todayKey=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
  const workouts=(data.all_workouts||data.workouts||[]).filter(w=>{const q=w.payload||{},date=String(w.training_date||w.date||"");return date&&!["cancelled","deleted","superseded"].includes(String(q.status||"").toLowerCase());}).sort((a,b)=>String(a.training_date||a.date||"").localeCompare(String(b.training_date||b.date||""))).slice(0,24);
@@ -853,6 +855,13 @@ document.getElementById("checkin-form").addEventListener("submit",async e=>{
  status.textContent="Check-in enregistré.";await loadPrivateData(currentSession);
 });
 document.getElementById("logout").addEventListener("click",async()=>{await supabaseClient.auth.signOut();});
+document.getElementById("today-refresh-data")?.addEventListener("click",async()=>{
+ const btn=document.getElementById("today-refresh-data");
+ if(!currentSession){showView("coach");setTimeout(()=>{document.getElementById("auth-card")?.scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("auth-email")?.focus({preventScroll:true});},120);return;}
+ btn.disabled=true;btn.textContent="Actualisation…";
+ await loadPrivateData(currentSession);
+ btn.disabled=false;btn.textContent="Actualiser l’affichage";
+});
 // Legacy training-data audit/export: explicit user action, read-only, no Supabase auth tokens.
 const LEGACY_EXACT=["forge-v2-2026","forge-ui-v2-2026","sillage-v1","sillage-pins-v1","duo-coach-hub-v1","forge23-model","hybrid-chat-v1","hybrid-coach-context-v2","hybrid-coach-context-v3","duo-coach-lab-v1","duo-daily-extra-v1"];
 const LEGACY_PREFIXES=["duo-win-force-","duo-win-course-","duo-coach-line-v3-"];
