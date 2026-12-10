@@ -394,22 +394,13 @@ button,a,input,select,textarea{touch-action:manipulation}
 <p class="auth-status" id="garmin-import-status" role="status"></p>
 <p class="v2-note" style="margin-top:8px">Ton compte CORE reste utile pour la conversation Coach et le check-in connecté : bouton « Coach » en bas de l'écran.</p>
 </article>
-<article class="v2-card" id="freddy-sync-card" aria-labelledby="freddy-sync-title">
+<article class="v2-card" id="direct-sync-card" aria-labelledby="direct-sync-title">
 <p class="v2-kicker">Synchronisation automatique</p>
-<h3 id="freddy-sync-title">Synchronisation Garmin via freddy</h3>
-<p class="v2-note">freddy lit ta Garmin Connect et CORE récupère tes chiffres automatiquement : récupération dans Aujourd'hui, activités et volume dans Progression, et ton Coach IA s'appuie sur ces données réelles. Ton adresse et ta clé restent sur cet appareil, jamais envoyées ailleurs.</p>
-<div class="freddy-sync-fields">
-<label>Adresse directe freddy<input type="url" id="freddy-sync-url" inputmode="url" autocomplete="off" placeholder="https://freddy.coach/mcp/ton-identifiant"></label>
-<label>Clé MCP freddy<input type="password" id="freddy-sync-key" autocomplete="off" placeholder="Ta clé MCP (reste sur cet appareil)"></label>
-</div>
-<div class="freddy-sync-actions">
-<button type="button" class="action" id="freddy-sync-save">Enregistrer et synchroniser</button>
-<button type="button" class="action secondary" id="freddy-sync-now">Synchroniser maintenant</button>
-<button type="button" class="action secondary" id="freddy-sync-disconnect" hidden>Déconnecter</button>
-</div>
-<p class="v2-note" id="freddy-sync-summary">Colle ton adresse directe freddy et ta clé MCP (freddy → Connections → Connect your AI → Direct URL). Ils restent sur cet appareil, jamais envoyés ailleurs.</p>
-<p class="auth-status" id="freddy-sync-status" role="status"></p>
-<p class="freddy-sync-privacy">Plan freddy gratuit : 7 jours d'historique lu. Si la synchro est bloquée par le navigateur, l'import manuel ci-dessus reste disponible. Traite ta clé comme un mot de passe : en cas de doute, régénère-la dans freddy.</p>
+<h3 id="direct-sync-title">Garmin — accès direct</h3>
+<p class="v2-note">Tes données Garmin arrivent dans CORE par le canal direct : synchronisation automatique chaque matin, sans clé à saisir ni réglage à faire. Récupération dans Aujourd'hui, activités et volume dans Progression, et ton Coach IA s'appuie sur ces données réelles, avec un verdict de readiness calculé à partir de tes chiffres.</p>
+<p class="auth-status" id="direct-sync-status" role="status">Connecte-toi pour afficher l'état de synchronisation Garmin.</p>
+<p class="v2-note" id="direct-sync-summary">La synchronisation est automatique : aucune clé ni aucun réglage ne sont requis.</p>
+<p class="freddy-sync-privacy">Historique complet lu en accès direct (60 jours de métriques, activités récentes). L'import manuel ci-dessus reste disponible en secours. Les jours absents restent vides, sans estimation.</p>
 </article>
 <article class="card profile-section" aria-labelledby="profile-preferences-title">
     <h3 id="profile-preferences-title">Mes préférences</h3>
@@ -666,8 +657,9 @@ async function requestAiAnswer(){
  const last=aiConversation[aiConversation.length-1];if(!last||last.role!=="user")return;
  setAiBusy(true);aiStatus.textContent="Le coach consulte tes données sportives et prépare sa réponse…";
  try{
-  const coachContext=(window.CoreFreddySync&&typeof window.CoreFreddySync.buildCoachContext==="function")?window.CoreFreddySync.buildCoachContext():"";
-  const requestMessages=[{role:"user",content:"[Contexte sportif du jour — données réelles de Dylan, à utiliser pour personnaliser ta réponse sans inventer de chiffres]\n"+coachContext}].concat(aiConversation.slice(-8));
+  const supabaseContext=(window.CoreCoachContext&&typeof window.CoreCoachContext.buildCoachContext==="function")?window.CoreCoachContext.buildCoachContext():null;
+  const coachContext=supabaseContext||((window.CoreFreddySync&&typeof window.CoreFreddySync.buildCoachContext==="function")?window.CoreFreddySync.buildCoachContext():"");
+  const requestMessages=[{role:"user",content:"[Contexte sportif du jour — données réelles de Dylan, à utiliser pour personnaliser ta réponse sans inventer de chiffres]\n"+coachContext}].concat(aiConversation.slice(-7));
   const {data,error}=await supabaseClient.functions.invoke("coach-ai",{body:{messages:requestMessages,context:{sport:coachContext,source:"core-v3"}}});
   if(error){
    let code=data?.error||"";
@@ -727,7 +719,7 @@ function renderToday(body){
  document.getElementById('today-data-state').textContent=g.length?'Garmin importé':'Compte connecté';
  document.getElementById('today-data-date').textContent=(r.date||r.metric_date)?'Dernier import · '+(r.date||r.metric_date):'Aucune mesure Garmin datée';
  const h=document.getElementById('today-metrics');h.replaceChildren();[['Sommeil',p.sleep_hours,' h',1],['Variabilité cardiaque',p.hrv_ms,' ms',0],['FC au repos',p.resting_hr_bpm,' bpm',0],['Énergie Garmin',p.body_battery_max,'/100',0]].forEach(([n,v,u,k])=>{let a=document.createElement('div'),b=document.createElement('strong'),c=document.createElement('span');a.className='today-metric';b.textContent=v==null||v===''?'—':(typeof v==='number'?v.toFixed(k):String(v))+u;c.textContent=n;a.append(b,c);h.append(a)});
- document.getElementById('today-data-note').textContent=r.imported_at?'Import reçu le '+new Date(r.imported_at).toLocaleString('fr-FR')+' · Garmin n’est pas actualisé en direct.':'Valeurs manquantes affichées « — », sans estimation.';
+ document.getElementById('today-data-note').textContent=r.imported_at?'Synchronisé le '+new Date(r.imported_at).toLocaleString('fr-FR')+' · Garmin accès direct, actualisation automatique chaque matin.':'Valeurs manquantes affichées « — », sans estimation.';
  const key=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),ws=(d.all_workouts||d.workouts||[]).filter(w=>{let x=w.payload||{};return(w.training_date||w.date||'')===key&&!['cancelled','deleted','superseded'].includes(String(x.status||'').toLowerCase())});
  const wh=document.getElementById('today-workout-content');wh.replaceChildren();if(!ws.length){let e=document.createElement('p');e.className='today-empty';e.textContent='Aucune séance planifiée pour aujourd’hui dans CORE.';wh.append(e)}else ws.forEach(w=>{let x=w.payload||{},a=document.createElement('div'),b=document.createElement('strong'),c=document.createElement('span'),dur=x.duration_minutes??x.duration_min;a.className='today-data-item';b.textContent=x.title||x.name||String(w.sport||'Séance').toUpperCase()+' · séance';c.textContent=String(w.sport||'').toUpperCase()+(dur!=null?' · '+dur+' min':'');a.append(b,c);wh.append(a)});
  const ci=d.checkin,ch=document.getElementById('today-checkin-content');ch.replaceChildren();document.getElementById('today-checkin-state').textContent=ci?'Check-in enregistré':'À renseigner';if(!ci){let e=document.createElement('p');e.className='today-empty';e.textContent='Aucun check-in reçu. Tu peux le saisir dans Coach.';ch.append(e)}else{let a=document.createElement('div'),b=document.createElement('strong'),c=document.createElement('span');a.className='today-data-item';b.textContent='Énergie '+(ci.energy??'—')+'/10 · fatigue '+(ci.fatigue??'—')+'/10';c.textContent='Courbatures '+(ci.soreness??'—')+'/10 · douleur '+(ci.pain??'—')+'/10';a.append(b,c);ch.append(a)}
@@ -737,7 +729,7 @@ function renderToday(body){
 function renderTrainingProgress(data,body){
  const garmin=Array.isArray(data.garmin)?data.garmin:[],latest=garmin[0]||{},p=latest.payload||{};
  const sync=document.getElementById("training-sync-state");
- sync.textContent=latest.imported_at?"Dernier import Garmin · "+new Date(latest.imported_at).toLocaleString("fr-FR")+" · les données ne sont pas en direct":"Aucun import Garmin daté pour l’instant.";
+ sync.textContent=latest.imported_at?"Garmin accès direct · dernière synchronisation le "+new Date(latest.imported_at).toLocaleString("fr-FR")+" · actualisation automatique chaque matin":"Aucun import Garmin daté pour l’instant.";
  const schedule=document.getElementById("training-schedule");schedule.replaceChildren();
  const todayKey=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
  const workouts=(data.all_workouts||data.workouts||[]).filter(w=>{const q=w.payload||{},date=String(w.training_date||w.date||"");return date&&!["cancelled","deleted","superseded"].includes(String(q.status||"").toLowerCase());}).sort((a,b)=>String(a.training_date||a.date||"").localeCompare(String(b.training_date||b.date||""))).slice(0,24);
@@ -782,7 +774,7 @@ function renderDashboard(body){
  
  const todayState=document.getElementById("today-coach-state"),todaySummary=document.getElementById("today-coach-summary");
  if(data.checkin){todayState.textContent="Dernier check-in chargé";todaySummary.textContent="Énergie "+data.checkin.energy+"/10 · fatigue "+data.checkin.fatigue+"/10 · douleur "+data.checkin.pain+"/10. Les métriques et activités sont disponibles dans l’onglet Coach.";}else{todayState.textContent="Données privées connectées";todaySummary.textContent="Aucun check-in disponible dans les données reçues. Tu peux en enregistrer un dans l’onglet Coach.";}
- document.getElementById("data-fetched").textContent="Récupéré le "+new Date(body.fetched_at||Date.now()).toLocaleString("fr-FR")+" · actualisation Garmin en direct non activée.";
+ document.getElementById("data-fetched").textContent="Récupéré le "+new Date(body.fetched_at||Date.now()).toLocaleString("fr-FR")+" · Garmin accès direct, actualisation automatique chaque matin.";
  const historyHost=document.getElementById("garmin-history");historyHost.replaceChildren();const historyRows=(data.garmin||[]).slice(0,7);if(!historyRows.length){historyHost.textContent="Aucune mesure Garmin importée.";}else{const table=document.createElement("table");table.className="garmin-history-table";const thead=document.createElement("thead"),head=document.createElement("tr");["Date","Sommeil (h)","Variabilité (ms)","FC au repos (bpm)","Stress","Énergie Garmin","Pas"].forEach(label=>{const th=document.createElement("th");th.textContent=label;head.append(th);});thead.append(head);table.append(thead);const tbody=document.createElement("tbody");historyRows.forEach(entry=>{const p=entry.payload||{},tr=document.createElement("tr");const vals=[entry.date||entry.metric_date||"—",p.sleep_hours!=null?Number(p.sleep_hours).toFixed(1)+" h":"—",p.hrv_ms!=null?p.hrv_ms+" ms":"—",p.resting_hr_bpm!=null?p.resting_hr_bpm+" bpm":"—",p.stress_daily!=null?p.stress_daily:"—",p.body_battery_max!=null?p.body_battery_max:"—",p.steps!=null?Number(p.steps).toLocaleString("fr-FR"):"—"];vals.forEach((value,i)=>{const td=document.createElement("td");td.textContent=String(value);tr.append(td);});tbody.append(tr);});table.append(tbody);historyHost.append(table);}
  const list=document.getElementById("activity-list");list.replaceChildren();const activities=(data.activities||[]).slice(0,6);
  if(!activities.length){list.textContent="Aucune activité importée disponible.";}else activities.forEach(a=>{const x=a.payload||{};const row=document.createElement("div");row.className="activity";const title=document.createElement("strong");title.textContent=x.activity_name||x.name||x.discipline||x.activity_type||"Activité";const detail=document.createElement("span");const distance=x.distance_km!=null?Number(x.distance_km).toLocaleString("fr-FR",{maximumFractionDigits:2})+" km":"distance non renseignée";const mins=x.duration_min!=null?x.duration_min+" min":x.duration_s!=null?Math.round(x.duration_s/60)+" min":x.duration_seconds!=null?Math.round(x.duration_seconds/60)+" min":"";const pace=x.avg_pace||x.avg_pace_min_km&&Number(x.avg_pace_min_km).toFixed(2)+" min/km"||"";const hr=x.avg_hr_bpm||x.average_hr_bpm? "FC moy. "+(x.avg_hr_bpm||x.average_hr_bpm)+" bpm":"";const elevation=x.elevation_gain_m!=null?"D+ "+Math.round(x.elevation_gain_m)+" m":"";detail.textContent=(a.activity_date||x.date||"date inconnue")+" · "+distance+(mins?" · "+mins:"")+(pace?" · "+pace:"")+(hr?" · "+hr:"")+(elevation?" · "+elevation:"");row.append(title,detail);list.append(row);});
@@ -826,7 +818,7 @@ async function loadPrivateData(session){
  const response=await fetch(SUPABASE_URL+"/functions/v1/coach-hub",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+session.access_token}});
  const body=await response.json().catch(()=>({error:"invalid_response"}));
  if(!response.ok){authStatus.textContent=body.error==="account_not_authorized"?"Session ouverte, mais cette adresse e-mail n’est pas celle du compte CORE autorisé. Déconnecte-toi puis reconnecte-toi avec l’adresse du compte.":body.error==="verified_account_required"?"Compte e-mail vérifié requis : ouvre le lien reçu par e-mail pour valider ton adresse.":body.error==="invalid_session"?"Ta session a expiré. Demande un nouveau lien de connexion ci-dessous.":body.error==="origin_not_allowed"?"Ce domaine n’est pas autorisé par le service CORE. Ouvre CORE depuis son adresse officielle.":"Connexion impossible pour le moment ("+(body.error||response.status)+"). Réessaie dans un instant.";return;}
- currentSession=session;authCard.hidden=true;dashboard.hidden=false;renderDashboard(body);
+ currentSession=session;window.__corePrivateData=body.data||null;window.__corePrivateFetchedAt=body.fetched_at||null;authCard.hidden=true;dashboard.hidden=false;renderDashboard(body);if(window.CoreCoachContext&&typeof window.CoreCoachContext.renderSyncState==="function")window.CoreCoachContext.renderSyncState();
  }catch(error){authStatus.textContent="Impossible de charger les données : "+(error&&error.message?error.message:"erreur réseau");}
 }
 let privateDataLoading=false;
@@ -988,5 +980,6 @@ document.getElementById("export-legacy-data").addEventListener("click",()=>{
 <script src="./profile.js?v=core-profile-20261207"></script>
 <script src="./v2.js?v=20261209" defer></script>
 <script src="./garmin-import.js?v=20261209" defer></script>
-<script src="./freddy-sync.js?v=20261209-v3" defer></script>
+<script src="./coach-context.js?v=20261210-coach1" defer></script>
+<script src="./freddy-sync.js?v=20261210-coach1" defer></script>
 </body></html>

@@ -1,6 +1,10 @@
-/* CORE v3 — Synchronisation Garmin via freddy (MCP Streamable HTTP).
-   La clé MCP et les données restent sur cet appareil (localStorage).
-   Aucun chiffre n'est inventé : seuls les valeurs renvoyées par freddy
+/* CORE — Repli Garmin local (ancien canal freddy, MCP Streamable HTTP).
+   Le canal principal est désormais Supabase en accès Garmin direct
+   (voir coach-context.js) : ce module ne sert plus que de repli
+   silencieux si le snapshot Supabase est vide, à partir des données
+   déjà présentes sur cet appareil. Aucune synchronisation automatique
+   freddy n'est lancée, et aucune clé n'est demandée à l'écran.
+   Aucun chiffre n'est inventé : seules les valeurs déjà stockées
    s'affichent, avec source et date de synchronisation. */
 (function () {
   "use strict";
@@ -471,11 +475,9 @@
     window.addEventListener("online", renderOfflineBanner);
     window.addEventListener("offline", renderOfflineBanner);
 
-    var cfg = loadCfg();
-    if (cfg && cfg.url && cfg.key && navigator.onLine) {
-      var last = cfg.lastSync ? new Date(cfg.lastSync).getTime() : 0;
-      if (Date.now() - last > SIX_HOURS) syncNow(false);
-    }
+    /* Plus de synchronisation freddy automatique : Supabase (accès
+       Garmin direct) est le canal principal. Les données freddy déjà
+       présentes sur l'appareil restent lisibles en repli silencieux. */
   }
 
   var api = {
