@@ -1,4 +1,4 @@
-/* CORE — service worker v5.
+/* CORE — service worker v6.
    App shell en cache pour un démarrage instantané et un mode hors ligne
    lisible ; les données synchronisées/importées vivent en localStorage
    et restent affichées sans réseau.
@@ -10,8 +10,11 @@
    cache (assets des modules non précachés), ce que le navigateur traduit
    par ERR_FAILED. Chaque branche aboutit désormais à une vraie Response :
    réseau, sinon cache, sinon repli explicite (shell ou page hors ligne
-   pour les navigations, 504 pour les assets). */
-const CACHE_NAME = "core-pwa-v5";
+   pour les navigations, 504 pour les assets).
+
+   v6 : ajout de coach-context.js (contexte Coach Supabase direct) au
+   précache et versions d'assets alignées sur index.html. */
+const CACHE_NAME = "core-pwa-v6";
 const APP_SHELL = [
   "/",
   "/manifest.webmanifest",
@@ -28,7 +31,8 @@ const APP_SHELL = [
   "/garmin.css?v=20261209",
   "/garmin-import.js?v=20261209",
   "/v3.css?v=20261209-v3",
-  "/freddy-sync.js?v=20261209-v3"
+  "/coach-context.js?v=20261210-coach1",
+  "/freddy-sync.js?v=20261210-coach1"
 ];
 
 self.addEventListener("install", (event) => {
@@ -82,7 +86,7 @@ function cachePut(event, key, response) {
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
-  /* Jamais de cache pour les API : Supabase, freddy et tout le hors-origine passent en direct. */
+  /* Jamais de cache pour les API : Supabase et tout le hors-origine passent en direct. */
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/functions/") || url.pathname.startsWith("/rest/") || url.pathname.startsWith("/auth/")) return;
 
