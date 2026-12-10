@@ -1,27 +1,42 @@
-/* CORE — service worker v7.
+/* CORE — service worker v8.
    App shell en cache pour un démarrage instantané et un mode hors ligne
    lisible ; les données synchronisées/importées vivent en localStorage
    et restent affichées sans réseau.
 
-   Correctif v7 (ERR_FAILED dès que le SW contrôle la page) : en v6, la
-   branche navigation renvoyait telle quelle la réponse de
-   fetch(request). Une requête de navigation a redirect: "manual" : si
-   le serveur répond par une redirection (ou une réponse opaqueredirect),
-   Chrome rejette la navigation entière (ERR_FAILED, « Ce site est
-   inaccessible ») alors que le serveur est sain. La v7 ne rejoue plus
-   la requête de navigation : elle demande l'URL en redirect: "follow",
-   transforme toute réponse redirigée en Response.redirect explicite,
-   et ne sert le shell précaché qu'en cas d'échec réseau (hors ligne).
-   respondWith reçoit toujours une vraie Response : jamais undefined,
-   jamais de promesse rejetée, jamais de réponse opaqueredirect.
+   Correctif v8 (la v7 servait « CORE — hors ligne » à chaque
+   navigation, en ligne comme hors ligne, alors que le CDN répondait
+   200) : deux causes corrigées.
+   1. waitUntil tardif : en v7, cachePut() appelait event.waitUntil()
+      APRÈS un await (fetch en navigation, caches.match en asset).
+      Le gestionnaire fetch avait déjà rendu la main : Chrome lève
+      InvalidStateError, l'exception basculait la navigation dans le
+      catch, qui servait le repli hors ligne. En v8, tout waitUntil
+      est enregistré de façon SYNCHRONE dans le gestionnaire fetch,
+      avant tout await, et aucune écriture cache ne peut lever dans
+      le chemin de réponse (try/catch isolé, réponses reconstruites).
+   2. Shell absent du cache : le précache v7 utilisait cache.add()
+      en Promise.allSettled, échecs silencieux. En v8, le shell est
+      récupéré par fetch puis stocké par cache.put() d'une réponse
+      reconstruite (statut 200, en-têtes nettoyés), sous "/" et
+      "/index.html", avec journalisation des échecs en console.
 
-   Correctif v5 conservé : chaque branche du gestionnaire fetch aboutit
-   à une vraie Response (réseau, sinon cache, sinon repli explicite :
-   shell ou page hors ligne pour les navigations, 504 pour les assets).
+   Stratégie navigation : réseau d'abord. La réponse réseau est
+   renvoyée telle quelle, sans traitement post-fetch risqué ; la mise
+   à jour du shell se fait hors chemin critique, via un waitUntil
+   synchrone. Le shell précaché n'est servi qu'en cas d'échec réseau
+   réel, puis la page hors ligne en dernier recours. respondWith
+   reçoit toujours une vraie Response : jamais undefined, jamais de
+   promesse rejetée, jamais de réponse opaqueredirect (les réponses
+   redirigées sont converties en Response.redirect explicite, acquis
+   v7 conservé).
+
+   Assets : stale-while-revalidate conservé, isolé de la même façon
+   (waitUntil synchrone, écritures cache protégées). Sans cache et
+   sans réseau : 504 explicite.
 
    v6 : ajout de coach-context.js (contexte Coach Supabase direct) au
    précache et versions d'assets alignées sur index.html. */
-const CACHE_NAME = "core-pwa-v7";
+const CACHE_NAME = "core-pwa-v8";
 const APP_SHELL = [
   "/",
   "/manifest.webmanifest",
@@ -42,12 +57,58 @@ const APP_SHELL = [
   "/freddy-sync.js?v=20261210-coach1"
 ];
 
+/* En-têtes sûrs pour une réponse reconstruite : le corps lu via
+   arrayBuffer() est décodé, donc content-encoding et content-length
+   d'origine ne doivent pas être recopiés. */
+function cleanHeaders(headers) {
+  const out = new Headers();
+  headers.forEach((value, name) => {
+    const key = name.toLowerCase();
+    if (key === "content-encoding" || key === "content-length") return;
+    out.set(name, value);
+  });
+  return out;
+}
+
+/* Réponse neuve, statut 200, corps copié : sûre à stocker même si la
+   réponse d'origine est redirigée ou partiellement consommée. */
+async function rebuildResponse(response) {
+  const body = await response.arrayBuffer();
+  return new Response(body, { status: 200, headers: cleanHeaders(response.headers) });
+}
+
+/* Écriture cache totalement isolée : ne lève jamais, journalise. */
+async function safeCachePut(key, response) {
+  try {
+    if (!response || response.status !== 200 || response.redirected) return;
+    const cache = await caches.open(CACHE_NAME);
+    await cache.put(key, await rebuildResponse(response));
+  } catch (error) {
+    console.warn("[CORE SW v8] écriture cache échouée pour", String(key), error);
+  }
+}
+
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => Promise.allSettled(APP_SHELL.map((url) => cache.add(url))))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    for (const url of APP_SHELL) {
+      try {
+        const response = await fetch(url, { credentials: "same-origin" });
+        if (!response.ok) {
+          console.warn("[CORE SW v8] précache refusé (statut " + response.status + ") pour", url);
+          continue;
+        }
+        const body = await response.arrayBuffer();
+        const headers = cleanHeaders(response.headers);
+        const make = () => new Response(body.slice(0), { status: 200, headers });
+        await cache.put(url, make());
+        if (url === "/") await cache.put("/index.html", make());
+      } catch (error) {
+        console.warn("[CORE SW v8] précache échoué pour", url, error);
+      }
+    }
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", (event) => {
@@ -77,74 +138,68 @@ function offlinePage() {
   );
 }
 
-/* Mise en cache protégée : réponses 200 même origine uniquement,
-   clone avant put, erreurs absorbées (put rejette sur réponses
-   redirigées, partielles ou opaques). */
-function cachePut(event, key, response) {
-  if (!response || response.status !== 200 || response.type !== "basic" || response.redirected) return;
-  const copy = response.clone();
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.put(key, copy))
-      .catch(() => {})
-  );
-}
-
-/* Navigation : réseau d'abord, sans rejouer la requête de navigation.
-   fetch(request) hériterait de redirect: "manual" et pourrait produire
-   une réponse opaqueredirect que Chrome refuse pour une navigation.
-   On demande donc l'URL en redirect: "follow" ; si la réponse finale
-   est redirigée, on la convertit en redirection explicite vers l'URL
-   finale, ce que le navigateur accepte. Hors ligne : shell précaché,
-   sinon page hors ligne. Toute issue est une vraie Response. */
+/* Navigation : réseau d'abord, sans rejouer la requête de navigation
+   (redirect: "manual" hérité produirait une opaqueredirect refusée).
+   La réponse réseau part telle quelle ; la copie destinée au shell
+   est clonée ici, de façon synchrone avant le retour, et stockée par
+   le waitUntil synchrone du gestionnaire fetch. Le shell précaché
+   n'est servi qu'en cas d'échec réseau réel. */
 async function handleNavigation(event) {
   const request = event.request;
+  let response;
   try {
-    const response = await fetch(request.url, {
+    response = await fetch(request.url, {
       redirect: "follow",
       credentials: "same-origin"
     });
-    if (response.type === "opaqueredirect" || response.redirected || response.status === 0) {
-      return Response.redirect(response.url || request.url, 302);
-    }
-    /* Seule la navigation du document principal met à jour le shell
-       sous "/" (les iframes des modules ne doivent pas l'écraser). */
-    if (request.destination === "document") cachePut(event, "/", response);
-    return response;
   } catch (networkError) {
     const cachedPage = await caches.match(request, { ignoreSearch: true }).catch(() => undefined);
     if (cachedPage) return cachedPage;
-    const shell = await caches.match("/").catch(() => undefined);
+    const shell = await caches.match("/").catch(() => undefined)
+      || await caches.match("/index.html").catch(() => undefined);
     if (shell) return shell;
     return offlinePage();
   }
+  if (response.type === "opaqueredirect" || response.redirected || response.status === 0) {
+    return Response.redirect(response.url || request.url, 302);
+  }
+  /* Seule la navigation du document principal met à jour le shell
+     sous "/" (les iframes des modules ne doivent pas l'écraser).
+     Le clone est synchrone ; l'écriture aura lieu hors chemin
+     critique, via le waitUntil enregistré par le gestionnaire. */
+  if (request.destination === "document") {
+    try { event.__shellCopy = response.clone(); } catch (error) { /* clone impossible : on renonce au rafraîchissement, pas à la réponse */ }
+  }
+  return response;
 }
 
-/* Assets : stale-while-revalidate. Sans cache et sans réseau,
-   répondre 504 plutôt que laisser respondWith sans réponse
-   (ERR_FAILED). */
+/* Assets : stale-while-revalidate. La promesse réseau est exposée via
+   event.__background pour que le waitUntil synchrone du gestionnaire
+   la maintienne en vie sans jamais appeler waitUntil après un await.
+   Sans cache et sans réseau : 504 explicite. */
 async function handleAsset(event) {
   const request = event.request;
-  try {
-    /* ignoreSearch en filet de sécurité : les assets sont référencés
-       avec des query strings de version (?v=…), le précache doit
-       pouvoir répondre même si la version change. */
-    const cached = await caches.match(request).catch(() => undefined)
-      || await caches.match(request, { ignoreSearch: true }).catch(() => undefined);
-    const network = fetch(request).then((response) => {
-      cachePut(event, request, response);
+  const network = (async () => {
+    try {
+      const response = await fetch(request);
+      if (response && response.status === 200 && !response.redirected) {
+        try {
+          const copy = response.clone();
+          await safeCachePut(request, copy);
+        } catch (error) { /* écriture impossible : la réponse réseau reste servie */ }
+      }
       return response;
-    }).catch(() => undefined);
-    if (cached) {
-      event.waitUntil(network.catch(() => {}));
-      return cached;
+    } catch (error) {
+      return undefined;
     }
-    const fresh = await network;
-    if (fresh) return fresh;
-    return new Response("", { status: 504, statusText: "Hors ligne" });
-  } catch (error) {
-    return new Response("", { status: 504, statusText: "Hors ligne" });
-  }
+  })();
+  event.__background = network;
+  const cached = await caches.match(request).catch(() => undefined)
+    || await caches.match(request, { ignoreSearch: true }).catch(() => undefined);
+  if (cached) return cached;
+  const fresh = await network;
+  if (fresh) return fresh;
+  return new Response("", { status: 504, statusText: "Hors ligne" });
 }
 
 self.addEventListener("fetch", (event) => {
@@ -155,11 +210,29 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.startsWith("/functions/") || url.pathname.startsWith("/rest/") || url.pathname.startsWith("/auth/")) return;
 
   if (request.mode === "navigate") {
-    /* Dernier filet : même une erreur inattendue aboutit à la page
-       hors ligne, jamais à un respondWith rejeté. */
-    event.respondWith(handleNavigation(event).catch(() => offlinePage()));
+    /* waitUntil enregistré SYNCHRONEMENT, avant tout await : il
+       maintient le SW en vie le temps de stocker la copie du shell,
+       sans jamais pouvoir lever dans le chemin de réponse. */
+    const responsePromise = handleNavigation(event).catch(() => offlinePage());
+    event.respondWith(responsePromise);
+    event.waitUntil(responsePromise.then(async () => {
+      if (event.__shellCopy) {
+        await safeCachePut("/", event.__shellCopy);
+        try {
+          const cache = await caches.open(CACHE_NAME);
+          const shell = await cache.match("/");
+          if (shell) await cache.put("/index.html", await rebuildResponse(shell));
+        } catch (error) { /* miroir /index.html best-effort */ }
+      }
+    }).catch(() => {}));
     return;
   }
 
-  event.respondWith(handleAsset(event));
+  const assetPromise = handleAsset(event).catch(
+    () => new Response("", { status: 504, statusText: "Hors ligne" })
+  );
+  event.respondWith(assetPromise);
+  /* waitUntil synchrone : attend aussi la revalidation réseau
+     (event.__background, assignée pendant handleAsset). */
+  event.waitUntil(assetPromise.then(() => event.__background).catch(() => {}));
 });
