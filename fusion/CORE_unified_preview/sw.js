@@ -1,20 +1,27 @@
-/* CORE — service worker v6.
+/* CORE — service worker v7.
    App shell en cache pour un démarrage instantané et un mode hors ligne
    lisible ; les données synchronisées/importées vivent en localStorage
    et restent affichées sans réseau.
 
-   Correctif v5 (ERR_FAILED en navigation répétée) : le gestionnaire fetch
-   ne doit jamais résoudre respondWith avec undefined ni une promesse
-   rejetée. En v4, la branche assets (stale-while-revalidate) résolvait
-   `cached` — donc undefined — quand le réseau échouait sans entrée en
-   cache (assets des modules non précachés), ce que le navigateur traduit
-   par ERR_FAILED. Chaque branche aboutit désormais à une vraie Response :
-   réseau, sinon cache, sinon repli explicite (shell ou page hors ligne
-   pour les navigations, 504 pour les assets).
+   Correctif v7 (ERR_FAILED dès que le SW contrôle la page) : en v6, la
+   branche navigation renvoyait telle quelle la réponse de
+   fetch(request). Une requête de navigation a redirect: "manual" : si
+   le serveur répond par une redirection (ou une réponse opaqueredirect),
+   Chrome rejette la navigation entière (ERR_FAILED, « Ce site est
+   inaccessible ») alors que le serveur est sain. La v7 ne rejoue plus
+   la requête de navigation : elle demande l'URL en redirect: "follow",
+   transforme toute réponse redirigée en Response.redirect explicite,
+   et ne sert le shell précaché qu'en cas d'échec réseau (hors ligne).
+   respondWith reçoit toujours une vraie Response : jamais undefined,
+   jamais de promesse rejetée, jamais de réponse opaqueredirect.
+
+   Correctif v5 conservé : chaque branche du gestionnaire fetch aboutit
+   à une vraie Response (réseau, sinon cache, sinon repli explicite :
+   shell ou page hors ligne pour les navigations, 504 pour les assets).
 
    v6 : ajout de coach-context.js (contexte Coach Supabase direct) au
    précache et versions d'assets alignées sur index.html. */
-const CACHE_NAME = "core-pwa-v6";
+const CACHE_NAME = "core-pwa-v7";
 const APP_SHELL = [
   "/",
   "/manifest.webmanifest",
@@ -74,7 +81,7 @@ function offlinePage() {
    clone avant put, erreurs absorbées (put rejette sur réponses
    redirigées, partielles ou opaques). */
 function cachePut(event, key, response) {
-  if (!response || response.status !== 200 || response.type !== "basic") return;
+  if (!response || response.status !== 200 || response.type !== "basic" || response.redirected) return;
   const copy = response.clone();
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -83,38 +90,42 @@ function cachePut(event, key, response) {
   );
 }
 
-self.addEventListener("fetch", (event) => {
+/* Navigation : réseau d'abord, sans rejouer la requête de navigation.
+   fetch(request) hériterait de redirect: "manual" et pourrait produire
+   une réponse opaqueredirect que Chrome refuse pour une navigation.
+   On demande donc l'URL en redirect: "follow" ; si la réponse finale
+   est redirigée, on la convertit en redirection explicite vers l'URL
+   finale, ce que le navigateur accepte. Hors ligne : shell précaché,
+   sinon page hors ligne. Toute issue est une vraie Response. */
+async function handleNavigation(event) {
   const request = event.request;
-  const url = new URL(request.url);
-  /* Jamais de cache pour les API : Supabase et tout le hors-origine passent en direct. */
-  if (request.method !== "GET" || url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/functions/") || url.pathname.startsWith("/rest/") || url.pathname.startsWith("/auth/")) return;
-
-  if (request.mode === "navigate") {
-    /* Network-first pour la page ; repli cache puis page hors ligne.
-       respondWith aboutit toujours à une Response. */
-    event.respondWith((async () => {
-      try {
-        const response = await fetch(request);
-        /* Seule la navigation du document principal met à jour le shell
-           sous "/" (les iframes des modules ne doivent pas l'écraser). */
-        if (request.destination === "document") cachePut(event, "/", response);
-        return response;
-      } catch (networkError) {
-        const cachedPage = await caches.match(request, { ignoreSearch: true }).catch(() => undefined);
-        if (cachedPage) return cachedPage;
-        const shell = await caches.match("/").catch(() => undefined);
-        if (shell) return shell;
-        return offlinePage();
-      }
-    })());
-    return;
+  try {
+    const response = await fetch(request.url, {
+      redirect: "follow",
+      credentials: "same-origin"
+    });
+    if (response.type === "opaqueredirect" || response.redirected || response.status === 0) {
+      return Response.redirect(response.url || request.url, 302);
+    }
+    /* Seule la navigation du document principal met à jour le shell
+       sous "/" (les iframes des modules ne doivent pas l'écraser). */
+    if (request.destination === "document") cachePut(event, "/", response);
+    return response;
+  } catch (networkError) {
+    const cachedPage = await caches.match(request, { ignoreSearch: true }).catch(() => undefined);
+    if (cachedPage) return cachedPage;
+    const shell = await caches.match("/").catch(() => undefined);
+    if (shell) return shell;
+    return offlinePage();
   }
+}
 
-  /* Assets : stale-while-revalidate. Sans cache et sans réseau,
-     répondre 504 plutôt que laisser respondWith sans réponse
-     (ERR_FAILED). */
-  event.respondWith((async () => {
+/* Assets : stale-while-revalidate. Sans cache et sans réseau,
+   répondre 504 plutôt que laisser respondWith sans réponse
+   (ERR_FAILED). */
+async function handleAsset(event) {
+  const request = event.request;
+  try {
     /* ignoreSearch en filet de sécurité : les assets sont référencés
        avec des query strings de version (?v=…), le précache doit
        pouvoir répondre même si la version change. */
@@ -131,5 +142,24 @@ self.addEventListener("fetch", (event) => {
     const fresh = await network;
     if (fresh) return fresh;
     return new Response("", { status: 504, statusText: "Hors ligne" });
-  })());
+  } catch (error) {
+    return new Response("", { status: 504, statusText: "Hors ligne" });
+  }
+}
+
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  const url = new URL(request.url);
+  /* Jamais de cache pour les API : Supabase et tout le hors-origine passent en direct. */
+  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/functions/") || url.pathname.startsWith("/rest/") || url.pathname.startsWith("/auth/")) return;
+
+  if (request.mode === "navigate") {
+    /* Dernier filet : même une erreur inattendue aboutit à la page
+       hors ligne, jamais à un respondWith rejeté. */
+    event.respondWith(handleNavigation(event).catch(() => offlinePage()));
+    return;
+  }
+
+  event.respondWith(handleAsset(event));
 });
