@@ -514,3 +514,7 @@ html[data-core-theme="light"] ::selection { color: #17202c; }
     outline: 2px solid Highlight !important;
   }
 }
+
+/* Pied de page : fond plein harmonisé, lisible sur tout le fond décoratif */
+footer{position:relative;z-index:1;background:var(--bg);padding-left:12px;padding-right:12px;border-radius:12px}
+html[data-core-theme="light"] footer{background:#f3f5f8}
