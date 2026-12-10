@@ -1,23 +1,34 @@
-/* CORE — service worker v3.
+/* CORE — service worker v5.
    App shell en cache pour un démarrage instantané et un mode hors ligne
    lisible ; les données synchronisées/importées vivent en localStorage
-   et restent affichées sans réseau. */
-const CACHE_NAME = "core-pwa-v4";
+   et restent affichées sans réseau.
+
+   Correctif v5 (ERR_FAILED en navigation répétée) : le gestionnaire fetch
+   ne doit jamais résoudre respondWith avec undefined ni une promesse
+   rejetée. En v4, la branche assets (stale-while-revalidate) résolvait
+   `cached` — donc undefined — quand le réseau échouait sans entrée en
+   cache (assets des modules non précachés), ce que le navigateur traduit
+   par ERR_FAILED. Chaque branche aboutit désormais à une vraie Response :
+   réseau, sinon cache, sinon repli explicite (shell ou page hors ligne
+   pour les navigations, 504 pour les assets). */
+const CACHE_NAME = "core-pwa-v5";
 const APP_SHELL = [
   "/",
   "/manifest.webmanifest",
   "/icon.svg",
-  "/premium.css",
-  "/core-refinement.css",
-  "/profile.css",
-  "/profile.js",
-  "/coaching.css",
-  "/v2.css",
-  "/v2.js",
-  "/garmin.css",
-  "/garmin-import.js",
-  "/v3.css",
-  "/freddy-sync.js"
+  /* URLs versionnées telles que référencées par index.html : sans la
+     query string, caches.match ne retrouverait jamais ces entrées. */
+  "/premium.css?v=core-theme-20261207",
+  "/core-refinement.css?v=20261207",
+  "/profile.css?v=core-profile-readable-20261207",
+  "/profile.js?v=core-profile-20261207",
+  "/coaching.css?v=20261209-mobile",
+  "/v2.css?v=20261209",
+  "/v2.js?v=20261209",
+  "/garmin.css?v=20261209",
+  "/garmin-import.js?v=20261209",
+  "/v3.css?v=20261209-v3",
+  "/freddy-sync.js?v=20261209-v3"
 ];
 
 self.addEventListener("install", (event) => {
@@ -39,6 +50,35 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+/* Page de repli si ni le réseau ni le cache ne peuvent servir la
+   navigation (premier lancement hors ligne, cache purgé…). */
+function offlinePage() {
+  return new Response(
+    "<!doctype html><html lang=\"fr\"><meta charset=\"utf-8\">" +
+    "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
+    "<title>CORE — hors ligne</title>" +
+    "<body style=\"font-family:system-ui,sans-serif;padding:2rem;text-align:center\">" +
+    "<h1>CORE est hors ligne</h1>" +
+    "<p>La connexion semble interrompue. Reconnecte-toi puis recharge la page : " +
+    "tes données synchronisées restent sur cet appareil.</p>" +
+    "<p><button onclick=\"location.reload()\">Recharger</button></p>",
+    { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } }
+  );
+}
+
+/* Mise en cache protégée : réponses 200 même origine uniquement,
+   clone avant put, erreurs absorbées (put rejette sur réponses
+   redirigées, partielles ou opaques). */
+function cachePut(event, key, response) {
+  if (!response || response.status !== 200 || response.type !== "basic") return;
+  const copy = response.clone();
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.put(key, copy))
+      .catch(() => {})
+  );
+}
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
@@ -47,30 +87,45 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.startsWith("/functions/") || url.pathname.startsWith("/rest/") || url.pathname.startsWith("/auth/")) return;
 
   if (request.mode === "navigate") {
-    /* Network-first pour la page, repli cache hors ligne. */
-    event.respondWith(
-      fetch(request).then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put("/", copy));
-        }
+    /* Network-first pour la page ; repli cache puis page hors ligne.
+       respondWith aboutit toujours à une Response. */
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        /* Seule la navigation du document principal met à jour le shell
+           sous "/" (les iframes des modules ne doivent pas l'écraser). */
+        if (request.destination === "document") cachePut(event, "/", response);
         return response;
-      }).catch(async () => (await caches.match("/")) || Response.error())
-    );
+      } catch (networkError) {
+        const cachedPage = await caches.match(request, { ignoreSearch: true }).catch(() => undefined);
+        if (cachedPage) return cachedPage;
+        const shell = await caches.match("/").catch(() => undefined);
+        if (shell) return shell;
+        return offlinePage();
+      }
+    })());
     return;
   }
 
-  /* Assets versionnés : stale-while-revalidate. */
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      const network = fetch(request).then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-        }
-        return response;
-      }).catch(() => cached);
-      return cached || network;
-    })
-  );
+  /* Assets : stale-while-revalidate. Sans cache et sans réseau,
+     répondre 504 plutôt que laisser respondWith sans réponse
+     (ERR_FAILED). */
+  event.respondWith((async () => {
+    /* ignoreSearch en filet de sécurité : les assets sont référencés
+       avec des query strings de version (?v=…), le précache doit
+       pouvoir répondre même si la version change. */
+    const cached = await caches.match(request).catch(() => undefined)
+      || await caches.match(request, { ignoreSearch: true }).catch(() => undefined);
+    const network = fetch(request).then((response) => {
+      cachePut(event, request, response);
+      return response;
+    }).catch(() => undefined);
+    if (cached) {
+      event.waitUntil(network.catch(() => {}));
+      return cached;
+    }
+    const fresh = await network;
+    if (fresh) return fresh;
+    return new Response("", { status: 504, statusText: "Hors ligne" });
+  })());
 });
