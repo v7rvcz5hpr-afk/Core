@@ -1,11 +1,27 @@
-/* CORE — service worker v8.
+/* CORE — service worker v9.
    App shell en cache pour un démarrage instantané et un mode hors ligne
    lisible ; les données synchronisées/importées vivent en localStorage
    et restent affichées sans réseau.
 
-   Correctif v8 (la v7 servait « CORE — hors ligne » à chaque
-   navigation, en ligne comme hors ligne, alors que le CDN répondait
-   200) : deux causes corrigées.
+   Correctif v9 (transition v7 → v8 bloquée : la v8, parfaite en
+   installation propre, ne s'activait jamais sur les origines déjà
+   contrôlées par la v7, qui continuait de servir sa page « CORE —
+   hors ligne » à chaque navigation) : l'installation v8 effectuait
+   tout le précache séquentiel en await dans install, avec
+   skipWaiting() seulement après la boucle. En transition, ces fetch
+   d'installation traversent l'ancien SW défaillant : install ne se
+   termine pas, la nouvelle version n'active jamais. En v9,
+   l'installation ne contient RIEN qui puisse échouer ou traîner :
+   skipWaiting() immédiat et synchrone, aucun fetch, aucun await.
+   Le précache, le nettoyage des anciens caches et le déblocage des
+   clients existants (navigate vers leur propre URL, pour que les
+   pages figées sur l'écran hors ligne de la v7 se rechargent sous
+   la v9) se font dans activate, en Promise.allSettled : aucun
+   échec partiel ne peut empêcher l'activation.
+
+   Correctif v8 conservé (la v7 servait « CORE — hors ligne » à
+   chaque navigation, en ligne comme hors ligne, alors que le CDN
+   répondait 200) : deux causes corrigées.
    1. waitUntil tardif : en v7, cachePut() appelait event.waitUntil()
       APRÈS un await (fetch en navigation, caches.match en asset).
       Le gestionnaire fetch avait déjà rendu la main : Chrome lève
@@ -36,7 +52,7 @@
 
    v6 : ajout de coach-context.js (contexte Coach Supabase direct) au
    précache et versions d'assets alignées sur index.html. */
-const CACHE_NAME = "core-pwa-v8";
+const CACHE_NAME = "core-pwa-v9";
 const APP_SHELL = [
   "/",
   "/manifest.webmanifest",
@@ -84,42 +100,68 @@ async function safeCachePut(key, response) {
     const cache = await caches.open(CACHE_NAME);
     await cache.put(key, await rebuildResponse(response));
   } catch (error) {
-    console.warn("[CORE SW v8] écriture cache échouée pour", String(key), error);
+    console.warn("[CORE SW v9] écriture cache échouée pour", String(key), error);
   }
 }
 
-self.addEventListener("install", (event) => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(CACHE_NAME);
-    for (const url of APP_SHELL) {
-      try {
-        const response = await fetch(url, { credentials: "same-origin" });
-        if (!response.ok) {
-          console.warn("[CORE SW v8] précache refusé (statut " + response.status + ") pour", url);
-          continue;
-        }
-        const body = await response.arrayBuffer();
-        const headers = cleanHeaders(response.headers);
-        const make = () => new Response(body.slice(0), { status: 200, headers });
-        await cache.put(url, make());
-        if (url === "/") await cache.put("/index.html", make());
-      } catch (error) {
-        console.warn("[CORE SW v8] précache échoué pour", url, error);
+/* Précache en arrière-plan, appelé depuis activate (jamais depuis
+   install) : chaque URL est isolée, les échecs sont journalisés et
+   n'empêchent ni l'activation ni les autres URLs. */
+async function precacheShell() {
+  const cache = await caches.open(CACHE_NAME);
+  for (const url of APP_SHELL) {
+    try {
+      const response = await fetch(url, { credentials: "same-origin" });
+      if (!response.ok) {
+        console.warn("[CORE SW v9] précache refusé (statut " + response.status + ") pour", url);
+        continue;
       }
+      const body = await response.arrayBuffer();
+      const headers = cleanHeaders(response.headers);
+      const make = () => new Response(body.slice(0), { status: 200, headers });
+      await cache.put(url, make());
+      if (url === "/") await cache.put("/index.html", make());
+    } catch (error) {
+      console.warn("[CORE SW v9] précache échoué pour", url, error);
     }
-    await self.skipWaiting();
-  })());
+  }
+}
+
+/* Déblocage des clients existants : une page figée sur l'écran hors
+   ligne d'une ancienne version ne contient aucun script capable de
+   se recharger utilement. Après claim(), on recharge chaque client
+   fenêtre contrôlé vers sa propre URL : la navigation repart sous
+   la v9, réseau d'abord. navigate() peut échouer (client non
+   contrôlé, URL non navigable) : chaque échec est ignoré. */
+async function unblockClients() {
+  const clients = await self.clients.matchAll({ type: "window" });
+  await Promise.allSettled(clients.map(async (client) => {
+    try {
+      await client.navigate(client.url);
+    } catch (error) {
+      console.warn("[CORE SW v9] navigate de déblocage ignoré pour", client.url, error);
+    }
+  }));
+}
+
+self.addEventListener("install", (event) => {
+  /* Première ligne, synchrone, inconditionnel : l'installation ne
+     fait aucun fetch, aucun await, rien qui puisse échouer ou
+     traîner derrière l'ancien SW. L'activation suit immédiatement ;
+     tout le travail réel est dans activate. */
+  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(
-        keys.filter((key) => key.startsWith("core-pwa-") && key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
-      ))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil(Promise.allSettled([
+    self.clients.claim(),
+    caches.keys().then((keys) => Promise.allSettled(
+      keys.filter((key) => key.startsWith("core-pwa-") && key !== CACHE_NAME)
+        .map((key) => caches.delete(key))
+    )),
+    precacheShell(),
+    unblockClients()
+  ]));
 });
 
 /* Page de repli si ni le réseau ni le cache ne peuvent servir la
